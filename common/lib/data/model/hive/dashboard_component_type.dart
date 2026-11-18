@@ -45,4 +45,6 @@ enum DashboardComponentType {
   gcodePreview,
   @HiveField(17)
   gcodeConsole,
+  @HiveField(18)
+  macroGroupClassic,
 }

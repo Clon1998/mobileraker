@@ -200,6 +200,14 @@ class _UiSection extends ConsumerWidget {
             DropdownMenuItem(child: Text('pages.setting.ui.machine_card_style.classic').tr(), value: false),
           ],
         ),
+        FormBuilderSwitch(
+          name: 'showRecentPrints',
+          title: const Text('pages.setting.ui.show_recent_prints').tr(),
+          subtitle: const Text('pages.setting.ui.show_recent_prints_hint').tr(),
+          onChanged: (b) => settingService.writeBool(AppSettingKeys.showRecentPrints, b ?? true),
+          initialValue: ref.read(boolSettingProvider(AppSettingKeys.showRecentPrints, true)),
+          decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
+        ),
         if (context.canBecomeLargerThanCompact) const _ToggleMediumUI(),
         FormBuilderSwitch(
           name: 'keepScreenOn',

@@ -203,6 +203,10 @@ pages:
         no_macros: No macros are currently visible in this group
         all: All
         more: +{} more
+        classic_title: Gcode - Macros
+        add_grp_hint: You can create different groups to organize your macros. Just
+          go to the printer settings and add a new group.
+        show_all_tooltip: Show all macros
       pin_card:
         title_misc: Miscellaneous
         pin_btn: Pin
@@ -583,6 +587,8 @@ pages:
         title: Overview - Machine Card Style
         default: Default
         classic: Compact
+      show_recent_prints: Show Recent Prints
+      show_recent_prints_hint: Offers the last printed files on the status card while the printer is idle
     notification:
       title: Notification
       progress_label: Print-Progress Notification

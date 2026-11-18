@@ -25,6 +25,7 @@ import '../screens/dashboard/components/firmware_retraction_card.dart';
 import '../screens/dashboard/components/grouped_sliders_card.dart';
 import '../screens/dashboard/components/limits_card.dart';
 import '../screens/dashboard/components/machine_status_card.dart';
+import '../screens/dashboard/components/macro_group_classic_card.dart';
 import '../screens/dashboard/components/macro_group_card.dart';
 import '../screens/dashboard/components/multipliers_card.dart';
 import '../screens/dashboard/components/pins_card.dart';
@@ -97,6 +98,7 @@ class DasboardCard extends StatelessWidget {
       DashboardComponentType.zOffset => ZOffsetCard(machineUUID: machineUUID),
       DashboardComponentType.spoolman => SpoolmanCard(machineUUID: machineUUID),
       DashboardComponentType.macroGroup => MacroGroupCard(machineUUID: machineUUID),
+      DashboardComponentType.macroGroupClassic => MacroGroupClassicCard(machineUUID: machineUUID),
       DashboardComponentType.controlExtruder => ControlExtruderCard(machineUUID: machineUUID),
       DashboardComponentType.fans => FansCard(machineUUID: machineUUID),
       DashboardComponentType.pins => PinsCard(machineUUID: machineUUID),
@@ -124,6 +126,7 @@ class DasboardCard extends StatelessWidget {
       DashboardComponentType.controlXYZ => ControlXYZCard.preview(),
       DashboardComponentType.spoolman => SpoolmanCard.preview(),
       DashboardComponentType.macroGroup => MacroGroupCard.preview(),
+      DashboardComponentType.macroGroupClassic => MacroGroupClassicCard.preview(),
       DashboardComponentType.controlExtruder => ControlExtruderCard.preview(),
       DashboardComponentType.fans => FansCard.preview(),
       DashboardComponentType.pins => PinsCard.preview(),

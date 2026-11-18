@@ -1,5 +1,18 @@
 # Mobileraker - Changelog
 
+## [2.9.16] - 2026-11-xx
+
+### Enhancements
+
+- **Classic Macro Card**: Prefer the previous macro card? It is back as a separate dashboard card called
+  "Gcode - Macros", with the macro chips and the group dropdown as before. Add it in the dashboard editor next to or
+  instead of the new macro card. Both cards use the same macro groups.
+
+  *Note: Customizing the dashboard is available exclusively for "Supporters".*
+
+- **Hide Recent Prints**: The recently printed files on the status card can now be hidden via the new "Show Recent
+  Prints" option in the app settings.
+
 ## [2.9.15] - 2026-11-xx
 
 ### Enhancements

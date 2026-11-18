@@ -186,7 +186,8 @@ enum AppSettingKeys implements KeyValueStoreKey {
   reverseConsole('reverseConsole', false),
   hideBackupFiles('hBakFiles', false),
   showHiddenFiles('sHidFiles', false),
-  groupConsoleIndicatorMode('groupConsoleIndicatorMode', 0)
+  groupConsoleIndicatorMode('groupConsoleIndicatorMode', 0),
+  showRecentPrints('showRecentPrints', true)
   ;
 
   @override
@@ -238,6 +239,7 @@ enum UiKeys implements KeyValueStoreKey {
   hadWebcam('hWebcam'),
   hadPowerAPI('hPower'),
   hadFirmwareRetraction('hFwRetr'),
+  hadMoreMacros('hMoreMacros'),
   hadExtruder('hExtruder'),
   hideWebcam('hideWebcam'),
   // Name of the SpoolGroupBy the Spoolman page's spools are grouped by, 'none' for the flat list

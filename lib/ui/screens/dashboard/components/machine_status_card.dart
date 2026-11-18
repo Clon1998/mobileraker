@@ -13,6 +13,7 @@ import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/service/moonraker/history_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
+import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
 import 'package:common/ui/animation/animated_size_and_fade.dart';
@@ -502,8 +503,9 @@ class _PrintAgain extends ConsumerWidget {
     final canPrint = ref.watch(
       _machineStatusCardControllerProvider(machineUUID).selectRequireValue((data) => data.canStartPrint),
     );
+    final enabled = ref.watch(boolSettingProvider(AppSettingKeys.showRecentPrints, true));
     // The history is only requested once it is needed. A printer without the history component just shows nothing.
-    final jobs = canPrint ? ref.watch(jobHistoryProvider(machineUUID, null)).value : null;
+    final jobs = canPrint && enabled ? ref.watch(jobHistoryProvider(machineUUID, null)).value : null;
 
     final Widget child;
     if (jobs == null || jobs.every((job) => !job.exists)) {

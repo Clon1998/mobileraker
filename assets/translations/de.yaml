@@ -199,6 +199,9 @@ pages:
         no_macros: In dieser Gruppe sind derzeit keine Makros sichtbar
         all: Alle
         more: +{} weitere
+        classic_title: Gcode - Makros
+        add_grp_hint: Sie können verschiedene Gruppen erstellen, um Ihre Makros zu verwalten. Dazu öffnen Sie die Druckereinstellungen und legen eine eigene Gruppen an.
+        show_all_tooltip: Alle Makros anzeigen
       pin_card:
         title_misc: Verschiedenes
         pin_btn: Pin
@@ -542,6 +545,8 @@ pages:
         title: Übersichts - Karten Stil
         default: Standard
         classic: Kompakt
+      show_recent_prints: Zuletzt gedruckte Dateien anzeigen
+      show_recent_prints_hint: Zeigt die zuletzt gedruckten Dateien auf der Statuskarte, solange der Drucker bereit ist
     notification:
       title: Benachrichtigung
       progress_label: Druckfortschritt Benachrichtigungen
