@@ -541,6 +541,8 @@ class MachineService {
 
     bool hasUnavailableMacro = false;
     bool hasMarkedForRemoval = false;
+    // A macro marked for removal that is back on the printer, its mark is cleared.
+    bool hasUnmarkedMacro = false;
     final now = DateTime.now();
     // Iterate through the macro groups and remove macros that already exist
     for (int i = 0; i < modifiableMacroGrps.length; i++) {
@@ -551,6 +553,7 @@ class MachineService {
           macro.copyWith(
             forRemoval: (macro.forRemoval ?? now).unless(filteredRawMacros.any((e) => e.name == macro.name)).also((it) {
               hasMarkedForRemoval = hasMarkedForRemoval || it == now;
+              hasUnmarkedMacro = hasUnmarkedMacro || (macro.forRemoval != null && it == null);
               if (it == now) {
                 talker.info('Marking macro "${macro.name}" for removal in 12 hr(s)!');
               }
@@ -565,6 +568,7 @@ class MachineService {
     }
 
     bool hasLegacyDefaultGroup = false;
+    int legacyIndex = 0;
     // Find the default macro group or create it if it doesn't exist
     final defaultGroup = modifiableMacroGrps.firstWhere(
       (element) => element.isDefaultGroup,
@@ -574,7 +578,8 @@ class MachineService {
         if (legacyDefaultGrp != null) {
           hasLegacyDefaultGroup = true;
           talker.info('Found legacy default group, migrating it to the new default group format!');
-          modifiableMacroGrps.remove(legacyDefaultGrp);
+          legacyIndex = modifiableMacroGrps.indexOf(legacyDefaultGrp);
+          modifiableMacroGrps.removeAt(legacyIndex);
 
           return MacroGroup.defaultGroup(
             name: tr('pages.printer_edit.macros.default_grp'),
@@ -587,8 +592,16 @@ class MachineService {
     );
 
     // If there's no legacy group and no new macros to add, return early
-    if (!hasLegacyDefaultGroup && !hasUnavailableMacro && filteredRawMacros.isEmpty && !hasMarkedForRemoval)
+    if (!hasLegacyDefaultGroup &&
+        !hasUnavailableMacro &&
+        filteredRawMacros.isEmpty &&
+        !hasMarkedForRemoval &&
+        !hasUnmarkedMacro) {
       return machineSettings;
+    }
+
+    // The migrated legacy group replaces the one removed above, also without new macros.
+    if (hasLegacyDefaultGroup) modifiableMacroGrps.insert(legacyIndex, defaultGroup);
 
     if (hasUnavailableMacro) {
       talker.info('Removing macros that reached the 7 day limit after they were marked for removal!');

@@ -2,6 +2,7 @@
  * Copyright (c) 2023-2026. Patrick Schmidt.
  * All rights reserved.
  */
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'file_action_enum.g.dart';
@@ -21,7 +22,9 @@ enum FileAction {
 
   String toJsonEnum() => _$FileActionEnumMap[this]!;
 
-  static FileAction? tryFromJson(String json) => $enumDecodeNullable(_$FileActionEnumMap, json);
+  /// Null for an action Mobileraker does not know (e.g. one added in a newer Moonraker).
+  static FileAction? tryFromJson(String json) =>
+      _$FileActionEnumMap.entries.firstWhereOrNull((e) => e.value == json)?.key;
 
   static FileAction fromJson(String json) => tryFromJson(json)!;
 }

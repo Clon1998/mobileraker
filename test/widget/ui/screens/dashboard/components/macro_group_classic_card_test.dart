@@ -272,14 +272,13 @@ void main() {
     await tester.unmountApp();
   });
 
-  // Finding: the last chip of the group is a macro that is not in the printer config, its hidden chip has no size and
-  // the wrap takes that for "cut off by the row limit".
+  // The last macro of the group is not in the printer config.
   testWidgets('a macro missing from the printer config does not bring up the "show all" arrow', (tester) async {
     await pumpCard(tester, groups: [printing]);
 
     expect(find.byTooltip('Show all macros'), findsNothing);
     await tester.unmountApp();
-  }, skip: true);
+  });
 
   testWidgets('a large group is capped at three rows, "show all" expands it', (tester) async {
     await pumpCard(tester, groups: [bulk]);

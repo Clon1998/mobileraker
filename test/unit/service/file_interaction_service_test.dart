@@ -166,19 +166,23 @@ void main() {
       expect(dialogs.confirms, isEmpty);
     });
 
-    // Finding: deleteFilesAction catches JRpcError, but FileService throws a FileActionException, and the delete is not
-    // awaited. The user gets no feedback and the error is unhandled.
-    test('a failed delete tells the user', () async {
+    test('a failed delete tells the user with Moonraker\'s message', () async {
       final service = makeService(dialogResponse: DialogResponse.confirmed());
       rpc.responses['server.files.delete_file'] = (_) => throw JRpcError(403, 'Access denied');
 
-      await runZonedGuarded(() async {
-        await service.deleteFilesAction([cube]).toList();
-        await pumpEventQueue();
-      }, (_, _) {});
+      await service.deleteFilesAction([cube]).toList();
 
       expect(snackBars.shown.single.type, SnackbarType.error);
-    }, skip: true);
+      expect(snackBars.shown.single.message, contains('Access denied'));
+    });
+
+    test('the deletes are done once the action is', () async {
+      final service = makeService(dialogResponse: DialogResponse.confirmed());
+
+      await service.deleteFilesAction([cube, benchy]).toList();
+
+      expect(callsOf('server.files.delete_file'), hasLength(2));
+    });
   });
 
   group('rename', () {
@@ -243,16 +247,15 @@ void main() {
       expect(callsOf('server.files.move').single.params, {'source': 'gcodes/old', 'dest': 'gcodes/archive'});
     });
 
-    // Finding: renameFileAction catches JRpcError, FileService throws a FileActionException: no snackbar, the error
-    // leaves the stream.
     test('a failed rename tells the user', () async {
       final service = makeService(dialogResponse: DialogResponse.confirmed('cube_v2'));
       rpc.responses['server.files.move'] = (_) => throw JRpcError(403, 'Access denied');
 
-      await service.renameFileAction(cube, ['cube.gcode']).toList().catchError((_) => <FileInteractionMenuEvent>[]);
+      await service.renameFileAction(cube, ['cube.gcode']).toList();
 
       expect(snackBars.shown.single.type, SnackbarType.error);
-    }, skip: true);
+      expect(snackBars.shown.single.message, contains('Access denied'));
+    });
   });
 
   group('move and copy', () {
@@ -320,15 +323,14 @@ void main() {
       expect(callsOf('server.files.copy'), isEmpty);
     });
 
-    // Finding: only `confirmed == false` returns early; a dismissed dialog (null response) runs into
-    // `dialogResponse!` and throws.
     test('a dismissed copy dialog copies nothing', () async {
       final service = makeService(dialogResponse: null);
 
       await service.copyFileAction(cube).toList();
 
+      expect(router.pushed, isEmpty);
       expect(callsOf('server.files.copy'), isEmpty);
-    }, skip: true);
+    });
   });
 
   group('G-code actions', () {
@@ -386,20 +388,16 @@ void main() {
       await disposeAll(tester);
     });
 
-    // Finding: addFilesToQueueAction catches JRpcError, JobQueueService throws a MobilerakerException: no snackbar,
-    // the error leaves the stream.
-    testWidgets('a failed enqueue tells the user', (tester) async {
-      await tester.pumpApp(const SizedBox());
+    test('a failed enqueue tells the user', () async {
       final service = makeService();
       jobQueue
         ..failing.add('enqueueJob')
         ..error = const MobilerakerException('Error while adding files to the queue');
 
-      await service.addFilesToQueueAction([cube]).toList().catchError((_) => <FileInteractionMenuEvent>[]);
+      await service.addFilesToQueueAction([cube]).toList();
 
       expect(snackBars.shown.single.type, SnackbarType.error);
-      await disposeAll(tester);
-    }, skip: true);
+    });
 
     test('the queue is for supporters', () async {
       final service = makeService(supporter: false);
@@ -534,7 +532,12 @@ class _RecorderProxy implements PrinterService, JobQueueService {
   dynamic noSuchMethod(Invocation invocation) {
     final name = invocation.memberName.toString().replaceAll('Symbol("', '').replaceAll('")', '');
     _recorder.calls.add('$name(${invocation.positionalArguments.map((a) => a is GCodeFile ? a.name : a).join(', ')})');
-    if (_recorder.failing.contains(name)) return Future.error(_recorder.error);
+    if (_recorder.failing.contains(name)) {
+      return switch (name) {
+        'enqueueJob' => Future<JobQueueStatus>.error(_recorder.error),
+        _ => Future<void>.error(_recorder.error),
+      };
+    }
     return switch (name) {
       'setHeaterTemperature' => Future.value(true),
       'enqueueJob' => Future.value(JobQueueStatus.fromJson({'queued_jobs': [], 'queue_state': 'ready'})),

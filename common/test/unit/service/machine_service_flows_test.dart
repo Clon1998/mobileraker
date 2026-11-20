@@ -558,7 +558,13 @@ void main() {
       final settings = await adjust(c, ['PURGE']);
 
       expect(settings.macroGroups.first.macros.single.forRemoval, isNull);
-    }, skip: true);
+      expect(clients['a']!.methods, contains('server.database.post_item'));
+      expect(
+        (storedSettings('a')!['macroGroups'] as List).first['macros'].single['forRemoval'],
+        isNull,
+        reason: 'saved',
+      );
+    });
 
     test('a legacy "Default" group becomes the default group when new macros come in', () async {
       await store([machine('a')]);
@@ -588,7 +594,7 @@ void main() {
     // Finding: the legacy group is taken out of the list and replaced by a new default group, but that group is only
     // added back if there are new macros. Without new macros the legacy group (and the settings of its macros) is
     // dropped and saved that way.
-    test('a legacy "Default" group becomes the default group', skip: true, () async {
+    test('a legacy "Default" group becomes the default group', () async {
       await store([machine('a')]);
       final c = makeContainer();
       clientFor('a');

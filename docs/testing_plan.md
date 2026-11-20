@@ -122,29 +122,17 @@ Open:
   (no "Remove Page" button). Test skipped: `dashboard_medium_layout_test.dart` "editing: pages can be removed on
   tablets too".
 
-Found 2026-11-20 (each with a skipped test that fails against the current code, `--run-skipped` shows them):
+Fixed (2026-11-20, found by the new service tests, each test unskipped or added):
 
-- Machine settings, macro sync (`fetchSettingsAndAdjustDefaultMacros`): a macro marked for removal that is back on
-  the printer is unmarked only in the working copy. Nothing else changed, so the stored settings are returned early:
-  the macro stays hidden and is dropped 12 h later, then comes back as a new macro in the default group.
-  (`machine_service_flows_test.dart`)
-- Same method: a legacy "Default" group is removed from the list and replaced by a new default group that is only
-  added back if there are new macros. Without new macros the group and the settings of its macros are lost.
-  (`machine_service_flows_test.dart`)
-- File manager actions (`FileInteractionService`): delete, rename and add-to-queue catch `JRpcError`, but
-  `FileService`/`JobQueueService` throw `FileActionException`/`MobilerakerException`. No error snackbar; the delete
-  is not awaited either, its error is unhandled. (`file_interaction_service_test.dart`)
-- `copyFileAction`: only `confirmed == false` returns early, a dismissed dialog (null response) runs into
-  `dialogResponse!`. (`file_interaction_service_test.dart`)
-- `FileService.fetchDirectoryInfo`: the extension regex is a normal string, `\.` becomes "any character". In
-  `gcodes` every file ending in g/gc/gz/bak/… passes (`photo.jpg`, `vector.svg`). `backupFileExtensionRegex` has the
-  same problem. (`file_service_test.dart`)
-- `FileAction.tryFromJson` throws for unknown values, so a file list notification with an unknown action is an
-  uncaught error instead of being ignored. (`file_service_test.dart`)
-- Classic macro card: the "show all" arrow shows up when the group's last macro is not in the printer config (its
-  hidden chip has no size). (`macro_group_classic_card_test.dart`)
-- Not tested (dead code): `FileService.fetchRoots` casts the result to `List`, but the client wraps list results as
-  `{'list': [...]}`. Nothing calls it.
+- Macro sync (`fetchSettingsAndAdjustDefaultMacros`): a macro marked for removal that is back on the printer is
+  unmarked and saved (it stayed hidden and was dropped 12 h later). A legacy "Default" group is migrated in place also
+  without new macros (it was deleted).
+- File manager actions: delete, rename and add-to-queue show Moonraker's error (they caught `JRpcError`, the services
+  throw wrapped exceptions); the deletes are awaited. A dismissed copy dialog copies nothing (it threw).
+- `FileService`: the extension and backup regexes match a real dot (`photo.jpg` passed in `gcodes`, a folder `kebak`
+  was hidden as a backup). `fetchRoots` reads the wrapped list.
+- `FileAction.tryFromJson` returns null for unknown actions (it threw in the notification listener).
+- Classic macro card: macros missing from the printer config no longer bring up the "show all" arrow.
 
 Fixed (2026-11-07, each with its test unskipped or added):
 

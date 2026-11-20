@@ -16,6 +16,8 @@ import 'package:common/data/enums/gcode_file_action_sheet_action_enum.dart';
 import 'package:common/data/model/file_destination_selection_result.dart';
 import 'package:common/data/model/file_interaction_menu_event.dart';
 import 'package:common/data/model/file_operation.dart';
+import 'package:common/exceptions/file_fetch_exception.dart';
+import 'package:common/exceptions/mobileraker_exception.dart';
 import 'package:common/data/model/sheet_action_mixin.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/app_router.dart';
@@ -261,23 +263,22 @@ class FileInteractionService {
 
       yield FileOperationTriggered(action: FileSheetAction.delete, files: files);
 
-      delete(RemoteFile file) async {
+      Future<void> delete(RemoteFile file) async {
         try {
           if (file is Folder) {
             await _fileService.deleteDirForced(file.absolutPath);
           } else {
             await _fileService.deleteFile(file.absolutPath);
           }
-        } on JRpcError catch (e) {
+        } catch (e) {
+          talker.warning('[FileInteractionService($_machineUUID)] Could not delete ${file.name}', e);
           _snackBarService.show(
-            SnackBarConfig(type: SnackbarType.error, message: 'Could not delete ${file.name}.\n${e.message}'),
+            SnackBarConfig(type: SnackbarType.error, message: 'Could not delete ${file.name}.\n${_errorDetail(e)}'),
           );
         }
       }
 
-      for (var file in files) {
-        delete(file);
-      }
+      await Future.wait(files.map(delete));
     }
   }
 
@@ -318,10 +319,10 @@ class FileInteractionService {
       try {
         yield FileOperationTriggered(action: FileSheetAction.rename, files: [file]);
         await _fileService.moveFile(file.absolutPath, '${file.parentPath}/$newName');
-      } on JRpcError catch (e) {
+      } catch (e) {
         talker.error('Could not perform rename.', e);
         _snackBarService.show(
-          SnackBarConfig(type: SnackbarType.error, message: 'Could not rename File.\n${e.message}'),
+          SnackBarConfig(type: SnackbarType.error, message: 'Could not rename File.\n${_errorDetail(e)}'),
         );
       }
     }
@@ -383,7 +384,8 @@ class FileInteractionService {
       ),
     );
 
-    if (dialogResponse?.confirmed == false) return;
+    // Cancelled or dismissed (no response).
+    if (dialogResponse?.confirmed != true) return;
     final copyName = dialogResponse!.data;
 
     final res = await _goRouter.pushNamed(
@@ -442,9 +444,10 @@ class FileInteractionService {
           message: plural('pages.files.details.print_queue_snackbar.body', files.length),
         ),
       );
-    } on JRpcError catch (e) {
+    } catch (e) {
+      talker.warning('[FileInteractionService($_machineUUID)] Could not add files to the queue', e);
       _snackBarService.show(
-        SnackBarConfig(type: SnackbarType.error, message: 'Could not add Files to Queue.\n${e.message}'),
+        SnackBarConfig(type: SnackbarType.error, message: 'Could not add Files to Queue.\n${_errorDetail(e)}'),
       );
     }
   }
@@ -995,6 +998,15 @@ class FileInteractionService {
   //////////////////// END MISC ////////////////////
 
   //////////////////// UI-Notificaiton ////////////////////
+
+  /// Moonraker's message for [error]: the services wrap the JSON-RPC errors.
+  static String _errorDetail(Object error) => switch (error) {
+    JRpcError(:final message) => message,
+    FileActionException(parent: JRpcError(:final message)) => message,
+    MobilerakerException(parentException: JRpcError(:final message)) => message,
+    MobilerakerException(:final message) => message,
+    _ => error.toString(),
+  };
 
   void _onOperationCanceled(bool isUpload) {
     final prefix = isUpload ? 'upload' : 'download';

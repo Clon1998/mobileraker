@@ -211,9 +211,18 @@ class _SelectedGroup extends HookConsumerWidget {
         machineUUID,
       ).selectRequireValue((data) => data.printState),
     );
-    var groupProvider = _macroGroupClassicCardControllerProvider(
-      machineUUID,
-    ).selectAs((value) => value.groups.elementAtOrNull(value.selected));
+    // Without the macros that are not in the printer config: their hidden chips have no size, which the wrap would
+    // take for macros cut off by the row limit.
+    var groupProvider = _macroGroupClassicCardControllerProvider(machineUUID).selectAs((value) {
+      final group = value.groups.elementAtOrNull(value.selected);
+      if (group == null) return null;
+      return group.copyWith(
+        macros: [
+          for (final macro in group.macros)
+            if (value.configMacros.containsKey(macro.configName)) macro,
+        ],
+      );
+    });
     var group = ref.watch(groupProvider).value;
 
     if (group == null) return const Text('No group found');

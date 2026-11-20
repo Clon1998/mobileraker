@@ -109,6 +109,27 @@ void main() {
 
   JRpcError rpcError(String message) => JRpcError(400, message);
 
+  group('fetchRoots', () {
+    test('reads the roots, the client wraps the list', () async {
+      final service = serviceOf(
+        makeContainer(
+          responses: {
+            'server.files.roots': (_) => {
+              'list': [
+                {'name': 'gcodes', 'path': '/home/pi/printer_data/gcodes', 'permissions': 'rw'},
+                {'name': 'config', 'path': '/home/pi/printer_data/config', 'permissions': 'rw'},
+              ],
+            },
+          },
+        ),
+      );
+
+      final roots = await service.fetchRoots();
+
+      expect(roots.map((r) => r.name), ['gcodes', 'config']);
+    });
+  });
+
   group('fetchDirectoryInfo', () {
     test('requests the directory with the extended flag', () async {
       final service = serviceOf(makeContainer());
@@ -269,8 +290,6 @@ void main() {
       );
     });
 
-    // Finding: the extension regex is built from a normal string, `\.` turns into `.` (any character). So any file
-    // whose name ends with the letters of an allowed extension passes: `photo.jpg` ends with "g" (a G-code extension).
     test('in gcodes: files that only end with the letters of an extension are dropped', () async {
       final service = serviceOf(
         makeContainer(
@@ -285,7 +304,7 @@ void main() {
       final content = await service.fetchDirectoryInfo('gcodes');
 
       expect(content.files, isEmpty);
-    }, skip: true);
+    });
   });
 
   group('getGCodeMetadata', () {
@@ -502,9 +521,7 @@ void main() {
       expect(received.last.sourceItem?.fullPath, 'gcodes/a.gcode');
     });
 
-    // Finding: FileAction.tryFromJson throws for unknown values ($enumDecodeNullable without unknownValue), so an
-    // action Mobileraker does not know is an uncaught error in the listener instead of being ignored.
-    test('unknown actions are ignored', skip: true, () async {
+    test('unknown actions are ignored', () async {
       final service = serviceOf(makeContainer());
       final received = <FileActionResponse>[];
       service.fileNotificationStream.listen(received.add);
@@ -627,10 +644,12 @@ void main() {
         fileJson('old.backup'),
         fileJson('printer-20240102_030405.cfg'),
       ];
-      expect(await namesOf(containerWith(files)), hasLength(4), reason: 'shown by default');
+      // Only ends with the letters of a backup extension.
+      final dirs = [dirJson('kebak')];
+      expect(await namesOf(containerWith(files, dirs: dirs)), hasLength(5), reason: 'shown by default');
 
       await testSettingsBox.put(AppSettingKeys.hideBackupFiles.key, true);
-      expect(await namesOf(containerWith(files)), ['printer.cfg']);
+      expect(await namesOf(containerWith(files, dirs: dirs)), ['kebak', 'printer.cfg']);
     });
   });
 

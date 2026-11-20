@@ -58,7 +58,7 @@ const videoFileExtensions = {'mp4'};
 
 const archiveFileExtensions = {'zip', 'tar', 'gz', '7z'};
 
-final backupFileExtensionRegex = RegExp('^.*\.(${bakupFileExtensions.join('|')})\$', multiLine: false, caseSensitive: false);
+final backupFileExtensionRegex = RegExp('^.*\\.(${bakupFileExtensions.join('|')})\$', multiLine: false, caseSensitive: false);
 
 final klipperBackupFileRegex = RegExp(r'^printer-\d{8}_\d{6}.cfg$', multiLine: false, caseSensitive: false);
 
@@ -285,7 +285,8 @@ class FileService {
     try {
       RpcResponse blockingResp = await _jRpcClient.sendJRpcMethod('server.files.roots', timeout: _apiRequestTimeout);
 
-      List<dynamic> rootsResponse = blockingResp.result as List;
+      // The client wraps list results as `{'list': [...]}`.
+      List<dynamic> rootsResponse = blockingResp.result['list'] as List;
       return List.generate(rootsResponse.length, (index) {
         var element = rootsResponse[index];
         return FileRoot.fromJson(element);
@@ -593,7 +594,7 @@ class FileService {
     if (allowedFileType != null) {
       filesResponse.removeWhere((element) {
         final String name = element['filename'];
-        final regExp = RegExp('^.*\.(${allowedFileType.join('|')})\$', multiLine: true, caseSensitive: false);
+        final regExp = RegExp('^.*\\.(${allowedFileType.join('|')})\$', caseSensitive: false);
         return !regExp.hasMatch(name);
       });
     }
