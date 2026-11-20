@@ -11,6 +11,7 @@ import 'package:common/data/dto/machine/print_stats.dart';
 import 'package:common/data/dto/machine/printer.dart';
 import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/service/moonraker/history_service.dart';
+import 'package:common/service/setting_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
@@ -141,6 +142,44 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('PrintAgain'))).height, greaterThan(100), reason: 'at its full size');
     await tester.pumpAndSettle();
     expect(rpc.methods.where((m) => m == 'server.history.list'), hasLength(1), reason: 'the history is still kept');
+    await tester.unmountApp();
+  });
+
+  testWidgets('standby: "Show Recent Prints" off hides print again and does not request the history', (tester) async {
+    await testSettingsBox.put(AppSettingKeys.showRecentPrints.key, false);
+    rpc = FakeJsonRpcClient(
+      responses: {
+        'server.history.list': (_) => {
+          'jobs': [jobJson('1', 'cube.gcode')],
+        },
+      },
+    );
+    await tester.pumpApp(
+      SingleChildScrollView(child: MachineStatusCard(machineUUID: machine.uuid)),
+      overrides: [...uiServiceOverrides(), ...connectedMachineOverrides(machine, client: rpc)],
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Standby'), findsOneWidget);
+    expect(find.text('Print again'), findsNothing);
+    expect(find.text('cube'), findsNothing);
+    expect(rpc.methods, isNot(contains('server.history.list')));
+    await tester.unmountApp();
+  });
+
+  testWidgets('standby: turning "Show Recent Prints" on and off shows and hides print again', (tester) async {
+    await testSettingsBox.put(AppSettingKeys.showRecentPrints.key, false);
+    await pumpCard(tester, jobs: [job('1', 'cube.gcode')]);
+    expect(find.text('Print again'), findsNothing);
+
+    await testSettingsBox.put(AppSettingKeys.showRecentPrints.key, true);
+    await tester.pumpAndSettle();
+    expect(find.text('Print again'), findsOneWidget);
+    expect(find.text('cube'), findsOneWidget);
+
+    await testSettingsBox.put(AppSettingKeys.showRecentPrints.key, false);
+    await tester.pumpAndSettle();
+    expect(find.text('Print again'), findsNothing);
     await tester.unmountApp();
   });
 

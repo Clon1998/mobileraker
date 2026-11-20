@@ -122,6 +122,30 @@ Open:
   (no "Remove Page" button). Test skipped: `dashboard_medium_layout_test.dart` "editing: pages can be removed on
   tablets too".
 
+Found 2026-11-20 (each with a skipped test that fails against the current code, `--run-skipped` shows them):
+
+- Machine settings, macro sync (`fetchSettingsAndAdjustDefaultMacros`): a macro marked for removal that is back on
+  the printer is unmarked only in the working copy. Nothing else changed, so the stored settings are returned early:
+  the macro stays hidden and is dropped 12 h later, then comes back as a new macro in the default group.
+  (`machine_service_flows_test.dart`)
+- Same method: a legacy "Default" group is removed from the list and replaced by a new default group that is only
+  added back if there are new macros. Without new macros the group and the settings of its macros are lost.
+  (`machine_service_flows_test.dart`)
+- File manager actions (`FileInteractionService`): delete, rename and add-to-queue catch `JRpcError`, but
+  `FileService`/`JobQueueService` throw `FileActionException`/`MobilerakerException`. No error snackbar; the delete
+  is not awaited either, its error is unhandled. (`file_interaction_service_test.dart`)
+- `copyFileAction`: only `confirmed == false` returns early, a dismissed dialog (null response) runs into
+  `dialogResponse!`. (`file_interaction_service_test.dart`)
+- `FileService.fetchDirectoryInfo`: the extension regex is a normal string, `\.` becomes "any character". In
+  `gcodes` every file ending in g/gc/gz/bak/… passes (`photo.jpg`, `vector.svg`). `backupFileExtensionRegex` has the
+  same problem. (`file_service_test.dart`)
+- `FileAction.tryFromJson` throws for unknown values, so a file list notification with an unknown action is an
+  uncaught error instead of being ignored. (`file_service_test.dart`)
+- Classic macro card: the "show all" arrow shows up when the group's last macro is not in the printer config (its
+  hidden chip has no size). (`macro_group_classic_card_test.dart`)
+- Not tested (dead code): `FileService.fetchRoots` casts the result to `List`, but the client wraps list results as
+  `{'list': [...]}`. Nothing calls it.
+
 Fixed (2026-11-07, each with its test unskipped or added):
 
 - Spool, filament and vendor forms with a decimal-comma locale: numbers are read with `FormNumberParser` (the

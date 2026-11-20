@@ -71,6 +71,7 @@ void main() {
     PrintState state = PrintState.standby,
     List<String> components = const ['update_manager'],
     Map<String, Map<String, dynamic> Function(dynamic params)> extraResponses = const {},
+    TestDevice device = TestDevice.phone,
   }) async {
     rpc = FakeJsonRpcClient(responses: {'machine.update.status': (_) => statusJson(), ...extraResponses});
     sheets = FakeBottomSheetService();
@@ -82,6 +83,7 @@ void main() {
     );
     await tester.pumpRouterApp(
       router,
+      device: device,
       overrides: [
         ...uiServiceOverrides(snackBars: snackBars, dialogs: dialogs, bottomSheets: sheets),
         ...remoteConfigOverrides(),
@@ -349,5 +351,159 @@ void main() {
     expect(find.text('Update manager is not set up'), findsOneWidget);
     expect(find.text('Update all'), findsNothing);
     await tester.unmountApp();
+  });
+
+  group('list-detail (tablets, foldables)', () {
+    /// The detail pane. The list is no ListView in the tree, SmartRefresher builds its own scroll view of it.
+    Finder pane() => find.byType(ListView);
+
+    Finder inPane(Finder finder) => find.descendant(of: pane(), matching: finder);
+
+    Finder paneButton(String label) =>
+        inPane(find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)));
+
+    Future<void> select(WidgetTester tester, String name) async {
+      final entry = find.descendant(of: find.byType(SmartRefresher), matching: find.text(name));
+      // The list is built lazily.
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.descendant(of: find.byType(SmartRefresher), matching: find.byType(Scrollable)).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the pane shows the first software of the list right away', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+
+      expect(pane(), findsOneWidget);
+      expect(inPane(find.text('Crowsnest')), findsOneWidget, reason: 'needs attention, listed first');
+      expect(inPane(find.text('Installed')), findsOneWidget);
+      expect(inPane(find.text('Local changes detected')), findsOneWidget);
+      expect(paneButton('Recover…'), findsOneWidget);
+      await tester.unmountApp();
+    });
+
+    testWidgets('a tap shows the software in the pane instead of its actions', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+
+      await select(tester, 'Klipper');
+
+      expect(sheets.shown, isEmpty);
+      expect(inPane(find.text('Klipper')), findsOneWidget);
+      expect(inPane(find.text('Rollback version')), findsOneWidget);
+      expect(inPane(find.text('v0.12.0-300')), findsOneWidget);
+      expect(inPane(find.text('Source')), findsOneWidget);
+      expect(inPane(find.textContaining('owner/repo')), findsOneWidget);
+      expect(inPane(find.text('16 commits behind')), findsOneWidget);
+      expect(inPane(find.text('stm32: Fix SPI')), findsOneWidget, reason: 'the commits are listed right away');
+      await tester.unmountApp();
+    });
+
+    testWidgets('update in the pane updates that software and shows the log', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+      await select(tester, 'Klipper');
+
+      await tester.tap(paneButton('Update'));
+      await tester.pumpAndSettle();
+
+      expect(callsOf('machine.update.upgrade').single.params, {'name': 'klipper'});
+      expect(sheets.shown.single.type, SheetType.updateLog);
+      await tester.unmountApp();
+    });
+
+    testWidgets('check for updates in the pane refreshes only that software', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+      rpc.responses['machine.update.refresh'] = (_) => statusJson();
+      await select(tester, 'Klipper');
+
+      await tester.tap(paneButton('Check for updates'));
+      await tester.pumpAndSettle();
+
+      expect(callsOf('machine.update.refresh').single.params, {'name': 'klipper'});
+      await tester.unmountApp();
+    });
+
+    testWidgets('roll back in the pane asks first', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+      dialogs.response = DialogResponse.confirmed();
+      await select(tester, 'Klipper');
+
+      await tester.tap(paneButton('Roll back'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.confirms.single, 'Roll back Klipper?');
+      expect(callsOf('machine.update.rollback').single.params, {'name': 'klipper'});
+      await tester.unmountApp();
+    });
+
+    testWidgets('roll back in the pane is for supporters', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet, supporter: false);
+      await select(tester, 'Klipper');
+
+      expect(
+        find.descendant(of: paneButton('Roll back'), matching: find.byIcon(Icons.lock_outline)),
+        findsOneWidget,
+      );
+      await tester.tap(paneButton('Roll back'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.requests.single.type, DialogType.supporterOnlyFeature);
+      expect(callsOf('machine.update.rollback'), isEmpty);
+      await tester.unmountApp();
+    });
+
+    testWidgets('the actions of the pane are disabled while printing', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet, state: PrintState.printing);
+      await select(tester, 'Klipper');
+
+      for (final label in ['Update', 'Check for updates', 'Roll back']) {
+        expect(tester.widget<ButtonStyleButton>(paneButton(label)).enabled, isFalse, reason: label);
+      }
+      await tester.unmountApp();
+    });
+
+    testWidgets('an up to date software has no update button in the pane', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+      await select(tester, 'Moonraker');
+
+      expect(inPane(find.text('Moonraker')), findsOneWidget);
+      expect(paneButton('Update'), findsNothing);
+      expect(inPane(find.text('Available')), findsNothing);
+      expect(paneButton('Check for updates'), findsOneWidget);
+      await tester.unmountApp();
+    });
+
+    testWidgets('the system packages list their packages in the pane', (tester) async {
+      await pumpPage(tester, device: TestDevice.tablet);
+      await select(tester, 'System packages');
+
+      // The pane counts the listed packages (the fixture lists 2 of the 23).
+      expect(inPane(find.text('2 system packages')), findsOneWidget);
+      expect(inPane(find.textContaining('libtiff5')), findsOneWidget);
+      expect(paneButton('Open on GitHub'), findsNothing);
+      await tester.unmountApp();
+    });
+
+    testWidgets('below 840 wide there is no pane, a tap opens the actions', (tester) async {
+      await pumpPage(tester, device: TestDevice.sized(839, 900));
+
+      expect(pane(), findsNothing);
+      await tester.tap(find.text('Klipper'));
+      await tester.pumpAndSettle();
+
+      expect(sheets.shown.single.type, SheetType.actions);
+      await tester.unmountApp();
+    });
+
+    testWidgets('fits 840 wide without overflow', (tester) async {
+      await pumpPage(tester, device: TestDevice.sized(840, 900));
+
+      expect(pane(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.unmountApp();
+    });
   });
 }
