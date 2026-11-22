@@ -56,3 +56,8 @@ GoogleService-Info.plist
 /lib/license.dart
 firebase.json
 .claude
+
+# Store images: raw captures of tool/store_live.sh, local printer config, Python caches
+/misc/store_live/
+/tool/store_live/local.env
+__pycache__/

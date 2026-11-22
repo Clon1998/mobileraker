@@ -1,0 +1,3543 @@
+{
+  "version": 3,
+  "name": "Mobileraker",
+  "locales": [
+    "en"
+  ],
+  "defaultLocale": "en",
+  "classes": [
+    {
+      "id": "iphone",
+      "name": "iPhone"
+    },
+    {
+      "id": "ipad",
+      "name": "iPad"
+    },
+    {
+      "id": "duo",
+      "name": "iPhone Duo"
+    },
+    {
+      "id": "android",
+      "name": "Android phone"
+    },
+    {
+      "id": "appstore-universal",
+      "name": "App Store universal"
+    },
+    {
+      "id": "appstore-header",
+      "name": "App Store header"
+    },
+    {
+      "id": "appstore-search",
+      "name": "App Store search"
+    }
+  ],
+  "targets": [
+    {
+      "id": "iphone-6.9",
+      "store": "apple",
+      "size": {
+        "width": 1320,
+        "height": 2868
+      },
+      "class": "iphone",
+      "frame": "iphone-18-pro-max-black-portrait",
+      "screenshots": "iphone-6.9"
+    },
+    {
+      "id": "iphone-6.5",
+      "store": "apple",
+      "size": {
+        "width": 1284,
+        "height": 2778
+      },
+      "class": "iphone",
+      "frame": "iphone-18-pro-max-black-portrait",
+      "screenshots": "iphone-6.9"
+    },
+    {
+      "id": "iphone-6.3",
+      "store": "apple",
+      "size": {
+        "width": 1206,
+        "height": 2622
+      },
+      "class": "iphone",
+      "frame": "iphone-18-pro-black-portrait",
+      "screenshots": "iphone-6.3"
+    },
+    {
+      "id": "ipad-13",
+      "store": "apple",
+      "size": {
+        "width": 2064,
+        "height": 2752
+      },
+      "class": "ipad",
+      "frame": "ipad-pro-13-space-black-portrait",
+      "screenshots": "ipad-13"
+    },
+    {
+      "id": "duo-inner",
+      "store": "apple",
+      "size": {
+        "width": 2853,
+        "height": 2007
+      },
+      "class": "duo",
+      "frame": "iphone-duo-night-sky-inner-landscape",
+      "screenshots": "duo",
+      "views": [
+        {
+          "id": "cover",
+          "name": "Cover display",
+          "frame": "iphone-duo-night-sky-outer-portrait",
+          "screenshots": "duo-cover",
+          "size": {
+            "width": 1398,
+            "height": 2034
+          }
+        }
+      ]
+    },
+    {
+      "id": "android-phone",
+      "store": "google",
+      "size": {
+        "width": 1080,
+        "height": 1920
+      },
+      "class": "android",
+      "frame": "pixel_9_pro",
+      "screenshots": "android-phone"
+    },
+    {
+      "id": "appstore-universal",
+      "store": "apple",
+      "size": {
+        "width": 5244,
+        "height": 2950
+      },
+      "class": "appstore-universal",
+      "frame": "iphone-18-pro-max-black-portrait",
+      "screenshots": "iphone-6.9",
+      "artwork": true,
+      "safeArea": {
+        "x": 1921,
+        "y": 660,
+        "width": 1402,
+        "height": 962
+      }
+    },
+    {
+      "id": "appstore-header",
+      "store": "apple",
+      "size": {
+        "width": 3840,
+        "height": 1646
+      },
+      "class": "appstore-header",
+      "frame": "iphone-18-pro-max-black-portrait",
+      "screenshots": "iphone-6.9",
+      "artwork": true,
+      "safeArea": {
+        "x": 1097,
+        "y": 493,
+        "width": 1646,
+        "height": 661
+      }
+    },
+    {
+      "id": "appstore-search",
+      "store": "apple",
+      "size": {
+        "width": 3840,
+        "height": 2560
+      },
+      "class": "appstore-search",
+      "frame": "iphone-18-pro-max-black-portrait",
+      "screenshots": "iphone-6.9",
+      "artwork": true,
+      "safeArea": {
+        "x": 836,
+        "y": 765,
+        "width": 2168,
+        "height": 1030
+      }
+    }
+  ],
+  "screenshots": {
+    "root": "../store_live",
+    "pattern": "{source}/{scene}.png"
+  },
+  "fonts": [],
+  "slides": [
+    {
+      "id": "printers",
+      "name": "All printers",
+      "hiddenIn": [
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "live",
+      "name": "Live status",
+      "hiddenIn": [
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "hiddenIn": [
+        "ipad",
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Control",
+      "hiddenIn": [
+        "ipad",
+        "duo",
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "hiddenIn": [
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "webcam",
+      "name": "Webcam",
+      "hiddenIn": [
+        "ipad",
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "Console",
+      "hiddenIn": [
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "dark",
+      "name": "Dark Mode",
+      "hiddenIn": [
+        "android",
+        "appstore-universal",
+        "appstore-header",
+        "appstore-search"
+      ]
+    },
+    {
+      "id": "artwork",
+      "name": "Store artwork",
+      "hiddenIn": [
+        "iphone",
+        "ipad",
+        "duo",
+        "android"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "type": "background",
+      "id": "bg",
+      "name": "Midnight",
+      "locked": false,
+      "hidden": false,
+      "overrides": {},
+      "scope": "eachSlide",
+      "fill": {
+        "type": "linear",
+        "angle": 180.0,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#0e2240"
+          },
+          {
+            "offset": 1.0,
+            "color": "#060b18"
+          }
+        ]
+      }
+    },
+    {
+      "type": "background",
+      "id": "bg_dark",
+      "name": "Dark Mode page",
+      "locked": false,
+      "hidden": false,
+      "overrides": {},
+      "scope": "slide",
+      "slideId": "dark",
+      "fill": {
+        "type": "linear",
+        "angle": 180.0,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#05070d"
+          },
+          {
+            "offset": 1.0,
+            "color": "#000000"
+          }
+        ]
+      }
+    },
+    {
+      "type": "background",
+      "id": "bg_band",
+      "name": "Band",
+      "locked": false,
+      "hidden": false,
+      "overrides": {},
+      "scope": "panorama",
+      "fill": {
+        "type": "linear",
+        "angle": 100.0,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 0.5,
+            "color": "#2b7ae214"
+          },
+          {
+            "offset": 1.0,
+            "color": "#1fb5c900"
+          }
+        ]
+      }
+    },
+    {
+      "type": "shape",
+      "id": "glow_printers",
+      "name": "Glow All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 0.3,
+      "y": 0.45,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#2b7ae2aa"
+          },
+          {
+            "offset": 0.3,
+            "color": "#2b7ae255"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_printers",
+      "name": "Glow 2 All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 0.7,
+      "y": 0.55,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_live",
+      "name": "Glow Live status",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 1.7,
+      "y": 0.35,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#1fb5c999"
+          },
+          {
+            "offset": 0.3,
+            "color": "#1fb5c955"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_live",
+      "name": "Glow 2 Live status",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 1.3,
+      "y": 0.65,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_notifications",
+      "name": "Glow Notifications",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 2.3,
+      "y": 0.7,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#2b7ae2aa"
+          },
+          {
+            "offset": 0.3,
+            "color": "#2b7ae255"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_notifications",
+      "name": "Glow 2 Notifications",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 2.7,
+      "y": 0.30000000000000004,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_control",
+      "name": "Glow Control",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 3.7,
+      "y": 0.55,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#1fb5c999"
+          },
+          {
+            "offset": 0.3,
+            "color": "#1fb5c955"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_control",
+      "name": "Glow 2 Control",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 3.3,
+      "y": 0.44999999999999996,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_files",
+      "name": "Glow Files",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 4.3,
+      "y": 0.38,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#2b7ae2aa"
+          },
+          {
+            "offset": 0.3,
+            "color": "#2b7ae255"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_files",
+      "name": "Glow 2 Files",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 4.7,
+      "y": 0.62,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_webcam",
+      "name": "Glow Webcam",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 5.72,
+      "y": 0.68,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#1fb5c999"
+          },
+          {
+            "offset": 0.3,
+            "color": "#1fb5c955"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_webcam",
+      "name": "Glow 2 Webcam",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 5.28,
+      "y": 0.31999999999999995,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_console",
+      "name": "Glow Console",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 6.3,
+      "y": 0.6,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#2b7ae2aa"
+          },
+          {
+            "offset": 0.3,
+            "color": "#2b7ae255"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_console",
+      "name": "Glow 2 Console",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 6.7,
+      "y": 0.4,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow_dark",
+      "name": "Glow Dark Mode",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.9,
+          "height": 1.0
+        },
+        "appstore-universal": {
+          "hidden": true
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      },
+      "shape": "ellipse",
+      "x": 7.65,
+      "y": 0.62,
+      "width": 1.5,
+      "height": 0.6,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff88"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#2b7ae200"
+          },
+          {
+            "offset": 1.0,
+            "color": "#2b7ae200"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "shape",
+      "id": "glow2_dark",
+      "name": "Glow 2 Dark Mode",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "duo": {
+          "width": 0.5,
+          "height": 0.6
+        }
+      },
+      "shape": "ellipse",
+      "x": 7.35,
+      "y": 0.38,
+      "width": 0.9,
+      "height": 0.3,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.3,
+            "color": "#7a5cff55"
+          },
+          {
+            "offset": 0.62,
+            "color": "#7a5cff00"
+          },
+          {
+            "offset": 1.0,
+            "color": "#7a5cff00"
+          }
+        ]
+      },
+      "opacity": 1.0
+    },
+    {
+      "type": "device",
+      "id": "device_printers_back",
+      "name": "Back All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "x": 0.36,
+          "height": 0.62
+        },
+        "duo": {
+          "hidden": true
+        },
+        "android": {
+          "y": 0.62,
+          "screenshot": "printing"
+        }
+      },
+      "x": 0.34,
+      "y": 0.6,
+      "height": 0.64,
+      "rotation": 0.0,
+      "tiltX": 6.0,
+      "tiltY": 24.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.45,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark"
+    },
+    {
+      "type": "device",
+      "id": "device_printers",
+      "name": "Device All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "x": 0.62,
+          "y": 0.68,
+          "height": 0.7,
+          "screenshot": "dashboard"
+        },
+        "duo": {
+          "x": 0.6,
+          "y": 0.66,
+          "height": 0.6,
+          "tiltX": 4.0,
+          "tiltY": 14.0,
+          "screenshot": "dashboard"
+        },
+        "android": {
+          "y": 0.71,
+          "height": 0.7
+        }
+      },
+      "x": 0.64,
+      "y": 0.69,
+      "height": 0.72,
+      "rotation": 0.0,
+      "tiltX": 6.0,
+      "tiltY": 24.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "overview"
+    },
+    {
+      "type": "device",
+      "id": "companion_printers",
+      "name": "Closed Duo All printers",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "duo": {
+          "hidden": false,
+          "rotation": 0.0,
+          "x": 0.25,
+          "y": 0.68,
+          "height": 0.58,
+          "tiltX": 4.0,
+          "tiltY": 14.0,
+          "view": "cover",
+          "screenshot": "overview"
+        }
+      },
+      "x": 0.25,
+      "y": 0.68,
+      "height": 0.58,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": 14.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "overview"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_printers",
+      "name": "Eyebrow All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "y": 0.07,
+          "maxWidth": 0.8,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "FOR KLIPPER PRINTERS"
+      },
+      "x": 0.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_printers",
+      "name": "Headline All printers",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "fontSize": 0.068
+        },
+        "duo": {
+          "y": 0.1,
+          "maxWidth": 0.8,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "All your printers.\n*One app.*"
+      },
+      "x": 0.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "device_live",
+      "name": "Device Live status",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "height": 0.7
+        },
+        "duo": {
+          "x": 1.32,
+          "y": 0.5,
+          "height": 0.66
+        },
+        "android": {
+          "height": 0.7
+        }
+      },
+      "x": 1.5,
+      "y": 0.42,
+      "height": 0.74,
+      "rotation": 0.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "printing"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_live",
+      "name": "Eyebrow Live status",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.835,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 1.81,
+          "y": 0.41,
+          "maxWidth": 0.31,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.845
+        }
+      },
+      "text": {
+        "en": "LIVE STATUS"
+      },
+      "x": 1.5,
+      "y": 0.86,
+      "anchorY": "bottom",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_live",
+      "name": "Headline Live status",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 1.81,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.31,
+          "fontSize": 0.068
+        },
+        "android": {
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Every print,\n*live*"
+      },
+      "x": 1.5,
+      "y": 0.955,
+      "anchorY": "bottom",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "companion_notifications",
+      "name": "Closed Duo Notifications",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "duo": {
+          "hidden": false,
+          "rotation": 0.0,
+          "x": 2.7,
+          "y": 0.53,
+          "height": 0.84,
+          "tiltX": 4.0,
+          "tiltY": -16.0,
+          "view": "cover",
+          "screenshot": "lockscreen"
+        }
+      },
+      "x": 2.7,
+      "y": 0.53,
+      "height": 0.84,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": -16.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "lockscreen"
+    },
+    {
+      "type": "device",
+      "id": "device_notifications",
+      "name": "Device Notifications",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.665,
+          "height": 0.76
+        },
+        "duo": {
+          "hidden": true
+        },
+        "android": {
+          "y": 0.69,
+          "height": 0.76,
+          "screenshot": "notifications"
+        }
+      },
+      "x": 2.5,
+      "y": 0.68,
+      "height": 0.8,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": 16.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "lockscreen"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_notifications",
+      "name": "Eyebrow Notifications",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 2.27,
+          "y": 0.41,
+          "anchorY": "bottom",
+          "maxWidth": 0.42,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "NOTIFICATIONS"
+      },
+      "x": 2.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_notifications",
+      "name": "Headline Notifications",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 2.27,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.42,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Progress on your\n*lock screen*"
+      },
+      "x": 2.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "device_control",
+      "name": "Device Control",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.67,
+          "height": 0.98
+        },
+        "duo": {
+          "x": 3.68,
+          "y": 0.5,
+          "height": 0.66
+        },
+        "android": {
+          "y": 0.785,
+          "height": 1.16
+        }
+      },
+      "x": 3.5,
+      "y": 0.645,
+      "height": 0.93,
+      "rotation": 0.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_control"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_control",
+      "name": "Eyebrow Control",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 3.19,
+          "y": 0.41,
+          "anchorY": "bottom",
+          "maxWidth": 0.31,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "MACROS & CONTROLS"
+      },
+      "x": 3.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_control",
+      "name": "Headline Control",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 3.19,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.31,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Full control,\n*anywhere*"
+      },
+      "x": 3.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "device_files",
+      "name": "Device Files",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.665,
+          "height": 0.76,
+          "tiltY": -12.0
+        },
+        "duo": {
+          "x": 4.32,
+          "y": 0.5,
+          "height": 0.66,
+          "tiltX": 0.0,
+          "tiltY": 0.0
+        },
+        "android": {
+          "height": 0.7
+        }
+      },
+      "x": 4.5,
+      "y": 0.42,
+      "height": 0.74,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": -14.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "files"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_files",
+      "name": "Eyebrow Files",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "anchorY": "top",
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 4.8100000000000005,
+          "y": 0.41,
+          "maxWidth": 0.31,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.845
+        }
+      },
+      "text": {
+        "en": "FILE MANAGER"
+      },
+      "x": 4.5,
+      "y": 0.86,
+      "anchorY": "bottom",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_files",
+      "name": "Headline Files",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "anchorY": "top",
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 4.8100000000000005,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.31,
+          "fontSize": 0.068
+        },
+        "android": {
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Your files,\n*one tap away*"
+      },
+      "x": 4.5,
+      "y": 0.955,
+      "anchorY": "bottom",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "companion_webcam",
+      "name": "Closed Duo Webcam",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "duo": {
+          "hidden": false,
+          "rotation": 0.0,
+          "x": 5.7,
+          "y": 0.53,
+          "height": 0.84,
+          "tiltX": 4.0,
+          "tiltY": 16.0,
+          "view": "cover",
+          "screenshot": "dashboard"
+        }
+      },
+      "x": 5.7,
+      "y": 0.53,
+      "height": 0.84,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": 16.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard"
+    },
+    {
+      "type": "device",
+      "id": "device_webcam",
+      "name": "Device Webcam",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.665,
+          "height": 0.76
+        },
+        "duo": {
+          "hidden": true
+        },
+        "android": {
+          "y": 0.69,
+          "height": 0.76
+        }
+      },
+      "x": 5.5,
+      "y": 0.68,
+      "height": 0.8,
+      "rotation": 0.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_webcam",
+      "name": "Eyebrow Webcam",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 5.27,
+          "y": 0.41,
+          "anchorY": "bottom",
+          "maxWidth": 0.42,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "WEBCAM & TEMPERATURES"
+      },
+      "x": 5.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_webcam",
+      "name": "Headline Webcam",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 5.27,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.42,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Keep an eye\n*on everything*"
+      },
+      "x": 5.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "device_console",
+      "name": "Device Console",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.42,
+          "height": 0.7
+        },
+        "duo": {
+          "x": 6.32,
+          "y": 0.5,
+          "height": 0.66
+        },
+        "android": {
+          "y": 0.785,
+          "height": 1.16
+        }
+      },
+      "x": 6.5,
+      "y": 0.645,
+      "height": 0.93,
+      "rotation": 0.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_console",
+      "name": "Eyebrow Console",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.835,
+          "anchorY": "bottom",
+          "fontSize": 0.03
+        },
+        "duo": {
+          "x": 6.8100000000000005,
+          "y": 0.41,
+          "anchorY": "bottom",
+          "maxWidth": 0.31,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "CONSOLE"
+      },
+      "x": 6.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_console",
+      "name": "Headline Console",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.955,
+          "anchorY": "bottom",
+          "fontSize": 0.068
+        },
+        "duo": {
+          "x": 6.8100000000000005,
+          "y": 0.5,
+          "anchorY": "middle",
+          "maxWidth": 0.31,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "G-code at\n*your fingertips*"
+      },
+      "x": 6.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "id": "device_dark",
+      "name": "Device Dark Mode",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.67,
+          "height": 0.98
+        },
+        "duo": {
+          "x": 7.4,
+          "y": 0.66,
+          "height": 0.6,
+          "tiltX": 4.0,
+          "tiltY": -14.0
+        },
+        "android": {
+          "y": 0.69,
+          "height": 0.76
+        }
+      },
+      "x": 7.5,
+      "y": 0.68,
+      "height": 0.8,
+      "rotation": 0.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark"
+    },
+    {
+      "type": "device",
+      "id": "companion_dark",
+      "name": "Closed Duo Dark Mode",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "duo": {
+          "hidden": false,
+          "rotation": 0.0,
+          "x": 7.75,
+          "y": 0.68,
+          "height": 0.58,
+          "tiltX": 4.0,
+          "tiltY": -14.0,
+          "view": "cover",
+          "screenshot": "dashboard_dark"
+        }
+      },
+      "x": 7.75,
+      "y": 0.68,
+      "height": 0.58,
+      "rotation": 0.0,
+      "tiltX": 4.0,
+      "tiltY": -14.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_dark",
+      "name": "Eyebrow Dark Mode",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.05,
+          "fontSize": 0.03
+        },
+        "duo": {
+          "y": 0.07,
+          "maxWidth": 0.8,
+          "fontSize": 0.03
+        },
+        "android": {
+          "y": 0.055
+        }
+      },
+      "text": {
+        "en": "DARK MODE"
+      },
+      "x": 7.5,
+      "y": 0.06,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.038,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0
+    },
+    {
+      "type": "text",
+      "id": "headline_dark",
+      "name": "Headline Dark Mode",
+      "locked": false,
+      "hidden": false,
+      "overrides": {
+        "ipad": {
+          "y": 0.07500000000000001,
+          "fontSize": 0.068
+        },
+        "duo": {
+          "y": 0.1,
+          "maxWidth": 0.8,
+          "fontSize": 0.068
+        },
+        "android": {
+          "y": 0.08,
+          "fontSize": 0.08
+        }
+      },
+      "text": {
+        "en": "Easy on\n*the eyes*"
+      },
+      "x": 7.5,
+      "y": 0.08499999999999999,
+      "anchorY": "top",
+      "maxWidth": 0.86,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.088
+    },
+    {
+      "type": "device",
+      "x": 7.888891924872686,
+      "y": 1.0293912207676805,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard",
+      "id": "art_wall_-5_0",
+      "name": "Artwork wall_-5_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 7.91295923517899,
+      "y": 0.3150227879448371,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark",
+      "id": "art_wall_-4_-1",
+      "name": "Artwork wall_-4_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 7.9035881409360424,
+          "y": 0.2533637172597829,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 7.985131518060725,
+      "y": 0.7624420443193276,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "files",
+      "id": "art_wall_-4_0",
+      "name": "Artwork wall_-4_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 7.976912529949315,
+          "y": 0.8499227257591037,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.057303800942458,
+      "y": 1.2098613006938181,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console",
+      "id": "art_wall_-4_1",
+      "name": "Artwork wall_-4_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.001981600078855,
+      "y": 0.0033316858590355337,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console",
+      "id": "art_wall_-3_-2",
+      "name": "Artwork wall_-3_-2",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 7.994031594491413,
+          "y": -0.16222441885461936,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.074153882960589,
+      "y": 0.4507509422335261,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_control",
+      "id": "art_wall_-3_-1",
+      "name": "Artwork wall_-3_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.067355983504687,
+          "y": 0.43433458964470145,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 7.918453896418055,
+          "y": 0.4432481560894148,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.146326165842323,
+      "y": 0.8981701986080166,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "lockscreen",
+      "id": "art_wall_-3_0",
+      "name": "Artwork wall_-3_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.14068037251796,
+          "y": 1.0308935981440221,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.017014170228423,
+          "y": 0.9588289398022066,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.170393476148627,
+      "y": 0.1838017657851733,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard",
+      "id": "art_wall_-2_-1",
+      "name": "Artwork wall_-2_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.165131875961384,
+          "y": 0.07840235438023108,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.049881090865469,
+          "y": 0.13563094104150827,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.242565759030363,
+      "y": 0.6312210221596638,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "printing",
+      "id": "art_wall_-2_0",
+      "name": "Artwork wall_-2_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.238456264974658,
+          "y": 0.6749613628795518,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.148441364675838,
+          "y": 0.6512117247543001,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.314738041912097,
+      "y": 1.0786402785341545,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark",
+      "id": "art_wall_-2_1",
+      "name": "Artwork wall_-2_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.311780653987931,
+          "y": 1.2715203713788725,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.247001638486207,
+          "y": 1.166792508467092,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.259415841048492,
+      "y": -0.12788933630062838,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark",
+      "id": "art_wall_-1_-2",
+      "name": "Artwork wall_-1_-2",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.255575329516756,
+          "y": -0.33718578173417124,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.171452257931847,
+          "y": -0.22354435237767722,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.331588123930228,
+      "y": 0.3195299200738621,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "files",
+      "id": "art_wall_-1_-1",
+      "name": "Artwork wall_-1_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.328899718530028,
+          "y": 0.25937322676514957,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.270012531742216,
+          "y": 0.2920364313351146,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.403760406811962,
+      "y": 0.7669491764483526,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console",
+      "id": "art_wall_-1_0",
+      "name": "Artwork wall_-1_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.402224107543303,
+          "y": 0.8559322352644702,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.368572805552585,
+          "y": 0.8076172150479064,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.475932689693696,
+      "y": 1.2143684328228432,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_control",
+      "id": "art_wall_-1_1",
+      "name": "Artwork wall_-1_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.427827717118266,
+      "y": 0.052580743625509456,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "lockscreen",
+      "id": "art_wall_0_-1",
+      "name": "Artwork wall_0_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.426675610986727,
+          "y": -0.09655900849932073,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.401439726189631,
+          "y": -0.015580783712791835,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.5,
+      "y": 0.5,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "overview",
+      "id": "art_wall_0_0",
+      "name": "Artwork wall_0_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.572172282881734,
+      "y": 0.9474192563744905,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard",
+      "id": "art_wall_0_1",
+      "name": "Artwork wall_0_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.573324389013273,
+          "y": 1.0965590084993206,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.598560273810369,
+          "y": 1.015580783712792,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.51685008201813,
+      "y": -0.2591103584602922,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard",
+      "id": "art_wall_1_-2",
+      "name": "Artwork wall_1_-2",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.589022364899865,
+      "y": 0.1883088979141983,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "printing",
+      "id": "art_wall_1_-1",
+      "name": "Artwork wall_1_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.590443453555372,
+          "y": 0.08441186388559777,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.621571167066378,
+          "y": 0.14082470658081445,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.661194647781599,
+      "y": 0.6357281542886888,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark",
+      "id": "art_wall_1_0",
+      "name": "Artwork wall_1_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.663767842568644,
+          "y": 0.6809708723849185,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.720131440876747,
+          "y": 0.6564054902936063,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.733366930663333,
+      "y": 1.0831474106631793,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "files",
+      "id": "art_wall_1_1",
+      "name": "Artwork wall_1_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.737092231581917,
+          "y": 1.277529880884239,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.818691714687116,
+          "y": 1.171986274006398,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.685261958087903,
+      "y": -0.07864027853415437,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console",
+      "id": "art_wall_2_-1",
+      "name": "Artwork wall_2_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.688219346012069,
+          "y": -0.2715203713788725,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.752998361513793,
+          "y": -0.16679250846709198,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.757434240969637,
+      "y": 0.3687789778403362,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_control",
+      "id": "art_wall_2_0",
+      "name": "Artwork wall_2_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.761543735025342,
+          "y": 0.32503863712044817,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.851558635324162,
+          "y": 0.34878827524569983,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.829606523851371,
+      "y": 0.8161982342148267,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "lockscreen",
+      "id": "art_wall_2_1",
+      "name": "Artwork wall_2_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.834868124038616,
+          "y": 0.9215976456197689,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.950118909134531,
+          "y": 0.8643690589584917,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.846456605869502,
+      "y": 0.05708787575453444,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "overview",
+      "id": "art_wall_3_-1",
+      "name": "Artwork wall_3_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.851987188580713,
+          "y": -0.09054949899395404,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 8.97312980239054,
+          "y": -0.010387018173485706,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.918628888751238,
+      "y": 0.504507132129025,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard",
+      "id": "art_wall_3_0",
+      "name": "Artwork wall_3_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.925311577593986,
+          "y": 0.5060095095053666,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": false,
+          "x": 9.071690076200909,
+          "y": 0.5051937655393062,
+          "height": 0.50126953125
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.990801171632972,
+      "y": 0.9519263885035155,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "printing",
+      "id": "art_wall_3_1",
+      "name": "Artwork wall_3_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 8.99863596660726,
+          "y": 1.1025685180046874,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 8.942696199057542,
+      "y": -0.20986130069381828,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_dark",
+      "id": "art_wall_4_-1",
+      "name": "Artwork wall_4_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": true
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 9.014868481939276,
+      "y": 0.23755795568067226,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "files",
+      "id": "art_wall_4_0",
+      "name": "Artwork wall_4_0",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 9.023087470050685,
+          "y": 0.15007727424089637,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 9.08704076482101,
+      "y": 0.6849772120551628,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "console",
+      "id": "art_wall_4_1",
+      "name": "Artwork wall_4_1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 9.096411859063958,
+          "y": 0.7466362827402171,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "device",
+      "x": 9.10389084683914,
+      "y": -0.07413314640512943,
+      "height": 0.435,
+      "rotation": -16.0,
+      "tiltX": 0.0,
+      "tiltY": 0.0,
+      "perspective": 2.5,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur": 0.03,
+        "offsetX": 0.0,
+        "offsetY": 0.015
+      },
+      "screenshot": "dashboard_control",
+      "id": "art_wall_5_-1",
+      "name": "Artwork wall_5_-1",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "x": 9.113530923606056,
+          "y": -0.2655108618735059,
+          "height": 0.58
+        },
+        "appstore-search": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 8.5,
+      "y": 0.5,
+      "width": 1.0,
+      "height": 1.0,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "solid",
+        "color": "#060b18"
+      },
+      "opacity": 0.55,
+      "id": "art_scrim",
+      "name": "Artwork scrim",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false
+        },
+        "appstore-search": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 8.5,
+      "y": 0.38677966101694916,
+      "width": 0.561441647597254,
+      "height": 0.8467341361935901,
+      "rotation": 0.0,
+      "cornerRadius": 0.0,
+      "fill": {
+        "type": "radial",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "radius": 0.5,
+        "stops": [
+          {
+            "offset": 0.0,
+            "color": "#060b18f2"
+          },
+          {
+            "offset": 0.42420109057996924,
+            "color": "#060b18c8"
+          },
+          {
+            "offset": 0.8484021811599385,
+            "color": "#060b1800"
+          },
+          {
+            "offset": 1.0,
+            "color": "#060b1800"
+          }
+        ]
+      },
+      "opacity": 1.0,
+      "id": "art_vignette",
+      "name": "Artwork vignette",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "y": 0.5003037667071689,
+          "width": 0.90015625,
+          "height": 1.3684419141339397,
+          "fill": {
+            "type": "radial",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "radius": 0.5,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#060b18f2"
+              },
+              {
+                "offset": 0.32581950336522375,
+                "color": "#060b18c8"
+              },
+              {
+                "offset": 0.6516390067304475,
+                "color": "#060b1800"
+              },
+              {
+                "offset": 1.0,
+                "color": "#060b1800"
+              }
+            ]
+          }
+        },
+        "appstore-search": {
+          "hidden": false,
+          "y": 0.5,
+          "width": 1.1856250000000004,
+          "height": 0.8815396769662921,
+          "fill": {
+            "type": "radial",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "radius": 0.5,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#060b18f2"
+              },
+              {
+                "offset": 0.24784106187771343,
+                "color": "#060b18c8"
+              },
+              {
+                "offset": 0.49568212375542686,
+                "color": "#060b1800"
+              },
+              {
+                "offset": 1.0,
+                "color": "#060b1800"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "FOR KLIPPER PRINTERS"
+      },
+      "x": 8.5,
+      "y": 0.2376296610169491,
+      "anchorY": "bottom",
+      "maxWidth": 0.2673531655225019,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.04554000000000001,
+      "fontWeight": 700,
+      "color": "#5cc8ff",
+      "lineHeight": 1.0,
+      "id": "art_eyebrow",
+      "name": "Artwork eyebrow",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "y": 0.35115376670716886,
+          "maxWidth": 0.42864583333333334
+        },
+        "appstore-search": {
+          "hidden": false,
+          "y": 0.3932,
+          "maxWidth": 0.5645833333333334,
+          "fontSize": 0.03168
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "All your printers.\n*One app.*"
+      },
+      "x": 8.5,
+      "y": 0.3931046610169492,
+      "anchorY": "middle",
+      "maxWidth": 0.2673531655225019,
+      "fit": "shrink",
+      "align": "center",
+      "rotation": 0.0,
+      "fontSize": 0.12650000000000003,
+      "id": "art_headline",
+      "name": "Artwork headline",
+      "locked": false,
+      "hidden": true,
+      "overrides": {
+        "appstore-universal": {
+          "hidden": false
+        },
+        "appstore-header": {
+          "hidden": false,
+          "y": 0.5066287667071689,
+          "maxWidth": 0.42864583333333334
+        },
+        "appstore-search": {
+          "hidden": false,
+          "y": 0.5044,
+          "maxWidth": 0.5645833333333334,
+          "fontSize": 0.08800000000000001
+        }
+      }
+    }
+  ],
+  "textStyle": {
+    "fontFamily": "Inter",
+    "fontWeight": 800,
+    "fontSize": 0.088,
+    "lineHeight": 1.08,
+    "color": "#ffffff",
+    "accentColor": "#5cc8ff"
+  }
+}
