@@ -5,14 +5,15 @@
 
 import 'dart:math';
 
-import 'package:common/util/logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobileraker/util/spectrum_analyzer.dart';
 
+import '../test_utils.dart';
+
 void main() {
   setUpAll(() {
-    setupLogger();
+    setupTestLogger();
   });
 
   test('Test basic buffer moving', () {
