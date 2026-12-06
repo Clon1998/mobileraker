@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2024-2026. Patrick Schmidt.
+  ~ All rights reserved.
+  ~
+  ~ This file is used by resource shrinking to keep specific resources
+  ~ that are referenced by string names (not by compile-time references).
+  ~ See: https://developer.android.com/build/shrink-code#keep-resources
+  -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/res_mobileraker_logo" />

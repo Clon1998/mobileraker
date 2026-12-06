@@ -1,6 +1,13 @@
 # Mobileraker - Changelog
 
-## [2.9.15] - 2026-11-xx
+## [2.9.16] - 2026-12-06
+
+### Fixes
+
+- **Android Notification Icon**: Fixed an issue where push notifications were silently dropped on some Android devices
+  due to the notification icon being removed by Android resource shrinking during the build process. [#596](https://github.com/Clon1998/mobileraker/issues/596)
+
+## [2.9.15] - 2026-11-30
 
 ### Enhancements
 
