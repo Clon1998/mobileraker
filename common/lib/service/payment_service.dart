@@ -175,7 +175,7 @@ class PaymentService {
       throw StateError('Unsupported device type!');
     }
     await Purchases.configure(configuration);
-    _setupListeners();
+    setupListeners();
     talker.info('Completed PaymentService init');
   }
 
@@ -303,7 +303,9 @@ class PaymentService {
   }
 
   // TODO: rework/extract to own method, this is just a dirty POC
-  _setupListeners() {
+  /// Called by [initialize]. Public only so tests can start the listeners without configuring RevenueCat.
+  @visibleForTesting
+  void setupListeners() {
     // _boxSettings.delete(_key);
     _ref.listen(
       isSupporterProvider,
