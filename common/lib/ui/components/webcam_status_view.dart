@@ -10,6 +10,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../exceptions/mobileraker_exception.dart';
 import '../../service/ui/dialog_service_interface.dart';
 
 /// Controls how the webcam status views are laid out by the screen hosting the webcam.
@@ -140,6 +141,7 @@ class WebcamErrorView extends ConsumerWidget {
       DioException(error: SocketException()) ||
       SocketException() =>
         tr('pages.dashboard.general.cam_card.reason_unreachable'),
+      MobilerakerException(:final message) => message,
       _ => null,
     };
   }
