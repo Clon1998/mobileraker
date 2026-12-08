@@ -183,6 +183,7 @@ enum AppSettingKeys implements KeyValueStoreKey {
   machineCardStyle('machineCardStyle', true), // true -> modern, false -> classic
   filterTemperatureResponse('filterTResponse', true),
   consoleShowTimestamp('cShowTs', true),
+  consoleFilters('cFilters'),
   reverseConsole('reverseConsole', false),
   hideBackupFiles('hBakFiles', false),
   showHiddenFiles('sHidFiles', false),

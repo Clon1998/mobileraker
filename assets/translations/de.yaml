@@ -1757,6 +1757,11 @@ bottom_sheets:
     show_timestamps:
       title: Zeitstempel anzeigen
       subtitle: Zeigt Zeitstempel für jede Konsolennachricht an
+    custom_filters:
+      title: Eigene Filter
+      subtitle: Antworten ausblenden, die einem regulären Ausdruck entsprechen (ohne Groß-/Kleinschreibung). Befehle werden nie ausgeblendet.
+      add: Filter hinzufügen
+      invalid: Kein gültiger regulärer Ausdruck
 klipper_state:
   ready: Bereit
   shutdown: Runtergefahren

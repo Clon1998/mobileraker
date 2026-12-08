@@ -13,6 +13,11 @@
 - **Hide Recent Prints**: The recently printed files on the status card can now be hidden via the new "Show Recent
   Prints" option in the app settings.
 
+- **Console Custom Filters**: Hide noisy console responses with your own filters, like the console filters in
+  Mainsail and Fluidd. Add regular expressions in the console settings. They are case-insensitive and apply to the
+  printer console and the group console. Responses that match any filter are hidden. Commands you sent are always
+  shown.
+
 
 ## [2.9.16] - 2026-12-06
 

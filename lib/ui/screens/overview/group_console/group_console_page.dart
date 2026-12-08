@@ -5,6 +5,7 @@
 
 import 'package:common/data/dto/console/gcode_store_entry.dart';
 import 'package:common/data/enums/console_entry_type_enum.dart';
+import 'package:common/data/model/console_filter.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/service/date_format_service.dart';
 import 'package:common/service/machine_service.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
+import 'package:mobileraker/ui/components/console/console_settings_button.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 
 import 'group_console_controller.dart';
@@ -43,8 +45,12 @@ class GroupConsolePage extends HookConsumerWidget {
     final commandController = useTextEditingController();
     final allEntries = ref.watch(groupConsoleEntriesProvider(group.machineUUIDs));
     final filterTemperature = ref.watch(boolSettingProvider(groupConsoleFilterTemperatureKey, true));
-    final entries = filterTemperature
-        ? allEntries.where((e) => e.entry.type != ConsoleEntryType.temperatureResponse).toList()
+    final consoleFilter = ref.watch(consoleFilterProvider);
+    final entries = filterTemperature || !consoleFilter.isEmpty
+        ? allEntries
+              .where((e) => !filterTemperature || e.entry.type != ConsoleEntryType.temperatureResponse)
+              .where((e) => !consoleFilter.hides(e.entry))
+              .toList()
         : allEntries;
 
     final allMachines = ref.watch(allMachinesProvider).value ?? const <Machine>[];
@@ -220,6 +226,8 @@ class _BroadcastInput extends ConsumerWidget {
                                   optionSubtitleBuilder: (mode) => tr(mode.descriptionTranslationKey),
                                   defaultValue: GroupConsoleIndicatorMode.machineName,
                                 ),
+                                const DividerSettingItem(),
+                                consoleFiltersSettingItem(),
                               ],
                             ),
                           ),

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/model/console_filter.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -42,6 +43,8 @@ class ConsoleSettingsButton extends ConsumerWidget {
                   title: tr('bottom_sheets.console_settings.show_timestamps.title'),
                   subtitle: tr('bottom_sheets.console_settings.show_timestamps.subtitle'),
                 ),
+                const DividerSettingItem(),
+                consoleFiltersSettingItem(),
               ],
             ),
           ),
@@ -50,3 +53,14 @@ class ConsoleSettingsButton extends ConsumerWidget {
     );
   }
 }
+
+/// Settings sheet item to edit the user's custom console filters (regex), shared by the machine and group console.
+StringListSettingItem consoleFiltersSettingItem() => StringListSettingItem(
+  settingKey: AppSettingKeys.consoleFilters,
+  title: tr('bottom_sheets.console_settings.custom_filters.title'),
+  subtitle: tr('bottom_sheets.console_settings.custom_filters.subtitle'),
+  hintText: '^// pressure_advance',
+  addTooltip: tr('bottom_sheets.console_settings.custom_filters.add'),
+  validator: (pattern) =>
+      ConsoleFilter.tryParse(pattern) == null ? tr('bottom_sheets.console_settings.custom_filters.invalid') : null,
+);

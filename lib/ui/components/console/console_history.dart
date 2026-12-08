@@ -5,6 +5,7 @@
 
 import 'package:common/data/dto/console/gcode_store_entry.dart';
 import 'package:common/data/enums/console_entry_type_enum.dart';
+import 'package:common/data/model/console_filter.dart';
 import 'package:common/service/date_format_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/setting_service.dart';
@@ -131,6 +132,7 @@ class _ConsoleDataState extends ConsumerState<_ConsoleData> {
     final showTimeStamp = ref.watch(boolSettingProvider(AppSettingKeys.consoleShowTimestamp));
 
     var newestAtTop = ref.watch(boolSettingProvider(AppSettingKeys.reverseConsole));
+    final consoleFilter = ref.watch(consoleFilterProvider);
     return SmartRefresher(
       scrollController: widget.scrollController,
       header: ClassicHeader(
@@ -157,6 +159,7 @@ class _ConsoleDataState extends ConsumerState<_ConsoleData> {
           );
 
           if (entry == null) return null;
+          if (consoleFilter.hides(entry)) return const SizedBox.shrink();
 
           DateFormat dateFormat = dateFormatService.Hms();
           if (entry.timestamp.isNotToday()) {

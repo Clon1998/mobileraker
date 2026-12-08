@@ -9,6 +9,7 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/ui/components/slider_or_text_input.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
@@ -55,6 +56,7 @@ class _SettingsList extends ConsumerWidget {
               SwitchSettingItem() => _BoolSetting(setting: setting),
               NumSettingItem() => _DoubleSetting(setting: setting),
               ChoiceSettingItem() => _ChoiceSetting(setting: setting),
+              StringListSettingItem() => _StringListSetting(setting: setting),
               DividerSettingItem() => Divider(height: setting.height),
             },
         ],
@@ -157,6 +159,92 @@ class _ChoiceSetting extends ConsumerWidget {
         );
     if (!result.confirmed || result.data == null) return;
     ref.read(settingServiceProvider).writeInt(setting.settingKey, setting.options.indexOf(result.data));
+  }
+}
+
+class _StringListSetting extends HookConsumerWidget {
+  const _StringListSetting({super.key, required this.setting});
+
+  final StringListSettingItem setting;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textController = useTextEditingController();
+    final errorText = useState<String?>(null);
+    final values = ref.watch(stringListSettingProvider(setting.settingKey));
+
+    void write(List<String> next) => ref.read(settingServiceProvider).writeList(setting.settingKey, next);
+
+    void add() {
+      final value = textController.text.trim();
+      if (value.isEmpty) return;
+      final error = setting.validator?.call(value);
+      errorText.value = error;
+      if (error != null) return;
+      if (!values.contains(value)) write([...values, value]);
+      textController.clear();
+    }
+
+    final themeData = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          visualDensity: VisualDensity.compact,
+          title: Text(setting.title),
+          subtitle: setting.subtitle?.let(Text.new),
+          enabled: setting.enabled,
+        ),
+        if (values.isNotEmpty)
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final value in values)
+                InputChip(
+                  label: Text(value, style: const TextStyle(fontFamily: 'monospace')),
+                  // Tap to edit: moves the value back into the input field.
+                  onPressed: (() {
+                    textController.text = value;
+                    errorText.value = null;
+                    write([...values]..remove(value));
+                  }).only(setting.enabled),
+                  onDeleted: (() => write([...values]..remove(value))).only(setting.enabled),
+                  isEnabled: setting.enabled,
+                ),
+            ],
+          ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: TextField(
+            controller: textController,
+            enabled: setting.enabled,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
+            style: const TextStyle(fontFamily: 'monospace'),
+            onChanged: (_) => errorText.value = null,
+            onSubmitted: (_) => add(),
+            decoration: InputDecoration(
+              isDense: true,
+              border: const OutlineInputBorder(),
+              hintText: setting.hintText,
+              hintStyle: TextStyle(fontFamily: 'monospace', color: themeData.hintColor),
+              errorText: errorText.value,
+              errorMaxLines: 3,
+              suffixIcon: IconButton(
+                tooltip: setting.addTooltip,
+                icon: const Icon(Icons.add),
+                onPressed: add.only(setting.enabled),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -281,6 +369,44 @@ class ChoiceSettingItem<T> extends SettingItem {
   @override
   int get hashCode =>
       Object.hash(settingKey, title, subtitle, const DeepCollectionEquality().hash(options), defaultValue, enabled);
+}
+
+@immutable
+class StringListSettingItem extends SettingItem {
+  const StringListSettingItem({
+    required this.settingKey,
+    required this.title,
+    this.subtitle,
+    this.hintText,
+    this.addTooltip,
+    this.validator,
+    super.enabled,
+  });
+
+  final KeyValueStoreKey settingKey;
+  final String title;
+  final String? subtitle;
+  final String? hintText;
+  final String? addTooltip;
+
+  /// Returns an error message for an invalid value, or null if the value can be added.
+  final String? Function(String)? validator;
+
+  // validator is a closure and therefore not part of the equality.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StringListSettingItem &&
+          runtimeType == other.runtimeType &&
+          settingKey == other.settingKey &&
+          title == other.title &&
+          subtitle == other.subtitle &&
+          hintText == other.hintText &&
+          addTooltip == other.addTooltip &&
+          enabled == other.enabled;
+
+  @override
+  int get hashCode => Object.hash(settingKey, title, subtitle, hintText, addTooltip, enabled);
 }
 
 @immutable

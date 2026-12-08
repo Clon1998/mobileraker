@@ -2173,6 +2173,11 @@ bottom_sheets:
     show_timestamps:
       title: Show Timestamps
       subtitle: Show when each message was logged
+    custom_filters:
+      title: Custom Filters
+      subtitle: Hide responses matching a regular expression (case-insensitive). Commands are never hidden.
+      add: Add Filter
+      invalid: Not a valid regular expression
 klipper_state:
   ready: Ready
   shutdown: Shutdown
