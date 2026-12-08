@@ -433,6 +433,8 @@ pages:
       keep_screen_on: 保持螢幕喚醒
       keep_screen_on_hint: 防止app運行時螢幕自動關閉
     ui:
+      appearance:
+        import_theme: 匯入主題
       machine_card_style:
         title: 概覽 - 機器卡片樣式
         default: 預設
