@@ -7,6 +7,8 @@ import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/data/enums/webcam_service_type.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/moonraker_db/webcam_info.dart';
+import 'package:common/network/jrpc_client_provider.dart';
+import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
@@ -346,6 +348,13 @@ class _WebcamCardController extends _$WebcamCardController {
 
     var machine = machineAsync.requireValue;
     var allWebcams = allWebcamsAsync.requireValue;
+    // While the client is not connected (e.g. reconnecting after the app was resumed), the service reports no
+    // webcams. Keep the known ones, otherwise the card collapses and expands again, moving the content around it.
+    final connected = ref.watch(
+      jrpcClientStateProvider(machineUUID).select((d) => d is AsyncData && d.value == ClientState.connected),
+    );
+    final knownCams = state.value?.allCams;
+    if (!connected && allWebcams.isEmpty && knownCams != null && knownCams.isNotEmpty) allWebcams = knownCams;
 
     var readInt = _settingService.readInt(_settingsKey, 0);
     var idx = (state.whenData((value) => value.selected).value ?? readInt);

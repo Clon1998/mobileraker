@@ -18,6 +18,12 @@
   printer console and the group console. Responses that match any filter are hidden. Commands you sent are always
   shown.
 
+### Fixes
+
+- **Dashboard Scroll Position**: Returning to the app, e.g. after opening the iOS notification center, no longer
+  jumps the dashboard back to the top when the connection to the printer has to be re-established. The current page
+  stays visible with a progress bar at the top while reconnecting.
+
 
 ## [2.9.16] - 2026-12-06
 

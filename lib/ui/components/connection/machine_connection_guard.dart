@@ -11,6 +11,7 @@ import 'package:common/exceptions/octo_everywhere_exception.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/machine_service.dart';
+import 'package:common/service/misc_providers.dart';
 import 'package:common/service/selected_machine_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/components/connection/klippy_provider_guard.dart';
@@ -21,6 +22,7 @@ import 'package:common/util/extensions/uri_extension.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
@@ -69,7 +71,12 @@ class MachineConnectionGuard extends ConsumerWidget {
   }
 }
 
-class _WebsocketStateWidget extends ConsumerWidget {
+/// How long after the app is resumed a `disconnected` client still counts as a reconnect.
+/// A socket that died in the background is only replaced once the app is resumed, and the new client starts out
+/// `disconnected` before it moves to `connecting`.
+const _kResumeGracePeriod = Duration(seconds: 3);
+
+class _WebsocketStateWidget extends HookConsumerWidget {
   const _WebsocketStateWidget({
     super.key,
     required this.machineUUID,
@@ -90,22 +97,63 @@ class _WebsocketStateWidget extends ConsumerWidget {
     final machine = ref.watch(machineProvider(machineUUID)).requireValue;
     final themeData = Theme.of(context);
 
+    // Once connected, a reconnect (e.g. the socket was dropped while the app was in the background) keeps the
+    // connected content mounted instead of swapping in the connecting screen. Swapping would dispose the whole
+    // subtree and lose its state, like the scroll position of the dashboard or a running webcam stream.
+    final wasConnected = useRef(false);
+    final lifecycle = ref.watch(appLifecycleProvider);
+    final resumedAt = useRef<DateTime?>(null);
+    final graceTick = useState(0);
+    useEffect(() {
+      if (lifecycle == AppLifecycleState.resumed) resumedAt.value = DateTime.now();
+      return null;
+    }, [lifecycle]);
+
+    final clientState = model.value?.$1;
+    final sinceResume = resumedAt.value?.let(DateTime.now().difference);
+    final inResumeGrace =
+        lifecycle != AppLifecycleState.resumed || (sinceResume != null && sinceResume < _kResumeGracePeriod);
+
+    if (clientState == ClientState.connected) {
+      wasConnected.value = true;
+    } else if (clientState == ClientState.error || (clientState == ClientState.disconnected && !inResumeGrace)) {
+      wasConnected.value = false;
+    }
+    final isReconnecting =
+        wasConnected.value &&
+        (clientState == ClientState.connecting || (clientState == ClientState.disconnected && inResumeGrace));
+
+    // If the client is still disconnected when the grace period ends, rebuild to show the disconnected screen.
+    final holdsDisconnected = isReconnecting && clientState == ClientState.disconnected && sinceResume != null;
+    useEffect(() {
+      if (!holdsDisconnected) return null;
+      final timer = Timer(_kResumeGracePeriod - sinceResume, () => graceTick.value++);
+      return timer.cancel;
+    }, [holdsDisconnected, resumedAt.value]);
+
     return AsyncValueWidget(
       // Warum brauche ich den key?
       // key: ValueKey(model),
       value: model,
+      // A new client re-evaluates the model, keep showing the last state meanwhile.
+      skipLoadingOnReload: true,
+      skipLoadingOnRefresh: true,
       data: (data) {
         final (clientState, clientType) = data;
         switch (clientState) {
+          case _ when isReconnecting:
           case ClientState.connected:
-            return KlippyProviderGuard(
-              machineUUID: machineUUID,
-              onConnected: onConnected,
-              skipKlipperReady: skipKlipperReady,
-              klippyErrorChildren: [
-                WebcamCard(machineUUID: machineUUID),
-                PowerApiCard(machineUUID: machineUUID),
-              ],
+            return _ConnectedContent(
+              reconnecting: isReconnecting,
+              child: KlippyProviderGuard(
+                machineUUID: machineUUID,
+                onConnected: onConnected,
+                skipKlipperReady: skipKlipperReady,
+                klippyErrorChildren: [
+                  WebcamCard(machineUUID: machineUUID),
+                  PowerApiCard(machineUUID: machineUUID),
+                ],
+              ),
             );
 
           case ClientState.disconnected:
@@ -176,6 +224,41 @@ class _WebsocketStateWidget extends ConsumerWidget {
             );
         }
       },
+    );
+  }
+}
+
+/// The connected content. While [reconnecting], a progress bar is shown on top of it.
+/// Connected and reconnecting both use this widget, so the [child] stays mounted between them.
+class _ConnectedContent extends StatelessWidget {
+  const _ConnectedContent({super.key, required this.reconnecting, required this.child});
+
+  final bool reconnecting;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        child,
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: IgnorePointer(
+            child: AnimatedSwitcher(
+              duration: kThemeAnimationDuration,
+              child: reconnecting
+                  ? LinearProgressIndicator(
+                      key: const Key('reconnecting'),
+                      semanticsLabel: tr('components.connection_watcher.trying_connect'),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
