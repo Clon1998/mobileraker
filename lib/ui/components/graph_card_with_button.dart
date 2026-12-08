@@ -176,11 +176,13 @@ class _ChartState extends State<_Chart> {
     }
 
     // This is nessesary due to a bug in the lib that complaints if more than 50% of the data is removed...
+    // A bare updateDataSource() does NOT re-read the data source (it only recomputes ranges), which would leave the
+    // series' internal point lists stale and make the next incremental update throw a RangeError. Swapping in a new
+    // list instance forces the chart to rebuild and repopulate from scratch.
     if (toAdd.length > maxStoreSize / 2) {
-      _tempStore.clear();
-      _tempStore.addAll(newStore);
-      _chartSeriesController?.updateDataSource();
-      _last = latestTimestamp;
+      setState(() {
+        _replaceStore(newStore);
+      });
       return;
     }
 
