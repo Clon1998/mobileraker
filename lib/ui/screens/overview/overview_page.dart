@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:mobileraker_pro/ads/ad_placement.dart';
+import 'package:mobileraker_pro/ads/ui/ad_slot.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -115,6 +117,10 @@ class _Data extends ConsumerWidget {
             },
             onReorder: ref.read(_overviewPageControllerProvider.notifier).onReorder,
           ),
+        // The bottom padding keeps the ad clear of the FAB, taps meant for it must not hit the ad.
+        const SliverToBoxAdapter(
+          child: AdSlot(placement: AdPlacement.overview, padding: EdgeInsets.only(top: 4, bottom: 88)),
+        ),
       ],
     );
   }

@@ -223,6 +223,8 @@ enum UtilityKeys implements KeyValueStoreKey {
   machineLastSeen('machineLastSeen'),
   // Per machine (CompositeKey), the config entries of the extra sensors shown on the full cam page
   fullCamSensors('fullCamSensors'),
+  // Epoch millis
+  coddyAdsHiddenUntil('coddyAdsHiddenUntil', 0),
   ;
 
   @override

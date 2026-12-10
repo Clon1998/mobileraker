@@ -12,9 +12,9 @@ import 'package:common/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/bottomsheet/macros_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/graph_settings_sheet.dart';
+import 'package:mobileraker/ui/components/bottomsheet/macros_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/manage_services_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/power_devices_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/select_file_bottom_sheet.dart';
@@ -22,6 +22,7 @@ import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart
 import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
+import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
 import 'package:mobileraker_pro/job_queue/ui/job_queue_sheet.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
 import 'package:mobileraker_pro/spoolman/ui/select_spoolman_sheet.dart';
@@ -113,6 +114,12 @@ class BottomSheetServiceImpl implements BottomSheetService {
           child: const JobQueueBottomSheet(),
         );
       },
+    ),
+    GoRoute(
+      name: ProSheetType.aboutCoddyAd.name,
+      path: '/sheet/about-coddy-ad',
+      pageBuilder: (context, state) =>
+          PagedSheetPage(key: state.pageKey, name: state.name, child: const AboutCoddyAdSheet()),
     ),
     GoRoute(
       name: SheetType.addRemoteCon.name,

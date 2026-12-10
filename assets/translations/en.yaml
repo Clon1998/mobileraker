@@ -1650,6 +1650,36 @@ components:
     failed:
       title: Ad not available
       subtitle: Ads support ongoing development
+  coddy_ad:
+    label: Ad - Coddy
+    cta: START
+    headlines:
+      klipper_python: Klipper runs on Python. Learn it.
+      bugsy_hints: Bugsy gives hints, not answers
+      printer_naps: Printer naps. You can code.
+      beat_slink: Beat Slink before the bed is hot
+      while_printing: Learn to code while it prints
+      print_done: Print done. Your turn to code.
+      own_macros: Write your own macros
+      first_line: "First layer done. First line of code?"
+      like_a_game: "Learn coding like a game"
+      for_doers: "Built for doers. Like you."
+      you_said: "You said you'd start. So... start."
+      slink_challenge: "Slink has a challenge for you"
+      code_makes_perfect: "Code makes perfect"
+      bugsy_stuck: "Stuck on code? Ask Bugsy."
+      warm_up: "Bed warms up. Your brain too?"
+      long_print: "Long print? Short lesson."
+      stop_watching: "Stop watching. Start coding."
+      bugsy_smug: "Bugsy is ready. Your print is not."
+      next_level: "Print done. Next level: code."
+    about:
+      title: Why you see this ad
+      revenue: Coddy teaches coding in short lessons. If you subscribe after tapping the ad, Coddy shares part of the revenue with Mobileraker. That pays for development.
+      privacy: Tapping opens Coddy in your browser. Mobileraker sends no personal or printer data.
+      ad_free: Go ad-free as a Supporter
+      hide: Hide until tomorrow
+      report: Report this ad
   machine_card:
     last_activity:
       zero: "Last activity: Today"

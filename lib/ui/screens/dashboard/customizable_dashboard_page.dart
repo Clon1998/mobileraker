@@ -57,8 +57,8 @@ import 'package:mobileraker/ui/components/demo/demo_printer_widgets.dart';
 import 'package:mobileraker/ui/components/dialog/text_input/text_input_dialog.dart';
 import 'package:mobileraker/ui/components/emergency_stop_button.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
-import 'package:mobileraker_pro/ads/ad_block_unit.dart';
-import 'package:mobileraker_pro/ads/ui/ad_banner.dart';
+import 'package:mobileraker_pro/ads/ad_placement.dart';
+import 'package:mobileraker_pro/ads/ui/ad_slot.dart';
 import 'package:mobileraker_pro/job_queue/service/job_queue_service.dart';
 import 'package:mobileraker_pro/service/ui/dashboard_layout_service.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
@@ -79,12 +79,7 @@ part 'customizable_dashboard_page.freezed.dart';
 part 'customizable_dashboard_page.g.dart';
 
 const _staticWidgets = [
-  InlineAdaptiveAdBanner(
-    unit: AdBlockUnit.homeBanner,
-    constraints: BoxConstraints(maxHeight: 80),
-    animated: false,
-    placeholder: true,
-  ),
+  AdSlot(key: Key('DashboardAd'), placement: AdPlacement.dashboard),
   DemoPrinterBanner(key: Key('DemoPrinterBanner')),
   RemoteAnnouncements(key: Key('RemoteAnnouncements')),
   MachineDeletionWarning(key: Key('MachineDeletionWarning')),

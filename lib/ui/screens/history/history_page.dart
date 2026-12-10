@@ -48,12 +48,18 @@ import 'package:mobileraker/ui/components/emergency_stop_button.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
 import 'package:mobileraker/ui/screens/files/components/remote_file_icon.dart';
 import 'package:mobileraker/ui/screens/history/job_formatting.dart';
+import 'package:mobileraker_pro/ads/ad_placement.dart';
+import 'package:mobileraker_pro/ads/ad_source.dart';
+import 'package:mobileraker_pro/ads/ui/ad_slot.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:shimmer/shimmer.dart';
 
 /// The amount of jobs loaded per step, also Moonraker's default limit. Hence, the first step shares its request with
 /// the dashboard's status card.
 const int _pageSize = 50;
+
+/// Min. amount of rows between two ads.
+const int _adEvery = 12;
 
 /// The max width of the content on larger screens.
 const double _maxContentWidth = 720;
@@ -140,6 +146,26 @@ class HistoryPage extends HookConsumerWidget {
   }
 }
 
+typedef _HistoryRow = ({bool isDayHeader, Widget Function(BuildContext) build});
+
+/// Adds an ad about every [_adEvery] rows, never between a day's header and its first job.
+void _insertAds(List<_HistoryRow> rows) {
+  var sinceAd = 0;
+  var adCount = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (sinceAd >= _adEvery && !rows[i - 1].isDayHeader) {
+      final slot = adCount++;
+      rows.insert(i, (
+        isDayHeader: false,
+        build: (_) => AdSlot(key: ValueKey('history_ad:$slot'), placement: AdPlacement.history, slot: slot),
+      ));
+      sinceAd = 0;
+      continue;
+    }
+    sinceAd++;
+  }
+}
+
 class _HistoryBody extends HookConsumerWidget {
   const _HistoryBody({super.key, required this.machineUUID, required this.query});
 
@@ -180,6 +206,7 @@ class _HistoryBody extends HookConsumerWidget {
       };
     }
 
+    final hasAds = ref.watch(adSourceProvider(AdPlacement.history)) != AdSource.none;
     final totals = ref.watch(historyTotalsProvider(machineUUID)).value;
     final needle = query.toLowerCase();
     final shown = jobs
@@ -228,34 +255,41 @@ class _HistoryBody extends HookConsumerWidget {
         void onLongPressJob(HistoricalPrintJob job) => _showJobActions(ref, machineUUID, job);
 
         // A flat list of the job rows, so they are built lazily.
-        final rows = <Widget Function(BuildContext)>[
+        final rows = <_HistoryRow>[
           if (sortedByDate)
             for (final (day, dayJobs) in shown.groupedByDay()) ...[
-              (_) => _DayHeader(day: day, jobs: dayJobs),
+              (isDayHeader: true, build: (_) => _DayHeader(day: day, jobs: dayJobs)),
               // The attempts to print a file on that day are a single card.
               for (final (job, others) in dayJobs.groupedByFile())
-                (_) => _JobCard(
-                  key: ValueKey(job.jobId),
-                  machineUUID: machineUUID,
-                  job: job,
-                  otherAttempts: others,
-                  selectedId: selected?.jobId,
-                  onTap: onTapJob,
-                  onLongPress: onLongPressJob,
+                (
+                  isDayHeader: false,
+                  build: (_) => _JobCard(
+                    key: ValueKey(job.jobId),
+                    machineUUID: machineUUID,
+                    job: job,
+                    otherAttempts: others,
+                    selectedId: selected?.jobId,
+                    onTap: onTapJob,
+                    onLongPress: onLongPressJob,
+                  ),
                 ),
             ]
           else
             for (final job in shown)
-              (_) => _JobCard(
-                key: ValueKey(job.jobId),
-                machineUUID: machineUUID,
-                job: job,
-                showDate: true,
-                selectedId: selected?.jobId,
-                onTap: onTapJob,
-                onLongPress: onLongPressJob,
+              (
+                isDayHeader: false,
+                build: (_) => _JobCard(
+                  key: ValueKey(job.jobId),
+                  machineUUID: machineUUID,
+                  job: job,
+                  showDate: true,
+                  selectedId: selected?.jobId,
+                  onTap: onTapJob,
+                  onLongPress: onLongPressJob,
+                ),
               ),
         ];
+        if (hasAds) _insertAds(rows);
 
         final horizontal = split ? 4.0 : max(4.0, (constraints.maxWidth - _maxContentWidth) / 2);
 
@@ -301,7 +335,7 @@ class _HistoryBody extends HookConsumerWidget {
                     // it comes into view. A sliver of its own would always be built.
                     SliverList.builder(
                       itemCount: rows.length + (footer != null ? 1 : 0),
-                      itemBuilder: (context, index) => index < rows.length ? rows[index](context) : footer,
+                      itemBuilder: (context, index) => index < rows.length ? rows[index].build(context) : footer,
                     ),
                   ],
                 ),

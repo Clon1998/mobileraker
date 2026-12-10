@@ -65,8 +65,9 @@ import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dar
 import 'package:mobileraker/ui/components/job_queue_fab.dart';
 import 'package:mobileraker/ui/screens/files/components/remote_file_list_tile.dart';
 import 'package:mobileraker/ui/screens/files/details/gcode_file_details_page.dart';
-import 'package:mobileraker_pro/ads/ad_block_unit.dart';
-import 'package:mobileraker_pro/ads/ui/ad_banner.dart';
+import 'package:mobileraker_pro/ads/ad_placement.dart';
+import 'package:mobileraker_pro/ads/ad_source.dart';
+import 'package:mobileraker_pro/ads/ui/ad_slot.dart';
 import 'package:mobileraker_pro/job_queue/service/job_queue_service.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
 import 'package:persistent_header_adaptive/persistent_header_adaptive.dart';
@@ -840,7 +841,8 @@ class _FileListState extends ConsumerState<_FileListData> {
     );
 
     final int totalItems = widget.folderContent.totalItems;
-    final adEvery = ref.watch(remoteConfigIntProvider('files_page_add_density'));
+    final hasAds = ref.watch(adSourceProvider(AdPlacement.files)) != AdSource.none;
+    final adEvery = hasAds ? ref.watch(remoteConfigIntProvider('files_page_add_density')) : 0;
 
     final int adCount = adEvery > 0 ? totalItems ~/ adEvery : 0;
 
@@ -918,15 +920,10 @@ class _FileListState extends ConsumerState<_FileListData> {
                     // Calculate which ad to show (0-based index for ads)
                     final adIndex = (index ~/ (adEvery + 1));
 
-                    return LayoutBuilder(
+                    return AdSlot(
                       key: Key('file_list_ad:$adIndex:${widget.filePath}'),
-                      builder: (context, constraints) {
-                        return InlineAdaptiveAdBanner(
-                          unit: AdBlockUnit.fileManagerPage,
-                          constraints: BoxConstraints(maxWidth: constraints.maxWidth),
-                          animated: false,
-                        );
-                      },
+                      placement: AdPlacement.files,
+                      slot: adIndex,
                     );
                   }
 

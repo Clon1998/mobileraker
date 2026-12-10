@@ -31,7 +31,9 @@ class _Content extends ConsumerWidget {
     final themeData = Theme.of(context);
 
     var maxNonSupporterMachines = ref.watch(remoteConfigIntProvider('non_suporters_max_printers'));
-    var useAdmobs = ref.watch(remoteConfigBoolProvider('use_admobs'));
+    final hasAds =
+        ref.watch(remoteConfigBoolProvider('use_admobs')) ||
+        ref.watch(remoteConfigStringProvider('ad_provider')) == 'coddy';
 
     return Column(
       children: [
@@ -75,7 +77,7 @@ class _Content extends ConsumerWidget {
                   color: Colors.green,
                   colorForground: Colors.white,
                 ),
-              if (useAdmobs)
+              if (hasAds)
                 _Tile(
                   icon: Icons.shield_outlined,
                   perk: 'ad_free_perk',

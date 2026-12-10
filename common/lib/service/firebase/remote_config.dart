@@ -174,6 +174,10 @@ extension MobilerakerFF on FirebaseRemoteConfig {
         'clear_live_activity_on_done': false,
         'graph_page_pay': true,
         'use_admobs': false,
+        // See adSourceProvider for the ad keys
+        'ad_provider': 'admob', // `admob`, `coddy` or `none`.
+        'ad_placements': 'dashboard,files',
+        'coddy_ads': '',
         'files_page_add_density': 12,
         'eula_url_ios': 'https://mobileraker.com/eula-v2.html',
         'eula_url_android': 'https://mobileraker.com/eula-v2.html',

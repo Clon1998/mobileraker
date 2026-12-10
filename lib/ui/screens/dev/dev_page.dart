@@ -12,11 +12,13 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/data/model/sheet_action_mixin.dart';
 import 'package:common/data/repository/machine_hive_repository.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/service/consent_service.dart';
+import 'package:common/service/live_activity/live_activity_api.pigeon.dart';
 // import 'package:common/service/firebase/admobs.dart';
 import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/selected_machine_service.dart';
@@ -38,13 +40,12 @@ import 'package:go_router/go_router.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iabtcf_consent_info/iabtcf_consent_info.dart';
-import 'package:collection/collection.dart';
-import 'package:common/service/live_activity/live_activity_api.pigeon.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker_pro/ads/ad_block_unit.dart';
 import 'package:mobileraker_pro/ads/admobs.dart';
+import 'package:mobileraker_pro/ads/coddy/ui/coddy_ad_gallery.dart';
 import 'package:mobileraker_pro/job_queue/service/job_queue_service.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 import 'package:mobileraker_pro/service/ui/dashboard_layout_service.dart';
@@ -217,6 +218,7 @@ class DevPage extends HookConsumerWidget {
 
     Widget body = ListView(
       children: [
+        const CoddyAdGallery(),
         // HeaterSensorCard(machineUUID: selMachine.uuid),
         // GCodePreviewCard.preview(),
         // const _StlPreview(),
