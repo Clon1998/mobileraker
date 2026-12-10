@@ -1330,6 +1330,36 @@ components:
     failed:
       title: Fehler beim Laden der Anzeige!
       subtitle: Anzeigen unterstützen die laufende Entwicklung
+  coddy_ad:
+    label: Anzeige - Coddy
+    cta: START
+    headlines:
+      klipper_python: Klipper spricht Python. Du bald auch.
+      bugsy_hints: Bugsy hilft, ohne zu spoilern
+      printer_naps: Dein Drucker hat Pause. Zeit zum Coden!
+      beat_slink: Besiege Slink, bevor das Heizbett heiß ist
+      while_printing: Dein Drucker druckt. Du lernst coden.
+      print_done: Druck fertig. Jetzt bist du dran!
+      own_macros: Schreib deine eigenen Makros
+      first_line: "Erste Schicht sitzt? Ab zur ersten Zeile Code!"
+      like_a_game: "Lerne spielend programmieren"
+      for_doers: "Für alle, die einfach machen"
+      you_said: "Du wolltest doch anfangen. Na dann... los!"
+      slink_challenge: "Slink fordert dich heraus"
+      code_makes_perfect: "Code macht den Meister"
+      bugsy_stuck: "Dein Code hakt? Frag Bugsy!"
+      warm_up: "Aufwärmzeit! Auch für deinen Kopf."
+      long_print: "Langer Druck? Kurze Lektion!"
+      stop_watching: "Nicht nur zuschauen. Selbst coden!"
+      bugsy_smug: "Bugsy ist bereit. Dein Druck noch nicht."
+      next_level: "Druck fertig. Nächstes Level: Coden!"
+    about:
+      title: Warum sehe ich diese Anzeige?
+      revenue: Mit Coddy lernst du in kurzen Lektionen programmieren. Wenn du auf die Anzeige tippst und später ein Abo abschließt, bekommt Mobileraker einen Teil der Einnahmen. Damit unterstützt du die Entwicklung der App.
+      privacy: Wenn du auf die Anzeige tippst, öffnet sich Coddy in deinem Browser. Mobileraker gibt dabei keine persönlichen Daten und keine Daten deiner Drucker weiter.
+      ad_free: Werbefrei als Supporter
+      hide: Bis morgen ausblenden
+      report: Anzeige melden
   machine_card:
     last_activity:
       zero: "Letzte Aktivität: Heute"
