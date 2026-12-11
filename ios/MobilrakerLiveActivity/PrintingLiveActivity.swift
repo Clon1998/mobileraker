@@ -59,7 +59,8 @@ struct PrintingLiveActivity: Widget {
                                 color: stateColor,
                                 size: 52,
                                 cornerRadius: 13,
-                                desaturated: context.isDesaturated
+                                desaturated: context.isDesaturated,
+                                ended: context.hasEnded
                             )
                             VStack(alignment: .leading, spacing: 0) {
                                 PrintHeadlineView(activityContext: context)
@@ -83,7 +84,8 @@ struct PrintingLiveActivity: Widget {
                             color: stateColor,
                             showsNozzle: context.showsNozzle,
                             nozzleColor: context.isPrinting && !context.isOutdated ? .white : stateColor,
-                            nozzleLifted: context.printerState == "error"
+                            ended: context.hasEnded,
+                            dotColor: dotColor(dark: true)
                         )
                         .frame(height: 38)
                     }
@@ -97,7 +99,8 @@ struct PrintingLiveActivity: Widget {
                     size: 24,
                     cornerRadius: 6,
                     showsLayerLine: false,
-                    desaturated: context.isDesaturated
+                    desaturated: context.isDesaturated,
+                    ended: context.hasEnded
                 )
             } compactTrailing: {
                 IslandWidthAdaptiveView {
@@ -127,7 +130,10 @@ struct PrintingLiveActivity: Widget {
                     color: stateColor,
                     shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 6),
                     lineWidth: 3.5,
-                    showsNozzle: false
+                    showsNozzle: false,
+                    ended: context.hasEnded,
+                    dotColor: dotColor(dark: true),
+                    endMarkRadius: nil
                 )
                 .frame(width: 24, height: 24)
             }

@@ -51,6 +51,16 @@ func colorWithRGBA(_ rgba: UInt32) -> Color {
 /// ```
 ///
 /// - Note: The function uses the current calendar and locale settings.
+/// Secondary text and marks of states without their own color. [dark] is the background.
+func mutedColor(dark: Bool) -> Color {
+    dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B)
+}
+
+/// The dotted rest of a print that ended early
+func dotColor(dark: Bool) -> Color {
+    dark ? colorWithRGBA(0xFF6E6E73) : colorWithRGBA(0xFFA1A1A8)
+}
+
 func shouldShowAsTimer(_ eta: Date?, delta: Int = 3) -> Bool {
     guard let eta = eta else {
         return false
@@ -130,13 +140,13 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
 
     /// The color of the current state: the theme's while printing. [dark] is the background, not the system setting.
     func stateColor(dark: Bool) -> Color {
-        if isOutdated { return dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B) }
+        if isOutdated { return mutedColor(dark: dark) }
         switch printerState {
         case "printing": return accentColor(dark: dark)
         case "paused": return dark ? colorWithRGBA(0xFFFFD60A) : colorWithRGBA(0xFF8F5A00)
         case "complete": return dark ? colorWithRGBA(0xFF30D158) : colorWithRGBA(0xFF1B7A35)
         case "error": return dark ? colorWithRGBA(0xFFFF6B62) : colorWithRGBA(0xFFC2271D)
-        default: return dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B)
+        default: return mutedColor(dark: dark)
         }
     }
 
@@ -158,7 +168,17 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
 
     /// The print isn't running, or what is shown might not be up to date anymore
     var isDesaturated: Bool {
-        isOutdated || !["printing", "paused", "complete", "error"].contains(printerState)
+        isOutdated || !["printing", "paused", "complete"].contains(printerState)
+    }
+
+    /// Cancelled or failed: shown as what is left on the bed
+    var hasEnded: Bool {
+        printerState == "error" || printerState == "cancelled"
+    }
+
+    /// Printing or paused: it will go on
+    var isRunning: Bool {
+        printerState == "printing" || printerState == "paused"
     }
 
     /// The picture of the printed file, or the logo if the app did not store one

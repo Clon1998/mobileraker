@@ -39,6 +39,7 @@ struct SmallPrintLockScreenView: View {
                         size: 44,
                         cornerRadius: 11,
                         desaturated: activityContext.isDesaturated,
+                        ended: activityContext.hasEnded,
                         dark: dark
                     )
 
@@ -68,7 +69,10 @@ struct SmallPrintLockScreenView: View {
                     trackColor: dark ? .white.opacity(0.2) : .black.opacity(0.15),
                     shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 8),
                     lineWidth: 4,
-                    showsNozzle: false
+                    showsNozzle: false,
+                    ended: activityContext.hasEnded,
+                    dotColor: dotColor(dark: dark),
+                    endMarkRadius: 3.5
                 )
                 .frame(height: 18)
             }

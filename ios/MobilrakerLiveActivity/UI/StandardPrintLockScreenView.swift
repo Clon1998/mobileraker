@@ -29,6 +29,7 @@ struct StandardPrintLockScreenView: View {
                     color: stateColor,
                     size: 72,
                     desaturated: activityContext.isDesaturated,
+                    ended: activityContext.hasEnded,
                     dark: dark
                 )
                 .overlay(alignment: .bottomTrailing) {
@@ -76,7 +77,8 @@ struct StandardPrintLockScreenView: View {
                 trackColor: dark ? .white.opacity(0.2) : .black.opacity(0.15),
                 showsNozzle: activityContext.showsNozzle,
                 nozzleColor: activityContext.isPrinting && !activityContext.isOutdated ? labelColor : stateColor,
-                nozzleLifted: activityContext.printerState == "error"
+                ended: activityContext.hasEnded,
+                dotColor: dotColor(dark: dark)
             )
             .frame(height: 40)
         }
@@ -140,10 +142,10 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
     /// The headline shows the time, so the percentage goes beside it
     var showsPercentBesideHeadline: Bool {
         let headlineIsPercent = (isPrinting || isOutdated) && etaDate == nil
-        return !headlineIsPercent && printerState != "complete" && printerState != "standby"
+        return isRunning && !headlineIsPercent
     }
 
     var showsNozzle: Bool {
-        printerState != "complete" && printerState != "cancelled" && printerState != "standby"
+        isRunning
     }
 }
