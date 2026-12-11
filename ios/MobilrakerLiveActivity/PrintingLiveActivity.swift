@@ -28,72 +28,108 @@ struct PrintingLiveActivity: Widget {
             .activityBackgroundTint(activityUsesSystemGlass ? Color.clear : Color.black.opacity(0.55))
             .activitySystemActionForegroundColor(activityUsesSystemGlass ? nil : Color(UIColor.label.dark))
         } dynamicIsland: { context in
+            // The island is always black
+            let stateColor = context.stateColor(dark: true)
             return DynamicIsland {
-                // Expanded UI goes here.  Compose the expanded UI through
-                // various regions, like leading/trailing/center/bottom
                 DynamicIslandExpandedRegion(.leading) {
                     Text(context.printerName)
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .lineLimit(1)
-                        .padding(.leading);
-                    
+                        .padding(.leading)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    PrintStatusIndicatorView(activityContext: context, widthHeight: 25, progressLineWidth: 3.3)
-                        .padding(.trailing)
+                    Group {
+                        if let symbol = context.stateSymbol {
+                            Image(systemName: symbol)
+                        } else {
+                            PrintPercentText(progress: context.printProgress)
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(stateColor)
+                    .padding(.trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(alignment: .leading) {
-                        Text(context.fileName)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.8)
-                        if context.printerState == "printing" {
-                            HStack(alignment: .center) {
-                                Text(shouldShowAsTimer(context.etaDate) ? context.remainingLabel : context.etaLabel)
-                                    
-                                Spacer()
-                                PrintJobEtaView(etaDate: context.etaDate)
-                                    .multilineTextAlignment(.trailing)
+                    VStack(spacing: 4) {
+                        HStack(spacing: 12) {
+                            GrowingPrintView(
+                                image: context.printImage,
+                                progress: context.printProgress,
+                                color: stateColor,
+                                size: 52,
+                                cornerRadius: 13,
+                                desaturated: context.isDesaturated
+                            )
+                            VStack(alignment: .leading, spacing: 0) {
+                                PrintHeadlineView(activityContext: context)
+                                    .font(.system(size: 28, weight: .semibold))
+                                    .foregroundStyle(context.isPrinting && !context.isOutdated ? Color.white : stateColor)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
+                                HStack(spacing: 8) {
+                                    Text(context.fileName)
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                    Spacer(minLength: 0)
+                                    PrintSideInfoView(activityContext: context)
+                                }
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading) // Expand to fill available space
-                            .font(.title2)
-                            .fontWeight(.light)
                         }
+                        ToolpathView(
+                            progress: context.printProgress,
+                            color: stateColor,
+                            showsNozzle: context.showsNozzle,
+                            nozzleColor: context.isPrinting && !context.isOutdated ? .white : stateColor,
+                            nozzleLifted: context.printerState == "error"
+                        )
+                        .frame(height: 38)
                     }
                     .padding(.horizontal)
                 }
             } compactLeading: {
+                GrowingPrintView(
+                    image: context.printImage,
+                    progress: context.printProgress,
+                    color: stateColor,
+                    size: 24,
+                    cornerRadius: 6,
+                    showsLayerLine: false,
+                    desaturated: context.isDesaturated
+                )
+            } compactTrailing: {
                 IslandWidthAdaptiveView {
-                    if context.printerState != "complete", let eta = context.etaDate, shouldShowAsTimer(eta, delta: 1) {
+                    if let symbol = context.stateSymbol {
+                        Image(systemName: symbol)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(stateColor)
+                    } else if let eta = context.etaDate, shouldShowAsTimer(eta, delta: 1) {
                         // Workaround because .timer is broken and takes up to much space...
                         Text("00:00")
                             .hidden()
                             .overlay(alignment: .leading) {
                                 DateTimerView(date: eta)
                             }
+                            .foregroundStyle(stateColor)
                     } else {
-                        Image("mr_logo")
-                            .resizable()
-                            .scaledToFit()
+                        PrintPercentText(progress: context.printProgress)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(stateColor)
                     }
-                } limited: {
-                    Image("mr_logo")
-                        .resizable()
-                        .scaledToFit()
-                }
-            } compactTrailing: {
-                IslandWidthAdaptiveView {
-                    PrintStatusIndicatorView(activityContext: context, widthHeight: 15, progressLineWidth: 2.5)
-                        .scaledToFit()
-                        .padding(.horizontal, 2.0)
                 } limited: {
                     PrintStatusIndicatorView(activityContext: context, widthHeight: 15, progressLineWidth: 2.5)
                 }
             } minimal: {
-                PrintStatusIndicatorView(activityContext: context, widthHeight: 15, progressLineWidth: 2.5)
-                    .scaledToFit()
-                    .padding(.horizontal, 2.0)
+                ToolpathView(
+                    progress: context.printProgress,
+                    color: stateColor,
+                    shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 6),
+                    lineWidth: 3.5,
+                    showsNozzle: false
+                )
+                .frame(width: 24, height: 24)
             }
             .keylineTint(colorWithRGBA(context.printerColorDark))
         }
@@ -148,7 +184,7 @@ extension LiveActivitiesAppAttributes {
             colorDark: 0xFFFF0000,
             etaLabel: "ETA",
             remainingLabel: "Time Remaining",
-            stateLabels: ["printing": "Printing", "complete": "Complete", "paused": "Paused", "error": "Error"]
+            stateLabels: ["printing": "Printing", "complete": "Complete", "paused": "Paused", "error": "Error", "cancelled": "Cancelled", "stale": "Not up to date"]
         )
     }
 }
@@ -213,7 +249,16 @@ extension LiveActivitiesAppAttributes.ContentState {
             progress: 0.45,
             eta: Int(Date().addingTimeInterval(3600).timeIntervalSince1970),
             printState: "paused",
-            file: "benchy.gcode"
+            file: printingWithThumbnail.file
+        )
+    }
+
+    static var cancelled: Self {
+        .init(
+            progress: 0.45,
+            eta: nil,
+            printState: "cancelled",
+            file: printingWithThumbnail.file
         )
     }
     
@@ -222,7 +267,7 @@ extension LiveActivitiesAppAttributes.ContentState {
             progress: 0.45,
             eta: Int(Date().addingTimeInterval(3600).timeIntervalSince1970),
             printState: "error",
-            file: "benchy.gcode"
+            file: printingWithThumbnail.file
         )
     }
     
@@ -231,7 +276,7 @@ extension LiveActivitiesAppAttributes.ContentState {
             progress: 1,
             eta: 2,
             printState: "complete",
-            file: "benchy.gcode"
+            file: printingWithThumbnail.file
         )
     }
 }
@@ -252,5 +297,47 @@ extension LiveActivitiesAppAttributes.ContentState {
     LiveActivitiesAppAttributes.ContentState.printingNextDayEta
     LiveActivitiesAppAttributes.ContentState.paused
     LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
     LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Island expanded",
+    as: .dynamicIsland(.expanded),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity()
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.missingEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Island compact",
+    as: .dynamicIsland(.compact),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity()
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.printingShortEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Island minimal",
+    as: .dynamicIsland(.minimal),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity()
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.error
 }

@@ -119,10 +119,51 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
         self.attributes.stateLabels[self.printerState] ?? self.printerState.capitalized
     }
     
+    var isPrinting: Bool {
+        printerState == "printing"
+    }
+
+    /// The color of the printer's theme
+    func accentColor(dark: Bool) -> Color {
+        colorWithRGBA(dark ? printerColorDark : printerColor)
+    }
+
+    /// The color of the current state: the theme's while printing. [dark] is the background, not the system setting.
+    func stateColor(dark: Bool) -> Color {
+        if isOutdated { return dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B) }
+        switch printerState {
+        case "printing": return accentColor(dark: dark)
+        case "paused": return dark ? colorWithRGBA(0xFFFFD60A) : colorWithRGBA(0xFF8F5A00)
+        case "complete": return dark ? colorWithRGBA(0xFF30D158) : colorWithRGBA(0xFF1B7A35)
+        case "error": return dark ? colorWithRGBA(0xFFFF6B62) : colorWithRGBA(0xFFC2271D)
+        default: return dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B)
+        }
+    }
+
     var printStateColor: Color {
-        self.printerState == "complete" ? .green :
-        self.printerState == "error" ? .red :
-        self.printerState == "paused" ? .yellow: Color.primary
+        stateColor(dark: true)
+    }
+
+    /// SF Symbol for the state, none while printing
+    var stateSymbol: String? {
+        if isOutdated { return "clock" }
+        switch printerState {
+        case "printing": return nil
+        case "paused": return "pause.fill"
+        case "complete": return "checkmark"
+        case "error": return "exclamationmark"
+        default: return "xmark"
+        }
+    }
+
+    /// The print isn't running, or what is shown might not be up to date anymore
+    var isDesaturated: Bool {
+        isOutdated || !["printing", "paused", "complete", "error"].contains(printerState)
+    }
+
+    /// The picture of the printed file, or the logo if the app did not store one
+    var printImage: Image {
+        thumbnail.map { Image(uiImage: $0) } ?? Image("mr_logo")
     }
     
     var remainingLabel: String {

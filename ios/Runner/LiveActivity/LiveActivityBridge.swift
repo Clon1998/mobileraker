@@ -84,7 +84,7 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
                       let url = LiveActivityThumbnail.url(machineUUID: machineUUID, fileName: fileName) else {
                     throw PigeonError(code: "NO_APP_GROUP", message: "App Group container is not available", details: nil)
                 }
-                guard let source = UIImage(data: data), let png = self.downscaled(source).pngData() else {
+                guard let source = UIImage(data: data), let png = self.downscaled(self.trimmed(source)).pngData() else {
                     throw PigeonError(code: "INVALID_IMAGE", message: "Could not decode thumbnail", details: nil)
                 }
 
@@ -254,6 +254,35 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
         Activity<LiveActivitiesAppAttributes>.activities.filter {
             $0.attributes.machineUUID == machineUUID && ($0.activityState == .active || $0.activityState == .stale)
         }
+    }
+
+    /// Without its transparent border: slicers often leave a lot of it, the activity shows the object as large as possible
+    private func trimmed(_ image: UIImage) -> UIImage {
+        guard let cgImage = image.cgImage else { return image }
+        let width = cgImage.width, height = cgImage.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
+            guard let context = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+                                          bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drawn else { return image }
+
+        var minX = width, minY = height, maxX = -1, maxY = -1
+        for y in 0..<height {
+            for x in 0..<width where pixels[(y * width + x) * 4 + 3] > 8 {
+                minX = min(minX, x); maxX = max(maxX, x)
+                minY = min(minY, y); maxY = max(maxY, y)
+            }
+        }
+        // Fully transparent, or nothing to trim
+        guard maxX >= minX, maxX - minX + 1 < width || maxY - minY + 1 < height else { return image }
+
+        let crop = CGRect(x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1)
+        guard let cropped = cgImage.cropping(to: crop) else { return image }
+        return UIImage(cgImage: cropped, scale: image.scale, orientation: image.imageOrientation)
     }
 
     private func downscaled(_ image: UIImage) -> UIImage {

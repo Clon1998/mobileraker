@@ -11,71 +11,139 @@ import Foundation
 
 struct StandardPrintLockScreenView: View {
     let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
-    
+
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
-        // Semantic colors adapt to the glass platter, the fixed dark ones match the old dark background
+        // Before the glass platter (iOS 26) the background is always dark
+        let dark = !activityUsesSystemGlass || colorScheme == .dark
         let labelColor = activityUsesSystemGlass ? Color.primary : Color(UIColor.label.dark)
         let secondaryLabel = activityUsesSystemGlass ? Color.secondary : Color(UIColor.secondaryLabel.dark)
-        
-        VStack(alignment: .leading, spacing: 8.0) {
-            if (activityContext.printerState == "printing") {
-                HStack{
-                    VStack(alignment: .leading){
-                        PrintJobEtaView(etaDate: activityContext.etaDate)
-                            .font(.title)
-                            .fontWeight(.medium)
-                            .foregroundStyle(labelColor)
-                            .minimumScaleFactor(0.8)
-                            .opacity(activityContext.isOutdated ? 0.5 : 1)
-                        Text(activityContext.fileName)
-                            .font(.subheadline)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(secondaryLabel)
-                            .lineLimit(2)
-                            .truncationMode(.tail)
-                            .minimumScaleFactor(0.8)
-                        
+        let stateColor = activityContext.stateColor(dark: dark)
+
+        VStack(spacing: 6) {
+            HStack(spacing: 14) {
+                GrowingPrintView(
+                    image: activityContext.printImage,
+                    progress: activityContext.printProgress,
+                    color: stateColor,
+                    size: 72,
+                    desaturated: activityContext.isDesaturated,
+                    dark: dark
+                )
+                .overlay(alignment: .bottomTrailing) {
+                    if let symbol = activityContext.stateSymbol {
+                        PrintStateBadge(symbol: symbol, color: stateColor, dark: dark)
+                            .offset(x: 6, y: 6)
                     }
-                    if let thumbnail = activityContext.thumbnail {
-                        Spacer(minLength: 8)
-                        Image(uiImage: thumbnail)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: 56, maxHeight: 56)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 10) {
+                        Text(activityContext.printerName)
+                            .lineLimit(1)
+                        Spacer(minLength: 0)
+                        PrintSideInfoView(activityContext: activityContext)
                     }
+                    .font(.footnote)
+                    .foregroundStyle(secondaryLabel)
+
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        PrintHeadlineView(activityContext: activityContext)
+                            .font(.system(size: 31, weight: .semibold))
+                            .foregroundStyle(activityContext.isPrinting && !activityContext.isOutdated ? labelColor : stateColor)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                        Spacer(minLength: 0)
+                        if activityContext.showsPercentBesideHeadline {
+                            PrintPercentText(progress: activityContext.printProgress)
+                                .font(.headline)
+                                .foregroundStyle(activityContext.isPrinting ? stateColor : secondaryLabel)
+                        }
+                    }
+
+                    Text(activityContext.fileName)
+                        .font(.footnote)
+                        .foregroundStyle(secondaryLabel)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+            }
+
+            ToolpathView(
+                progress: activityContext.printProgress,
+                color: stateColor,
+                trackColor: dark ? .white.opacity(0.2) : .black.opacity(0.15),
+                showsNozzle: activityContext.showsNozzle,
+                nozzleColor: activityContext.isPrinting && !activityContext.isOutdated ? labelColor : stateColor,
+                nozzleLifted: activityContext.printerState == "error"
+            )
+            .frame(height: 40)
+        }
+    }
+}
+
+/// While printing the remaining time (or the end, if that is far away), else the state.
+struct PrintHeadlineView: View {
+    let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
+    var timerDelta: Int = 3
+
+    var body: some View {
+        Group {
+            if activityContext.isPrinting || activityContext.isOutdated {
+                if let eta = activityContext.etaDate {
+                    PrintJobEtaView(etaDate: eta, delta: timerDelta)
+                } else {
+                    PrintPercentText(progress: activityContext.printProgress)
                 }
             } else {
-                Text(activityContext.fileName)
-                    .font(.subheadline)
-                    .foregroundStyle(labelColor)
-                    .fontWeight(.bold)
-                    .lineLimit(2)
-                    .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
+                Text(activityContext.printerStateLabel)
             }
-            ProgressView(value: activityContext.printProgress)
-                .tint(activityContext.printerState == "printing" ? colorWithRGBA(activityContext.printerColor) : activityContext.printStateColor)
-                .opacity(activityContext.isOutdated ? 0.5 : 1)
-            HStack{
-                Text(activityContext.printerName)
-                Spacer()
-                if (activityContext.isOutdated) {
-                    Text(activityContext.outdatedLabel)
-                } else if (activityContext.printerState != "printing") {
-                    Text(activityContext.printerStateLabel)
-                        .foregroundStyle(activityContext.printStateColor)
-                        .fontWeight(.bold)
-                } else if let eta = activityContext.etaDate, shouldShowAsTimer(eta) {
-                    DateDisplayView(date: eta)
-                } else {
-                    Text(String(format: "%.0f%%", activityContext.printProgress*100))
-                        .monospacedDigit()
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(secondaryLabel)
-            .fontWeight(.light)
         }
+        .monospacedDigit()
+    }
+}
+
+/// The end of the print beside the remaining time, or a hint that the shown data is outdated.
+struct PrintSideInfoView: View {
+    let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
+
+    var body: some View {
+        if activityContext.isOutdated {
+            Text(activityContext.outdatedLabel)
+                .lineLimit(1)
+        } else if activityContext.isPrinting, let eta = activityContext.etaDate {
+            if shouldShowAsTimer(eta) {
+                HStack(spacing: 4) {
+                    Text(activityContext.etaLabel)
+                    DateDisplayView(date: eta)
+                }
+                .lineLimit(1)
+            } else {
+                // The headline already shows the end
+                Text(activityContext.etaLabel)
+            }
+        }
+    }
+}
+
+struct PrintPercentText: View {
+    let progress: Double
+
+    var body: some View {
+        Text(progress, format: .percent.precision(.fractionLength(0)))
+            .monospacedDigit()
+    }
+}
+
+extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
+    /// The headline shows the time, so the percentage goes beside it
+    var showsPercentBesideHeadline: Bool {
+        let headlineIsPercent = (isPrinting || isOutdated) && etaDate == nil
+        return !headlineIsPercent && printerState != "complete" && printerState != "standby"
+    }
+
+    var showsNozzle: Bool {
+        printerState != "complete" && printerState != "cancelled" && printerState != "standby"
     }
 }

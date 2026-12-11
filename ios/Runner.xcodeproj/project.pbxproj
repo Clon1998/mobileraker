@@ -26,6 +26,7 @@
 		CD54F7E42C0CD9D000BC3025 /* PrintStatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */; };
 		CD7011492D723A71004E0F5C /* StandardPrintLockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7011482D723A68004E0F5C /* StandardPrintLockScreenView.swift */; };
 		CD70114D2D723F20004E0F5C /* SmallPrintLockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD70114C2D723F20004E0F5C /* SmallPrintLockScreenView.swift */; };
+		CD7A11E12EF0C0DE00A1B2C3 /* PrintProgressViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */; };
 		CD8D5C302E997D3C000F093C /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CD8D5C2F2E997D3C000F093C /* AppIcon.icon */; };
 		CDCC27F52AAB9A0800116FFF /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CDCC27F42AAB9A0800116FFF /* WidgetKit.framework */; };
 		CDCC27F72AAB9A0800116FFF /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CDCC27F62AAB9A0800116FFF /* SwiftUI.framework */; };
@@ -119,6 +120,7 @@
 		CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintStatusIndicatorView.swift; sourceTree = "<group>"; };
 		CD7011482D723A68004E0F5C /* StandardPrintLockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardPrintLockScreenView.swift; sourceTree = "<group>"; };
 		CD70114C2D723F20004E0F5C /* SmallPrintLockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallPrintLockScreenView.swift; sourceTree = "<group>"; };
+		CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintProgressViews.swift; sourceTree = "<group>"; };
 		CD8D5C2F2E997D3C000F093C /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		CDCC27F32AAB9A0800116FFF /* MobilrakerLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MobilrakerLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CDCC27F42AAB9A0800116FFF /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -298,6 +300,7 @@
 				CDD1F6C12C4E6568006666EC /* PrintLockScreenView.swift */,
 				CD70114C2D723F20004E0F5C /* SmallPrintLockScreenView.swift */,
 				CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */,
+				CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -625,6 +628,7 @@
 				CDD1F6C82C4EC413006666EC /* DateTimerView.swift in Sources */,
 				CDCC280C2AAB9F2400116FFF /* PrintingLiveActivity.swift in Sources */,
 				CD54F7E42C0CD9D000BC3025 /* PrintStatusIndicatorView.swift in Sources */,
+				CD7A11E12EF0C0DE00A1B2C3 /* PrintProgressViews.swift in Sources */,
 				CD1E1FD82ACF654400A311C3 /* ViewExtension.swift in Sources */,
 				0E524F7BE1F01F1EF6A1C01C /* LiveActivitiesAppAttributes.swift in Sources */,
 				8B71D8DBB2CE0C232081903B /* LiveActivityThumbnail.swift in Sources */,

@@ -10,73 +10,70 @@ import WidgetKit
 import SwiftUI
 import Foundation
 
+/// Apple Watch and CarPlay
 struct SmallPrintLockScreenView: View {
     let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
-    
+
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
-        let secondaryLabel = Color(UIColor.secondaryLabel.dark)
-        
-        ZStack(alignment: .trailing) {
+        let dark = !activityUsesSystemGlass || colorScheme == .dark
+        let secondaryLabel = activityUsesSystemGlass ? Color.secondary : Color(UIColor.secondaryLabel.dark)
+        let labelColor = activityUsesSystemGlass ? Color.primary : Color(UIColor.label.dark)
+        let stateColor = activityContext.stateColor(dark: dark)
+
+        ZStack(alignment: .topTrailing) {
             Image("mr_logo")
                 .resizable()
-                .scaledToFill()
-                .offset(x: 70)
-                .opacity(0.3)
-                
-                
+                .scaledToFit()
+                .frame(width: 150, height: 150)
+                .offset(x: 62, y: -34)
+                .opacity(0.22)
+
             VStack(alignment: .leading, spacing: 8) {
-                // Top: Filename with status indicator
-                HStack(spacing: 6) {
-                    
-                    if activityContext.printerState != "printing" {
-                        Image(systemName: {
-                            switch activityContext.printerState {
-                            case "complete": return "checkmark.circle.fill"
-                            case "paused": return "pause.circle.fill"
-                            case "error": return "exclamationmark.triangle.fill"
-                            default: return "printer.fill" // Default icon for any other non-printing state
+                HStack(spacing: 10) {
+                    GrowingPrintView(
+                        image: activityContext.printImage,
+                        progress: activityContext.printProgress,
+                        color: stateColor,
+                        size: 44,
+                        cornerRadius: 11,
+                        desaturated: activityContext.isDesaturated,
+                        dark: dark
+                    )
+
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(activityContext.printerName)
+                            .font(.caption2)
+                            .foregroundStyle(secondaryLabel)
+                            .lineLimit(1)
+                        HStack(spacing: 4) {
+                            if let symbol = activityContext.stateSymbol {
+                                Image(systemName: symbol)
+                                    .font(.headline)
                             }
-                        }())
+                            PrintHeadlineView(activityContext: activityContext, timerDelta: 1)
+                        }
                         .font(.title3)
-                        .foregroundStyle(activityContext.printStateColor)
-                    }
-                    
-                    
-                    // Filename text
-                    Text(activityContext.printerName)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(activityContext.isPrinting && !activityContext.isOutdated ? labelColor : stateColor)
                         .lineLimit(1)
-                        .truncationMode(.tail)
-                        .font(.caption2)
-                        .foregroundStyle(secondaryLabel)
-                        .fontWeight(.regular)
-                }
-                
-                // Middle: Time display for printing state
-                if activityContext.printerState == "printing" {
-                    HStack {
-                        Image(systemName: "clock")
-                            .font(.headline)
-                        
-                        PrintJobEtaView(etaDate: activityContext.etaDate, delta: 1)
-                            .font(.title3)
-                            .monospacedDigit()
-                        
+                        .minimumScaleFactor(0.7)
                     }
-                } else {
-                    // Status text for non-printing states
-                    Text(activityContext.printerStateLabel)
-                        .font(.title3)
-                        .foregroundStyle(activityContext.printStateColor)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                
-                // Bottom: Progress bar and percentage
-                if activityContext.printerState == "printing" {
-                    ProgressView(value: activityContext.printProgress)
-                        .tint(colorWithRGBA(activityContext.printerColor))
-                }
+
+                ToolpathView(
+                    progress: activityContext.printProgress,
+                    color: stateColor,
+                    trackColor: dark ? .white.opacity(0.2) : .black.opacity(0.15),
+                    shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 8),
+                    lineWidth: 4,
+                    showsNozzle: false
+                )
+                .frame(height: 18)
             }
-        }.frame(maxWidth: .infinity, alignment: .leading)
-        .opacity(activityContext.isOutdated ? 0.5 : 1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .clipped()
     }
 }
