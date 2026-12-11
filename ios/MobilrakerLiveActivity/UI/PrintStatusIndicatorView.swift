@@ -10,14 +10,15 @@ import WidgetKit
 import Foundation
 
 
+@available(iOS 16.1, *)
 struct PrintStatusIndicatorView: View {
-    let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
+    let activity: PrintActivity
     let widthHeight: Double;
     let progressLineWidth: Double;
     
     var body: some View {
         
-        switch(activityContext.printerState) {
+        switch(activity.printerState) {
         case "complete":
             createStatusImage(systemName: "checkmark.circle")
         case "paused":
@@ -25,7 +26,7 @@ struct PrintStatusIndicatorView: View {
         case "error":
             createStatusImage(systemName: "exclamationmark.triangle")
         default:
-            CircularProgressView(progress: activityContext.printProgress, widthHeight: widthHeight, lineWidth: progressLineWidth, color_int: UInt32(activityContext.printerColorDark))
+            CircularProgressView(progress: activity.printProgress, widthHeight: widthHeight, lineWidth: progressLineWidth, color_int: UInt32(activity.printerColorDark))
         }
     }
     
@@ -34,6 +35,6 @@ struct PrintStatusIndicatorView: View {
         Image(systemName: systemName)
             .resizable()
             .frame(width: widthHeight, height: widthHeight)
-            .foregroundColor(colorWithRGBA(activityContext.printerColorDark))
+            .foregroundColor(colorWithRGBA(activity.printerColorDark))
     }
 }

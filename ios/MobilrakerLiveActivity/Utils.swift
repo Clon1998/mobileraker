@@ -10,10 +10,12 @@ import WidgetKit
 import Foundation
 
 
+@available(iOS 16.1, *)
 func colorWithRGBA(_ rgba: Int) -> Color{
     return colorWithRGBA(UInt32(rgba))
 }
 
+@available(iOS 16.1, *)
 func colorWithRGBA(_ rgba: UInt32) -> Color {
     let red = CGFloat((rgba >> 16) & 0xFF) / 255.0
     let green = CGFloat((rgba >> 8) & 0xFF) / 255.0
@@ -23,6 +25,18 @@ func colorWithRGBA(_ rgba: UInt32) -> Color {
     return Color(UIColor(red: red, green: green, blue: blue, alpha: alpha))
 }
 
+
+/// Secondary text and marks of states without their own color. [dark] is the background.
+@available(iOS 16.1, *)
+func mutedColor(dark: Bool) -> Color {
+    dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B)
+}
+
+/// The dotted rest of a print that ended early
+@available(iOS 16.1, *)
+func dotColor(dark: Bool) -> Color {
+    dark ? colorWithRGBA(0xFF6E6E73) : colorWithRGBA(0xFFA1A1A8)
+}
 
 /// Determines whether a given ETA (Estimated Time of Arrival) should be displayed as a timer.
 ///
@@ -51,16 +65,7 @@ func colorWithRGBA(_ rgba: UInt32) -> Color {
 /// ```
 ///
 /// - Note: The function uses the current calendar and locale settings.
-/// Secondary text and marks of states without their own color. [dark] is the background.
-func mutedColor(dark: Bool) -> Color {
-    dark ? colorWithRGBA(0xFFA9A9B0) : colorWithRGBA(0xFF65656B)
-}
-
-/// The dotted rest of a print that ended early
-func dotColor(dark: Bool) -> Color {
-    dark ? colorWithRGBA(0xFF6E6E73) : colorWithRGBA(0xFFA1A1A8)
-}
-
+@available(iOS 16.1, *)
 func shouldShowAsTimer(_ eta: Date?, delta: Int = 3) -> Bool {
     guard let eta = eta else {
         return false
@@ -75,7 +80,8 @@ func shouldShowAsTimer(_ eta: Date?, delta: Int = 3) -> Bool {
 
 
 
-extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
+@available(iOS 16.1, *)
+extension PrintActivity {
     
     var printerState: String {
         return self.state.printState ?? "printing"
@@ -196,6 +202,7 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
     
     /// Thumbnail of the printed file, if the app stored one for it
     var thumbnail: UIImage? {
+        if let image { return image }
         guard let machineUUID = self.attributes.machineUUID, let file = self.state.file,
               let url = LiveActivityThumbnail.url(machineUUID: machineUUID, fileName: file) else {
             return nil

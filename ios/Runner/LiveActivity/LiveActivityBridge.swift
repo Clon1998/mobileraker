@@ -97,6 +97,18 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
         }
     }
 
+    func setStyle(style: String) throws {
+        guard let style = LiveActivityStyle(rawValue: style) else {
+            throw PigeonError(code: "UNKNOWN_STYLE", message: "Unknown live activity style \(style)", details: nil)
+        }
+        guard LiveActivityStyle.save(style), #available(iOS 16.2, *) else { return }
+        // The widget only renders again on an update
+        for activity in Activity<LiveActivitiesAppAttributes>.activities
+        where activity.activityState == .active || activity.activityState == .stale {
+            Task { await activity.update(activity.content) }
+        }
+    }
+
     func createOrUpdate(attributes: LiveActivityAttributesMessage, content: LiveActivityContentMessage,
                         completion: @escaping (Result<String, Error>) -> Void) {
         guard #available(iOS 16.2, *) else {

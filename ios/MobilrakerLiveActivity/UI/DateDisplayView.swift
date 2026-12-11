@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@available(iOS 16.1, *)
 struct DateDisplayView: View {
     let date: Date
     

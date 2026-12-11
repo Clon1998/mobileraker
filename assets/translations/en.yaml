@@ -618,6 +618,12 @@ pages:
       enable_live_activity: Enable Live Activity
       enable_live_activity_helper: Enables the usage of live activity in addition
         to the default progress notifications.
+      live_activity_style: Live Activity style
+      live_activity_style_helper: How the Live Activity looks on the Lock Screen, in the Dynamic Island and on the Apple Watch.
+      live_activity_styles:
+        toolpath: Toolpath
+        spool: Spool
+        minimal: Minimal
       opt_out_marketing: Marketing Notifications
       opt_out_marketing_helper: Receive updates on sales and promotions
       opt_out_marketing_error: Error loading marketing preferences, please try again later.

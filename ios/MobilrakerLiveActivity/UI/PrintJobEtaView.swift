@@ -9,6 +9,7 @@ import SwiftUI
 import WidgetKit
 
 /// Either shows an ETA (Timestamp) or a Remaining  (Timer) time
+@available(iOS 16.1, *)
 struct PrintJobEtaView: View {
     let etaDate: Date?
     
@@ -29,6 +30,7 @@ struct PrintJobEtaView: View {
 }
 
 
+@available(iOS 16.1, *)
 #Preview {
     PrintJobEtaView(etaDate: Date.now)
 }

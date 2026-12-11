@@ -95,6 +95,10 @@ abstract class LiveActivityHostApi {
   /// The widget shows it as long as the activity's `file` matches [fileName].
   @async
   void setThumbnail(String machineUUID, String fileName, Uint8List image);
+
+  /// Stores the look chosen by the user (`LiveActivityStyle` on iOS) in the App Group container, where the widget
+  /// reads it. Running activities are redrawn if it changed.
+  void setStyle(String style);
 }
 
 sealed class LiveActivityEvent {}

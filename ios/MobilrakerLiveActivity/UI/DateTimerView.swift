@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@available(iOS 16.1, *)
 struct DateTimerView: View {
     let date: Date
     
@@ -19,6 +20,7 @@ struct DateTimerView: View {
    }
 }
 
+@available(iOS 16.1, *)
 #Preview {
     DateTimerView(date: Date.now)
 }

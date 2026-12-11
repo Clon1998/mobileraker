@@ -10,6 +10,7 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:common/data/enums/eta_data_source.dart';
+import 'package:common/data/enums/live_activity_style.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/hive/notification.dart';
 import 'package:common/service/demo/demo_printer.dart';
@@ -19,6 +20,7 @@ import 'package:common/network/moonraker_database_client.dart';
 import 'package:common/service/firebase/remote_config.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/ui/theme/theme_pack.dart';
 import 'package:common/util/extensions/date_time_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/extensions/ref_extension.dart';
@@ -77,6 +79,28 @@ Future<bool> liveActivitiesEnabled(Ref ref) async {
   return defaultTargetPlatform == TargetPlatform.iOS && enabledInApp && await api.areActivitiesEnabled();
 }
 
+/// The static data of an activity: colors of the theme and the labels in the app's language.
+/// Also used for the previews in the settings.
+LiveActivityAttributesMessage liveActivityAttributes({
+  required String machineUUID,
+  required String machineName,
+  required ThemePack themePack,
+}) {
+  return LiveActivityAttributesMessage(
+    machineUUID: machineUUID,
+    machineName: machineName,
+    colorLight: themePack.lightTheme.colorScheme.primary.toARGB32(),
+    colorDark: (themePack.darkTheme ?? themePack.lightTheme).colorScheme.primary.toARGB32(),
+    etaLabel: tr('pages.dashboard.general.print_card.eta'),
+    remainingLabel: tr('pages.dashboard.general.print_card.remaining'),
+    stateLabels: {
+      for (var state in PrintState.values) state.name: state.displayName,
+      // Shown if there was no update for a while
+      'stale': tr('pages.dashboard.general.print_card.live_activity_stale'),
+    },
+  );
+}
+
 class LiveActivityServiceV2 {
   LiveActivityServiceV2(this.ref)
       : _machineService = ref.watch(machineServiceProvider),
@@ -133,10 +157,26 @@ class LiveActivityServiceV2 {
 
   Future<void> _init() async {
     talker.info('Connecting with native LiveActivityBridge');
+    _setupStyleSync();
     await _restoreActivities();
     _setupLiveActivityListener();
     _setupPrinterDataListeners();
     _registerAppLifecycleHandler();
+  }
+
+  /// The widget reads the style from the App Group, so it also applies to activities the companion starts
+  void _setupStyleSync() {
+    final provider = stringSettingProvider(AppSettingKeys.liveActivityStyle);
+    ref.listen(provider, (_, next) => _syncStyle(next), fireImmediately: true);
+  }
+
+  Future<void> _syncStyle(String? name) async {
+    final style = LiveActivityStyle.fromName(name);
+    try {
+      await _liveActivityAPI.setStyle(style.name);
+    } catch (e, s) {
+      talker.warning('Could not store the live activity style $style', e, s);
+    }
   }
 
   /// Re-adopts the activities that are still running from a previous app session.
@@ -378,19 +418,7 @@ class LiveActivityServiceV2 {
 
   LiveActivityAttributesMessage _attributes(Machine machine) {
     final themePack = ref.read(themeServiceProvider).activeTheme.themePack;
-    return LiveActivityAttributesMessage(
-      machineUUID: machine.uuid,
-      machineName: machine.name,
-      colorLight: themePack.lightTheme.colorScheme.primary.toARGB32(),
-      colorDark: (themePack.darkTheme ?? themePack.lightTheme).colorScheme.primary.toARGB32(),
-      etaLabel: tr('pages.dashboard.general.print_card.eta'),
-      remainingLabel: tr('pages.dashboard.general.print_card.remaining'),
-      stateLabels: {
-        for (var state in PrintState.values) state.name: state.displayName,
-        // Shown if there was no update for a while
-        'stale': tr('pages.dashboard.general.print_card.live_activity_stale'),
-      },
-    );
+    return liveActivityAttributes(machineUUID: machine.uuid, machineName: machine.name, themePack: themePack);
   }
 
   /// Keys must match `LiveActivitiesAppAttributes` on iOS.

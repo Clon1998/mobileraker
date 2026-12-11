@@ -676,6 +676,26 @@ class LiveActivityHostApi {
     )
     ;
   }
+
+  /// Stores the look chosen by the user (`LiveActivityStyle` on iOS) in the App Group container, where the widget
+  /// reads it. Running activities are redrawn if it changed.
+  Future<void> setStyle(String style) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.common.LiveActivityHostApi.setStyle$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[style]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
 }
 
 /// Returns a broadcast [Stream] of events from the `liveActivityEvents` event channel.

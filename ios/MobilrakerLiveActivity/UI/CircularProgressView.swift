@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@available(iOS 16.1, *)
 struct CircularProgressView: View {
     let progress: Double
     var widthHeight: Double = 30

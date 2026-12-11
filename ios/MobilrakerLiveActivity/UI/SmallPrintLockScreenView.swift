@@ -11,8 +11,9 @@ import SwiftUI
 import Foundation
 
 /// Apple Watch and CarPlay
+@available(iOS 16.1, *)
 struct SmallPrintLockScreenView: View {
-    let activityContext: ActivityViewContext<LiveActivitiesAppAttributes>
+    let activity: PrintActivity
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -20,7 +21,7 @@ struct SmallPrintLockScreenView: View {
         let dark = !activityUsesSystemGlass || colorScheme == .dark
         let secondaryLabel = activityUsesSystemGlass ? Color.secondary : Color(UIColor.secondaryLabel.dark)
         let labelColor = activityUsesSystemGlass ? Color.primary : Color(UIColor.label.dark)
-        let stateColor = activityContext.stateColor(dark: dark)
+        let stateColor = activity.stateColor(dark: dark)
 
         ZStack(alignment: .topTrailing) {
             Image("mr_logo")
@@ -33,44 +34,43 @@ struct SmallPrintLockScreenView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
                     GrowingPrintView(
-                        image: activityContext.printImage,
-                        progress: activityContext.printProgress,
+                        image: activity.printImage,
+                        progress: activity.printProgress,
                         color: stateColor,
                         size: 44,
                         cornerRadius: 11,
-                        desaturated: activityContext.isDesaturated,
-                        ended: activityContext.hasEnded,
+                        desaturated: activity.isDesaturated,
+                        ended: activity.hasEnded,
                         dark: dark
                     )
 
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(activityContext.printerName)
+                        Text(activity.printerName)
                             .font(.caption2)
                             .foregroundStyle(secondaryLabel)
                             .lineLimit(1)
                         HStack(spacing: 4) {
-                            if let symbol = activityContext.stateSymbol {
+                            if let symbol = activity.stateSymbol {
                                 Image(systemName: symbol)
                                     .font(.headline)
                             }
-                            PrintHeadlineView(activityContext: activityContext, timerDelta: 1)
+                            PrintHeadlineView(activity: activity, timerDelta: 1)
                         }
-                        .font(.title3)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(activityContext.isPrinting && !activityContext.isOutdated ? labelColor : stateColor)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(activity.isPrinting && !activity.isOutdated ? labelColor : stateColor)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     }
                 }
 
                 ToolpathView(
-                    progress: activityContext.printProgress,
+                    progress: activity.printProgress,
                     color: stateColor,
                     trackColor: dark ? .white.opacity(0.2) : .black.opacity(0.15),
                     shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 8),
                     lineWidth: 4,
                     showsNozzle: false,
-                    ended: activityContext.hasEnded,
+                    ended: activity.hasEnded,
                     dotColor: dotColor(dark: dark),
                     endMarkRadius: 3.5
                 )

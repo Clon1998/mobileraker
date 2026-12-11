@@ -9,6 +9,7 @@ import SwiftUI
 
 /// The printed object, growing from the bottom with the progress: the part that is printed already is in color,
 /// the rest is a grey ghost. A print that ended early shows only what is left on the bed.
+@available(iOS 16.1, *)
 struct GrowingPrintView: View {
     let image: Image
     let progress: Double
@@ -78,6 +79,7 @@ struct GrowingPrintView: View {
 }
 
 /// A zigzag line like the infill of a slicer's preview. Its length is the whole print.
+@available(iOS 16.1, *)
 struct ToolpathShape: Shape {
     /// Room above the line, e.g. for the nozzle
     var topInset: CGFloat = 0
@@ -129,6 +131,7 @@ struct ToolpathShape: Shape {
 }
 
 /// A horizontal line through the middle of its frame
+@available(iOS 16.1, *)
 struct Line: Shape {
     func path(in rect: CGRect) -> Path {
         Path { path in
@@ -139,6 +142,7 @@ struct Line: Shape {
 }
 
 /// The hotend: cooling fins, heater block and nozzle. Its tip is at the bottom center, drawn for 17x21.
+@available(iOS 16.1, *)
 struct NozzleShape: Shape {
     static let size = CGSize(width: 17, height: 21)
 
@@ -164,6 +168,7 @@ struct NozzleShape: Shape {
 
 /// The toolpath, drawn up to the progress, optionally with the nozzle that draws it.
 /// A print that ended early shows the rest dotted, with a mark where it stopped.
+@available(iOS 16.1, *)
 struct ToolpathView: View {
     let progress: Double
     let color: Color
@@ -227,6 +232,7 @@ struct ToolpathView: View {
 }
 
 /// The state of a print that is not running, in a small circle at the corner of the print's picture.
+@available(iOS 16.1, *)
 struct PrintStateBadge: View {
     let symbol: String
     let color: Color

@@ -6,11 +6,13 @@
 import 'dart:io';
 
 import 'package:common/data/dto/machine/print_state_enum.dart';
+import 'package:common/data/enums/live_activity_style.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/hive/progress_notification_mode.dart';
 import 'package:common/data/repository/fcm/device_fcm_settings_repository_impl.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
+import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
@@ -27,6 +29,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../routing/app_router.dart';
 import '../components/ad_push_notifications_setting.dart';
 import '../components/companion_missing_warning.dart';
+import '../components/live_activity_style_preview.dart';
+import '../components/live_activity_style_setting.dart';
 import '../components/notification_firebase_warning.dart';
 import '../components/notification_permission_warning.dart';
 import '../components/print_state_notification_setting.dart';
@@ -127,6 +131,25 @@ class _GlobalDeviceNotificationSection extends ConsumerWidget {
               isCollapsed: true,
             ),
           ),
+        if (Platform.isIOS)
+          Consumer(builder: (context, ref, child) {
+            // Only where the OS supports live activities and they are turned on
+            if (ref.watch(liveActivitiesEnabledProvider).value != true) return const SizedBox.shrink();
+            final style = LiveActivityStyle.fromName(ref.watch(stringSettingProvider(AppSettingKeys.liveActivityStyle)));
+
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LiveActivityStyleSetting(
+                  value: style,
+                  onChanged: (s) => settingService.writeString(AppSettingKeys.liveActivityStyle, (s ?? style).name),
+                ),
+                const Gap(12),
+                LiveActivityStylePreview(style: style),
+                const Gap(8),
+              ],
+            );
+          }),
         if (Platform.isAndroid)
           FormBuilderSwitch(
             name: 'progressbarNoti',

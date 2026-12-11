@@ -590,6 +590,9 @@ protocol LiveActivityHostApi {
   /// Stores the (downscaled) thumbnail of [fileName] in the App Group container, replacing the previous one of the machine.
   /// The widget shows it as long as the activity's `file` matches [fileName].
   func setThumbnail(machineUUID: String, fileName: String, image: FlutterStandardTypedData, completion: @escaping (Result<Void, Error>) -> Void)
+  /// Stores the look chosen by the user (`LiveActivityStyle` on iOS) in the App Group container, where the widget
+  /// reads it. Running activities are redrawn if it changed.
+  func setStyle(style: String) throws
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -718,6 +721,23 @@ class LiveActivityHostApiSetup {
       }
     } else {
       setThumbnailChannel.setMessageHandler(nil)
+    }
+    /// Stores the look chosen by the user (`LiveActivityStyle` on iOS) in the App Group container, where the widget
+    /// reads it. Running activities are redrawn if it changed.
+    let setStyleChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.common.LiveActivityHostApi.setStyle\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      setStyleChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let styleArg = args[0] as! String
+        do {
+          try api.setStyle(style: styleArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      setStyleChannel.setMessageHandler(nil)
     }
   }
 }

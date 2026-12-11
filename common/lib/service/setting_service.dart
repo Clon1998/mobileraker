@@ -171,6 +171,7 @@ enum AppSettingKeys implements KeyValueStoreKey {
   fullscreenCamOrientation('lcFullCam'),
   timeFormat('tMode'),
   useLiveActivity('useLiveActivity', true),
+  liveActivityStyle('liveActivityStyle', 'toolpath'), // LiveActivityStyle.name
   groupSliders('groupSliders'),
   filamentSensorDialog('filamentSensorDialog'),
   receiveMarketingNotifications('receiveMarketingNotifications'),

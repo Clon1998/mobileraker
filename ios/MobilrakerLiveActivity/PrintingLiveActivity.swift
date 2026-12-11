@@ -20,19 +20,24 @@ struct MobilrakerLiveActivityBundle: WidgetBundle {
 
 
 struct PrintingLiveActivity: Widget {
+    /// Fixed for previews, else the one the user chose in the app
+    var style: LiveActivityStyle? = nil
+
     var body: some WidgetConfiguration {
         let liveAc = ActivityConfiguration(for: LiveActivitiesAppAttributes.self) { context in
-            PrintLockScreenView(activityContext: context)
+            PrintLockScreenView(activity: PrintActivity(context), style: style ?? .current)
             .padding(14)
             // nil renders the opaque default background, a clear tint lets the system's glass platter show through (iOS 26+)
             .activityBackgroundTint(activityUsesSystemGlass ? Color.clear : Color.black.opacity(0.55))
             .activitySystemActionForegroundColor(activityUsesSystemGlass ? nil : Color(UIColor.label.dark))
         } dynamicIsland: { context in
+            let activity = PrintActivity(context)
             // The island is always black
-            let stateColor = context.stateColor(dark: true)
+            let stateColor = activity.stateColor(dark: true)
+            let style = style ?? .current
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Text(context.printerName)
+                    Text(activity.printerName)
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .lineLimit(1)
@@ -40,10 +45,10 @@ struct PrintingLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Group {
-                        if let symbol = context.stateSymbol {
+                        if let symbol = activity.stateSymbol {
                             Image(systemName: symbol)
                         } else {
-                            PrintPercentText(progress: context.printProgress)
+                            PrintPercentText(progress: activity.printProgress)
                         }
                     }
                     .font(.subheadline.weight(.semibold))
@@ -51,64 +56,44 @@ struct PrintingLiveActivity: Widget {
                     .padding(.trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 4) {
-                        HStack(spacing: 12) {
-                            GrowingPrintView(
-                                image: context.printImage,
-                                progress: context.printProgress,
-                                color: stateColor,
-                                size: 52,
-                                cornerRadius: 13,
-                                desaturated: context.isDesaturated,
-                                ended: context.hasEnded
-                            )
-                            VStack(alignment: .leading, spacing: 0) {
-                                PrintHeadlineView(activityContext: context)
-                                    .font(.system(size: 28, weight: .semibold))
-                                    .foregroundStyle(context.isPrinting && !context.isOutdated ? Color.white : stateColor)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.7)
-                                HStack(spacing: 8) {
-                                    Text(context.fileName)
-                                        .lineLimit(1)
-                                        .truncationMode(.middle)
-                                    Spacer(minLength: 0)
-                                    PrintSideInfoView(activityContext: context)
-                                }
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                            }
+                    Group {
+                        switch style {
+                        case .toolpath:
+                            ToolpathIslandExpandedView(activity: activity)
+                        case .spool:
+                            SpoolIslandExpandedView(activity: activity)
+                        case .minimal:
+                            MinimalIslandExpandedView(activity: activity)
                         }
-                        ToolpathView(
-                            progress: context.printProgress,
-                            color: stateColor,
-                            showsNozzle: context.showsNozzle,
-                            nozzleColor: context.isPrinting && !context.isOutdated ? .white : stateColor,
-                            ended: context.hasEnded,
-                            dotColor: dotColor(dark: true)
-                        )
-                        .frame(height: 38)
                     }
                     .padding(.horizontal)
                 }
             } compactLeading: {
-                GrowingPrintView(
-                    image: context.printImage,
-                    progress: context.printProgress,
-                    color: stateColor,
-                    size: 24,
-                    cornerRadius: 6,
-                    showsLayerLine: false,
-                    desaturated: context.isDesaturated,
-                    ended: context.hasEnded
-                )
+                switch style {
+                case .toolpath:
+                    GrowingPrintView(
+                        image: activity.printImage,
+                        progress: activity.printProgress,
+                        color: stateColor,
+                        size: 24,
+                        cornerRadius: 6,
+                        showsLayerLine: false,
+                        desaturated: activity.isDesaturated,
+                        ended: activity.hasEnded
+                    )
+                case .spool:
+                    SpoolView(progress: activity.printProgress, color: stateColor, size: 26, onIsland: true,
+                              detailed: false, rimLineWidth: 5, hubLineWidth: 3.5)
+                case .minimal:
+                    PrintPictureTile(activity: activity, size: 24, cornerRadius: 6)
+                }
             } compactTrailing: {
                 IslandWidthAdaptiveView {
-                    if let symbol = context.stateSymbol {
+                    if let symbol = activity.stateSymbol {
                         Image(systemName: symbol)
                             .fontWeight(.semibold)
                             .foregroundStyle(stateColor)
-                    } else if let eta = context.etaDate, shouldShowAsTimer(eta, delta: 1) {
+                    } else if let eta = activity.etaDate, shouldShowAsTimer(eta, delta: 1) {
                         // Workaround because .timer is broken and takes up to much space...
                         Text("00:00")
                             .hidden()
@@ -117,27 +102,35 @@ struct PrintingLiveActivity: Widget {
                             }
                             .foregroundStyle(stateColor)
                     } else {
-                        PrintPercentText(progress: context.printProgress)
+                        PrintPercentText(progress: activity.printProgress)
                             .fontWeight(.semibold)
                             .foregroundStyle(stateColor)
                     }
                 } limited: {
-                    PrintStatusIndicatorView(activityContext: context, widthHeight: 15, progressLineWidth: 2.5)
+                    PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
                 }
             } minimal: {
-                ToolpathView(
-                    progress: context.printProgress,
-                    color: stateColor,
-                    shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 6),
-                    lineWidth: 3.5,
-                    showsNozzle: false,
-                    ended: context.hasEnded,
-                    dotColor: dotColor(dark: true),
-                    endMarkRadius: nil
-                )
-                .frame(width: 24, height: 24)
+                switch style {
+                case .toolpath:
+                    ToolpathView(
+                        progress: activity.printProgress,
+                        color: stateColor,
+                        shape: ToolpathShape(topInset: 3, bottomInset: 3, sideInset: 3, step: 6),
+                        lineWidth: 3.5,
+                        showsNozzle: false,
+                        ended: activity.hasEnded,
+                        dotColor: dotColor(dark: true),
+                        endMarkRadius: nil
+                    )
+                    .frame(width: 24, height: 24)
+                case .spool:
+                    SpoolView(progress: activity.printProgress, color: stateColor, size: 24, onIsland: true,
+                              detailed: false, rimLineWidth: 5, hubLineWidth: 3.5)
+                case .minimal:
+                    MinimalIslandMinimalView(activity: activity)
+                }
             }
-            .keylineTint(colorWithRGBA(context.printerColorDark))
+            .keylineTint(colorWithRGBA(activity.printerColorDark))
         }
         
         if #available(iOS 18.0, *) {
@@ -178,6 +171,12 @@ private struct LimitedWidthAwareView<Regular: View, Limited: View>: View {
         } else {
             regular()
         }
+    }
+}
+
+extension PrintActivity {
+    init(_ context: ActivityViewContext<LiveActivitiesAppAttributes>) {
+        self.init(attributes: context.attributes, state: context.state, isStale: context.isStale)
     }
 }
 
@@ -290,11 +289,11 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Content",
+    "Toolpath: Content",
     as: .content,
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity()
+    PrintingLiveActivity(style: .toolpath)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.missingEta
     LiveActivitiesAppAttributes.ContentState.printingShortEta
@@ -309,41 +308,173 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Island expanded",
+    "Toolpath: Island expanded",
     as: .dynamicIsland(.expanded),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity()
+    PrintingLiveActivity(style: .toolpath)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
     LiveActivitiesAppAttributes.ContentState.missingEta
     LiveActivitiesAppAttributes.ContentState.paused
     LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
     LiveActivitiesAppAttributes.ContentState.complete
 }
 
 @available(iOS 18.0, *)
 #Preview(
-    "Island compact",
+    "Toolpath: Island compact",
     as: .dynamicIsland(.compact),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity()
+    PrintingLiveActivity(style: .toolpath)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
     LiveActivitiesAppAttributes.ContentState.printingShortEta
     LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
     LiveActivitiesAppAttributes.ContentState.complete
 }
 
 @available(iOS 18.0, *)
 #Preview(
-    "Island minimal",
+    "Toolpath: Island minimal",
     as: .dynamicIsland(.minimal),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity()
+    PrintingLiveActivity(style: .toolpath)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.paused
     LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Spool: Content",
+    as: .content,
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .spool)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.missingEta
+    LiveActivitiesAppAttributes.ContentState.printingShortEta
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.printingLongEta
+    LiveActivitiesAppAttributes.ContentState.printingNextDayEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Spool: Island expanded",
+    as: .dynamicIsland(.expanded),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .spool)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.missingEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Spool: Island compact",
+    as: .dynamicIsland(.compact),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .spool)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.printingShortEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Spool: Island minimal",
+    as: .dynamicIsland(.minimal),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .spool)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Minimal: Content",
+    as: .content,
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .minimal)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.missingEta
+    LiveActivitiesAppAttributes.ContentState.printingShortEta
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.printingLongEta
+    LiveActivitiesAppAttributes.ContentState.printingNextDayEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Minimal: Island expanded",
+    as: .dynamicIsland(.expanded),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .minimal)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.missingEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.cancelled
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Minimal: Island compact",
+    as: .dynamicIsland(.compact),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .minimal)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.printingShortEta
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
+}
+
+@available(iOS 18.0, *)
+#Preview(
+    "Minimal: Island minimal",
+    as: .dynamicIsland(.minimal),
+    using: LiveActivitiesAppAttributes.previewAttributes
+) {
+    PrintingLiveActivity(style: .minimal)
+} contentStates: {
+    LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
+    LiveActivitiesAppAttributes.ContentState.paused
+    LiveActivitiesAppAttributes.ContentState.error
+    LiveActivitiesAppAttributes.ContentState.complete
 }
