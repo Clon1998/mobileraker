@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -17,6 +18,14 @@ void main() {
 
   final service = SettingService();
   final key = CompositeKey.keyWithString(UtilityKeys.gCodeIndex, 'test');
+
+  test('the notification defaults are what the settings page shows', () {
+    expect(service.readBool(AppSettingKeys.useProgressbarNotifications), isTrue);
+    expect(
+      service.readList<PrintState>(AppSettingKeys.statesTriggeringNotification, elementDecoder: PrintState.fromJson),
+      unorderedEquals(PrintState.values),
+    );
+  });
 
   group('read and write', () {
     test('a missing value is the fallback', () {
