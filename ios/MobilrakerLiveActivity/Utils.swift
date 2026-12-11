@@ -71,8 +71,18 @@ extension ActivityViewContext where Attributes == LiveActivitiesAppAttributes {
         return self.state.printState ?? "printing"
     }
     
+    /// There was no update for a while, so the print might not be at the shown progress anymore
+    var isOutdated: Bool {
+        self.isStale && (printerState == "printing" || printerState == "paused")
+    }
+
+    var outdatedLabel: String {
+        self.attributes.stateLabels["stale"] ?? "Not up to date"
+    }
+
+    /// Without its folder: the companion sends the path, the app only the name
     var fileName: String {
-        self.state.file ?? ""
+        ((self.state.file ?? "") as NSString).lastPathComponent
     }
     
     var printProgress: Double {

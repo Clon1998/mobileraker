@@ -10,6 +10,7 @@ import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/data/dto/machine/print_stats.dart';
 import 'package:common/data/dto/machine/printer.dart';
 import 'package:common/data/dto/server/klipper.dart';
+import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/moonraker/history_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,8 @@ void main() {
     KlipperInstance? klipper,
     Printer? printer,
     List<HistoricalPrintJob>? jobs,
+    bool liveActivities = false,
+    bool liveActivityRunning = false,
   }) async {
     rpc = FakeJsonRpcClient();
     dialogs = FakeDialogService();
@@ -39,14 +42,18 @@ void main() {
       overrides: [
         ...uiServiceOverrides(dialogs: dialogs),
         ...connectedMachineOverrides(machine, client: rpc, klipper: klipper, printer: printer),
+        liveActivitiesEnabledProvider.overrideWith((ref) async => liveActivities),
+        if (liveActivityRunning)
+          runningLiveActivitiesProvider.overrideWith(() => _RunningLiveActivities({machine.uuid})),
         if (jobs != null) jobHistoryProvider(machine.uuid, null).overrideWith((ref) => jobs),
       ],
     );
     await tester.pumpAndSettle();
   }
 
-  Printer printing({String filename = 'benchy.gcode', ExcludeObject? excludeObject, String? m117}) =>
+  Printer printing({String filename = 'benchy.gcode', ExcludeObject? excludeObject, String? m117, double duration = 60}) =>
       Fixtures.printer(state: PrintState.printing, filename: filename).copyWith(
+        print: PrintStats(state: PrintState.printing, filename: filename, totalDuration: duration),
         excludeObject: excludeObject,
         displayStatus: m117 == null ? null : DisplayStatus(message: m117),
       );
@@ -312,4 +319,48 @@ void main() {
     expect(find.text('Current Object'), findsNothing);
     await tester.unmountApp();
   });
+
+  testWidgets('live activity: offered while printing without one', (tester) async {
+    await pumpCard(tester, printer: printing(), liveActivities: true);
+
+    expect(find.text('Show Live Activity'), findsOneWidget);
+    await tester.unmountApp();
+  });
+
+  testWidgets('live activity: not offered if it is already shown', (tester) async {
+    await pumpCard(tester, printer: printing(), liveActivities: true, liveActivityRunning: true);
+
+    expect(find.text('Show Live Activity'), findsNothing);
+    await tester.unmountApp();
+  });
+
+  testWidgets('live activity: not offered if disabled or not supported', (tester) async {
+    await pumpCard(tester, printer: printing());
+
+    expect(find.text('Show Live Activity'), findsNothing);
+    await tester.unmountApp();
+  });
+
+  testWidgets('live activity: not offered in the first minute, the companion might start it', (tester) async {
+    await pumpCard(tester, printer: printing(duration: 59), liveActivities: true);
+
+    expect(find.text('Show Live Activity'), findsNothing);
+    await tester.unmountApp();
+  });
+
+  testWidgets('live activity: not offered without a print', (tester) async {
+    await pumpCard(tester, liveActivities: true);
+
+    expect(find.text('Show Live Activity'), findsNothing);
+    await tester.unmountApp();
+  });
+}
+
+class _RunningLiveActivities extends RunningLiveActivities {
+  _RunningLiveActivities(this._uuids);
+
+  final Set<String> _uuids;
+
+  @override
+  Set<String> build() => _uuids;
 }

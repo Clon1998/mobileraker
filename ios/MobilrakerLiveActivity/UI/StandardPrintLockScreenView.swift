@@ -26,6 +26,7 @@ struct StandardPrintLockScreenView: View {
                             .fontWeight(.medium)
                             .foregroundStyle(labelColor)
                             .minimumScaleFactor(0.8)
+                            .opacity(activityContext.isOutdated ? 0.5 : 1)
                         Text(activityContext.fileName)
                             .font(.subheadline)
                             .fontWeight(.semibold)
@@ -55,10 +56,13 @@ struct StandardPrintLockScreenView: View {
             }
             ProgressView(value: activityContext.printProgress)
                 .tint(activityContext.printerState == "printing" ? colorWithRGBA(activityContext.printerColor) : activityContext.printStateColor)
+                .opacity(activityContext.isOutdated ? 0.5 : 1)
             HStack{
                 Text(activityContext.printerName)
                 Spacer()
-                if (activityContext.printerState != "printing") {
+                if (activityContext.isOutdated) {
+                    Text(activityContext.outdatedLabel)
+                } else if (activityContext.printerState != "printing") {
                     Text(activityContext.printerStateLabel)
                         .foregroundStyle(activityContext.printStateColor)
                         .fontWeight(.bold)

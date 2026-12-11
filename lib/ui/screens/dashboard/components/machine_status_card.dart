@@ -10,11 +10,13 @@ import 'package:common/data/dto/history/historical_print_job.dart';
 import 'package:common/data/dto/machine/exclude_object.dart';
 import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/data/dto/server/klipper.dart';
+import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/moonraker/history_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
+import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
 import 'package:common/ui/animation/animated_size_and_fade.dart';
 import 'package:common/ui/components/async_button_.dart';
@@ -72,6 +74,7 @@ class MachineStatusCard extends HookConsumerWidget {
             _KlippyStateActionButtons(machineUUID: machineUUID),
             _M117Message(machineUUID: machineUUID),
             _ExcludeObject(machineUUID: machineUUID),
+            _ShowLiveActivity(machineUUID: machineUUID),
             Consumer(builder: (ctx, iref, _) {
               var (model, isCC) = iref.watch(_machineStatusCardControllerProvider(machineUUID)
                   .selectRequireValue((data) => (data.showToolheadTable, data.isCompleteOrCancelled)));
@@ -489,6 +492,61 @@ class _ExcludeObject extends ConsumerWidget {
   }
 }
 
+/// Offers to show the live activity of the current print, e.g. after the user removed it.
+class _ShowLiveActivity extends ConsumerWidget {
+  const _ShowLiveActivity({super.key, required this.machineUUID});
+
+  final String machineUUID;
+
+  Future<void> _show(WidgetRef ref) async {
+    bool shown = false;
+    try {
+      shown = await ref.read(v2LiveActivityProvider).show(machineUUID);
+    } catch (e, s) {
+      talker.warning('Could not show the live activity of $machineUUID', e, s);
+    }
+    if (shown) return;
+    ref
+        .read(snackBarServiceProvider)
+        .show(
+          SnackBarConfig(
+            type: SnackbarType.error,
+            message: tr('pages.dashboard.general.print_card.show_live_activity_failed'),
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canShow = ref.watch(
+      _machineStatusCardControllerProvider(
+        machineUUID,
+      ).selectRequireValue((data) => data.canShowLiveActivity),
+    );
+    final isEnabled = ref.watch(liveActivitiesEnabledProvider).value == true;
+    final isRunning = ref.watch(runningLiveActivitiesProvider.select((running) => running.contains(machineUUID)));
+
+    return AnimatedSizeAndFade(
+      sizeDuration: kThemeAnimationDuration,
+      fadeDuration: kThemeAnimationDuration,
+      child: canShow && isEnabled && !isRunning
+          ? Padding(
+              key: const Key('ShowLiveActivity'),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: () => _show(ref),
+                  icon: const Icon(Icons.dynamic_feed_outlined),
+                  label: const Text('pages.dashboard.general.print_card.show_live_activity').tr(),
+                ),
+              ),
+            )
+          : const SizedBox.shrink(key: Key('NoShowLiveActivity')),
+    );
+  }
+}
+
 /// The most recently printed files, offered while the printer is able to start a print.
 class _PrintAgain extends ConsumerWidget {
   const _PrintAgain({super.key, required this.machineUUID});
@@ -699,6 +757,7 @@ class _MachineStatusCardController extends _$MachineStatusCardController {
       progress: printer.printProgress,
       m117: printer.displayStatus?.message,
       excludeObject: printer.excludeObject,
+      printJustStarted: printer.print.totalDuration < 60,
     );
   }
 
@@ -781,6 +840,7 @@ sealed class _Model with _$Model {
     required double progress,
     String? m117,
     ExcludeObject? excludeObject,
+    @Default(false) bool printJustStarted,
   }) = __Model;
 
   bool get isPrintingOrPaused => printState == PrintState.printing || printState == PrintState.paused;
@@ -790,6 +850,9 @@ sealed class _Model with _$Model {
   bool get showExcludeObject => klippyCanReceiveCommands && isPrintingOrPaused && excludeObject?.available == true;
 
   bool get showToolheadTable => klippyCanReceiveCommands && (isPrintingOrPaused || isCompleteOrCancelled);
+
+  /// Whether to offer the live activity. Not right after the start, the companion might be about to start it.
+  bool get canShowLiveActivity => klippyCanReceiveCommands && isPrintingOrPaused && !printJustStarted;
 
   /// Whether a new print can be started: Klipper is ready and no print is active.
   bool get canStartPrint => klippyCanReceiveCommands && !isPrintingOrPaused;

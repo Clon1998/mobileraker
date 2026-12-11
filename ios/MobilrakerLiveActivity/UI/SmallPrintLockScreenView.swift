@@ -77,5 +77,6 @@ struct SmallPrintLockScreenView: View {
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
+        .opacity(activityContext.isOutdated ? 0.5 : 1)
     }
 }

@@ -18,6 +18,9 @@ import UIKit
 final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHostApi {
     static let shared = LiveActivityBridge()
 
+    /// Without an update for this long, the activity is marked as outdated. Same as in the backend
+    private static let staleAfter: TimeInterval = 45 * 60
+
     private var sink: PigeonEventSink<LiveActivityEvent>?
     private var observedActivityIds = Set<String>()
     private var pushTokens: [String: String] = [:]
@@ -110,13 +113,15 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
             remainingLabel: attributes.remainingLabel,
             stateLabels: attributes.stateLabels
         )
-        let activityContent = ActivityContent(state: contentState(content), staleDate: nil)
+        let activityContent = ActivityContent(state: contentState(content), staleDate: Date().addingTimeInterval(Self.staleAfter))
 
         Task { @MainActor in
             var running = self.runningActivities(of: attributes.machineUUID)
 
-            // Static data (name, color, labels) can only be set on creation -> recreate if it changed
-            if let first = running.first, first.attributes != newAttributes {
+            // Static data (name, color, labels) can only be set on creation -> recreate if it changed.
+            // iOS only allows that in the foreground, until then an outdated activity is better than none
+            if let first = running.first, first.attributes != newAttributes,
+               UIApplication.shared.applicationState == .active {
                 for activity in running {
                     await activity.end(nil, dismissalPolicy: .immediate)
                 }
@@ -212,12 +217,14 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
 
         if let token = activity.pushToken {
             pushTokens[activity.id] = hexString(token)
+            LiveActivityTokenUploader.upload(token: hexString(token), machineUUID: machineUUID)
         }
 
         Task { @MainActor in
             for await data in activity.pushTokenUpdates {
                 let token = self.hexString(data)
                 self.pushTokens[activity.id] = token
+                LiveActivityTokenUploader.upload(token: token, machineUUID: machineUUID)
                 self.sink?.success(LiveActivityTokenEvent(activityId: activity.id, machineUUID: machineUUID, token: token))
             }
         }
@@ -284,5 +291,50 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
 
     private func hexString(_ data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+/// Hands the update token of an activity to the backend, which passes it on to the companion. Native, since the app is
+/// launched in the background without a Flutter engine when an activity was started via push.
+///
+/// Only active if `MobilerakerPushURL` is set in the Info.plist.
+enum LiveActivityTokenUploader {
+    private static let maxAttempts = 3
+
+    static func upload(token: String, machineUUID: String?) {
+        guard let machineUUID,
+              let base = Bundle.main.object(forInfoDictionaryKey: "MobilerakerPushURL") as? String,
+              let url = URL(string: base)?.appendingPathComponent("app/v1/live-activity-token"),
+              let body = try? JSONSerialization.data(withJSONObject: ["machineUUID": machineUUID, "token": token])
+        else { return }
+
+        var request = URLRequest(url: url, timeoutInterval: 8)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = body
+
+        Task { @MainActor in
+            // Keeps the app running until the token is uploaded
+            var backgroundTask = UIBackgroundTaskIdentifier.invalid
+            let endBackgroundTask = {
+                guard backgroundTask != .invalid else { return }
+                UIApplication.shared.endBackgroundTask(backgroundTask)
+                backgroundTask = .invalid
+            }
+            backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "LiveActivityToken") { endBackgroundTask() }
+            defer { endBackgroundTask() }
+
+            for attempt in 1...maxAttempts {
+                do {
+                    let (_, response) = try await URLSession.shared.data(for: request)
+                    let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                    NSLog("[LiveActivity] Uploaded token of %@, status %d", machineUUID, status)
+                    if (200..<500).contains(status) { return }
+                } catch {
+                    NSLog("[LiveActivity] Upload of token failed (attempt %d): %@", attempt, error.localizedDescription)
+                }
+                if attempt < maxAttempts { try? await Task.sleep(nanoseconds: 2_000_000_000) }
+            }
+        }
     }
 }

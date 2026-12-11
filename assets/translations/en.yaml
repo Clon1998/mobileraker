@@ -111,6 +111,9 @@ pages:
         print_time: Print Time
         print_again: Print again
         history: History
+        show_live_activity: Show Live Activity
+        show_live_activity_failed: Could not show the Live Activity
+        live_activity_stale: Not up to date
       cam_card:
         webcam: Webcam
         fullscreen: Fullscreen
