@@ -9,18 +9,31 @@
 /* Begin PBXBuildFile section */
 		0825BE35E9F4A575C10BC984 /* LiveActivityThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D259A5B5418522A7AC74BB9 /* LiveActivityThumbnail.swift */; };
 		0E524F7BE1F01F1EF6A1C01C /* LiveActivitiesAppAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 757207F82B8D59731199599D /* LiveActivitiesAppAttributes.swift */; };
+		1034536A57B985A72BF0AA35 /* WidgetPushUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 261A42556B60EF13CB1FB902 /* WidgetPushUpdate.swift */; };
+		120EC3C6955C9DB573E3A385 /* WidgetTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A2403A7AEDFCA357AD7B74 /* WidgetTimeline.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		219862BC8446FAFFCF2C4ADA /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3700A0E93DCF60A6CA1E5836 /* WidgetSnapshot.swift */; };
+		28BB51D3C155795DF2A3EA9E /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3700A0E93DCF60A6CA1E5836 /* WidgetSnapshot.swift */; };
+		2B8BBDE008F75BA8EF231EAD /* LiveActivityThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D259A5B5418522A7AC74BB9 /* LiveActivityThumbnail.swift */; };
 		336E4D4D92C7E1C09A971456 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 31A2812A4009592F7C4E83FF /* GoogleService-Info.plist */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		3E22FA35DEF3E7CA57C72DE2 /* WidgetComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B9B9B131A2767748C215AB /* WidgetComponents.swift */; };
+		3E994BE20B2DE9428A4C82ED /* AccessoryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61BC56B78AC37B4489DDE6ED /* AccessoryProgressView.swift */; };
+		42931A582491C58D427F7814 /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513CF6D35019C11613BF0B1F /* WidgetTheme.swift */; };
+		5A51274788E3ED254B1A23BF /* HomeWidgetApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF37EFB53AC71A33BFD60C4 /* HomeWidgetApi.g.swift */; };
+		69F984F666F4F16EC976697D /* PrintProgressWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71597217EB060C4481D063EE /* PrintProgressWidget.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		8B71D8DBB2CE0C232081903B /* LiveActivityThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D259A5B5418522A7AC74BB9 /* LiveActivityThumbnail.swift */; };
 		8F0CE88C0A169D54F65B2A27 /* LiveActivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62ED6492CAD7CB350FF5D3F /* LiveActivityBridge.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		99BE31F2EFB59E5B2EC4ACBD /* PrinterFleetWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40D0CEF0033C548218D973E /* PrinterFleetWidget.swift */; };
+		A4E2E158BDF337E4D87A6C8A /* HomeWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8BD7D6D289B84D5E6ED849 /* HomeWidgetBridge.swift */; };
 		BB1F69587A2C8158BE219329 /* LiveActivitiesAppAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 757207F82B8D59731199599D /* LiveActivitiesAppAttributes.swift */; };
 		BB787DD87D320CDEE3EEB3B2 /* Pods_MobilerakerNotificationExtention.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ABE9AD440AF2514DEDB569 /* Pods_MobilerakerNotificationExtention.framework */; };
 		CA8D46614AA01E3A96B2C925 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2ACC1D54A11DCE8A37283559 /* Pods_Runner.framework */; };
+		CBECDECCFA88DEC96D724C40 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3700A0E93DCF60A6CA1E5836 /* WidgetSnapshot.swift */; };
 		CD1B916429FFEE170062AE26 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD1B916329FFEE170062AE26 /* StoreKit.framework */; };
 		CD1E1FD82ACF654400A311C3 /* ViewExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1E1FD72ACF654400A311C3 /* ViewExtension.swift */; };
 		CD54F7E42C0CD9D000BC3025 /* PrintStatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */; };
@@ -116,11 +129,17 @@
 		140D2DEA86805ECED818CF33 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		17A2403A7AEDFCA357AD7B74 /* WidgetTimeline.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetTimeline.swift; sourceTree = "<group>"; };
 		1D259A5B5418522A7AC74BB9 /* LiveActivityThumbnail.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityThumbnail.swift; sourceTree = "<group>"; };
+		261A42556B60EF13CB1FB902 /* WidgetPushUpdate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetPushUpdate.swift; sourceTree = "<group>"; };
 		28D8862E35BA7951AF21B4CF /* Pods-MobilerakerNotificationExtention.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobilerakerNotificationExtention.release.xcconfig"; path = "Target Support Files/Pods-MobilerakerNotificationExtention/Pods-MobilerakerNotificationExtention.release.xcconfig"; sourceTree = "<group>"; };
 		2ACC1D54A11DCE8A37283559 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		31A2812A4009592F7C4E83FF /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		3700A0E93DCF60A6CA1E5836 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		513CF6D35019C11613BF0B1F /* WidgetTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetTheme.swift; sourceTree = "<group>"; };
+		61BC56B78AC37B4489DDE6ED /* AccessoryProgressView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccessoryProgressView.swift; sourceTree = "<group>"; };
+		71597217EB060C4481D063EE /* PrintProgressWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrintProgressWidget.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		757207F82B8D59731199599D /* LiveActivitiesAppAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivitiesAppAttributes.swift; sourceTree = "<group>"; };
@@ -134,6 +153,7 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9AD758EDD8FFFA4783ACAE3C /* Pods-MobilerakerNotificationExtention.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MobilerakerNotificationExtention.debug.xcconfig"; path = "Target Support Files/Pods-MobilerakerNotificationExtention/Pods-MobilerakerNotificationExtention.debug.xcconfig"; sourceTree = "<group>"; };
+		9EF37EFB53AC71A33BFD60C4 /* HomeWidgetApi.g.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeWidgetApi.g.swift; sourceTree = "<group>"; };
 		B62ED6492CAD7CB350FF5D3F /* LiveActivityBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityBridge.swift; sourceTree = "<group>"; };
 		CD1B916329FFEE170062AE26 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		CD1E1FD72ACF654400A311C3 /* ViewExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtension.swift; sourceTree = "<group>"; };
@@ -166,7 +186,10 @@
 		CDF5F9002B4861E40007F060 /* MobilerakerNotificationExtention.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MobilerakerNotificationExtention.entitlements; sourceTree = "<group>"; };
 		CDF7105C2D5221C600B7FD29 /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppTrackingTransparency.framework; path = System/Library/Frameworks/AppTrackingTransparency.framework; sourceTree = SDKROOT; };
 		CDF967FB2AB5E2A900D7FF15 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		CE8BD7D6D289B84D5E6ED849 /* HomeWidgetBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeWidgetBridge.swift; sourceTree = "<group>"; };
+		D1B9B9B131A2767748C215AB /* WidgetComponents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetComponents.swift; sourceTree = "<group>"; };
 		D38458DA93635BF066E7A368 /* Preview Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		E40D0CEF0033C548218D973E /* PrinterFleetWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrinterFleetWidget.swift; sourceTree = "<group>"; };
 		F32369C0889C8EA13B7C38F3 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		FB914D1C27C43AD0005E5F80 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		FCFC52A3546EE9A4FBA3A6FE /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
@@ -236,6 +259,20 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		635430245D474F3C4C18F382 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				61BC56B78AC37B4489DDE6ED /* AccessoryProgressView.swift */,
+				71597217EB060C4481D063EE /* PrintProgressWidget.swift */,
+				E40D0CEF0033C548218D973E /* PrinterFleetWidget.swift */,
+				D1B9B9B131A2767748C215AB /* WidgetComponents.swift */,
+				513CF6D35019C11613BF0B1F /* WidgetTheme.swift */,
+				17A2403A7AEDFCA357AD7B74 /* WidgetTimeline.swift */,
+			);
+			name = Widgets;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
 			isa = PBXGroup;
 			children = (
@@ -288,8 +325,19 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				0FC0C888967BD3998A83F646 /* LiveActivity */,
+				B8671C201AD083E0BF5341CB /* HomeWidget */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		B8671C201AD083E0BF5341CB /* HomeWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9EF37EFB53AC71A33BFD60C4 /* HomeWidgetApi.g.swift */,
+				CE8BD7D6D289B84D5E6ED849 /* HomeWidgetBridge.swift */,
+			);
+			name = HomeWidget;
+			path = HomeWidget;
 			sourceTree = "<group>";
 		};
 		C014F72E221EAFF02E596B57 /* Shared */ = {
@@ -298,6 +346,8 @@
 				757207F82B8D59731199599D /* LiveActivitiesAppAttributes.swift */,
 				1D259A5B5418522A7AC74BB9 /* LiveActivityThumbnail.swift */,
 				CD7A11E22EF0C0DE00A1B2C3 /* LiveActivityStyle.swift */,
+				3700A0E93DCF60A6CA1E5836 /* WidgetSnapshot.swift */,
+				261A42556B60EF13CB1FB902 /* WidgetPushUpdate.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -313,6 +363,7 @@
 				CD7B000E2EF0C0DE00A1B2C3 /* PrintActivity.swift */,
 				CD1E1FD72ACF654400A311C3 /* ViewExtension.swift */,
 				3A1E540C06B6599F4ED6D6E1 /* Preview Content */,
+				635430245D474F3C4C18F382 /* Widgets */,
 			);
 			path = MobilrakerLiveActivity;
 			sourceTree = "<group>";
@@ -657,6 +708,9 @@
 				CD7B000D2EF0C0DE00A1B2C3 /* MinimalStyleViews.swift in Sources */,
 				CD7B000F2EF0C0DE00A1B2C3 /* PrintActivity.swift in Sources */,
 				CD7B00122EF0C0DE00A1B2C3 /* LiveActivityPreviewFactory.swift in Sources */,
+				219862BC8446FAFFCF2C4ADA /* WidgetSnapshot.swift in Sources */,
+				5A51274788E3ED254B1A23BF /* HomeWidgetApi.g.swift in Sources */,
+				A4E2E158BDF337E4D87A6C8A /* HomeWidgetBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -682,6 +736,13 @@
 				8B71D8DBB2CE0C232081903B /* LiveActivityThumbnail.swift in Sources */,
 				CD7A11E42EF0C0DE00A1B2C3 /* LiveActivityStyle.swift in Sources */,
 				CD7B00102EF0C0DE00A1B2C3 /* PrintActivity.swift in Sources */,
+				CBECDECCFA88DEC96D724C40 /* WidgetSnapshot.swift in Sources */,
+				3E994BE20B2DE9428A4C82ED /* AccessoryProgressView.swift in Sources */,
+				69F984F666F4F16EC976697D /* PrintProgressWidget.swift in Sources */,
+				99BE31F2EFB59E5B2EC4ACBD /* PrinterFleetWidget.swift in Sources */,
+				3E22FA35DEF3E7CA57C72DE2 /* WidgetComponents.swift in Sources */,
+				42931A582491C58D427F7814 /* WidgetTheme.swift in Sources */,
+				120EC3C6955C9DB573E3A385 /* WidgetTimeline.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -690,6 +751,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				CDF5F8F72B4858120007F060 /* NotificationService.swift in Sources */,
+				28BB51D3C155795DF2A3EA9E /* WidgetSnapshot.swift in Sources */,
+				2B8BBDE008F75BA8EF231EAD /* LiveActivityThumbnail.swift in Sources */,
+				1034536A57B985A72BF0AA35 /* WidgetPushUpdate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1136,6 +1200,7 @@
 				DEVELOPMENT_TEAM = Q4XB68D4T7;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MobilerakerNotificationExtention/Info.plist;
@@ -1182,6 +1247,7 @@
 				DEVELOPMENT_TEAM = Q4XB68D4T7;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MobilerakerNotificationExtention/Info.plist;
@@ -1225,6 +1291,7 @@
 				DEVELOPMENT_TEAM = Q4XB68D4T7;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MobilerakerNotificationExtention/Info.plist;

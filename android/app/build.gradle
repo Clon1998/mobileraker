@@ -9,6 +9,7 @@ plugins {
     id 'com.google.gms.google-services'
     // END: FlutterFire Configuration
     id "kotlin-android"
+    id "org.jetbrains.kotlin.plugin.compose"
     id "dev.flutter.flutter-gradle-plugin"
     id "com.google.firebase.crashlytics"
 }
@@ -42,6 +43,10 @@ android {
         jvmTarget = '17'
     }
 
+    buildFeatures {
+        compose = true
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.mobileraker.android"
@@ -72,4 +77,6 @@ flutter {
 }
 
 dependencies {
+    // Home screen widgets
+    implementation "androidx.glance:glance-appwidget:1.1.1"
 }

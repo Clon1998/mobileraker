@@ -404,6 +404,9 @@ class Warmup extends _$Warmup {
     yield StartUpStep.printerGroups;
     ref.read(printerGroupServiceProvider).initialize();
 
+    // Supporter feature, the widgets show a hint for everyone else
+    ref.read(homeWidgetServiceProvider).initialize().ignore();
+
     yield StartUpStep.consentService;
     ref.read(consentServiceProvider);
 

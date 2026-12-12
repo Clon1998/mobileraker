@@ -2232,6 +2232,28 @@ client_state:
   disconnected: Disconnected
   connecting: Connecting
   error: Error
+home_widgets:
+  locked_title: Supporter feature
+  locked_body: Become a supporter in Mobileraker to use widgets
+  offline: Not reachable
+  left: left
+  done_at: Done at
+  finished: Finished
+  took: Took
+  layer: Layer
+  nozzle: Nozzle
+  bed: Bed
+  printers: Printers
+  updated: Updated
+  last_seen: Last seen
+  outdated: Outdated
+  open_app: Open Mobileraker to refresh
+  no_printers: Add a printer in Mobileraker
+  last_job: Last job
+  printing_count: printing
+  needs_attention: need attention
+  next_done: Next done
+  all_idle: All printers idle
 print_state:
   standby: Standby
   printing: Printing

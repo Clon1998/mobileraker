@@ -14,7 +14,6 @@ import 'package:common/data/enums/live_activity_style.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/hive/notification.dart';
 import 'package:common/service/demo/demo_printer.dart';
-import 'package:common/network/dio_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/network/moonraker_database_client.dart';
 import 'package:common/service/firebase/remote_config.dart';
@@ -25,7 +24,6 @@ import 'package:common/util/extensions/date_time_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/extensions/ref_extension.dart';
 import 'package:common/util/logger.dart';
-import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -39,6 +37,7 @@ import '../data/dto/machine/print_state_enum.dart';
 import '../data/dto/machine/printer.dart';
 import '../data/repository/notifications_hive_repository.dart';
 import '../data/repository/notifications_repository.dart';
+import 'gcode_thumbnail_loader.dart';
 import 'live_activity/live_activity_api.pigeon.dart';
 import 'misc_providers.dart';
 import 'moonraker/printer_service.dart';
@@ -581,35 +580,16 @@ class LiveActivityServiceV2 {
   /// Stores the thumbnail of the printed file for the widget. Only downloaded once per file.
   Future<void> _syncThumbnail(String machineUUID, GCodeFile? file) async {
     if (file == null || _thumbnailFiles[machineUUID] == file.name) return;
-    // Thumbnails are sorted by size, the smallest one that is still big enough for the activity is sufficient
-    final thumbnail =
-        file.thumbnails.firstWhereOrNull((e) => e.width >= 100 && e.height >= 100) ?? file.thumbnails.lastOrNull;
-    if (thumbnail == null) return;
-
-    final dioSubscription = ref.keepAliveExternally(dioClientProvider(machineUUID));
     try {
-      final dio = dioSubscription.read();
-      final baseUri = Uri.parse(dio.options.baseUrl);
-      final uri = baseUri.replace(pathSegments: [
-        ...baseUri.pathSegments,
-        'server',
-        'files',
-        ...file.parentPath.split('/'),
-        ...thumbnail.relativePath.split('/'),
-      ]);
-
-      final response = await dio.getUri<List<int>>(uri, options: Options(responseType: ResponseType.bytes));
-      final bytes = response.data;
+      final bytes = await downloadGCodeThumbnail(ref, machineUUID, file);
       if (bytes == null) return;
 
-      await _liveActivityAPI.setThumbnail(machineUUID, file.name, Uint8List.fromList(bytes));
+      await _liveActivityAPI.setThumbnail(machineUUID, file.name, bytes);
       _thumbnailFiles[machineUUID] = file.name;
-      talker.info('Stored LiveActivity thumbnail ${thumbnail.width}x${thumbnail.height} for $machineUUID');
+      talker.info('Stored LiveActivity thumbnail for $machineUUID');
     } catch (e) {
       // Retried with the next refresh
       talker.warning('Could not store LiveActivity thumbnail for $machineUUID', e);
-    } finally {
-      dioSubscription.close();
     }
   }
 
