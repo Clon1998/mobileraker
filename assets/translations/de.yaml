@@ -1807,28 +1807,6 @@ client_state:
   disconnected: Getrennt
   connecting: Verbinden
   error: Verbindungsfehler
-home_widgets:
-  locked_title: Supporter-Funktion
-  locked_body: Werde Supporter in Mobileraker, um Widgets zu nutzen
-  offline: Nicht erreichbar
-  left: übrig
-  done_at: Fertig um
-  finished: Fertig
-  took: Dauer
-  layer: Schicht
-  nozzle: Düse
-  bed: Bett
-  printers: Drucker
-  updated: Aktualisiert
-  last_seen: Zuletzt gesehen
-  outdated: Veraltet
-  open_app: Öffne Mobileraker zum Aktualisieren
-  no_printers: Füge einen Drucker in Mobileraker hinzu
-  last_job: Letzter Druck
-  printing_count: drucken
-  needs_attention: brauchen Aufmerksamkeit
-  next_done: Als nächstes fertig
-  all_idle: Alle Drucker im Leerlauf
 print_state:
   standby: Standby
   printing: Drucken
