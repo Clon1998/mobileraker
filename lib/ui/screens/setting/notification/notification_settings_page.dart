@@ -15,6 +15,7 @@ import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/ui/animation/animated_size_and_fade.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:common/ui/components/simple_error_widget.dart';
@@ -134,20 +135,26 @@ class _GlobalDeviceNotificationSection extends ConsumerWidget {
         if (Platform.isIOS)
           Consumer(builder: (context, ref, child) {
             // Only where the OS supports live activities and they are turned on
-            if (ref.watch(liveActivitiesEnabledProvider).value != true) return const SizedBox.shrink();
+            final enabled = ref.watch(liveActivitiesEnabledProvider).value == true;
             final style = LiveActivityStyle.fromName(ref.watch(stringSettingProvider(AppSettingKeys.liveActivityStyle)));
 
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                LiveActivityStyleSetting(
-                  value: style,
-                  onChanged: (s) => settingService.writeString(AppSettingKeys.liveActivityStyle, (s ?? style).name),
-                ),
-                const Gap(12),
-                LiveActivityStylePreview(style: style),
-                const Gap(8),
-              ],
+            return AnimatedSizeAndFade(
+              alignment: Alignment.topCenter,
+              child: enabled
+                  ? Column(
+                      key: const Key('liveActivityStyle'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        LiveActivityStyleSetting(
+                          value: style,
+                          onChanged: (s) => settingService.writeString(AppSettingKeys.liveActivityStyle, (s ?? style).name),
+                        ),
+                        const Gap(12),
+                        LiveActivityStylePreview(style: style),
+                        const Gap(8),
+                      ],
+                    )
+                  : const SizedBox(key: Key('liveActivityStyleHidden'), width: double.infinity),
             );
           }),
         if (Platform.isAndroid)

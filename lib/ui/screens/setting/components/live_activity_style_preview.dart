@@ -7,6 +7,7 @@ import 'package:common/data/enums/live_activity_style.dart';
 import 'package:common/service/live_activity_service_v2.dart';
 import 'package:common/service/selected_machine_service.dart';
 import 'package:common/service/ui/theme_service.dart';
+import 'package:common/ui/animation/animated_size_and_fade.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -49,10 +50,11 @@ class LiveActivityStylePreview extends ConsumerWidget {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
-        child: SizedBox(
-          height: style == LiveActivityStyle.classic ? 124 : 146,
-          child: UiKitView(
-            // The native view only reads its parameters once
+        // Fades to the new style instead of jumping, the styles differ in height
+        child: AnimatedSizeAndFade(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            // The native view only reads its parameters once, a new key creates a new one
             key: ValueKey(
               Object.hash(
                 style,
@@ -62,10 +64,13 @@ class LiveActivityStylePreview extends ConsumerWidget {
                 attributes.colorDark,
               ),
             ),
-            viewType: _viewType,
-            layoutDirection: Directionality.of(context),
-            creationParams: params,
-            creationParamsCodec: const StandardMessageCodec(),
+            height: style == LiveActivityStyle.classic ? 124 : 146,
+            child: UiKitView(
+              viewType: _viewType,
+              layoutDirection: Directionality.of(context),
+              creationParams: params,
+              creationParamsCodec: const StandardMessageCodec(),
+            ),
           ),
         ),
       ),

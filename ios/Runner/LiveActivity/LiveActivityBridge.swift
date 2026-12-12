@@ -153,6 +153,7 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
             do {
                 let activity = try Activity.request(attributes: newAttributes, content: activityContent, pushType: .token)
                 self.observe(activity)
+                await self.dismissReplacedActivities()
                 completion(.success(activity.id))
             } catch {
                 completion(.failure(PigeonError(code: "LIVE_ACTIVITY_ERROR", message: "Could not start live activity",
@@ -203,13 +204,15 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
         for activity in Activity<LiveActivitiesAppAttributes>.activities {
             observe(activity)
         }
+        Task { @MainActor in await self.dismissReplacedActivities() }
 
-        // Also catches activities that were started via push-to-start
+        // Also catches activities that were started via push-to-start, the app is launched in the background for them
         if #available(iOS 17.2, *), !observingActivityUpdates {
             observingActivityUpdates = true
             Task { @MainActor in
                 for await activity in Activity<LiveActivitiesAppAttributes>.activityUpdates {
                     self.observe(activity)
+                    await self.dismissReplacedActivities()
                 }
             }
             Task { @MainActor in
@@ -251,6 +254,22 @@ final class LiveActivityBridge: LiveActivityEventsStreamHandler, LiveActivityHos
                     break
                 }
             }
+        }
+    }
+
+    /// Removes the ended activities (complete, cancelled, error) of printers that have a running one again,
+    /// otherwise the old print stays on the lock screen next to the new one until iOS dismisses it after hours
+    @available(iOS 16.2, *)
+    @MainActor
+    private func dismissReplacedActivities() async {
+        let activities = Activity<LiveActivitiesAppAttributes>.activities
+        let printing = Set(activities.compactMap { activity in
+            activity.activityState == .active || activity.activityState == .stale ? activity.attributes.machineUUID : nil
+        })
+        for activity in activities where activity.activityState == .ended {
+            guard let machineUUID = activity.attributes.machineUUID, printing.contains(machineUUID) else { continue }
+            NSLog("[LiveActivity] Dismissing ended activity %@ of %@, a new one is running", activity.id, machineUUID)
+            await activity.end(nil, dismissalPolicy: .immediate)
         }
     }
 
