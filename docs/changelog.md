@@ -18,6 +18,20 @@
   printer console and the group console. Responses that match any filter are hidden. Commands you sent are always
   shown.
 
+- **Live Activity Redesign (iOS)**: The Live Activity got a new look. The picture of the print grows with the
+  progress while a nozzle draws the toolpath below it, on the Lock Screen, in the Dynamic Island and on the Apple Watch
+  and CarPlay. Each state has its own color and badge. Cancelled and failed prints show where the print stopped, with
+  the rest of the toolpath dotted. If the file has no thumbnail, the Mobileraker logo is shown instead.
+
+- **Live Activity Styles (iOS)**: Choose how your Live Activity looks in the notification settings, with a live
+  preview in the colors of your theme:
+  - **Toolpath**: The new design described above (default).
+  - **Spool**: A spool unwinds its filament, with the picture of the print in the background.
+  - **Classic**: The previous design, for everyone who prefers it.
+
+- **Live Activity Cleanup (iOS)**: The Live Activity of a finished, cancelled or failed print is now removed as soon
+  as a new print starts on the same printer, instead of staying next to the new one for hours.
+
 ### Fixes
 
 - **Dashboard Scroll Position**: Returning to the app, e.g. after opening the iOS notification center, no longer
