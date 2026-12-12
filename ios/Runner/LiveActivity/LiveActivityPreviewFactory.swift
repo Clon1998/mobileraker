@@ -58,7 +58,7 @@ private final class LiveActivityPreviewPlatformView: NSObject, FlutterPlatformVi
             progress: arguments["progress"] as? Double ?? 0.62,
             eta: Int(Date().addingTimeInterval(remaining).timeIntervalSince1970),
             printState: arguments["printState"] as? String ?? "printing",
-            file: "Star-Destroyer_Secondary_Engine.gcode"
+            file: "Mobileraker_Logo.gcode"
         )
         let activity = PrintActivity(attributes: attributes, state: state, image: UIImage(named: "preview_thumbnail"))
 

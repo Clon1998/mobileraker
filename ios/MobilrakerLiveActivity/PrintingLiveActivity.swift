@@ -241,7 +241,7 @@ extension LiveActivitiesAppAttributes.ContentState {
     
     /// Stores the preview asset where the app would store the downloaded thumbnail
     static var printingWithThumbnail: Self {
-        let file = "Star-Destroyer_Secondary_Engine.gcode"
+        let file = "Mobileraker_Logo.gcode"
         if let png = UIImage(named: "preview_thumbnail")?.pngData(),
            let directory = LiveActivityThumbnail.directory(machineUUID: "preview"),
            let url = LiveActivityThumbnail.url(machineUUID: "preview", fileName: file) {
