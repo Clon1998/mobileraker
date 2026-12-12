@@ -28,8 +28,6 @@ plugins {
     id "com.google.gms.google-services" version "4.4.3" apply false
     // END: FlutterFire Configuration
     id "org.jetbrains.kotlin.android" version "2.3.20" apply false
-    // Jetpack Glance (home screen widgets) is built with Compose
-    id "org.jetbrains.kotlin.plugin.compose" version "2.3.20" apply false
     id "com.google.firebase.crashlytics" version "3.0.6" apply false
 }
 

@@ -98,48 +98,5 @@
             </intent-filter>
         </activity>
 
-        <!-- Home screen widgets (supporter feature), see docs/home_widgets.md -->
-        <receiver
-            android:name="com.mobileraker.widget.PrintProgressWidgetReceiver"
-            android:exported="true"
-            android:label="@string/home_widget_progress_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/home_widget_progress_info" />
-        </receiver>
-        <receiver
-            android:name="com.mobileraker.widget.PrinterFleetWidgetReceiver"
-            android:exported="true"
-            android:label="@string/home_widget_fleet_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/home_widget_fleet_info" />
-        </receiver>
-        <receiver
-            android:name="com.mobileraker.widget.HomeWidgetRefreshReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="android.intent.action.LOCALE_CHANGED" />
-            </intent-filter>
-        </receiver>
-        <activity
-            android:name="com.mobileraker.widget.PrintProgressConfigureActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
-
     </application>
 </manifest>

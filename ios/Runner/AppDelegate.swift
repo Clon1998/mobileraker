@@ -32,9 +32,6 @@ import awesome_notifications_fcm
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     LiveActivityBridge.shared.register(with: engineBridge.applicationRegistrar.messenger())
-    HomeWidgetBridge.shared.register(with: engineBridge.applicationRegistrar.messenger())
-    // Taps on the home widgets open mobileraker://widget?machine=<uuid>
-    engineBridge.pluginRegistry.registrar(forPlugin: "HomeWidget")?.addSceneDelegate(HomeWidgetBridge.shared)
     engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityPreview")?
       .register(LiveActivityPreviewFactory(), withId: LiveActivityPreviewFactory.viewType)
   }

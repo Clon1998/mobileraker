@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="home_widget_progress_name">Druckfortschritt</string>
-    <string name="home_widget_progress_description">Fortschritt, Restzeit und Temperaturen eines Druckers</string>
-    <string name="home_widget_fleet_name">Druckerübersicht</string>
-    <string name="home_widget_fleet_description">Alle Drucker auf einen Blick, die mit Handlungsbedarf zuerst</string>
-    <string name="home_widget_choose_printer">Drucker auswählen</string>
-    <string name="home_widget_most_relevant_printer">Der gerade wichtigste</string>
-</resources>

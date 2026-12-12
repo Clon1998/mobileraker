@@ -15,8 +15,6 @@ import Foundation
 struct MobilrakerLiveActivityBundle: WidgetBundle {
     var body: some Widget {
         PrintingLiveActivity()
-        PrintProgressWidget()
-        PrinterFleetWidget()
     }
 }
 
