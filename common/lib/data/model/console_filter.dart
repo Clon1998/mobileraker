@@ -6,6 +6,7 @@
 import 'package:common/data/dto/console/gcode_store_entry.dart';
 import 'package:common/data/enums/console_entry_type_enum.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/util/macro_prompt_parser.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -16,6 +17,8 @@ part 'console_filter.g.dart';
 ConsoleFilter consoleFilter(Ref ref) {
   return ConsoleFilter(
     ref.watch(stringListSettingProvider(AppSettingKeys.consoleFilters)),
+    // Macro prompts are shown as a dialog, their protocol lines are noise in the console
+    hideMacroPrompts: ref.watch(boolSettingProvider(AppSettingKeys.macroPromptDialog, true)),
   );
 }
 
@@ -26,20 +29,23 @@ ConsoleFilter consoleFilter(Ref ref) {
 /// multi-line response. Invalid patterns are ignored.
 @immutable
 class ConsoleFilter {
-  ConsoleFilter(List<String> patterns)
+  ConsoleFilter(List<String> patterns, {this.hideMacroPrompts = false})
     : patterns = List.unmodifiable(patterns),
       _regExps = patterns.map(tryParse).nonNulls.toList(growable: false);
 
   final List<String> patterns;
 
+  /// Hides the `// action:prompt_*` lines of macro prompts.
+  final bool hideMacroPrompts;
+
   final List<RegExp> _regExps;
 
-  bool get isEmpty => _regExps.isEmpty;
+  bool get isEmpty => _regExps.isEmpty && !hideMacroPrompts;
 
   bool hides(GCodeStoreEntry entry) {
-    if (_regExps.isEmpty) return false;
     return switch (entry.type) {
       ConsoleEntryType.command || ConsoleEntryType.batchCommand => false,
+      _ when hideMacroPrompts && MacroPromptParser.isPromptLine(entry.message) => true,
       _ => _regExps.any((r) => r.hasMatch(entry.message)),
     };
   }
@@ -56,8 +62,8 @@ class ConsoleFilter {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ConsoleFilter && listEquals(patterns, other.patterns);
+      other is ConsoleFilter && hideMacroPrompts == other.hideMacroPrompts && listEquals(patterns, other.patterns);
 
   @override
-  int get hashCode => Object.hashAll(patterns);
+  int get hashCode => Object.hash(hideMacroPrompts, Object.hashAll(patterns));
 }

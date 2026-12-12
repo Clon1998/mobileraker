@@ -241,6 +241,14 @@ class _UiSection extends ConsumerWidget {
           initialValue: ref.read(boolSettingProvider(AppSettingKeys.filamentSensorDialog, true)),
           decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
         ),
+        FormBuilderSwitch(
+          name: 'macroPromptDialog',
+          title: const Text('pages.setting.general.macro_prompt_dialog').tr(),
+          subtitle: const Text('pages.setting.general.macro_prompt_dialog_hint').tr(),
+          onChanged: (b) => settingService.writeBool(AppSettingKeys.macroPromptDialog, b ?? true),
+          initialValue: ref.read(boolSettingProvider(AppSettingKeys.macroPromptDialog, true)),
+          decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
+        ),
       ],
     );
   }

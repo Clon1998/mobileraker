@@ -25,6 +25,7 @@ import 'package:mobileraker/ui/components/dialog/info_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/led_rgbw/led_rgbw_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/logger_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/macro_params/macro_params_dialog.dart';
+import 'package:mobileraker/ui/components/dialog/macro_prompt/macro_prompt_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/manual_offset/manual_offset_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/screws_tilt_adjust/screws_tilt_adjust_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/select_printer/select_printer_dialog.dart';
@@ -61,6 +62,7 @@ enum DialogType implements DialogIdentifierMixin {
   dashboardPageSettings,
   dashboardComponentSettings,
   filamentOperation,
+  macroPrompt,
 }
 
 DialogService dialogServiceImpl(Ref ref) => DialogServiceImpl(ref);
@@ -106,6 +108,7 @@ class DialogServiceImpl implements DialogService {
     DialogType.dashboardPageSettings: (r, c) => DashboardPageSettingsDialog(request: r, completer: c),
     DialogType.dashboardComponentSettings: (r, c) => DashboardComponentSettingsDialog(request: r, completer: c),
     DialogType.filamentOperation: (r, c) => FilamentOperationDialog(request: r, completer: c),
+    DialogType.macroPrompt: (r, c) => MacroPromptDialog(request: r, completer: c),
     ProDialogType.consumeSpool: (r, c) => AdjustSpoolFilamentDialog(request: r, completer: c),
   };
 

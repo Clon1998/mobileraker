@@ -93,6 +93,7 @@ void main() {
     StreamController<Map<String, dynamic>>? statusUpdateCtrl,
     MockFileService? fileService,
     MockSnackBarService? snackBarService,
+    ClientState Function()? clientState,
   }) {
     final k = klippy ??
         KlipperInstance(
@@ -109,6 +110,7 @@ void main() {
       fileServiceProvider(uuid).overrideWithValue(fileService ?? makeFileService()),
       snackBarServiceProvider.overrideWithValue(snackBarService ?? MockSnackBarService()),
       dialogServiceProvider.overrideWithValue(MockDialogService()),
+      jrpcClientStateProvider(uuid).overrideWith((_) async => clientState?.call() ?? ClientState.connected),
       jrpcMethodEventProvider(uuid, 'notify_status_update').overrideWith(
         (_) => (statusUpdateCtrl ?? StreamController<Map<String, dynamic>>.broadcast()).stream,
       ),
@@ -393,6 +395,79 @@ void main() {
     final updated = container.read(printerGCodeStoreProvider(uuid)).requireValue;
     expect(updated.length, 2);
     expect(updated.last.message, 'G1 X10');
+  });
+
+  /// Stubs the gcode store listener and returns a function that emits a gcode response.
+  void Function(String) captureGcodeResponses(MockJsonRpcClient rpc) {
+    final listeners = <void Function(Map<String, dynamic>)>[];
+    when(rpc.addMethodListener(any, 'notify_gcode_response')).thenAnswer((inv) {
+      listeners.add(inv.positionalArguments[0] as void Function(Map<String, dynamic>));
+    });
+    when(rpc.removeMethodListener(any, 'notify_gcode_response')).thenReturn(true);
+    return (message) {
+      for (final l in [...listeners]) {
+        l({
+          'method': 'notify_gcode_response',
+          'params': [message],
+        });
+      }
+    };
+  }
+
+  RpcResponse storeResponse(List<String> responses) => RpcResponse(jsonrpc: '2.0', id: 1, result: {
+        'gcode_store': [
+          for (final (i, m) in responses.indexed) {'message': m, 'time': i.toDouble(), 'type': 'response'},
+        ],
+      });
+
+  List<String> storeMessages(ProviderContainer container) =>
+      container.read(printerGCodeStoreProvider(uuid)).requireValue.map((e) => e.message).toList();
+
+  test('PrinterGCodeStore keeps responses received while fetching, without duplicates', () async {
+    final rpc = makeRpc();
+    final emit = captureGcodeResponses(rpc);
+    final fetch = Completer<RpcResponse>();
+    when(rpc.sendJRpcMethod('server.gcode_store')).thenAnswer((_) => fetch.future);
+
+    final container = makeContainer(rpc);
+    final future = container.read(printerGCodeStoreProvider(uuid).future);
+    await pumpEventQueue();
+
+    // 'b' is already in the store when the fetch answers, 'c' is not
+    emit('b');
+    emit('c');
+    fetch.complete(storeResponse(['a', 'b']));
+
+    expect((await future).map((e) => e.message), ['a', 'b', 'c']);
+
+    emit('d');
+    expect(storeMessages(container), ['a', 'b', 'c', 'd']);
+  });
+
+  test('PrinterGCodeStore refetches after the websocket reconnected', () async {
+    final rpc = makeRpc();
+    captureGcodeResponses(rpc);
+    var responses = ['a'];
+    when(rpc.sendJRpcMethod('server.gcode_store')).thenAnswer((_) async => storeResponse(responses));
+    var clientState = ClientState.connected;
+
+    final container = makeContainer(rpc, clientState: () => clientState);
+    container.listen(printerGCodeStoreProvider(uuid), (_, _) {});
+    await container.read(printerGCodeStoreProvider(uuid).future);
+    await pumpEventQueue();
+    expect(storeMessages(container), ['a']);
+
+    clientState = ClientState.disconnected;
+    container.invalidate(jrpcClientStateProvider(uuid));
+    await pumpEventQueue();
+
+    // Sent while the app was not connected, e.g. a macro prompt
+    responses = ['a', '// action:prompt_begin Hi', '// action:prompt_show'];
+    clientState = ClientState.connected;
+    container.invalidate(jrpcClientStateProvider(uuid));
+    await pumpEventQueue();
+
+    expect(storeMessages(container), ['a', '// action:prompt_begin Hi', '// action:prompt_show']);
   });
 }
 

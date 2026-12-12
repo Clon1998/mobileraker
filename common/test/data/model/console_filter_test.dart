@@ -36,5 +36,17 @@ void main() {
   test('equality is based on the patterns', () {
     expect(ConsoleFilter(['a', 'b']), ConsoleFilter(['a', 'b']));
     expect(ConsoleFilter(['a']), isNot(ConsoleFilter(['b'])));
+    expect(ConsoleFilter(['a'], hideMacroPrompts: true), isNot(ConsoleFilter(['a'])));
+  });
+
+  test('hides macro prompt lines only when enabled', () {
+    final promptLine = GCodeStoreEntry.response('// action:prompt_begin Title');
+    expect(ConsoleFilter([]).hides(promptLine), isFalse);
+
+    final filter = ConsoleFilter([], hideMacroPrompts: true);
+    expect(filter.isEmpty, isFalse);
+    expect(filter.hides(promptLine), isTrue);
+    expect(filter.hides(GCodeStoreEntry.response('// action:cancel')), isFalse);
+    expect(filter.hides(GCodeStoreEntry.command('RESPOND TYPE=command MSG="action:prompt_end"')), isFalse);
   });
 }

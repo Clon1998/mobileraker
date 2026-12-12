@@ -277,20 +277,68 @@ FutureOr<Printer> printerSelected(Ref ref) {
 
 @riverpod
 class PrinterGCodeStore extends _$PrinterGCodeStore {
+  /// Responses received while the store is (re)fetched. Null while no fetch is running.
+  List<GCodeStoreEntry>? _pendingResponses;
+
   @override
   FutureOr<List<GCodeStoreEntry>> build(String machineUUID) async {
     ref.keepAliveFor(Duration(minutes: 5));
     final jrpcClient = ref.watch(jrpcClientProvider(machineUUID));
     jrpcClient.addMethodListener(_onNotifyGcodeResponse, 'notify_gcode_response');
     ref.onDispose(() => jrpcClient.removeMethodListener(_onNotifyGcodeResponse, 'notify_gcode_response'));
-    return await _cached(jrpcClient);
+
+    // Responses sent while the websocket was down are only in Moonraker's store, e.g. an open macro prompt
+    ref.listen(jrpcClientStateProvider(machineUUID), (previous, next) {
+      if (previous?.value != ClientState.connected && next.value == ClientState.connected && state.hasValue) {
+        _refetch(jrpcClient).ignore();
+      }
+    });
+
+    return await _fetch(jrpcClient) ?? [];
   }
 
   void appendCommand(String command) {
     state = state.whenData((store) => [...store, GCodeStoreEntry.command(command)]);
   }
 
-  Future<List<GCodeStoreEntry>> _cached(JsonRpcClient jrpcClient) async {
+  Future<void> _refetch(JsonRpcClient jrpcClient) async {
+    final current = state.value ?? const <GCodeStoreEntry>[];
+    final store = await _fetch(jrpcClient, fallback: current);
+    if (!ref.mounted || store == null) return;
+    state = AsyncData(store);
+  }
+
+  /// Fetches the store and appends the responses that arrived meanwhile, without the ones the store already has.
+  /// If the fetch fails, the responses are appended to [fallback] instead (null without a fallback).
+  Future<List<GCodeStoreEntry>?> _fetch(JsonRpcClient jrpcClient, {List<GCodeStoreEntry>? fallback}) async {
+    // A newer fetch (e.g. a reconnect during the initial one) takes over the buffer
+    final received = _pendingResponses = <GCodeStoreEntry>[];
+    try {
+      final store = await _cached(jrpcClient) ?? fallback;
+      if (store == null) return [...received];
+      return [...store, ..._withoutOverlap(store, received)];
+    } finally {
+      if (identical(_pendingResponses, received)) _pendingResponses = null;
+    }
+  }
+
+  /// [received] without its leading entries that are already the tail of [store] (compared by message).
+  static List<GCodeStoreEntry> _withoutOverlap(List<GCodeStoreEntry> store, List<GCodeStoreEntry> received) {
+    for (var overlap = min(store.length, received.length); overlap > 0; overlap--) {
+      var matches = true;
+      for (var i = 0; i < overlap; i++) {
+        if (store[store.length - overlap + i].message != received[i].message) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) return received.sublist(overlap);
+    }
+    return received;
+  }
+
+  /// Moonraker's gcode store, or null if it could not be fetched.
+  Future<List<GCodeStoreEntry>?> _cached(JsonRpcClient jrpcClient) async {
     talker.info('[GcodeStore@${machineUUID} ${jrpcClient.clientType}@${jrpcClient.uri.obfuscate()}] Fetching cached GCode commands');
     try {
       RpcResponse blockingResponse = await jrpcClient.sendJRpcMethod('server.gcode_store');
@@ -300,12 +348,18 @@ class PrinterGCodeStore extends _$PrinterGCodeStore {
     } on JRpcError catch (e) {
       talker.error('[GcodeStore@${machineUUID} ${jrpcClient.clientType}@${jrpcClient.uri.obfuscate()}] Error while fetching cached GCode commands: $e');
     }
-    return List.empty();
+    return null;
   }
 
   void _onNotifyGcodeResponse(Map<String, dynamic> rawMessage) {
     String message = rawMessage['params'][0];
-    state = state.whenData((store) => [...store, GCodeStoreEntry.response(message)]);
+    final entry = GCodeStoreEntry.response(message);
+    final pending = _pendingResponses;
+    if (pending != null) {
+      pending.add(entry);
+      return;
+    }
+    state = state.whenData((store) => [...store, entry]);
   }
 }
 

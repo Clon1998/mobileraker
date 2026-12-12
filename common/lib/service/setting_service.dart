@@ -174,6 +174,7 @@ enum AppSettingKeys implements KeyValueStoreKey {
   liveActivityStyle('liveActivityStyle', 'toolpath'), // LiveActivityStyle.name
   groupSliders('groupSliders'),
   filamentSensorDialog('filamentSensorDialog'),
+  macroPromptDialog('macroPromptDialog', true),
   receiveMarketingNotifications('receiveMarketingNotifications'),
   confirmMacroExecution('confirmMacroExecution'),
   useProgressbarNotifications('useProgressNotifications', true),

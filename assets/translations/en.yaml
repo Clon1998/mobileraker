@@ -508,6 +508,8 @@ pages:
         modify it, go to the printer's settings.
       filament_sensor_dialog: Show Filament Sensor Alerts
       filament_sensor_dialog_hint: Show a dialog when a filament sensor is triggered
+      macro_prompt_dialog: Show Macro Prompts
+      macro_prompt_dialog_hint: Show the prompts of Klipper macros (action:prompt) as a dialog
       confirm_gcode: Confirm Macro Execution
       confirm_gcode_hint: Always show a confirmation dialog before executing a GCode-Macro
         on the dashboard
@@ -1834,6 +1836,10 @@ dialogs:
     title: Extruder Velocity [mm/s]
   fan_speed:
     title: Edit {} %
+  macro_prompt:
+    fallback_title: Printer Prompt
+    snackbar_title: '{} is waiting for input'
+    snackbar_action: Switch
   filament_sensor_triggered:
     title: Filament Sensor Triggered
     body: |-
