@@ -18,6 +18,13 @@
   printer console and the group console. Responses that match any filter are hidden. Commands you sent are always
   shown.
 
+- **Macro Prompts**: Macros that ask for input (`action:prompt_*`, like the prompts in Mainsail and Fluidd) now show
+  as a dialog with their text and buttons. It is used, for example, by Happy Hare and AFC to report MMU errors.
+  Pressing a button runs its command; Close closes the prompt on the printer. A prompt that is still open when you
+  open the app is shown as well. Prompts don't cover the app settings, and prompts of other printers show a
+  notification with a button to switch to that printer. The prompt lines are hidden in the console. Turn it off with
+  the new "Show Macro Prompts" option in the app settings.
+
 - **Live Activity Redesign (iOS)**: The Live Activity got a new look. The picture of the print grows with the
   progress while a nozzle draws the toolpath below it, on the Lock Screen, in the Dynamic Island and on the Apple Watch
   and CarPlay. Each state has its own color and badge. Cancelled and failed prints show where the print stopped, with
