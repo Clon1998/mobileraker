@@ -43,7 +43,7 @@
 		CD7A11E32EF0C0DE00A1B2C3 /* LiveActivityStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E22EF0C0DE00A1B2C3 /* LiveActivityStyle.swift */; };
 		CD7A11E42EF0C0DE00A1B2C3 /* LiveActivityStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E22EF0C0DE00A1B2C3 /* LiveActivityStyle.swift */; };
 		CD7A11E62EF0C0DE00A1B2C3 /* SpoolStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E52EF0C0DE00A1B2C3 /* SpoolStyleViews.swift */; };
-		CD7A11E82EF0C0DE00A1B2C3 /* MinimalStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E72EF0C0DE00A1B2C3 /* MinimalStyleViews.swift */; };
+		CD7A11E82EF0C0DE00A1B2C3 /* ClassicStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E72EF0C0DE00A1B2C3 /* ClassicStyleViews.swift */; };
 		CD7B00012EF0C0DE00A1B2C3 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF967FB2AB5E2A900D7FF15 /* Utils.swift */; };
 		CD7B00022EF0C0DE00A1B2C3 /* ViewExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1E1FD72ACF654400A311C3 /* ViewExtension.swift */; };
 		CD7B00032EF0C0DE00A1B2C3 /* DateDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD1F6C52C4EC26D006666EC /* DateDisplayView.swift */; };
@@ -56,7 +56,7 @@
 		CD7B000A2EF0C0DE00A1B2C3 /* PrintStatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */; };
 		CD7B000B2EF0C0DE00A1B2C3 /* PrintProgressViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */; };
 		CD7B000C2EF0C0DE00A1B2C3 /* SpoolStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E52EF0C0DE00A1B2C3 /* SpoolStyleViews.swift */; };
-		CD7B000D2EF0C0DE00A1B2C3 /* MinimalStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E72EF0C0DE00A1B2C3 /* MinimalStyleViews.swift */; };
+		CD7B000D2EF0C0DE00A1B2C3 /* ClassicStyleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7A11E72EF0C0DE00A1B2C3 /* ClassicStyleViews.swift */; };
 		CD7B000F2EF0C0DE00A1B2C3 /* PrintActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7B000E2EF0C0DE00A1B2C3 /* PrintActivity.swift */; };
 		CD7B00102EF0C0DE00A1B2C3 /* PrintActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7B000E2EF0C0DE00A1B2C3 /* PrintActivity.swift */; };
 		CD7B00122EF0C0DE00A1B2C3 /* LiveActivityPreviewFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7B00112EF0C0DE00A1B2C3 /* LiveActivityPreviewFactory.swift */; };
@@ -163,7 +163,7 @@
 		CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintProgressViews.swift; sourceTree = "<group>"; };
 		CD7A11E22EF0C0DE00A1B2C3 /* LiveActivityStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityStyle.swift; sourceTree = "<group>"; };
 		CD7A11E52EF0C0DE00A1B2C3 /* SpoolStyleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpoolStyleViews.swift; sourceTree = "<group>"; };
-		CD7A11E72EF0C0DE00A1B2C3 /* MinimalStyleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalStyleViews.swift; sourceTree = "<group>"; };
+		CD7A11E72EF0C0DE00A1B2C3 /* ClassicStyleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicStyleViews.swift; sourceTree = "<group>"; };
 		CD7B000E2EF0C0DE00A1B2C3 /* PrintActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintActivity.swift; sourceTree = "<group>"; };
 		CD7B00112EF0C0DE00A1B2C3 /* LiveActivityPreviewFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityPreviewFactory.swift; sourceTree = "<group>"; };
 		CD8D5C2F2E997D3C000F093C /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -242,7 +242,6 @@
 			children = (
 				D38458DA93635BF066E7A368 /* Preview Assets.xcassets */,
 			);
-			name = "Preview Content";
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
@@ -269,7 +268,6 @@
 				513CF6D35019C11613BF0B1F /* WidgetTheme.swift */,
 				17A2403A7AEDFCA357AD7B74 /* WidgetTimeline.swift */,
 			);
-			name = Widgets;
 			path = Widgets;
 			sourceTree = "<group>";
 		};
@@ -336,7 +334,6 @@
 				9EF37EFB53AC71A33BFD60C4 /* HomeWidgetApi.g.swift */,
 				CE8BD7D6D289B84D5E6ED849 /* HomeWidgetBridge.swift */,
 			);
-			name = HomeWidget;
 			path = HomeWidget;
 			sourceTree = "<group>";
 		};
@@ -381,7 +378,7 @@
 				CD54F7E32C0CD9D000BC3025 /* PrintStatusIndicatorView.swift */,
 				CD7A11E02EF0C0DE00A1B2C3 /* PrintProgressViews.swift */,
 				CD7A11E52EF0C0DE00A1B2C3 /* SpoolStyleViews.swift */,
-				CD7A11E72EF0C0DE00A1B2C3 /* MinimalStyleViews.swift */,
+				CD7A11E72EF0C0DE00A1B2C3 /* ClassicStyleViews.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -705,7 +702,7 @@
 				CD7B000A2EF0C0DE00A1B2C3 /* PrintStatusIndicatorView.swift in Sources */,
 				CD7B000B2EF0C0DE00A1B2C3 /* PrintProgressViews.swift in Sources */,
 				CD7B000C2EF0C0DE00A1B2C3 /* SpoolStyleViews.swift in Sources */,
-				CD7B000D2EF0C0DE00A1B2C3 /* MinimalStyleViews.swift in Sources */,
+				CD7B000D2EF0C0DE00A1B2C3 /* ClassicStyleViews.swift in Sources */,
 				CD7B000F2EF0C0DE00A1B2C3 /* PrintActivity.swift in Sources */,
 				CD7B00122EF0C0DE00A1B2C3 /* LiveActivityPreviewFactory.swift in Sources */,
 				219862BC8446FAFFCF2C4ADA /* WidgetSnapshot.swift in Sources */,
@@ -730,7 +727,7 @@
 				CD54F7E42C0CD9D000BC3025 /* PrintStatusIndicatorView.swift in Sources */,
 				CD7A11E12EF0C0DE00A1B2C3 /* PrintProgressViews.swift in Sources */,
 				CD7A11E62EF0C0DE00A1B2C3 /* SpoolStyleViews.swift in Sources */,
-				CD7A11E82EF0C0DE00A1B2C3 /* MinimalStyleViews.swift in Sources */,
+				CD7A11E82EF0C0DE00A1B2C3 /* ClassicStyleViews.swift in Sources */,
 				CD1E1FD82ACF654400A311C3 /* ViewExtension.swift in Sources */,
 				0E524F7BE1F01F1EF6A1C01C /* LiveActivitiesAppAttributes.swift in Sources */,
 				8B71D8DBB2CE0C232081903B /* LiveActivityThumbnail.swift in Sources */,
