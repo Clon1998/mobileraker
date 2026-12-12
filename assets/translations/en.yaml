@@ -623,7 +623,7 @@ pages:
       live_activity_styles:
         toolpath: Toolpath
         spool: Spool
-        minimal: Minimal
+        classic: Classic
       opt_out_marketing: Marketing Notifications
       opt_out_marketing_helper: Receive updates on sales and promotions
       opt_out_marketing_error: Error loading marketing preferences, please try again later.

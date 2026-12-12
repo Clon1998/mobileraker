@@ -46,16 +46,21 @@ struct PrintingLiveActivity: Widget {
                         .padding(.leading)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Group {
-                        if let symbol = activity.stateSymbol {
-                            Image(systemName: symbol)
-                        } else {
-                            PrintPercentText(progress: activity.printProgress)
+                    if style == .classic {
+                        PrintStatusIndicatorView(activity: activity, widthHeight: 25, progressLineWidth: 3.3)
+                            .padding(.trailing)
+                    } else {
+                        Group {
+                            if let symbol = activity.stateSymbol {
+                                Image(systemName: symbol)
+                            } else {
+                                PrintPercentText(progress: activity.printProgress)
+                            }
                         }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(stateColor)
+                        .padding(.trailing)
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(stateColor)
-                    .padding(.trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Group {
@@ -64,8 +69,8 @@ struct PrintingLiveActivity: Widget {
                             ToolpathIslandExpandedView(activity: activity)
                         case .spool:
                             SpoolIslandExpandedView(activity: activity)
-                        case .minimal:
-                            MinimalIslandExpandedView(activity: activity)
+                        case .classic:
+                            ClassicIslandExpandedView(activity: activity)
                         }
                     }
                     .padding(.horizontal)
@@ -86,30 +91,46 @@ struct PrintingLiveActivity: Widget {
                 case .spool:
                     SpoolView(progress: activity.printProgress, color: stateColor, size: 26, onIsland: true,
                               detailed: false, rimLineWidth: 5, hubLineWidth: 3.5)
-                case .minimal:
-                    PrintPictureTile(activity: activity, size: 24, cornerRadius: 6)
+                case .classic:
+                    IslandWidthAdaptiveView {
+                        ClassicIslandCompactLeadingView(activity: activity)
+                    } limited: {
+                        Image("mr_logo")
+                            .resizable()
+                            .scaledToFit()
+                    }
                 }
             } compactTrailing: {
-                IslandWidthAdaptiveView {
-                    if let symbol = activity.stateSymbol {
-                        Image(systemName: symbol)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(stateColor)
-                    } else if let eta = activity.etaDate, shouldShowAsTimer(eta, delta: 1) {
-                        // Workaround because .timer is broken and takes up to much space...
-                        Text("00:00")
-                            .hidden()
-                            .overlay(alignment: .leading) {
-                                DateTimerView(date: eta)
-                            }
-                            .foregroundStyle(stateColor)
-                    } else {
-                        PrintPercentText(progress: activity.printProgress)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(stateColor)
+                if style == .classic {
+                    IslandWidthAdaptiveView {
+                        PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
+                            .scaledToFit()
+                            .padding(.horizontal, 2.0)
+                    } limited: {
+                        PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
                     }
-                } limited: {
-                    PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
+                } else {
+                    IslandWidthAdaptiveView {
+                        if let symbol = activity.stateSymbol {
+                            Image(systemName: symbol)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(stateColor)
+                        } else if let eta = activity.etaDate, shouldShowAsTimer(eta, delta: 1) {
+                            // Workaround because .timer is broken and takes up to much space...
+                            Text("00:00")
+                                .hidden()
+                                .overlay(alignment: .leading) {
+                                    DateTimerView(date: eta)
+                                }
+                                .foregroundStyle(stateColor)
+                        } else {
+                            PrintPercentText(progress: activity.printProgress)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(stateColor)
+                        }
+                    } limited: {
+                        PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
+                    }
                 }
             } minimal: {
                 switch style {
@@ -128,8 +149,10 @@ struct PrintingLiveActivity: Widget {
                 case .spool:
                     SpoolView(progress: activity.printProgress, color: stateColor, size: 24, onIsland: true,
                               detailed: false, rimLineWidth: 5, hubLineWidth: 3.5)
-                case .minimal:
-                    MinimalIslandMinimalView(activity: activity)
+                case .classic:
+                    PrintStatusIndicatorView(activity: activity, widthHeight: 15, progressLineWidth: 2.5)
+                        .scaledToFit()
+                        .padding(.horizontal, 2.0)
                 }
             }
             .keylineTint(colorWithRGBA(activity.printerColorDark))
@@ -419,11 +442,11 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Minimal: Content",
+    "Classic: Content",
     as: .content,
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity(style: .minimal)
+    PrintingLiveActivity(style: .classic)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.missingEta
     LiveActivitiesAppAttributes.ContentState.printingShortEta
@@ -438,11 +461,11 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Minimal: Island expanded",
+    "Classic: Island expanded",
     as: .dynamicIsland(.expanded),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity(style: .minimal)
+    PrintingLiveActivity(style: .classic)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
     LiveActivitiesAppAttributes.ContentState.missingEta
@@ -454,11 +477,11 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Minimal: Island compact",
+    "Classic: Island compact",
     as: .dynamicIsland(.compact),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity(style: .minimal)
+    PrintingLiveActivity(style: .classic)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
     LiveActivitiesAppAttributes.ContentState.printingShortEta
@@ -469,11 +492,11 @@ extension LiveActivitiesAppAttributes.ContentState {
 
 @available(iOS 18.0, *)
 #Preview(
-    "Minimal: Island minimal",
+    "Classic: Island minimal",
     as: .dynamicIsland(.minimal),
     using: LiveActivitiesAppAttributes.previewAttributes
 ) {
-    PrintingLiveActivity(style: .minimal)
+    PrintingLiveActivity(style: .classic)
 } contentStates: {
     LiveActivitiesAppAttributes.ContentState.printingWithThumbnail
     LiveActivitiesAppAttributes.ContentState.paused

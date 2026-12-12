@@ -11,8 +11,8 @@ enum LiveActivityStyle {
   /// A spool unwinds its filament, the picture of the print is in the background
   spool,
 
-  /// Picture, text and a plain progress bar
-  minimal;
+  /// The design before the redesign: text and a progress bar
+  classic;
 
   static LiveActivityStyle fromName(String? name) =>
       values.firstWhere((style) => style.name == name, orElse: () => toolpath);

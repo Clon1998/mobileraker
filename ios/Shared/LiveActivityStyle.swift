@@ -12,8 +12,8 @@ enum LiveActivityStyle: String, CaseIterable {
     case toolpath
     /// A spool unwinds its filament, the picture of the print is in the background
     case spool
-    /// Picture, text and a plain progress bar
-    case minimal
+    /// The design before the redesign: text and a progress bar
+    case classic
 
     private static let key = "liveActivityStyle"
 

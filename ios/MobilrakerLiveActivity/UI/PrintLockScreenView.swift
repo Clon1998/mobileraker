@@ -33,7 +33,7 @@ struct MediumPrintLockScreenView: View {
         switch style {
         case .toolpath: StandardPrintLockScreenView(activity: activity)
         case .spool: SpoolPrintLockScreenView(activity: activity)
-        case .minimal: MinimalPrintLockScreenView(activity: activity)
+        case .classic: ClassicPrintLockScreenView(activity: activity)
         }
     }
 }
@@ -48,7 +48,7 @@ struct SmallStyledPrintLockScreenView: View {
         switch style {
         case .toolpath: SmallPrintLockScreenView(activity: activity)
         case .spool: SmallSpoolPrintLockScreenView(activity: activity)
-        case .minimal: SmallMinimalPrintLockScreenView(activity: activity)
+        case .classic: SmallClassicPrintLockScreenView(activity: activity)
         }
     }
 }

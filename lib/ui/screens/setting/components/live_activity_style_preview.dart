@@ -50,7 +50,7 @@ class LiveActivityStylePreview extends ConsumerWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: SizedBox(
-          height: style == LiveActivityStyle.minimal ? 112 : 146,
+          height: style == LiveActivityStyle.classic ? 124 : 146,
           child: UiKitView(
             // The native view only reads its parameters once
             key: ValueKey(

@@ -575,7 +575,7 @@ pages:
       live_activity_styles:
         toolpath: Werkzeugpfad
         spool: Spule
-        minimal: Minimal
+        classic: Klassisch
       opt_out_marketing: Marketing Benachrichtigungen
       opt_out_marketing_helper: Erhalten Sie aktuelle Informationen über Verkaufsaktionen und Sonderangebote.
       opt_out_marketing_error: Fehler beim Laden der Marketing-Einstellungen, bitte versuchen Sie es später erneut.

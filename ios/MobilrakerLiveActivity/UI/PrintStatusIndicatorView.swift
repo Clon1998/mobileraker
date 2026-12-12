@@ -25,6 +25,8 @@ struct PrintStatusIndicatorView: View {
             createStatusImage(systemName: "pause.circle")
         case "error":
             createStatusImage(systemName: "exclamationmark.triangle")
+        case "cancelled":
+            createStatusImage(systemName: "xmark.circle")
         default:
             CircularProgressView(progress: activity.printProgress, widthHeight: widthHeight, lineWidth: progressLineWidth, color_int: UInt32(activity.printerColorDark))
         }
