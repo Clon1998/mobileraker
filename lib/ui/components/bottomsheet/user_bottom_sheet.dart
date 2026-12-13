@@ -625,7 +625,13 @@ class _UserBottomSheetController extends _$UserBottomSheetController {
     if (result?.confirmed != true) return;
 
     try {
-      usr.delete();
+      await usr.delete();
+    } on FirebaseAuthException catch (e) {
+      talker.error('Error deleting user account', e);
+      final message = e.code == 'requires-recent-login'
+          ? 'For security reasons, please sign out, sign in again and then delete your account.'
+          : e.message;
+      state = state.whenData((value) => value.copyWith(errorText: message));
     } catch (e) {
       talker.error('Error deleting user account', e);
       state = state.whenData((value) => value.copyWith(
