@@ -32,7 +32,9 @@ import awesome_notifications_fcm
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     LiveActivityBridge.shared.register(with: engineBridge.applicationRegistrar.messenger())
-    engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityPreview")?
-      .register(LiveActivityPreviewFactory(), withId: LiveActivityPreviewFactory.viewType)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityPreview") {
+      registrar.register(
+        LiveActivityPreviewFactory(messenger: registrar.messenger()), withId: LiveActivityPreviewFactory.viewType)
+    }
   }
 }
