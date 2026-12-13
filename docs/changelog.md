@@ -1,5 +1,7 @@
 # Mobileraker - Changelog
 
+## [2.9.18] - 2027-01-xx
+
 ## [2.9.17] - 2026-12-13
 
 ### Enhancements
