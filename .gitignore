@@ -61,3 +61,11 @@ firebase.json
 /misc/store_live/
 /tool/store_live/local.env
 __pycache__/
+
+# Local agent files: plans, todos and design references (see AGENTS.md), local MCP server config
+/agent-notes/
+/.mcp.json
+
+# Native build output outside /build/
+/android/build/
+/ios/build/
