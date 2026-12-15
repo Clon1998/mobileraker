@@ -133,9 +133,14 @@ class _BodyData extends ConsumerWidget {
             Text('pages.setting.notification.hardware_settings_helper'.tr(), style: themeData.textTheme.bodySmall),
             SnapshotWebcamSetting(
               availableWebcams: model.webcams,
-              selectedWebcam: model.webcams
-                  .where((e) => e.uid == model.deviceFcmSettings.settings.snapshotWebcam)
-                  .firstOrNull,
+              // On older moonraker versions the name was stored instead of the uid.
+              selectedWebcam:
+                  model.webcams
+                      .where((e) => e.uid == model.deviceFcmSettings.settings.snapshotWebcam)
+                      .firstOrNull ??
+                  model.webcams
+                      .where((e) => e.name == model.deviceFcmSettings.settings.snapshotWebcam)
+                      .firstOrNull,
               onChanged: controller.onSnapshotWebcamChanged,
             ),
             IgnoreFilamentSensorsNotificationSetting(

@@ -3,6 +3,8 @@
  * All rights reserved.
  */
 
+import 'package:common/exceptions/mobileraker_exception.dart';
+import 'package:common/network/json_rpc_client.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../network/moonraker_database_client.dart';
@@ -23,10 +25,9 @@ class WebcamInfoRepositoryLegacy extends WebcamInfoRepository {
         .map((key, value) {
           return MapEntry(
               key,
-              WebcamInfo.fromJson({
-                'uuid': key,
-                ...value,
-              }));
+              // The DB key is the only reliable id. Entries might have no uid or a wrong one (the cam's name) stored,
+              // so it must override whatever is in the value.
+              WebcamInfo.fromJson({...value, 'uid': key}));
         })
         .values
         .toList(growable: false);
@@ -36,20 +37,25 @@ class WebcamInfoRepositoryLegacy extends WebcamInfoRepository {
   Future<WebcamInfo> addOrUpdate(WebcamInfo webcamInfo) async {
     var uuid = (webcamInfo.uid == null || webcamInfo.uid!.isEmpty) ? const Uuid().v4() : webcamInfo.uid!;
 
-    await _databaseService.addDatabaseItem('mobileraker', 'webcams.$uuid', webcamInfo);
-    return webcamInfo.copyWith(uid: uuid);
+    final toStore = webcamInfo.copyWith(uid: uuid);
+    await _databaseService.addDatabaseItem('mobileraker', 'webcams.$uuid', toStore);
+    return toStore;
   }
 
   @override
-  Future<WebcamInfo> remove(String uuid) async {
-    Map<String, dynamic> json = await _databaseService.deleteDatabaseItem('mobileraker', 'webcams.$uuid');
-
-    return WebcamInfo.fromJson({'uuid': uuid, ...json});
+  Future<void> remove(String uuid) async {
+    try {
+      await _databaseService.deleteDatabaseItem('mobileraker', 'webcams.$uuid', throwOnError: true);
+    } on JRpcError catch (e) {
+      // Already gone, e.g. deleted by another device.
+      if (e.message.contains('not found')) return;
+      throw MobilerakerException('Unable to delete webcam with uuid:$uuid', parentException: e);
+    }
   }
 
   @override
   Future<WebcamInfo> get(String uuid) async {
     Map<String, dynamic> json = await _databaseService.getDatabaseItem('mobileraker', key: 'webcams.$uuid');
-    return WebcamInfo.fromJson({'uuid': uuid, ...json});
+    return WebcamInfo.fromJson({...json, 'uid': uuid});
   }
 }

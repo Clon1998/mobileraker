@@ -84,7 +84,7 @@ class MoonrakerDatabaseClient {
   }
 
   /// see: https://moonraker.readthedocs.io/en/latest/web_api/#delete-database-item
-  Future<dynamic> deleteDatabaseItem(String namespace, String key) async {
+  Future<dynamic> deleteDatabaseItem(String namespace, String key, {bool throwOnError = false}) async {
     try {
       _validateClientConnection();
       RpcResponse blockingResponse = await _jsonRpcClient
@@ -92,6 +92,7 @@ class MoonrakerDatabaseClient {
 
       return blockingResponse.result['value'];
     } on JRpcError catch (e) {
+      if (throwOnError) rethrow;
       if (e.message.contains('not found')) {
         // Add a log that states that the item was not found and could not be deleted:
         talker.warning('Failed to delete item: Item with key \'$key\' not found in namespace \'$namespace\'.');

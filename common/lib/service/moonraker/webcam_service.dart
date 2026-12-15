@@ -155,19 +155,19 @@ class WebcamService {
     }
   }
 
-  Future<List<WebcamInfo>> deleteWebcamInfoInBulk(List<WebcamInfo> cams) {
+  Future<void> deleteWebcamInfoInBulk(List<WebcamInfo> cams) async {
     talker.info('$_logTag BULK REMOVE Webcams "${cams.length}" request...');
     try {
-      return Future.wait(cams.map((e) => deleteWebcamInfo(e)));
+      await Future.wait(cams.map((e) => deleteWebcamInfo(e)));
     } catch (e) {
-      throw MobilerakerException('Error while trying to add or modify webcams in bulk!', parentException: e);
+      throw MobilerakerException('Error while trying to delete webcams in bulk!', parentException: e);
     }
   }
 
-  Future<WebcamInfo> deleteWebcamInfo(WebcamInfo cam) async {
+  Future<void> deleteWebcamInfo(WebcamInfo cam) async {
     talker.info('$_logTag DELETE Webcam "${cam.name}" request...');
     try {
-      return await _webcamInfoRepository.remove(cam.uid ?? cam.name);
+      await _webcamInfoRepository.remove(cam.uid ?? cam.name);
     } catch (e) {
       throw MobilerakerException('Unable to delete webcam info for ${cam.uid}', parentException: e);
     }

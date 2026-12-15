@@ -35,7 +35,7 @@ abstract class WebcamInfoRepository {
 
   Future<WebcamInfo> get(String uuid);
 
-  Future<WebcamInfo> remove(String uuid);
+  Future<void> remove(String uuid);
 
   Future<List<WebcamInfo>> fetchAll();
 }

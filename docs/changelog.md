@@ -2,6 +2,11 @@
 
 ## [2.9.18] - 2027-01-xx
 
+### Bug Fixes
+
+- **Webcams on older Moonraker versions**: Fixed webcams that could not be deleted, showed up twice or had the wrong
+  name in the printer settings when using an older Moonraker version (v0.8.0 and earlier builds).
+
 ## [2.9.17] - 2026-12-13
 
 ### Enhancements
