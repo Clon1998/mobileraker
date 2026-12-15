@@ -110,48 +110,45 @@ a new language.
    - Import the project into your preferred Integrated Development Environment (IDE).
 
 3. **Clone the `mobileraker_pro_pub` Repository:**
-   - Clone the [mobileraker_pro](https://github.com/Clon1998/mobileraker_pro_pub) repository into same location as the
-     `mobileraker` repository.
-   - Folder structure should look like this:
+   - The supporter features are closed source. [mobileraker_pro_pub](https://github.com/Clon1998/mobileraker_pro_pub) is
+     a public stub with the same API, so you can build the app without them. Its README lists what is missing.
+   - Clone it into the same location as the `mobileraker` repository:
      ```bash
      .
      ├── mobileraker
      └── mobileraker_pro_pub
      ```
 
-4. **Configure Dependency in `pubspec.yaml`:**
-   - In [pubspec.yaml](pubspec.yaml), verify that the `path` option for the `mobileraker_pro` dependency is used that
-     points to the cloned `mobileraker_pro_pub` repository.
+4. **Use the Stub:**
+   - Create a `pubspec_overrides.yaml` in the `mobileraker` folder. This way you don't have to change `pubspec.yaml`:
      ```yaml
-     ...
+     dependency_overrides:
        mobileraker_pro:
          path: ../mobileraker_pro_pub
      ```
+   - Don't commit this file.
 
 5. **Generate Required Files:**
-   - Run the following commands in the terminal of the repos root folder:
+   - Run the following commands in the `mobileraker` folder, in this order:
      ```bash
-     flutter pub get
-     flutter packages pub run build_runner build
-     cd common
-     flutter pub get
-     flutter packages pub run build_runner build
+     (cd common && flutter pub get && dart run build_runner build)
+     (cd ../mobileraker_pro_pub && flutter pub get && dart run build_runner build)
+     flutter pub get && dart run build_runner build
      ```
-     This will generate necessary files in both the root folder and the `common` folder.
 
 6. **Firebase Configuration:**
-   - Run the command:
+   - The app needs a Firebase project to start. Run the following command in the `mobileraker` folder to set up your own
+     for Android and iOS:
      ```bash
      flutterfire configure
      ```
-     This step configures your Firebase project, targeting both Android and iOS platforms, and generates
-     a `firebase_options.dart` file.
+   - Replace `lib/firebase_options.dart` in the `mobileraker_pro_pub` repository with the generated
+     `firebase_options.dart`. Don't commit it.
 
-7. **Update `firebase_options.dart`:**
-   - Replace the contents of the `firebase_options.dart` file in the cloned `mobileraker_pro_pub` repository with the
-     contents of the `firebase_options.dart` file generated in the previous step.
-8. **Run the App:**
+7. **Run the App:**
    - Run the app on your preferred device or emulator. Happy coding!
+   - Debug builds unlock all supporter features. The closed source ones show a placeholder or stay empty.
+   - Release builds need your own signing config, on iOS also your own team and bundle IDs.
 
 ---
 
