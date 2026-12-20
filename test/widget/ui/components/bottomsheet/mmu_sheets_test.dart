@@ -95,6 +95,43 @@ void main() {
       await tester.unmountApp();
     });
 
+    testWidgets('a tool picked on top is sent and closes both sheets', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
+
+      await tester.tap(find.text('Select tool'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('T2'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_CHANGE_TOOL TOOL=2']);
+      expect(find.text('T2'), findsNothing);
+      expect(find.text('Check all gates'), findsNothing);
+      await tester.unmountApp();
+    });
+
+    testWidgets('unload runs from here', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
+
+      await tester.tap(find.text('Unload'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_UNLOAD']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('during a print the tool and unload rows do nothing', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded', mmu: {'print_state': 'printing'});
+
+      await tester.tap(find.text('Select tool'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Unload'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('T2'), findsNothing);
+      expect(gcodeSent(), isEmpty);
+      await tester.unmountApp();
+    });
+
     testWidgets('the tool map opens on top and goes back without sending', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
       // The first sheet closes by dragging or tapping outside, it has no back or close button.
