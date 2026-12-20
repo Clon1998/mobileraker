@@ -1714,6 +1714,7 @@ components:
       unauthorized: Access Denied
   tool_channel_selector:
     active_toolhead: Active Toolhead
+    active_mmu_tool: Active MMU Tool
     no_tool:
       subtitle: No toolhead selected
       action: Tap to select a toolhead
