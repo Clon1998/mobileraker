@@ -14,15 +14,17 @@ import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
 import 'package:test_support/test_support.dart';
 
 import '../../../../helpers/sheet_router.dart';
 
 /// Happy Hare simulator captures, shared with the common marshalling tests.
-Printer _printer(String fixture) {
+Printer _printer(String fixture, {Map<String, dynamic> mmu = const {}}) {
   final json = jsonDecode(File('common/test_resources/mmu/happy_hare/$fixture.json').readAsStringSync());
   final status = (json as Map<String, dynamic>)['status'] as Map<String, dynamic>;
+  (status['mmu'] as Map<String, dynamic>).addAll(mmu);
   final builder = PrinterBuilder.preview();
   for (final key in status.keys) {
     builder.partialUpdateField(key, status);
@@ -37,15 +39,26 @@ void main() {
   late FakeJsonRpcClient rpc;
   late FakeDialogService dialogs;
 
-  Future<void> open(WidgetTester tester, ProSheetType type, String fixture, {DialogResponse? dialogResponse}) async {
+  Future<void> open(
+    WidgetTester tester,
+    ProSheetType type,
+    String fixture, {
+    Object? data,
+    Map<String, dynamic> mmu = const {},
+    DialogResponse? dialogResponse,
+  }) async {
     rpc = FakeJsonRpcClient();
     dialogs = FakeDialogService(response: dialogResponse);
     await tester.openSheet(
-      BottomSheetConfig(type: type, data: machine.uuid),
+      BottomSheetConfig(type: type, data: data ?? machine.uuid),
       overrides: [
         snackBarServiceProvider.overrideWithValue(FakeSnackBarService()),
         dialogServiceProvider.overrideWithValue(dialogs),
-        ...connectedMachineOverrides(machine, client: rpc, printer: _printer(fixture)),
+        ...connectedMachineOverrides(
+          machine,
+          client: rpc,
+          printer: _printer(fixture, mmu: mmu),
+        ),
         isSupporterProvider.overrideWithValue(true),
       ],
     );
@@ -144,6 +157,70 @@ void main() {
       await open(tester, ProSheetType.mmuRecovery, 'v4_3/boxturtle/loaded');
 
       expect(find.text('The MMU has no error right now.'), findsOneWidget);
+      await tester.unmountApp();
+    });
+  });
+
+  group('gate', () {
+    // Gate 3 of the ERCF capture: PLA+ Matte, filled, 250 °C, endless spool group of its own.
+    Future<void> openGate(WidgetTester tester, {Map<String, dynamic> mmu = const {}}) => open(
+      tester,
+      ProSheetType.mmuGate,
+      'v4_3/ercf_mmu_cutter/loaded',
+      data: MmuGateSheetArgs(machineUUID: machine.uuid, laneIndex: 3),
+      mmu: mmu,
+    );
+
+    testWidgets('shows the gate and changes its availability', (tester) async {
+      await openGate(tester);
+
+      expect(find.text('Gate 3'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'PLA+ Matte'), findsOneWidget);
+      expect(find.text('#CB5539'), findsOneWidget);
+      expect(find.text('T3'), findsOneWidget);
+
+      await tester.tap(find.text('Buffered'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_GATE_MAP GATE=3 AVAILABLE=2']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('a new name is sent once, with the temperature', (tester) async {
+      await openGate(tester);
+
+      await tester.enterText(find.widgetWithText(TextField, 'PLA+ Matte'), 'Matte #1');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      // Leaving the field must not send it again.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ["MMU_GATE_MAP GATE=3 NAME='Matte #1' TEMP=250"]);
+      await tester.unmountApp();
+    });
+
+    testWidgets('an unchanged field sends nothing', (tester) async {
+      await openGate(tester);
+
+      await tester.tap(find.widgetWithText(TextField, 'PLA+'));
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), isEmpty);
+      await tester.unmountApp();
+    });
+
+    testWidgets('Spoolman in pull mode locks the filament fields', (tester) async {
+      await openGate(tester, mmu: {'spoolman_support': 'pull'});
+
+      expect(find.text('Spoolman provides the filament of this gate'), findsOneWidget);
+      expect(tester.widget<TextField>(find.widgetWithText(TextField, 'PLA+ Matte')).enabled, isFalse);
+      // Availability still belongs to the MMU.
+      await tester.tap(find.text('Empty'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_GATE_MAP GATE=3 AVAILABLE=0']);
       await tester.unmountApp();
     });
   });

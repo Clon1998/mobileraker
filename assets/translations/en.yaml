@@ -1802,6 +1802,28 @@ components:
       spool_title: Select spool
       eject: Eject filament
       mark_available: Mark as filled
+      edit: Edit gate
+    gate_sheet:
+      no_spool: No spool assigned
+      spool_info: "Spool #{id}"
+      spool_left: "{} left"
+      change: Change
+      availability: Availability
+      availability_state:
+        empty: Empty
+        available: Filled
+        buffered: Buffered
+        unknown: Unknown
+      material: Material
+      name: Name
+      color: Color
+      temperature: Temperature
+      from_spoolman: Spoolman provides the filament of this gate
+      speed: Load speed
+      tools: Tools
+      endless_spool_group: Endless spool group
+      endless_spool_group_value: "{} · gates {}"
+      none: None
     unit_header: "{name} · {count} LANES"
     unit_header_gates: "{name} · {count} GATES"
     drawing:

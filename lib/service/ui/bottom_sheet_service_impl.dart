@@ -23,6 +23,7 @@ import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_actions_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_recovery_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
 import 'package:mobileraker_pro/job_queue/ui/job_queue_sheet.dart';
@@ -133,6 +134,19 @@ class BottomSheetServiceImpl implements BottomSheetService {
         },
       ),
     GoRoute(
+      name: ProSheetType.mmuGate.name,
+      path: '/sheet/mmu-gate',
+      pageBuilder: (context, state) {
+        assert(state.extra is MmuGateSheetArgs, 'Invalid extra data for MmuGateSheetArgs');
+        return PagedSheetPage(
+          scrollConfiguration: const SheetScrollConfiguration(),
+          key: state.pageKey,
+          name: state.name,
+          child: MmuGateSheet(args: state.extra as MmuGateSheetArgs),
+        );
+      },
+    ),
+    GoRoute(
       name: ProSheetType.aboutCoddyAd.name,
       path: '/sheet/about-coddy-ad',
       pageBuilder: (context, state) =>
@@ -187,14 +201,20 @@ class BottomSheetServiceImpl implements BottomSheetService {
       name: ProSheetType.selectSpoolman.name,
       path: '/sheet/select-spoolman',
       pageBuilder: (context, state) {
-        assert(state.extra is String, 'Invalid extra data for String');
+        assert(
+          state.extra is String || state.extra is SelectSpoolmanSheetArgs,
+          'Invalid extra data for String or SelectSpoolmanSheetArgs',
+        );
 
         // SheetContentScaffold
         return PagedSheetPage(
           scrollConfiguration: const SheetScrollConfiguration(),
           key: state.pageKey,
           name: state.name,
-          child: SelectSpoolmanSheet(machineUUID: state.extra as String),
+          child: switch (state.extra) {
+            final SelectSpoolmanSheetArgs args => SelectSpoolmanSheet.pick(args),
+            _ => SelectSpoolmanSheet(machineUUID: state.extra as String),
+          },
         );
       },
     ),
