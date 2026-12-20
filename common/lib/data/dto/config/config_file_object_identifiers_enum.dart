@@ -24,6 +24,8 @@ enum ConfigFileObjectIdentifiers {
   heater_generic(null),
   led(null),
   manual_probe(null),
+  mmu(null), // Happy Hare
+  mmu_machine(null), // Happy Hare
   motion_report(null),
   neopixel(null),
   output_pin(null),
