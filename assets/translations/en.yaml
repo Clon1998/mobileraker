@@ -1733,6 +1733,7 @@ components:
       title: Happy Hare {} is not supported
       body: Update Happy Hare to {} or newer to see your MMU here.
     gate: Gate {}
+    show_unit: Show {}
     bypass: Bypass
     tool_on_gate: "{tool} · Gate {gate}"
     subtitle:
