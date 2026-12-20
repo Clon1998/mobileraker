@@ -16,7 +16,10 @@ mixin DialogIdentifierMixin {}
 
 enum CommonDialogs implements DialogIdentifierMixin {
   activeMachine,
-  stacktrace;
+  stacktrace,
+
+  /// Explains that a feature needs a supporter subscription. [DialogRequest.body] says which feature.
+  supporterOnlyFeature;
 }
 
 typedef DialogCompleter = Function(DialogResponse);

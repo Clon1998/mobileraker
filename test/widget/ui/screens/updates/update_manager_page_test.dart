@@ -17,7 +17,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/service/ui/dialog_service_impl.dart';
 import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/dialog/text_input/text_input_dialog.dart';
 import 'package:mobileraker/ui/screens/updates/update_manager_page.dart';
@@ -176,7 +175,7 @@ void main() {
     await tester.tap(find.text('Update all in one tap'));
     await tester.pumpAndSettle();
 
-    expect(dialogs.requests.single.type, DialogType.supporterOnlyFeature);
+    expect(dialogs.requests.single.type, CommonDialogs.supporterOnlyFeature);
     expect(callsOf('machine.update.upgrade'), isEmpty);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Update').first);
@@ -260,7 +259,7 @@ void main() {
     await tester.tap(find.text('Klipper'));
     await tester.pumpAndSettle();
 
-    expect(dialogs.requests.single.type, DialogType.supporterOnlyFeature);
+    expect(dialogs.requests.single.type, CommonDialogs.supporterOnlyFeature);
     expect(callsOf('machine.update.rollback'), isEmpty);
     await tester.unmountApp();
   });
@@ -450,7 +449,7 @@ void main() {
       await tester.tap(paneButton('Roll back'));
       await tester.pumpAndSettle();
 
-      expect(dialogs.requests.single.type, DialogType.supporterOnlyFeature);
+      expect(dialogs.requests.single.type, CommonDialogs.supporterOnlyFeature);
       expect(callsOf('machine.update.rollback'), isEmpty);
       await tester.unmountApp();
     });
