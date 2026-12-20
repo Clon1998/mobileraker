@@ -1764,6 +1764,35 @@ components:
       other: busy
     unlock: Unlock
     select_tool: Select tool
+    actions:
+      check_gates: Check all gates
+      check_gates_hint: Finds out which gates hold filament
+      eject: Eject filament from gate {}
+      select_bypass: Select bypass
+      home: Home selector
+      recover: Recover state
+      recover_hint: Re-detects where the filament is
+      endless_spool: Endless spool
+      endless_spool_hint: Switches to a gate in the same group when a spool runs out
+      enabled: MMU enabled
+      enabled_hint: Enabling resets the MMU state
+    recovery:
+      title_load: Failed to load {}
+      title_unload: Failed to unload {}
+      title_paused: MMU paused
+      title_ok: MMU
+      no_error: The MMU has no error right now.
+      retry: Retry {}
+      manual: Fixed it by hand?
+      manual_hint: Tell the MMU where the filament is now.
+      location:
+        unloaded: Unloaded
+        inBowden: In bowden
+        loaded: Loaded
+      confirm_title: "Set the filament position to {}?"
+      confirm_body: The MMU takes your word for it. If the filament is somewhere else, the next move may grind or jam it.
+      confirm_action: Confirm
+      auto: Let the MMU detect it
     gate_action:
       load: Load this gate
       load_hint: "Unloads {} first"

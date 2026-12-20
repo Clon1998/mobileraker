@@ -22,6 +22,8 @@ import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_actions_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_recovery_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
 import 'package:mobileraker_pro/job_queue/ui/job_queue_sheet.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
@@ -109,6 +111,27 @@ class BottomSheetServiceImpl implements BottomSheetService {
         );
       },
     ),
+    for (final (type, path) in [
+      (ProSheetType.mmuActions, '/sheet/mmu-actions'),
+      (ProSheetType.mmuRecovery, '/sheet/mmu-recovery'),
+    ])
+      GoRoute(
+        name: type.name,
+        path: path,
+        pageBuilder: (context, state) {
+          assert(state.extra is String, 'Invalid extra data for String');
+          final machineUUID = state.extra as String;
+          return PagedSheetPage(
+            scrollConfiguration: const SheetScrollConfiguration(),
+            key: state.pageKey,
+            name: state.name,
+            child: switch (type) {
+              ProSheetType.mmuRecovery => MmuRecoverySheet(machineUUID: machineUUID),
+              _ => MmuActionsSheet(machineUUID: machineUUID),
+            },
+          );
+        },
+      ),
     GoRoute(
       name: ProSheetType.aboutCoddyAd.name,
       path: '/sheet/about-coddy-ad',
