@@ -1592,6 +1592,8 @@ components:
       can still update each software on its own for free.
     update_rollback: Sorry, rolling back to the previous version is only available
       to Supporters.
+    mmu: Controlling the MMU from the app is only available to Supporters. Everyone
+      can see its state.
   machine_deletion_warning:
     title: Machine Deletion
     subtitle: It seems like you are not a Supporter. Only supports can have more than
@@ -1725,6 +1727,10 @@ components:
   mmu:
     title: MMU
     more: More
+    teaser: Supporters can load, unload and change tools from here
+    too_old:
+      title: Happy Hare {} is not supported
+      body: Update Happy Hare to {} or newer to see your MMU here.
     gate: Gate {}
     bypass: Bypass
     tool_on_gate: "{tool} · Gate {gate}"

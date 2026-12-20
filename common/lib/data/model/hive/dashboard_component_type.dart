@@ -47,4 +47,6 @@ enum DashboardComponentType {
   gcodeConsole,
   @HiveField(18)
   macroGroupClassic,
+  @HiveField(19)
+  mmu,
 }
