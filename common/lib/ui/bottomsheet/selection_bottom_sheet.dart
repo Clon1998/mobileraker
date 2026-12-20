@@ -18,6 +18,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
+import '../components/sheet_back_button.dart';
+
 class SelectionBottomSheet<T> extends HookConsumerWidget {
   const SelectionBottomSheet({super.key, required this.arguments});
 
@@ -104,15 +106,7 @@ class _Title<T> extends HookWidget {
   Widget build(BuildContext context) {
     final node = useFocusNode();
 
-    final backButton = IconButton(
-      icon: const Icon(Icons.arrow_back),
-      tooltip: MaterialLocalizations
-          .of(context)
-          .backButtonTooltip,
-      onPressed: context.pop,
-    ).only((ModalRoute
-        .of(context)
-        ?.impliesAppBarDismissal == true));
+    final backButton = SheetBackButton.maybe(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,

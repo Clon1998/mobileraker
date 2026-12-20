@@ -92,8 +92,9 @@ void main() {
 
     testWidgets('the tool map opens on top and goes back without sending', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
-      // A sheet at the root closes by dragging, it has no back button.
+      // The first sheet closes the modal, so it gets a close button instead.
       expect(find.byType(BackButtonIcon), findsNothing);
+      expect(find.byIcon(Icons.close), findsOneWidget);
 
       await tester.tap(find.text('Tool → gate map'));
       await tester.pumpAndSettle();
@@ -104,6 +105,11 @@ void main() {
 
       expect(find.text('Reset 1:1'), findsNothing);
       expect(find.text('Check all gates'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Check all gates'), findsNothing);
       expect(gcodeSent(), isEmpty);
       await tester.unmountApp();
     });
