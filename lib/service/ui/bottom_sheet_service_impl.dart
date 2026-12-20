@@ -25,6 +25,7 @@ import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_shee
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_actions_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_status_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_endless_spool_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_tool_map_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_recovery_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
@@ -118,6 +119,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       (ProSheetType.mmuActions, '/sheet/mmu-actions'),
       (ProSheetType.mmuRecovery, '/sheet/mmu-recovery'),
       (ProSheetType.mmuToolMap, '/sheet/mmu-tool-map'),
+      (ProSheetType.mmuEndlessSpool, '/sheet/mmu-endless-spool'),
       (ProSheetType.mmuStatus, '/sheet/mmu-status'),
     ])
       GoRoute(
@@ -133,6 +135,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
             child: switch (type) {
               ProSheetType.mmuRecovery => MmuRecoverySheet(machineUUID: machineUUID),
               ProSheetType.mmuToolMap => MmuToolMapSheet(machineUUID: machineUUID),
+              ProSheetType.mmuEndlessSpool => MmuEndlessSpoolSheet(machineUUID: machineUUID),
               ProSheetType.mmuStatus => MmuStatusSheet(machineUUID: machineUUID),
               _ => MmuActionsSheet(machineUUID: machineUUID),
             },

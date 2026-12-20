@@ -50,8 +50,11 @@ void main() {
     String fixture, {
     Object? data,
     Map<String, dynamic> mmu = const {},
+    Map<String, dynamic> config = const {},
     DialogResponse? dialogResponse,
   }) async {
+    final printer = _printer(fixture, mmu: mmu);
+    printer.configFile.rawConfig.addAll(config);
     rpc = FakeJsonRpcClient();
     dialogs = FakeDialogService(response: dialogResponse);
     await tester.openSheet(
@@ -59,11 +62,7 @@ void main() {
       overrides: [
         snackBarServiceProvider.overrideWithValue(FakeSnackBarService()),
         dialogServiceProvider.overrideWithValue(dialogs),
-        ...connectedMachineOverrides(
-          machine,
-          client: rpc,
-          printer: _printer(fixture, mmu: mmu),
-        ),
+        ...connectedMachineOverrides(machine, client: rpc, printer: printer),
         isSupporterProvider.overrideWithValue(true),
       ],
     );
@@ -187,21 +186,22 @@ void main() {
       }
       expect(gcodeSent(), isEmpty);
 
-      // Endless spool belongs to the print, it stays.
+      // Endless spool belongs to the print, its sheet still opens.
       await tester.tap(find.text('Endless spool'));
       await tester.pumpAndSettle();
-      expect(gcodeSent(), hasLength(1));
+      expect(find.text('Group by filament'), findsOneWidget);
       await tester.unmountApp();
     });
 
-    testWidgets('the endless spool switch toggles it', (tester) async {
+    testWidgets('endless spool shows its state and opens its sheet on top', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
 
-      final value = tester.widget<Switch>(find.byType(Switch).first).value;
+      expect(find.text('Off'), findsOneWidget);
       await tester.tap(find.text('Endless spool'));
       await tester.pumpAndSettle();
 
-      expect(gcodeSent(), ['MMU_ENDLESS_SPOOL ENABLE=${value ? 0 : 1} QUIET=1']);
+      expect(find.text('Group by filament'), findsOneWidget);
+      expect(find.byType(BackButtonIcon), findsOneWidget);
       await tester.unmountApp();
     });
   });
@@ -482,6 +482,84 @@ void main() {
       await tester.scrollUntilVisible(find.text('Failed here'), 100);
 
       expect(find.text('Failed here'), findsOneWidget);
+      await tester.unmountApp();
+    });
+  });
+
+  group('endless spool', () {
+    testWidgets('pairs two gates and sends every group with Apply', (tester) async {
+      await open(tester, ProSheetType.mmuEndlessSpool, 'v4_3/ercf_mmu_cutter/loaded');
+
+      expect(find.text('Group 1'), findsNothing);
+      await tester.tap(find.text('Gate 0 · ABS+'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('With gate 4'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Group 1'), findsNWidgets(2));
+      expect(gcodeSent(), isEmpty);
+      await tester.tap(find.text('Apply'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_ENDLESS_SPOOL GROUPS=4,1,2,3,4,5,6,7 QUIET=1']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('groups gates with the same material and color', (tester) async {
+      await open(
+        tester,
+        ProSheetType.mmuEndlessSpool,
+        'v4_3/ercf_mmu_cutter/loaded',
+        mmu: {
+          // Gates 2 and 3 both hold this PLA+.
+          'gate_color': ['bd6ac3', '06bdf4', '622c48', '622c48', 'c7a5c9', '9a3fc1', 'da9735', 'bb2564'],
+          'gate_color_rgb': [
+            [0.741, 0.416, 0.765],
+            [0.024, 0.741, 0.957],
+            [0.384, 0.173, 0.282],
+            [0.384, 0.173, 0.282],
+            [0.78, 0.647, 0.788],
+            [0.604, 0.247, 0.757],
+            [0.855, 0.592, 0.208],
+            [0.733, 0.145, 0.392],
+          ],
+        },
+      );
+
+      await tester.tap(find.text('Group by filament'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Apply'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_ENDLESS_SPOOL GROUPS=0,1,2,2,4,5,6,7 QUIET=1']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('the switch turns it on right away', (tester) async {
+      await open(tester, ProSheetType.mmuEndlessSpool, 'v4_3/ercf_mmu_cutter/loaded');
+
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_ENDLESS_SPOOL ENABLE=1 QUIET=1']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('groups built by Happy Hare from the gate map are read-only', (tester) async {
+      await open(
+        tester,
+        ProSheetType.mmuEndlessSpool,
+        'v4_3/ercf_mmu_cutter/loaded',
+        config: {
+          'mmu_parameters': {'endless_spool_auto_groups': 1},
+        },
+      );
+
+      expect(find.textContaining('endless_spool_auto_groups'), findsOneWidget);
+      await tester.tap(find.text('Gate 0 · ABS+'));
+      await tester.pumpAndSettle();
+      expect(find.text('With gate 4'), findsNothing);
+      expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Group by filament')).onPressed, isNull);
       await tester.unmountApp();
     });
   });

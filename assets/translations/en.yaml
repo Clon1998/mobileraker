@@ -1776,6 +1776,10 @@ components:
       recover_hint: Re-detects where the filament is
       endless_spool: Endless spool
       endless_spool_hint: Switches to a gate in the same group when a spool runs out
+      endless_spool_on: On · {} groups
+      endless_spool_on_single: On · 1 group
+      endless_spool_on_none: On · no groups set
+      endless_spool_off: "Off"
       enabled: MMU enabled
       enabled_hint: Enabling resets the MMU state
       tool_map: Tool → gate map
@@ -1835,6 +1839,19 @@ components:
       differs: Differs
       reset: Reset 1:1
       apply: Apply
+    endless_spool:
+      title: Endless spool
+      hint: Gates in the same group back each other up. When one runs out during a print, the MMU carries on with another gate of its group.
+      enabled: Endless spool
+      auto_groups: Happy Hare builds the groups from material and color (endless_spool_auto_groups), so they can't be set here.
+      no_groups: No gates back each other up yet. Put at least two gates in the same group.
+      group: Group {}
+      alone: On its own
+      with_gate: With gate {}
+      gates: Gates {}
+      pick_group: Group of gate {}
+      by_filament: Group by filament
+      apply: Apply
     recovery:
       title_load: Failed to load {}
       title_unload: Failed to unload {}
@@ -1882,6 +1899,7 @@ components:
       tools: Tools
       endless_spool_group: Endless spool group
       endless_spool_group_value: "{} · gates {}"
+      endless_spool_group_none: On its own
       none: None
     unit_header: "{name} · GATES {first}–{last}"
     unit_header_single: "{name} · GATE {first}"
