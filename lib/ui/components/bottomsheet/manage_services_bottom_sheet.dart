@@ -44,14 +44,6 @@ class ManageServicesBottomSheet extends ConsumerWidget {
 
     return SheetContentScaffold(
       topBar: SheetSearchHeader(
-        // Opened from the printer actions sheet: back to it
-        leading: ModalRoute.of(context)?.impliesAppBarDismissal == true
-            ? IconButton(
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                icon: const BackButtonIcon(),
-                onPressed: context.pop,
-              )
-            : null,
         title: tr('bottom_sheets.non_printing.manage_service.title'),
         subtitle: count == null ? null : plural('bottom_sheets.non_printing.manage_service.available', count),
       ),

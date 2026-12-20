@@ -14,6 +14,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/components/sheet_back_button.dart';
 
 class SettingsBottomSheet extends ConsumerWidget {
   const SettingsBottomSheet({super.key, required this.arguments});
@@ -26,6 +27,7 @@ class SettingsBottomSheet extends ConsumerWidget {
       preferredSize: Size.fromHeight(kToolbarHeight),
       child: ListTile(
         visualDensity: VisualDensity.compact,
+        leading: SheetBackButton.maybe(context),
         title: Text(arguments.title, style: Theme.of(context).textTheme.headlineSmall),
       ),
     );

@@ -15,6 +15,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
+import '../components/sheet_back_button.dart';
+
 class SortModeBottomSheet extends ConsumerWidget {
   const SortModeBottomSheet({super.key, required this.arguments});
 
@@ -30,7 +32,7 @@ class SortModeBottomSheet extends ConsumerWidget {
           ListTile(
             visualDensity: VisualDensity.compact,
             titleAlignment: ListTileTitleAlignment.center,
-            // leading: arguments.leading,
+            leading: SheetBackButton.maybe(context),
             horizontalTitleGap: 8,
             title: const Text('pages.files.sort_by.sort_by').tr(),
             minLeadingWidth: 42,

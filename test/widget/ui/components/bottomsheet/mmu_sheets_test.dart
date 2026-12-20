@@ -90,6 +90,24 @@ void main() {
       await tester.unmountApp();
     });
 
+    testWidgets('the tool map opens on top and goes back without sending', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
+      // A sheet at the root closes by dragging, it has no back button.
+      expect(find.byType(BackButtonIcon), findsNothing);
+
+      await tester.tap(find.text('Tool → gate map'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reset 1:1'), findsOneWidget);
+
+      await tester.tap(find.byType(BackButtonIcon));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Reset 1:1'), findsNothing);
+      expect(find.text('Check all gates'), findsOneWidget);
+      expect(gcodeSent(), isEmpty);
+      await tester.unmountApp();
+    });
+
     testWidgets('the endless spool switch toggles it', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
 

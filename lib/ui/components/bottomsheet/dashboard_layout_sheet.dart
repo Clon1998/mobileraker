@@ -12,6 +12,7 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/ui/components/async_guard.dart';
+import 'package:common/ui/components/sheet_back_button.dart';
 import 'package:common/ui/theme/theme_pack.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/build_context_extension.dart';
@@ -54,6 +55,7 @@ class DashboardLayoutBottomSheet extends HookConsumerWidget {
         children: [
           ListTile(
             visualDensity: VisualDensity.compact,
+            leading: SheetBackButton.maybe(context),
             titleAlignment: ListTileTitleAlignment.center,
             title: Text('bottom_sheets.dashboard_layout.title', style: themeData.textTheme.titleLarge).tr(),
             subtitle: Text.rich(

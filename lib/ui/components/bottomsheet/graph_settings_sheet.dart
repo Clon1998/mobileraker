@@ -5,6 +5,7 @@
 
 import 'package:common/service/moonraker/temperature_store_service.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/ui/components/sheet_back_button.dart';
 import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class GraphSettingsSheet extends ConsumerWidget {
       preferredSize: Size.fromHeight(kToolbarHeight),
       child: ListTile(
         visualDensity: VisualDensity.compact,
+        leading: SheetBackButton.maybe(context),
         title: Text('bottom_sheets.temp_chart_settings.title', style: Theme.of(context).textTheme.headlineSmall).tr(),
       ),
     );
