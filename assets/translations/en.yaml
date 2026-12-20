@@ -1778,6 +1778,38 @@ components:
       enabled_hint: Enabling resets the MMU state
       tool_map: Tool → gate map
       tool_map_hint: Choose which gate each tool loads from
+    status:
+      title: MMU status
+      nothing_loaded: Nothing loaded
+      position: Filament position
+      position_hint: Only sensors this MMU has are shown.
+      node:
+        gate: Gate
+        encoder: Encoder
+        buffer: Buffer
+        bowden: Bowden
+        extruder: Extruder
+        gear: Gear
+        toolhead: Toolhead
+        nozzle: Nozzle
+      sensor:
+        detected: Filament
+        none: Empty
+        unknown: Unknown
+        failed: Failed here
+      gear_engaged: Engaged
+      gear_free: Free
+      selector: Selector
+      servo_up: servo up
+      servo_down: servo down
+      encoder: Encoder
+      sync: Sync feedback
+      flow: Flowguard
+      flow_ok: OK
+      flow_check: Check
+      on: On
+      off: Off
+      tool_changes: Tool changes this print
     tool_map:
       title: Tool → gate map
       hint: Which gate each tool loads from

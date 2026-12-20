@@ -315,4 +315,40 @@ void main() {
       await tester.unmountApp();
     });
   });
+
+  group('status', () {
+    testWidgets('shows the loaded filament, its position and the selector', (tester) async {
+      await open(tester, ProSheetType.mmuStatus, 'v4_3/ercf_mmu_cutter/loaded');
+
+      expect(find.text('MMU status'), findsOneWidget);
+      expect(find.text('Filament position'), findsOneWidget);
+      expect(find.text('Bowden'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Tool changes this print'), 100);
+      expect(find.text('Selector'), findsOneWidget);
+      expect(gcodeSent(), isEmpty);
+      await tester.unmountApp();
+    });
+
+    testWidgets('leaves out what the unit does not have', (tester) async {
+      await open(tester, ProSheetType.mmuStatus, 'v4_3/boxturtle/loaded');
+      await tester.scrollUntilVisible(find.text('Tool changes this print'), 100);
+
+      expect(find.text('Selector'), findsNothing);
+      await tester.unmountApp();
+    });
+
+    testWidgets('marks where a load failed', (tester) async {
+      // A load that stopped in the bowden: the next sensor, the extruder's, is where it failed.
+      await open(
+        tester,
+        ProSheetType.mmuStatus,
+        'v4_3/ercf_mmu_cutter/loaded',
+        mmu: {'print_state': 'pause_locked', 'filament_pos': 3, 'filament_direction': 1},
+      );
+      await tester.scrollUntilVisible(find.text('Failed here'), 100);
+
+      expect(find.text('Failed here'), findsOneWidget);
+      await tester.unmountApp();
+    });
+  });
 }
