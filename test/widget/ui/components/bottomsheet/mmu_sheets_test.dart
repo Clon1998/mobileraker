@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,6 +15,10 @@ import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
+import 'package:mobileraker_pro/mmu/service/mmu_providers.dart';
+import 'package:mobileraker_pro/mmu/ui/mmu_sheets.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
 import 'package:test_support/test_support.dart';
@@ -92,9 +97,9 @@ void main() {
 
     testWidgets('the tool map opens on top and goes back without sending', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
-      // The first sheet closes the modal, so it gets a close button instead.
+      // The first sheet closes by dragging or tapping outside, it has no back or close button.
       expect(find.byType(BackButtonIcon), findsNothing);
-      expect(find.byIcon(Icons.close), findsOneWidget);
+      expect(find.byIcon(Icons.close), findsNothing);
 
       await tester.tap(find.text('Tool → gate map'));
       await tester.pumpAndSettle();
@@ -105,11 +110,6 @@ void main() {
 
       expect(find.text('Reset 1:1'), findsNothing);
       expect(find.text('Check all gates'), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.close));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Check all gates'), findsNothing);
       expect(gcodeSent(), isEmpty);
       await tester.unmountApp();
     });
@@ -304,6 +304,46 @@ void main() {
       expect(gcodeSent(), isEmpty);
       await tester.unmountApp();
     });
+  });
+
+  testWidgets('back from Edit gate returns to the gate sheet', (tester) async {
+    rpc = FakeJsonRpcClient();
+    late WidgetRef hostRef;
+    late BuildContext hostContext;
+    await tester.pumpRouterApp(
+      sheetRouter(
+        home: Consumer(
+          builder: (context, ref, _) {
+            hostRef = ref;
+            hostContext = context;
+            // Keeps the MMU loaded, as the card does.
+            ref.watch(mmuSystemProvider(machine.uuid));
+            return const SizedBox.expand();
+          },
+        ),
+      ),
+      overrides: [
+        bottomSheetServiceProvider.overrideWith(bottomSheetServiceImpl),
+        snackBarServiceProvider.overrideWithValue(FakeSnackBarService()),
+        dialogServiceProvider.overrideWithValue(FakeDialogService()),
+        ...connectedMachineOverrides(machine, client: rpc, printer: _printer('v4_3/ercf_mmu_cutter/loaded')),
+        isSupporterProvider.overrideWithValue(true),
+      ],
+    );
+    await tester.pumpAndSettle();
+    unawaited(MmuSheets(hostRef, machine.uuid).gateActions(hostContext, 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Edit gate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Availability'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButtonIcon));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Availability'), findsNothing);
+    expect(find.text('Edit gate'), findsOneWidget);
+    await tester.unmountApp();
   });
 
   group('tool map', () {

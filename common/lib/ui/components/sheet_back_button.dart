@@ -5,28 +5,21 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smooth_sheets/smooth_sheets.dart';
 
-/// Leading button of a sheet header, like an AppBar's implied leading: back to the sheet below while stacked on
-/// another one, close at the root.
+/// Back button for the header of a sheet that is stacked on another one, like an AppBar's implied back button.
+/// The first sheet is closed by dragging it down or tapping outside, so it gets none.
 class SheetBackButton extends StatelessWidget {
-  const SheetBackButton({super.key, required this.close});
+  const SheetBackButton({super.key});
 
-  /// Shows a close icon: the sheet is the first one, popping it closes the modal.
-  final bool close;
-
-  /// The button for the current sheet page, null outside of a sheet (e.g. a header reused in a page).
-  static Widget? maybe(BuildContext context) {
-    if (context.findAncestorWidgetOfExactType<PagedSheet>() == null) return null;
-    return SheetBackButton(close: ModalRoute.of(context)?.impliesAppBarDismissal != true);
-  }
+  /// A [SheetBackButton] if the current sheet was pushed on top of another one, else null.
+  static Widget? maybe(BuildContext context) =>
+      ModalRoute.of(context)?.impliesAppBarDismissal == true ? const SheetBackButton() : null;
 
   @override
   Widget build(BuildContext context) {
-    final localizations = MaterialLocalizations.of(context);
     return IconButton(
-      icon: close ? const Icon(Icons.close) : const BackButtonIcon(),
-      tooltip: close ? localizations.closeButtonTooltip : localizations.backButtonTooltip,
+      icon: const BackButtonIcon(),
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
       onPressed: context.pop,
     );
   }
