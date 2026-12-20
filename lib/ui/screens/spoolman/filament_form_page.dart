@@ -34,8 +34,7 @@ import 'package:mobileraker_pro/spoolman/service/spoolman_service.dart';
 import 'package:mobileraker_pro/spoolman/ui/extra_fields_form.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../printers/components/section_header.dart';
 
 part 'filament_form_page.freezed.dart';
@@ -491,7 +490,7 @@ class _FilamentFormPageController extends _$FilamentFormPageController {
 
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<GetVendor>(
           options: [
             for (final vendor in vendors.sortedBy((e) => e.name))

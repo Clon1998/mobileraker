@@ -8,8 +8,7 @@ import 'dart:async';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:test_support/test_support.dart';
 
 import '../../../../helpers/sheet_router.dart';
@@ -31,7 +30,7 @@ void main() {
   Future<void> openSheet(WidgetTester tester, SelectionBottomSheetArgs<String> args, {bool settle = true}) async {
     popped = [];
     final result = await tester.openSheet(
-      BottomSheetConfig(type: SheetType.selections, data: args),
+      BottomSheetConfig(type: CommonSheetType.selections, data: args),
       settle: settle,
     );
     result.then(popped.add).ignore();

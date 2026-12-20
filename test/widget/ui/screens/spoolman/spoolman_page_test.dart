@@ -219,7 +219,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(sheets.shown.map((c) => c.type).toList().sublist(sheets.shown.length - 2), [
         SheetType.actions,
-        SheetType.selections,
+        CommonSheetType.selections,
       ]);
     }
 
@@ -474,7 +474,7 @@ void main() {
 
       await tester.tap(find.widgetWithText(InputChip, 'PLA'));
       await tester.pumpAndSettle();
-      expect(sheets.shown.last.type, SheetType.selections, reason: 'the material sheet');
+      expect(sheets.shown.last.type, CommonSheetType.selections, reason: 'the material sheet');
 
       await tester.tap(find.byTooltip('Remove'));
       await tester.pumpAndSettle();

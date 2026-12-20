@@ -43,8 +43,7 @@ import 'package:overflow_view/overflow_view.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../../components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'toolhead_info/toolhead_info_table_controller.dart';
 
 part 'control_xyz_card.freezed.dart';
@@ -711,7 +710,7 @@ class _ControlXYZCardController extends _$ControlXYZCardController {
 
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<String>(
           options: [
             for (final beaconModel in beaconModels)

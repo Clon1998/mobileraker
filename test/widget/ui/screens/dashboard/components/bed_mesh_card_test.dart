@@ -12,7 +12,7 @@ import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker/ui/screens/dashboard/components/bed_mesh_card.dart';
 import 'package:test_support/test_support.dart';
 

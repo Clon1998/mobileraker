@@ -51,7 +51,7 @@ import 'package:persistent_header_adaptive/persistent_header_adaptive.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../../components/bottomsheet/sort_mode_bottom_sheet.dart';
 import '../../components/connection/machine_connection_guard.dart';
 import '../../components/machine_state_indicator.dart';
@@ -365,7 +365,7 @@ Future<bool> _pickGroupBy(WidgetRef ref, SpoolGroupBy? groupBy) async {
       .read(bottomSheetServiceProvider)
       .show(
         BottomSheetConfig(
-          type: SheetType.selections,
+          type: CommonSheetType.selections,
           data: SelectionBottomSheetArgs<String>(
             title: const Text('pages.spoolman.groups.group_by').tr(),
             showSearch: false,

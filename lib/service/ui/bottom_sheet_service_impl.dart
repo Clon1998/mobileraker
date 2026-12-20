@@ -35,7 +35,7 @@ import '../../ui/components/bottomsheet/macro_group/manage_macro_group_macros_bo
 import '../../ui/components/bottomsheet/non_printing_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
-import '../../ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/user_bottom_sheet.dart';
 
 enum SheetType implements BottomSheetIdentifierMixin {
@@ -48,7 +48,6 @@ enum SheetType implements BottomSheetIdentifierMixin {
   dashobardLayout,
   sortMode,
   actions,
-  selections,
   colorPicker,
   confirm,
   graphSettings,
@@ -247,7 +246,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       },
     ),
     GoRoute(
-      name: SheetType.selections.name,
+      name: CommonSheetType.selections.name,
       path: '/sheet/selections',
       pageBuilder: (context, state) {
         assert(state.extra is SelectionBottomSheetArgs, 'Invalid extra data for SelectionBottomSheetArgs');

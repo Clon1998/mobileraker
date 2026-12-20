@@ -30,7 +30,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker_pro/misc/filament_extension.dart';
 import 'package:mobileraker_pro/spoolman/dto/create_spool.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_filament.dart';
@@ -41,7 +41,6 @@ import 'package:mobileraker_pro/spoolman/service/spoolman_service.dart';
 import 'package:mobileraker_pro/spoolman/ui/extra_fields_form.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
 import '../printers/components/section_header.dart';
 
 part 'spool_form_page.freezed.dart';
@@ -529,7 +528,7 @@ class _SpoolFormPageController extends _$SpoolFormPageController {
 
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<GetFilament>(
           options: [
             for (final filament in filaments.sortedBy((e) {

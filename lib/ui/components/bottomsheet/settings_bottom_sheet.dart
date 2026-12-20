@@ -11,10 +11,9 @@ import 'package:common/util/extensions/object_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
-import 'selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 
 class SettingsBottomSheet extends ConsumerWidget {
   const SettingsBottomSheet({super.key, required this.arguments});
@@ -141,7 +140,7 @@ class _ChoiceSetting extends ConsumerWidget {
   Future<void> _pick(BuildContext context, WidgetRef ref, dynamic current) async {
     final result = await ref.read(bottomSheetServiceProvider).show(
           BottomSheetConfig(
-            type: SheetType.selections,
+            type: CommonSheetType.selections,
             data: SelectionBottomSheetArgs(
               title: Text(setting.title),
               showSearch: false,

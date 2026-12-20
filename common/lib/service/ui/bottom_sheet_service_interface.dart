@@ -13,6 +13,9 @@ mixin BottomSheetIdentifierMixin implements Enum {
   // String get name;
 }
 
+/// Sheets that live in common, so the pro package can open them too. Their routes are registered by the app.
+enum CommonSheetType implements BottomSheetIdentifierMixin { selections }
+
 @Riverpod(keepAlive: true)
 BottomSheetService bottomSheetService(Ref ref) => throw UnimplementedError();
 

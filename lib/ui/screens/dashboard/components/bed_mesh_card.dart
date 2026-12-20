@@ -35,8 +35,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../routing/app_router.dart';
-import '../../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../../components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 
 part 'bed_mesh_card.freezed.dart';
 part 'bed_mesh_card.g.dart';
@@ -398,7 +397,7 @@ class _Controller extends _$Controller {
       }
       final res = await _bottomSheetService.show(
         BottomSheetConfig(
-          type: SheetType.selections,
+          type: CommonSheetType.selections,
           data: SelectionBottomSheetArgs<BedMeshProfile?>(
             options: [
               if (value.bedMesh?.profileName != null)

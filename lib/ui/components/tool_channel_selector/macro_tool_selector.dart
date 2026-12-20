@@ -17,8 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/tool_channel_selector/active_tool_channel.dart';
 import 'package:mobileraker/ui/components/tool_channel_selector/no_tool_selected.dart';
 import 'package:mobileraker/ui/components/tool_channel_selector/skeleton_tool_channel.dart';
@@ -125,7 +124,7 @@ class _MacroToolSelectorController extends _$MacroToolSelectorController {
 
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<GcodeMacro?>(
           showSearch: false,
           options: [

@@ -42,7 +42,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iabtcf_consent_info/iabtcf_consent_info.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker_pro/ads/ad_block_unit.dart';
 import 'package:mobileraker_pro/ads/admobs.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/coddy_ad_gallery.dart';
@@ -165,7 +165,7 @@ class DevPage extends HookConsumerWidget {
               },
             );
 
-            final resp = await bottomSheetService.show(BottomSheetConfig(type: SheetType.selections, data: a));
+            final resp = await bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.selections, data: a));
             talker.info("LEVEL 1 -> LEVEL 2 -> LEVEL 3 returned $resp");
             if (resp.confirmed) {
               ctx.pop(BottomSheetResult.confirmed());
@@ -173,7 +173,7 @@ class DevPage extends HookConsumerWidget {
           },
         );
 
-        final resp = await bottomSheetService.show(BottomSheetConfig(type: SheetType.selections, data: args));
+        final resp = await bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.selections, data: args));
         talker.info("LEVEL 1 -> LEVEL 2 returned $resp");
         if (resp.confirmed) {
           WidgetsBinding.instance.addPostFrameCallback((_) => octx.pop(BottomSheetResult.confirmed()));

@@ -24,8 +24,7 @@ import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/connection/client_type_indicator.dart';
 import 'package:mobileraker/ui/components/double_tap_zoom_viewer.dart';
 import 'package:mobileraker/ui/components/webcam/webcam.dart';
@@ -207,7 +206,7 @@ class _StackContent extends ConsumerWidget {
 
     final res = await ref.read(bottomSheetServiceProvider).show(
           BottomSheetConfig(
-            type: SheetType.selections,
+            type: CommonSheetType.selections,
             data: SelectionBottomSheetArgs<String>(
               options: [
                 for (final sensor in sensors)

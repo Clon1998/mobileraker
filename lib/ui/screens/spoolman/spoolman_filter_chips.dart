@@ -30,7 +30,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../service/ui/bottom_sheet_service_impl.dart';
 import '../../components/bottomsheet/action_bottom_sheet.dart';
-import '../../components/bottomsheet/selection_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../files/components/sorted_file_list_header.dart';
 
 part 'spoolman_filter_chips.freezed.dart';
@@ -354,7 +354,7 @@ class _SpoolmanFilterChipsController extends _$SpoolmanFilterChipsController {
   Future<void> filterMaterial() async {
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<String>(
           options: _spoolmanService.allMaterials().then((materials) async {
             // await Future.delayed(Duration(seconds: 4));
@@ -386,7 +386,7 @@ class _SpoolmanFilterChipsController extends _$SpoolmanFilterChipsController {
   Future<void> filterLocation() async {
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<String>(
           options: _spoolmanService.allLocations().then((locations) async {
             // await Future.delayed(Duration(seconds: 4));
@@ -421,7 +421,7 @@ class _SpoolmanFilterChipsController extends _$SpoolmanFilterChipsController {
 
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<GetFilament>(
           options: ref
               .read(filamentListProvider(
@@ -470,7 +470,7 @@ class _SpoolmanFilterChipsController extends _$SpoolmanFilterChipsController {
   Future<void> filterVendor() async {
     final res = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.selections,
+        type: CommonSheetType.selections,
         data: SelectionBottomSheetArgs<GetVendor>(
           options: ref.read(vendorListProvider(machineUUID).future).then((vendors) => [
                 for (final vendor in vendors.items.sortedBy((e) => e.name))
