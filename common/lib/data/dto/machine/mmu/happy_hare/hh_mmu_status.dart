@@ -73,6 +73,10 @@ sealed class HhMmuStatus with _$HhMmuStatus {
     @Default([]) List<double> gateRemainingWeight,
     @Default([]) List<List<double>> slicerColorRgb,
 
+    /// Tools of the print file, set by `MMU_SLICER_TOOL_MAP` at print start: `{tools: {"0": {color, material, temp,
+    /// name, in_use}}, referenced_tools, …}`. Colors are `RRGGBB[AA]` or W3C names.
+    @Default({}) Map<String, dynamic> slicerToolMap,
+
     /// Active unit's selector (v4). v3 reports [servo]/[grip] at the top level instead.
     HhSelectorStatus? selector,
     String? servo,
