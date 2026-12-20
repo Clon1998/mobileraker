@@ -26,9 +26,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:hooks_riverpod/misc.dart' show Override;
 import 'package:mobileraker/routing/app_router.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/dialog/text_input/text_input_dialog.dart';
 import 'package:mobileraker/ui/screens/files/components/sorted_file_list_header.dart';
 import 'package:mobileraker/ui/screens/files/file_manager_page.dart';
@@ -159,7 +158,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final config = sheets.shown.single;
-      expect(config.type, SheetType.sortMode);
+      expect(config.type, CommonSheetType.sortMode);
       final args = config.data as SortModeSheetArgs;
       expect(args.toShow, SortMode.availableForGCodes());
       expect(args.active, requestedSorts.last);
@@ -220,7 +219,7 @@ void main() {
 
       await openFileActions(tester, benchy);
 
-      expect(sheets.shown.single.type, SheetType.actions);
+      expect(sheets.shown.single.type, CommonSheetType.actions);
       expect(dialogs.confirms, hasLength(1));
       expect(rpc.calls.where((c) => c.method == 'server.files.delete_file').single.params, {
         'path': 'gcodes/benchy.gcode',

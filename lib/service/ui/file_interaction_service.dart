@@ -44,11 +44,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../routing/app_router.dart';
-import '../../ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import '../../ui/components/dialog/text_input/text_input_dialog.dart';
 import '../../ui/screens/files/components/remote_file_icon.dart';
 import '../../ui/screens/files/fleet_print/fleet_print_controller.dart';
-import 'bottom_sheet_service_impl.dart';
 import 'dialog_service_impl.dart';
 
 part 'file_interaction_service.g.dart';
@@ -166,7 +165,7 @@ class FileInteractionService {
 
     talker.info('[FileInteractionService($_machineUUID)] showing file action menu for ${file.name}');
 
-    final resp = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.actions, data: arg));
+    final resp = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.actions, data: arg));
 
     talker.info('[FileInteractionService($_machineUUID)] file action menu response: $resp');
     if (!resp.confirmed) return;
@@ -201,7 +200,7 @@ class FileInteractionService {
 
     talker.info('[FileInteractionService($_machineUUID)] showing multi file action menu for ${files.length} files');
 
-    final resp = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.actions, data: arg));
+    final resp = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.actions, data: arg));
 
     talker.info('[FileInteractionService($_machineUUID)] multi file action menu response: $resp');
     if (!resp.confirmed) return;
@@ -228,7 +227,7 @@ class FileInteractionService {
       ],
     );
 
-    final resp = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.actions, data: args));
+    final resp = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.actions, data: args));
 
     if (!resp.confirmed) return;
 

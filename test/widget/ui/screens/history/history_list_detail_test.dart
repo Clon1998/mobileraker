@@ -8,7 +8,7 @@ import 'package:common/data/dto/history/historical_print_job.dart';
 import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/payment_service.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
+import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -234,7 +234,7 @@ void main() {
       await tester.longPress(listEntry('benchy'));
       await tester.pumpAndSettle();
 
-      expect(sheets.shown.single.type, SheetType.actions);
+      expect(sheets.shown.single.type, CommonSheetType.actions);
       expect(details, findsNothing, reason: 'the pane is not changed');
       await tester.unmountApp();
     });
@@ -444,7 +444,7 @@ void main() {
       await tester.longPress(listEntry('benchy'));
       await tester.pumpAndSettle();
 
-      expect(sheets.shown.single.type, SheetType.actions);
+      expect(sheets.shown.single.type, CommonSheetType.actions);
       expect(find.byType(HistoryJobPage), findsNothing);
       await tester.unmountApp();
     });

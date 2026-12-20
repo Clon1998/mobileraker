@@ -129,7 +129,7 @@ class NonPrintingBottomSheet extends ConsumerWidget {
       final bottomSheetService = tsx.get(bottomSheetServiceProvider);
       final result = await bottomSheetService.show(
         BottomSheetConfig(
-          type: SheetType.confirm,
+          type: CommonSheetType.confirm,
           data: ConfirmationBottomSheetArgs(
             title: tr('bottom_sheets.non_printing.confirm_action.title'),
             description: tr('bottom_sheets.non_printing.confirm_action.body', gender: type),

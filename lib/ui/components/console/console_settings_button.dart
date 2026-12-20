@@ -9,8 +9,7 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
 
 class ConsoleSettingsButton extends ConsumerWidget {
   const ConsoleSettingsButton({super.key});
@@ -24,7 +23,7 @@ class ConsoleSettingsButton extends ConsumerWidget {
             .read(bottomSheetServiceProvider)
             .show(
           BottomSheetConfig(
-            type: SheetType.changeSettings,
+            type: CommonSheetType.changeSettings,
             data: SettingsBottomSheetArgs(
               title: tr('bottom_sheets.console_settings.title'),
               settings: [

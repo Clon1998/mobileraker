@@ -30,8 +30,7 @@ import 'package:mobileraker_pro/spoolman/ui/spoolman_tags_card.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'common_detail.dart';
 
 part 'filament_detail_page.g.dart';
@@ -362,7 +361,7 @@ class _FilamentDetailPageController extends _$FilamentDetailPageController
 
     final res = await bottomSheetServiceRef.show(
       BottomSheetConfig(
-        type: SheetType.actions,
+        type: CommonSheetType.actions,
         data: ActionBottomSheetArgs(
           title: RichText(
             text: TextSpan(

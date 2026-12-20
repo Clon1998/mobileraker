@@ -10,7 +10,7 @@ import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/screens/spoolman/filament_detail_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/spool_detail_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/vendor_detail_page.dart';

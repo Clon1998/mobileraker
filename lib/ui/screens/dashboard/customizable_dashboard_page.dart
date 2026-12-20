@@ -51,7 +51,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
 import 'package:mobileraker/ui/components/async_value_widget.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/connection/machine_connection_guard.dart';
 import 'package:mobileraker/ui/components/demo/demo_printer_widgets.dart';
 import 'package:mobileraker/ui/components/dialog/text_input/text_input_dialog.dart';
@@ -684,7 +684,7 @@ class _DashboardPageController extends _$DashboardPageController {
   void moreLayoutActions(Rect pos) async {
     var resp = await _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.actions,
+        type: CommonSheetType.actions,
         data: ActionBottomSheetArgs(
           actions: [LayoutSheetAction.rename, LayoutSheetAction.reset, LayoutSheetAction.export],
         ),

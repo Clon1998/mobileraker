@@ -28,8 +28,7 @@ import 'package:mobileraker_pro/spoolman/ui/spoolman_static_pagination.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'common_detail.dart';
 
 part 'vendor_detail_page.g.dart';
@@ -361,7 +360,7 @@ class _VendorDetailPageController extends _$VendorDetailPageController
   void onAction(ThemeData themeData) async {
     final res = await bottomSheetServiceRef.show(
       BottomSheetConfig(
-        type: SheetType.actions,
+        type: CommonSheetType.actions,
         data: ActionBottomSheetArgs(
           title: RichText(
             text: TextSpan(

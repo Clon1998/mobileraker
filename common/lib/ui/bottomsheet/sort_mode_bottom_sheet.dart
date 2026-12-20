@@ -11,7 +11,6 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
@@ -27,7 +26,7 @@ class SortModeBottomSheet extends ConsumerWidget {
       topBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Gap(10),
+          const SizedBox(height: 10),
           ListTile(
             visualDensity: VisualDensity.compact,
             titleAlignment: ListTileTitleAlignment.center,

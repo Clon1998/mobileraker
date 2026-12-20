@@ -24,7 +24,6 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker_pro/misc/filament_extension.dart';
 import 'package:mobileraker_pro/service/ui/pro_dialog_type.dart';
 import 'package:mobileraker_pro/service/ui/pro_routes.dart';
@@ -43,7 +42,7 @@ import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'common_detail.dart';
 
 part 'spool_detail_page.freezed.dart';
@@ -488,7 +487,7 @@ class _SpoolDetailPageController extends _$SpoolDetailPageController with Common
 
     final res = await bottomSheetServiceRef.show(
       BottomSheetConfig(
-        type: SheetType.actions,
+        type: CommonSheetType.actions,
         data: ActionBottomSheetArgs(
           title: RichText(
             text: TextSpan(

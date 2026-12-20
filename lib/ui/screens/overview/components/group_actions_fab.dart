@@ -17,13 +17,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/routing/app_router.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 
 // The whole flow (choose action -> pick group -> pick preset) is a chain of regular
-// bottomSheetService.show() calls (SheetType.actions -> CommonSheetType.selections -> CommonSheetType.selections)
+// bottomSheetService.show() calls (CommonSheetType.actions -> CommonSheetType.selections -> CommonSheetType.selections)
 // instead of a bespoke sheet widget. Each step pops itself as soon as it's done: option taps
 // self-pop by default (SelectionBottomSheetArgs without onConfirmed), and the preset picker stays
 // open across a cancelled confirm dialog by pop-ing only from inside onConfirmed. Only the OUTER
@@ -67,7 +66,7 @@ class GroupActionsFab extends ConsumerWidget {
 
     await bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.actions,
+        type: CommonSheetType.actions,
         data: ActionBottomSheetArgs(
           title: const Text('pages.overview.group_actions.title').tr(),
           actions: [
@@ -174,7 +173,7 @@ class GroupActionsFab extends ConsumerWidget {
     final bottomSheetService = ref.read(bottomSheetServiceProvider);
     final confirmation = await bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.confirm,
+        type: CommonSheetType.confirm,
         data: ConfirmationBottomSheetArgs(
           title: tr('pages.overview.group_preheat.confirm_title'),
           description: tr(

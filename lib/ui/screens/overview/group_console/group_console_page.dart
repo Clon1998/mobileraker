@@ -17,8 +17,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/console/console_settings_button.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 
@@ -195,7 +194,7 @@ class _BroadcastInput extends ConsumerWidget {
                     icon: const Icon(Icons.settings),
                     onPressed: () => ref.read(bottomSheetServiceProvider).show(
                           BottomSheetConfig(
-                            type: SheetType.changeSettings,
+                            type: CommonSheetType.changeSettings,
                             data: SettingsBottomSheetArgs(
                               title: tr('pages.overview.group_console.settings.title'),
                               settings: [

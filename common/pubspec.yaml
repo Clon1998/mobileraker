@@ -74,6 +74,7 @@ dependencies:
   #ui
   flutter_vector_icons: ^2.0.0
   flutter_svg: ^2.2.4
+  flutter_colorpicker: ^1.1.0
   flutter_svg_provider: ^1.0.7
   progress_indicators: ^1.0.0
   pull_to_refresh_flutter3: ^2.0.2

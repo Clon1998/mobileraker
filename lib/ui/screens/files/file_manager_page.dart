@@ -60,8 +60,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/service/ui/file_interaction_service.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
-import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/job_queue_fab.dart';
 import 'package:mobileraker/ui/screens/files/components/remote_file_list_tile.dart';
 import 'package:mobileraker/ui/screens/files/details/gcode_file_details_page.dart';
@@ -77,7 +77,6 @@ import 'package:rxdart/rxdart.dart';
 import 'package:stringr/stringr.dart';
 
 import '../../../routing/app_router.dart';
-import '../../../service/ui/bottom_sheet_service_impl.dart';
 import '../../components/connection/machine_connection_guard.dart';
 import 'components/shimmer_file_list.dart';
 import 'components/sorted_file_list_header.dart';
@@ -1243,7 +1242,7 @@ class _ModernFileManagerController extends _$ModernFileManagerController {
     talker.info('[ModernFileManagerController($machineUUID, $filePath)] opening settings');
     _bottomSheetService.show(
       BottomSheetConfig(
-        type: SheetType.changeSettings,
+        type: CommonSheetType.changeSettings,
         data: SettingsBottomSheetArgs(
           title: tr('bottom_sheets.file_manager_settings.title'),
           settings: [
@@ -1269,7 +1268,7 @@ class _ModernFileManagerController extends _$ModernFileManagerController {
     talker.info('[ModernFileManagerController($machineUUID, $filePath)] sort mode');
     final args = SortModeSheetArgs(toShow: _availableSortModes, active: state.sortConfiguration);
 
-    final res = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.sortMode, data: args));
+    final res = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.sortMode, data: args));
 
     if (res.confirmed == true) {
       talker.info('SortModeSheet confirmed: ${res.data}');

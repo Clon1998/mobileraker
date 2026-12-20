@@ -39,10 +39,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/routing/app_router.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/file_interaction_service.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/connection/machine_connection_guard.dart';
 import 'package:mobileraker/ui/components/emergency_stop_button.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
@@ -224,7 +223,7 @@ class _HistoryBody extends HookConsumerWidget {
           .read(bottomSheetServiceProvider)
           .show(
             BottomSheetConfig(
-              type: SheetType.sortMode,
+              type: CommonSheetType.sortMode,
               data: SortModeSheetArgs(toShow: SortMode.availableForHistory(), active: sort.value),
             ),
           );
@@ -1011,7 +1010,7 @@ Future<void> _showJobActions(WidgetRef ref, String machineUUID, HistoricalPrintJ
 
   final res = await bottomSheetService.show(
     BottomSheetConfig(
-      type: SheetType.actions,
+      type: CommonSheetType.actions,
       data: ActionBottomSheetArgs(
         title: Text(job.displayName, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(

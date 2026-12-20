@@ -19,8 +19,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
 import 'package:mobileraker_pro/gcode_preview/data/model/gcode_structure.dart';
 import 'package:mobileraker_pro/gcode_preview/data/model/gcode_visualizer_settings_key.dart';
 import 'package:mobileraker_pro/gcode_preview/gcode_layer_renderer.dart';
@@ -337,7 +336,7 @@ class _LivePreview extends HookConsumerWidget {
 
 BottomSheetConfig gCodeVisualizerSettingsSheetConfig() {
   return BottomSheetConfig(
-    type: SheetType.changeSettings,
+    type: CommonSheetType.changeSettings,
     data: SettingsBottomSheetArgs(title: tr('components.gcode_preview_settings_sheet.title'), settings: [
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showGrid, title: tr('components.gcode_preview_settings_sheet.show_grid.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_travel.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showAxes, title: tr('components.gcode_preview_settings_sheet.show_axes.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_axes.subtitle')),

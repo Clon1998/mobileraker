@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/bottomsheet/color_picker_sheet.dart';
+import 'package:common/ui/bottomsheet/color_picker_sheet.dart';
 import 'package:mobileraker_pro/misc/filament_extension.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_filament.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_vendor.dart';
@@ -28,8 +28,7 @@ import 'package:mobileraker_pro/spoolman/service/spoolman_service.dart';
 import 'package:mobileraker_pro/spoolman/ui/spoolman_scroll_pagination.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
-import '../../components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../files/components/sorted_file_list_header.dart';
 
@@ -233,7 +232,7 @@ class SpoolmanListHeader extends ConsumerWidget {
         .read(bottomSheetServiceProvider)
         .show(
           BottomSheetConfig(
-            type: SheetType.actions,
+            type: CommonSheetType.actions,
             data: ActionBottomSheetArgs(
               title: const Text('pages.spoolman.filters.title').tr(),
               actions: [
@@ -497,7 +496,7 @@ class _SpoolmanFilterChipsController extends _$SpoolmanFilterChipsController {
 
   Future<void> filterColor() async {
     final res = await _bottomSheetService.show(BottomSheetConfig(
-      type: SheetType.colorPicker,
+      type: CommonSheetType.colorPicker,
       data: ColorPickerSheetArgs(initialColor: state.color),
     ));
 

@@ -33,7 +33,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/screens/files/components/shimmer_file_list.dart';
 import 'package:persistent_header_adaptive/persistent_header_adaptive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -326,7 +326,7 @@ class _SelectFileBottomSheetController extends _$SelectFileBottomSheetController
     final model = state.requireValue;
     final args = SortModeSheetArgs(toShow: SortMode.availableForGCodes(), active: model.sortConfig);
 
-    final res = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.sortMode, data: args));
+    final res = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.sortMode, data: args));
 
     if (res.confirmed != true) return;
     final selected = res.data as SortConfiguration;

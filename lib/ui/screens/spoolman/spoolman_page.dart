@@ -50,9 +50,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:persistent_header_adaptive/persistent_header_adaptive.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
-import '../../components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import '../../components/connection/machine_connection_guard.dart';
 import '../../components/machine_state_indicator.dart';
 import 'common_detail.dart';
@@ -386,7 +385,7 @@ Future<void> _pickSort(WidgetRef ref, SpoolmanSortTarget target, SortConfigurati
   final res = await ref
       .read(bottomSheetServiceProvider)
       .show(
-        BottomSheetConfig(type: SheetType.sortMode, data: SortModeSheetArgs(toShow: target.modes, active: sort)),
+        BottomSheetConfig(type: CommonSheetType.sortMode, data: SortModeSheetArgs(toShow: target.modes, active: sort)),
       );
   if (!res.confirmed || res.data is! SortConfiguration) return;
   final picked = res.data as SortConfiguration;

@@ -12,14 +12,14 @@ import 'package:common/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/graph_settings_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/macros_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/manage_services_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/power_devices_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/select_file_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/settings_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
@@ -28,7 +28,7 @@ import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
 import 'package:mobileraker_pro/spoolman/ui/select_spoolman_sheet.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
-import '../../ui/components/bottomsheet/color_picker_sheet.dart';
+import 'package:common/ui/bottomsheet/color_picker_sheet.dart';
 import '../../ui/components/bottomsheet/dashboard_cards_sheet.dart';
 import '../../ui/components/bottomsheet/dashboard_layout_sheet.dart';
 import '../../ui/components/bottomsheet/macro_group/manage_macro_group_macros_bottom_sheet.dart';
@@ -46,12 +46,7 @@ enum SheetType implements BottomSheetIdentifierMixin {
   userManagement,
   dashboardCards,
   dashobardLayout,
-  sortMode,
-  actions,
-  colorPicker,
-  confirm,
   graphSettings,
-  changeSettings,
   selectPrintJob,
   macros,
   updateRecover,
@@ -88,7 +83,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       ],
     ),
     GoRoute(
-      name: SheetType.confirm.name,
+      name: CommonSheetType.confirm.name,
       path: '/sheet/confirm',
       pageBuilder: (context, state) {
         assert(state.extra is ConfirmationBottomSheetArgs, 'Invalid extra data for ConfirmationBottomSheetArgs');
@@ -216,7 +211,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       },
     ),
     GoRoute(
-      name: SheetType.sortMode.name,
+      name: CommonSheetType.sortMode.name,
       path: '/sheet/sort-mode',
       pageBuilder: (context, state) {
         assert(state.extra is SortModeSheetArgs, 'Invalid extra data for SortModeSheetArgs');
@@ -231,7 +226,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       },
     ),
     GoRoute(
-      name: SheetType.actions.name,
+      name: CommonSheetType.actions.name,
       path: '/sheet/actions',
       pageBuilder: (context, state) {
         assert(state.extra is ActionBottomSheetArgs, 'Invalid extra data for ActionBottomSheetArgs');
@@ -260,7 +255,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       },
     ),
     GoRoute(
-      name: SheetType.colorPicker.name,
+      name: CommonSheetType.colorPicker.name,
       path: '/sheet/color-picker',
       pageBuilder: (context, state) {
         assert(state.extra is ColorPickerSheetArgs?, 'Invalid extra data for ColorPickerSheetArgs');
@@ -321,7 +316,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
       },
     ),
     GoRoute(
-      name: SheetType.changeSettings.name,
+      name: CommonSheetType.changeSettings.name,
       path: '/sheet/settings',
       pageBuilder: (context, state) {
         assert(state.extra is SettingsBottomSheetArgs, 'Invalid extra data for SettingsBottomSheetArgs: ${state.extra.runtimeType}');

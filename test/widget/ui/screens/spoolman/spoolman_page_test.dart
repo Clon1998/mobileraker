@@ -13,10 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/screens/files/components/sorted_file_list_header.dart';
-import 'package:mobileraker/ui/components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/screens/spoolman/spoolman_page.dart';
 import 'package:mobileraker_pro/service/ui/pro_routes.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_spool.dart';
@@ -218,7 +217,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.filter_list));
       await tester.pumpAndSettle();
       expect(sheets.shown.map((c) => c.type).toList().sublist(sheets.shown.length - 2), [
-        SheetType.actions,
+        CommonSheetType.actions,
         CommonSheetType.selections,
       ]);
     }
@@ -228,7 +227,7 @@ void main() {
       sheets.picks.add(sort);
       await tester.tap(find.descendant(of: find.byType(SortedFileListHeader), matching: find.byType(TextButton)));
       await tester.pumpAndSettle();
-      expect(sheets.shown.last.type, SheetType.sortMode);
+      expect(sheets.shown.last.type, CommonSheetType.sortMode);
     }
 
     /// Expands a group by its spools section ("2 spools · …").

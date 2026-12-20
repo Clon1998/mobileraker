@@ -18,7 +18,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/dialog/text_input/text_input_dialog.dart';
 import 'package:mobileraker/ui/screens/updates/update_manager_page.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart' show SmartRefresher;
@@ -494,7 +494,7 @@ void main() {
       await tester.tap(find.text('Klipper'));
       await tester.pumpAndSettle();
 
-      expect(sheets.shown.single.type, SheetType.actions);
+      expect(sheets.shown.single.type, CommonSheetType.actions);
       await tester.unmountApp();
     });
 

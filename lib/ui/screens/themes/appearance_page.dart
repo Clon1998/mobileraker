@@ -22,7 +22,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker_pro/custom_themes/data/model/custom_theme_pack.dart';
 import 'package:mobileraker_pro/custom_themes/service/custom_theme_service.dart';
 import 'package:mobileraker_pro/custom_themes/ui/components/custom_theme_list_tile.dart';
@@ -31,7 +30,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../routing/app_router.dart';
-import '../../components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import '../setting/components/section_header.dart';
 
 class AppearancePage extends ConsumerWidget {
@@ -223,7 +222,7 @@ class _CustomThemesSectionHeader extends ConsumerWidget {
         .read(bottomSheetServiceProvider)
         .show(
           BottomSheetConfig(
-            type: SheetType.actions,
+            type: CommonSheetType.actions,
             data: ActionBottomSheetArgs(
               title: const Text('pages.setting.ui.appearance.custom_themes').tr(),
               actions: [_CustomThemeAction.newTheme, _CustomThemeAction.importTheme],
@@ -334,7 +333,7 @@ class _CustomThemesSliverContent extends ConsumerWidget {
         .read(bottomSheetServiceProvider)
         .show(
           BottomSheetConfig(
-            type: SheetType.actions,
+            type: CommonSheetType.actions,
             data: ActionBottomSheetArgs(
               title: Text(pack.name),
               actions: [

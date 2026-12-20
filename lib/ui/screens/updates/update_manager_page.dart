@@ -42,7 +42,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/connection/machine_connection_guard.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
 import 'package:mobileraker/ui/screens/updates/sudo_password_prompt.dart';
@@ -1073,7 +1073,7 @@ Future<void> _showUpdaterActions(
       .read(bottomSheetServiceProvider)
       .show(
         BottomSheetConfig(
-          type: SheetType.actions,
+          type: CommonSheetType.actions,
           data: ActionBottomSheetArgs(
             title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text(

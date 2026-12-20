@@ -49,7 +49,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
 import 'package:mobileraker/ui/components/dialog/import_settings/import_settings_dialog.dart';
 import 'package:mobileraker/ui/components/machine_state_indicator.dart';
@@ -149,7 +149,7 @@ class PrinterEditPage extends HookConsumerWidget {
 
       final res = await sheetService.show(
         BottomSheetConfig(
-          type: SheetType.actions,
+          type: CommonSheetType.actions,
           data: ActionBottomSheetArgs(
             title: Text(machineName),
             subtitle: Text(machineAdd, maxLines: 1, overflow: TextOverflow.ellipsis),

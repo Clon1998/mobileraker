@@ -40,9 +40,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:stringr/stringr.dart';
 
 import '../../../routing/app_router.dart';
-import '../../../service/ui/bottom_sheet_service_impl.dart';
 import '../../../service/ui/dialog_service_impl.dart';
-import '../../components/bottomsheet/sort_mode_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import '../../components/dialog/text_input/text_input_dialog.dart';
 
 part 'move_file_destination_page.freezed.dart';
@@ -271,7 +270,7 @@ class _FileManagerMovePageController extends _$FileManagerMovePageController {
       active: model.sortConfig,
     );
 
-    final res = await _bottomSheetService.show(BottomSheetConfig(type: SheetType.sortMode, data: args));
+    final res = await _bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.sortMode, data: args));
 
     if (res.confirmed == true) {
       talker.info('[_FileManagerMovePageController($machineUUID, $filePath)] SortModeSheet confirmed: ${res.data}');

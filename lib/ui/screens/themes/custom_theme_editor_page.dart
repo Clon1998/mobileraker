@@ -17,8 +17,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/color_picker_sheet.dart';
+import 'package:common/ui/bottomsheet/color_picker_sheet.dart';
 import 'package:mobileraker_pro/custom_themes/data/model/custom_theme_config.dart';
 import 'package:mobileraker_pro/custom_themes/data/model/custom_theme_pack.dart';
 import 'package:mobileraker_pro/custom_themes/service/custom_theme_service.dart';
@@ -691,7 +690,7 @@ class _ColorSection extends HookConsumerWidget {
         .read(bottomSheetServiceProvider)
         .show(
           BottomSheetConfig(
-            type: SheetType.colorPicker,
+            type: CommonSheetType.colorPicker,
             data: ColorPickerSheetArgs(initialColor: currentHex, clearIcon: Icons.format_color_reset_outlined),
           ),
         );

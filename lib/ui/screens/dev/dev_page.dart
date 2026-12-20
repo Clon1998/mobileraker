@@ -41,7 +41,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iabtcf_consent_info/iabtcf_consent_info.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/action_bottom_sheet.dart';
+import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import 'package:mobileraker_pro/ads/ad_block_unit.dart';
 import 'package:mobileraker_pro/ads/admobs.dart';
@@ -156,7 +156,7 @@ class DevPage extends HookConsumerWidget {
                 talker.info('Selected stuff MOST INNER: ${selected}');
                 ctx.pop(BottomSheetResult.confirmed());
                 // Well okay the confirm dialog is BROKEN... But that does not matter/is sufficient the test showe dnesting works. Just the entire route closure is something we still need!
-                // var r = await bottomSheetService.show(BottomSheetConfig(type: SheetType.confirm, data: ConfirmationBottomSheetArgs(title: "Confirm xy", description: "XXXXXX")));
+                // var r = await bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.confirm, data: ConfirmationBottomSheetArgs(title: "Confirm xy", description: "XXXXXX")));
                 // if (r.confirmed == true) {
                 // CLOSE ALL rather than just the inner one
                   // talker.info("CONFIRMED, can pop ALL");
@@ -182,7 +182,7 @@ class DevPage extends HookConsumerWidget {
       actions: [_Actions.one, _Actions.two, DividerSheetAction.divider, _Actions.three, _Actions.four],
     );
 
-    final resp = await bottomSheetService.show(BottomSheetConfig(type: SheetType.actions, data: args));
+    final resp = await bottomSheetService.show(BottomSheetConfig(type: CommonSheetType.actions, data: args));
     talker.info("LEVEL 1 returned $resp");
   }
 

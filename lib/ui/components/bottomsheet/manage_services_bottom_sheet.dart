@@ -24,7 +24,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
-import '../../../service/ui/bottom_sheet_service_impl.dart';
 
 /// Services of the machine's host (Klipper, Moonraker, …) with their state and start/restart/stop. The actions ask for
 /// confirmation, a long press skips it.
@@ -169,7 +168,7 @@ class _ServiceRow extends ConsumerWidget {
 
   Future<void> _confirmation(BuildContext context, VoidCallback toCall, String action, String serviceName) async {
     final result = await context.pushNamed<BottomSheetResult>(
-      SheetType.confirm.name,
+      CommonSheetType.confirm.name,
       extra: ConfirmationBottomSheetArgs(
         title: tr('bottom_sheets.non_printing.confirm_action.title'),
         description: tr('bottom_sheets.non_printing.confirm_action.body', gender: action, args: [serviceName]),
