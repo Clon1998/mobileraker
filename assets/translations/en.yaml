@@ -1883,8 +1883,8 @@ components:
       endless_spool_group: Endless spool group
       endless_spool_group_value: "{} · gates {}"
       none: None
-    unit_header: "{name} · {count} LANES"
-    unit_header_gates: "{name} · {count} GATES"
+    unit_header: "{name} · GATES {first}–{last}"
+    unit_header_single: "{name} · GATE {first}"
     drawing:
       selector: SEL
       hub: HUB
