@@ -1745,6 +1745,7 @@ components:
       bypass: bypass
     state:
       idle: idle
+      printing: printing
       paused: paused
       disabled: disabled
     action:
@@ -1778,6 +1779,19 @@ components:
       enabled_hint: Enabling resets the MMU state
       tool_map: Tool → gate map
       tool_map_hint: Choose which gate each tool loads from
+    confirm:
+      eject_title: "Eject the filament from gate {}?"
+      eject_body: The MMU unloads it if needed and pushes it out of the gate, so you can take the spool off.
+      eject_action: Eject
+      unload_title: Unload during the paused print?
+      unload_body: The print needs this filament loaded again before it can resume.
+      unload_action: Unload
+      mark_empty_title: "Mark gate {} as empty?"
+      mark_empty_body: Happy Hare clears the gate's filament details, including name, material, color and spool.
+      mark_empty_action: Mark empty
+      disable_title: Disable the MMU?
+      disable_body: Happy Hare stops handling tool changes until you enable it again. Enabling resets the MMU state.
+      disable_action: Disable
     status:
       title: MMU status
       nothing_loaded: Nothing loaded

@@ -114,6 +114,49 @@ void main() {
       await tester.unmountApp();
     });
 
+    testWidgets('eject asks first', (tester) async {
+      await open(
+        tester,
+        ProSheetType.mmuActions,
+        'v4_3/ercf_mmu_cutter/loaded',
+        dialogResponse: DialogResponse.confirmed(),
+      );
+
+      await tester.tap(find.text('Eject filament from gate 0'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.confirms, ['Eject the filament from gate 0?']);
+      expect(gcodeSent(), ['MMU_EJECT GATE=0']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('disabling the MMU asks first, a declined one sends nothing', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
+
+      await tester.tap(find.text('MMU enabled'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.confirms, ['Disable the MMU?']);
+      expect(gcodeSent(), isEmpty);
+      await tester.unmountApp();
+    });
+
+    testWidgets('during a print only what the print allows can run', (tester) async {
+      await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded', mmu: {'print_state': 'printing'});
+
+      for (final label in ['Check all gates', 'Eject filament from gate 0', 'Home selector']) {
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
+      expect(gcodeSent(), isEmpty);
+
+      // Endless spool belongs to the print, it stays.
+      await tester.tap(find.text('Endless spool'));
+      await tester.pumpAndSettle();
+      expect(gcodeSent(), hasLength(1));
+      await tester.unmountApp();
+    });
+
     testWidgets('the endless spool switch toggles it', (tester) async {
       await open(tester, ProSheetType.mmuActions, 'v4_3/ercf_mmu_cutter/loaded');
 
@@ -187,13 +230,15 @@ void main() {
 
   group('gate', () {
     // Gate 3 of the ERCF capture: PLA+ Matte, filled, 250 °C, endless spool group of its own.
-    Future<void> openGate(WidgetTester tester, {Map<String, dynamic> mmu = const {}}) => open(
-      tester,
-      ProSheetType.mmuGate,
-      'v4_3/ercf_mmu_cutter/loaded',
-      data: MmuGateSheetArgs(machineUUID: machine.uuid, laneIndex: 3),
-      mmu: mmu,
-    );
+    Future<void> openGate(WidgetTester tester, {Map<String, dynamic> mmu = const {}, DialogResponse? dialogResponse}) =>
+        open(
+          tester,
+          ProSheetType.mmuGate,
+          'v4_3/ercf_mmu_cutter/loaded',
+          data: MmuGateSheetArgs(machineUUID: machine.uuid, laneIndex: 3),
+          mmu: mmu,
+          dialogResponse: dialogResponse,
+        );
 
     testWidgets('shows the gate and changes its availability', (tester) async {
       await openGate(tester);
@@ -236,7 +281,7 @@ void main() {
     });
 
     testWidgets('Spoolman in pull mode locks the filament fields', (tester) async {
-      await openGate(tester, mmu: {'spoolman_support': 'pull'});
+      await openGate(tester, mmu: {'spoolman_support': 'pull'}, dialogResponse: DialogResponse.confirmed());
 
       expect(find.text('Spoolman provides the filament of this gate'), findsOneWidget);
       expect(tester.widget<TextField>(find.widgetWithText(TextField, 'PLA+ Matte')).enabled, isFalse);
@@ -244,7 +289,19 @@ void main() {
       await tester.tap(find.text('Empty'));
       await tester.pumpAndSettle();
 
+      expect(dialogs.confirms, ['Mark gate 3 as empty?']);
       expect(gcodeSent(), ['MMU_GATE_MAP GATE=3 AVAILABLE=0']);
+      await tester.unmountApp();
+    });
+
+    testWidgets('marking a gate empty sends nothing when declined', (tester) async {
+      await openGate(tester);
+
+      await tester.tap(find.text('Empty'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.confirms, ['Mark gate 3 as empty?']);
+      expect(gcodeSent(), isEmpty);
       await tester.unmountApp();
     });
   });
