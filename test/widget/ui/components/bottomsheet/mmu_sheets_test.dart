@@ -129,6 +129,17 @@ void main() {
       await tester.unmountApp();
     });
 
+    testWidgets('resume closes the sheet', (tester) async {
+      await open(tester, ProSheetType.mmuRecovery, 'v4_3/boxturtle/load_fail');
+
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Resume'));
+      await tester.pumpAndSettle();
+
+      expect(rpc.calls.map((c) => c.method), contains('printer.print.resume'));
+      expect(find.text('MMU paused'), findsNothing);
+      await tester.unmountApp();
+    });
+
     testWidgets('says so when there is no error', (tester) async {
       await open(tester, ProSheetType.mmuRecovery, 'v4_3/boxturtle/loaded');
 
