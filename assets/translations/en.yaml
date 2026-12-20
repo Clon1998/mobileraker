@@ -1776,6 +1776,18 @@ components:
       endless_spool_hint: Switches to a gate in the same group when a spool runs out
       enabled: MMU enabled
       enabled_hint: Enabling resets the MMU state
+      tool_map: Tool → gate map
+      tool_map_hint: Choose which gate each tool loads from
+    tool_map:
+      title: Tool → gate map
+      hint: Which gate each tool loads from
+      hint_slicer: "Left: the print's slicer color. Right: what the gate holds."
+      pick_gate: Gate for T{}
+      empty: Empty
+      unknown: Unknown
+      differs: Differs
+      reset: Reset 1:1
+      apply: Apply
     recovery:
       title_load: Failed to load {}
       title_unload: Failed to unload {}

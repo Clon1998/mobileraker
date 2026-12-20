@@ -24,6 +24,7 @@ import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.da
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_actions_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_tool_map_sheet.dart';
 import 'package:mobileraker_pro/mmu/ui/sheets/mmu_recovery_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
 import 'package:mobileraker_pro/job_queue/ui/job_queue_sheet.dart';
@@ -115,6 +116,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
     for (final (type, path) in [
       (ProSheetType.mmuActions, '/sheet/mmu-actions'),
       (ProSheetType.mmuRecovery, '/sheet/mmu-recovery'),
+      (ProSheetType.mmuToolMap, '/sheet/mmu-tool-map'),
     ])
       GoRoute(
         name: type.name,
@@ -128,6 +130,7 @@ class BottomSheetServiceImpl implements BottomSheetService {
             name: state.name,
             child: switch (type) {
               ProSheetType.mmuRecovery => MmuRecoverySheet(machineUUID: machineUUID),
+              ProSheetType.mmuToolMap => MmuToolMapSheet(machineUUID: machineUUID),
               _ => MmuActionsSheet(machineUUID: machineUUID),
             },
           );

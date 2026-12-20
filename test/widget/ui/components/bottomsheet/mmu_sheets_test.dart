@@ -224,4 +224,71 @@ void main() {
       await tester.unmountApp();
     });
   });
+
+  group('tool map', () {
+    const fixture = 'v4_3/ercf_mmu_cutter/loaded';
+
+    testWidgets('flags tools whose gate does not match the slicer color', (tester) async {
+      await open(
+        tester,
+        ProSheetType.mmuToolMap,
+        fixture,
+        mmu: {
+          'slicer_tool_map': {
+            'tools': {
+              // Gate 0 holds bd6ac3, gate 2 holds 622c48.
+              '0': {'color': 'bd6ac3', 'in_use': true},
+              '2': {'color': '00ff00', 'in_use': true},
+            },
+          },
+        },
+      );
+
+      expect(find.textContaining('slicer color'), findsOneWidget);
+      expect(find.text('Differs'), findsOneWidget);
+      // In this capture gate 1 is empty, gates 4 and 7 unknown.
+      expect(find.text('Empty'), findsOneWidget);
+      expect(find.text('Unknown'), findsNWidgets(2));
+      await tester.unmountApp();
+    });
+
+    testWidgets('a remap is only sent on apply', (tester) async {
+      await open(tester, ProSheetType.mmuToolMap, fixture);
+
+      final apply = find.widgetWithText(FilledButton, 'Apply');
+      expect(tester.widget<FilledButton>(apply).onPressed, isNull);
+
+      await tester.tap(find.text('T2'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gate 3').last);
+      await tester.pumpAndSettle();
+      expect(gcodeSent(), isEmpty);
+
+      await tester.tap(apply);
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_TTG_MAP MAP=0,1,3,3,4,5,6,7 QUIET=1']);
+      expect(find.text('Tool → gate map'), findsNothing);
+      await tester.unmountApp();
+    });
+
+    testWidgets('reset maps every tool to its own gate', (tester) async {
+      await open(
+        tester,
+        ProSheetType.mmuToolMap,
+        fixture,
+        mmu: {
+          'ttg_map': [1, 0, 2, 3, 4, 5, 6, 7],
+        },
+      );
+
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Reset 1:1'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Apply'));
+      await tester.pumpAndSettle();
+
+      expect(gcodeSent(), ['MMU_TTG_MAP MAP=0,1,2,3,4,5,6,7 QUIET=1']);
+      await tester.unmountApp();
+    });
+  });
 }
