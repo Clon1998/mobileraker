@@ -1734,6 +1734,7 @@ components:
       loading: "loading {}"
       unloading: "unloading {}"
       unloaded: unloaded
+      unknown: filament position unknown
       bypass: bypass
     state:
       idle: idle
@@ -1748,6 +1749,12 @@ components:
       checking: checking gates
       ejecting: ejecting
       recovering: recovering
+      formingTip: forming tip
+      cutting: cutting
+      heating: heating
+      purging: purging
+      preloading: preloading
+      other: busy
     unlock: Unlock
     select_tool: Select tool
     gate_action:
@@ -1774,15 +1781,16 @@ components:
         rewind: ↺ rewind
         empty: empty
     path:
+      gate: GATE
       encoder: ENC
       buffer: BUFFER
       extruder: EXT
       gear: GEAR
       toolhead: TH
       nozzle: NZ
-      bowden: "bowden {} mm"
-      bowden_progress: "bowden {} / {} mm"
-      bowden_progress_short: "{} / {} mm"
+      bowden_progress: "bowden {} %"
+      bowden_progress_short: "{} %"
+      unknown: position unknown
     readout:
       servo: SERVO
       encoder: "ENC {}"
@@ -1793,8 +1801,9 @@ components:
       flow_check: FLOW CHECK
       error_load: "ERR LOAD {}"
       error_unload: "ERR UNLOAD {}"
+      error_paused: MMU PAUSED
       error_sensor: "{} SENSOR OPEN"
-      error_detail: "bowden {}/{} mm · tap to recover ›"
+      error_detail: "bowden {} % · tap to recover ›"
       error_detail_short: "tap to recover ›"
   segment_form_field:
     duplicate_error: Value already present.
