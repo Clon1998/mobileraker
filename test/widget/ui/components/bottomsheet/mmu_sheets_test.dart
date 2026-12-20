@@ -493,11 +493,26 @@ void main() {
       expect(find.text('Group 1'), findsNothing);
       await tester.tap(find.text('Gate 0 · ABS+'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('With gate 4'));
+      // Nothing is grouped yet: only the gates to pair with.
+      expect(find.text('GROUPS'), findsNothing);
+      await tester.tap(find.text('Gate 4'));
       await tester.pumpAndSettle();
 
       expect(find.text('Group 1'), findsNWidgets(2));
       expect(gcodeSent(), isEmpty);
+
+      // The new group comes first for the next gate, above the gates on their own.
+      await tester.tap(find.text('Gate 5 · ABS+'));
+      await tester.pumpAndSettle();
+      expect(find.text('GROUPS'), findsOneWidget);
+      expect(find.text('Gates 0, 4'), findsOneWidget);
+      expect(find.text('PAIR WITH A GATE'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Gates 0, 4')).dy,
+        lessThan(tester.getTopLeft(find.text('PAIR WITH A GATE')).dy),
+      );
+      await tester.tap(find.byType(BackButtonIcon).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Apply'));
       await tester.pumpAndSettle();
 
@@ -558,7 +573,7 @@ void main() {
       expect(find.textContaining('endless_spool_auto_groups'), findsOneWidget);
       await tester.tap(find.text('Gate 0 · ABS+'));
       await tester.pumpAndSettle();
-      expect(find.text('With gate 4'), findsNothing);
+      expect(find.text('Gate 4'), findsNothing);
       expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Group by filament')).onPressed, isNull);
       await tester.unmountApp();
     });

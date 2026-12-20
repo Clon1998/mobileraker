@@ -1847,8 +1847,9 @@ components:
       no_groups: No gates back each other up yet. Put at least two gates in the same group.
       group: Group {}
       alone: On its own
-      with_gate: With gate {}
       gates: Gates {}
+      section_groups: Groups
+      section_gates: Pair with a gate
       pick_group: Group of gate {}
       by_filament: Group by filament
       apply: Apply
