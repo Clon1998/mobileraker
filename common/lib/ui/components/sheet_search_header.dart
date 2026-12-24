@@ -6,6 +6,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import 'sheet_back_button.dart';
+
 /// Header of the list sheets (macros, spools, services, …): compact title tile with an optional subtitle (e.g. a count),
 /// an optional outlined search field, an optional row of filter chips and a divider. Same structure as
 /// [SelectionBottomSheet]'s header.
@@ -15,6 +17,7 @@ class SheetSearchHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.leading,
+    this.automaticallyImplyLeading = true,
     this.trailing,
     this.search,
     this.searchAction,
@@ -24,8 +27,11 @@ class SheetSearchHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// E.g. a back button for sheets pushed on top of another one.
+  /// Replaces the back button a sheet pushed on top of another one gets, see [automaticallyImplyLeading].
   final Widget? leading;
+
+  /// Without a [leading], show a [SheetBackButton] while the sheet is stacked on another one.
+  final bool automaticallyImplyLeading;
 
   /// E.g. actions on the whole list.
   final Widget? trailing;
@@ -44,6 +50,7 @@ class SheetSearchHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
     final search = this.search;
+    final leading = this.leading ?? (automaticallyImplyLeading ? SheetBackButton.maybe(context) : null);
 
     return Material(
       color: Colors.transparent,

@@ -30,7 +30,8 @@ class ConfirmationBottomSheet extends ConsumerWidget {
     final buttonSize = const Size.fromHeight(48);
 
     return SheetContentScaffold(
-      topBar: SheetSearchHeader(title: args.title),
+      // Cancel already goes back.
+      topBar: SheetSearchHeader(title: args.title, automaticallyImplyLeading: false),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
         child: Column(

@@ -14,6 +14,7 @@ import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:mobileraker_pro/mmu/service/mmu_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../service/ui/dialog_service_impl.dart';
@@ -81,12 +82,15 @@ class _FilamentSensorWatcherState extends ConsumerState<FilamentSensorWatcher> {
         if (_enabled != true) return;
 
         var filamentSensors = next.value!;
+        // An MMU's sensors read empty during normal tool changes and the MMU handles a runout itself.
+        final printer = ref.read(printerProvider(widget.machineUUID)).value;
 
         var model = ref.read(_triggeredProvider(widget.machineUUID));
 
         for (var entry in filamentSensors.entries) {
           var sensor = entry.value;
           if (_dialogService.isDialogOpen) return;
+          if (printer != null && isMmuSensor(printer, sensor.name)) continue;
 
           if (sensor.enabled && !sensor.filamentDetected && model[entry.key] != true) {
             talker.info('FilamentSensorWatcher: Detected filamentSensor triggered ${sensor.name}... opening Dialog');

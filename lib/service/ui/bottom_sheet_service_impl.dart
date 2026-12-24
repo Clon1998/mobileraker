@@ -22,6 +22,12 @@ import 'package:common/ui/bottomsheet/settings_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/sort_mode_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_log_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/bottomsheet/update_recover_bottom_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_actions_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_gate_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_status_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_endless_spool_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_tool_map_sheet.dart';
+import 'package:mobileraker_pro/mmu/ui/sheets/mmu_recovery_sheet.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/about_coddy_ad_sheet.dart';
 import 'package:mobileraker_pro/job_queue/ui/job_queue_sheet.dart';
 import 'package:mobileraker_pro/service/ui/pro_sheet_type.dart';
@@ -109,6 +115,46 @@ class BottomSheetServiceImpl implements BottomSheetService {
         );
       },
     ),
+    for (final (type, path) in [
+      (ProSheetType.mmuActions, '/sheet/mmu-actions'),
+      (ProSheetType.mmuRecovery, '/sheet/mmu-recovery'),
+      (ProSheetType.mmuToolMap, '/sheet/mmu-tool-map'),
+      (ProSheetType.mmuEndlessSpool, '/sheet/mmu-endless-spool'),
+      (ProSheetType.mmuStatus, '/sheet/mmu-status'),
+    ])
+      GoRoute(
+        name: type.name,
+        path: path,
+        pageBuilder: (context, state) {
+          assert(state.extra is String, 'Invalid extra data for String');
+          final machineUUID = state.extra as String;
+          return PagedSheetPage(
+            scrollConfiguration: const SheetScrollConfiguration(),
+            key: state.pageKey,
+            name: state.name,
+            child: switch (type) {
+              ProSheetType.mmuRecovery => MmuRecoverySheet(machineUUID: machineUUID),
+              ProSheetType.mmuToolMap => MmuToolMapSheet(machineUUID: machineUUID),
+              ProSheetType.mmuEndlessSpool => MmuEndlessSpoolSheet(machineUUID: machineUUID),
+              ProSheetType.mmuStatus => MmuStatusSheet(machineUUID: machineUUID),
+              _ => MmuActionsSheet(machineUUID: machineUUID),
+            },
+          );
+        },
+      ),
+    GoRoute(
+      name: ProSheetType.mmuGate.name,
+      path: '/sheet/mmu-gate',
+      pageBuilder: (context, state) {
+        assert(state.extra is MmuGateSheetArgs, 'Invalid extra data for MmuGateSheetArgs');
+        return PagedSheetPage(
+          scrollConfiguration: const SheetScrollConfiguration(),
+          key: state.pageKey,
+          name: state.name,
+          child: MmuGateSheet(args: state.extra as MmuGateSheetArgs),
+        );
+      },
+    ),
     GoRoute(
       name: ProSheetType.aboutCoddyAd.name,
       path: '/sheet/about-coddy-ad',
@@ -164,14 +210,20 @@ class BottomSheetServiceImpl implements BottomSheetService {
       name: ProSheetType.selectSpoolman.name,
       path: '/sheet/select-spoolman',
       pageBuilder: (context, state) {
-        assert(state.extra is String, 'Invalid extra data for String');
+        assert(
+          state.extra is String || state.extra is SelectSpoolmanSheetArgs,
+          'Invalid extra data for String or SelectSpoolmanSheetArgs',
+        );
 
         // SheetContentScaffold
         return PagedSheetPage(
           scrollConfiguration: const SheetScrollConfiguration(),
           key: state.pageKey,
           name: state.name,
-          child: SelectSpoolmanSheet(machineUUID: state.extra as String),
+          child: switch (state.extra) {
+            final SelectSpoolmanSheetArgs args => SelectSpoolmanSheet.pick(args),
+            _ => SelectSpoolmanSheet(machineUUID: state.extra as String),
+          },
         );
       },
     ),

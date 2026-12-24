@@ -1,0 +1,792 @@
+{
+ "objects": [
+  "filament_switch_sensor default:extruder",
+  "filament_switch_sensor default:toolhead",
+  "filament_switch_sensor mmu_entry_0",
+  "filament_switch_sensor mmu_entry_1",
+  "filament_switch_sensor mmu_entry_10",
+  "filament_switch_sensor mmu_entry_11",
+  "filament_switch_sensor mmu_entry_2",
+  "filament_switch_sensor mmu_entry_3",
+  "filament_switch_sensor mmu_entry_4",
+  "filament_switch_sensor mmu_entry_5",
+  "filament_switch_sensor mmu_entry_6",
+  "filament_switch_sensor mmu_entry_7",
+  "filament_switch_sensor mmu_entry_8",
+  "filament_switch_sensor mmu_entry_9",
+  "filament_switch_sensor mmu_exit_10",
+  "filament_switch_sensor mmu_exit_11",
+  "filament_switch_sensor mmu_exit_8",
+  "filament_switch_sensor mmu_exit_9",
+  "filament_switch_sensor unit0:encoder",
+  "filament_switch_sensor unit0:filament_compression",
+  "filament_switch_sensor unit0:filament_tension",
+  "filament_switch_sensor unit0:mmu_shared_exit",
+  "filament_switch_sensor unit1:encoder",
+  "filament_switch_sensor unit1:mmu_shared_exit",
+  "mmu",
+  "mmu_machine",
+  "print_stats"
+ ],
+ "status": {
+  "filament_switch_sensor default:extruder": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor default:toolhead": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_0": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_1": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_10": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_11": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_2": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_3": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_4": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_5": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_6": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_7": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_8": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_entry_9": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_exit_10": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_exit_11": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_exit_8": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_exit_9": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit0:encoder": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit0:filament_compression": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit0:filament_tension": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit0:mmu_shared_exit": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit1:encoder": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor unit1:mmu_shared_exit": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "mmu": {
+   "action": "Idle",
+   "active_filament": {},
+   "bowden_progress": -1,
+   "clog_detection": false,
+   "clog_detection_enabled": false,
+   "config_changes": {
+    "mmu_parameters": {
+     "drying_data": {
+      "ABS": [
+       70,
+       300
+      ],
+      "ABS+": [
+       75,
+       300
+      ],
+      "ASA": [
+       65,
+       300
+      ],
+      "HIPS": [
+       75,
+       600
+      ],
+      "NYLON": [
+       75,
+       600
+      ],
+      "PC": [
+       75,
+       600
+      ],
+      "PETG": [
+       60,
+       300
+      ],
+      "PLA": [
+       45,
+       300
+      ],
+      "PLA+": [
+       55,
+       300
+      ],
+      "PVA": [
+       75,
+       600
+      ],
+      "TPU": [
+       55,
+       300
+      ]
+     }
+    },
+    "mmu_unit_parameters unit0": {
+     "gate_preload_endstop": "encoder"
+    }
+   },
+   "drying": [
+    null,
+    null
+   ],
+   "drying_state": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "enabled": true,
+   "encoder": {
+    "desired_headroom": 5.0,
+    "detection_length": 20.0,
+    "detection_mode": 0,
+    "enabled": false,
+    "encoder_pos": 772.4,
+    "flow_rate": 0,
+    "headroom": 20.0,
+    "min_headroom": 20.0
+   },
+   "endless_spool": 0,
+   "endless_spool_enabled": 0,
+   "endless_spool_groups": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "espooler": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "espooler_active": "",
+   "extruder_filament_remaining": 7.0,
+   "extruder_name": "extruder",
+   "fans": [
+    {
+     "enabled": true,
+     "first_gate": 8,
+     "modes": [
+      0
+     ],
+     "per_gate": false,
+     "unit": "unit1"
+    }
+   ],
+   "filament": "Unloaded",
+   "filament_cut_fragment": 5.0,
+   "filament_cut_fragment_position": 23.5,
+   "filament_direction": 1,
+   "filament_pos": 0,
+   "filament_position": -795.47,
+   "filament_position_live": -795.47,
+   "filament_remaining_color": "bd6ac3",
+   "filament_remaining_material": "ABS+",
+   "filament_remaining_temp": 220,
+   "flowguard": {
+    "active": false,
+    "enabled": true,
+    "encoder_mode": 0,
+    "level": 0.0,
+    "max_clog": 0.0,
+    "max_tangle": 0.0,
+    "reason": "",
+    "trigger": ""
+   },
+   "gate": -2,
+   "gate_color": [
+    "bd6ac3",
+    "",
+    "622c48",
+    "cb5539",
+    "c7a5c9",
+    "9a3fc1",
+    "da9735",
+    "bb2564",
+    "",
+    "c59043",
+    "76fb5c",
+    "a71ca0"
+   ],
+   "gate_color_rgb": [
+    [
+     0.741,
+     0.416,
+     0.765
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.384,
+     0.173,
+     0.282
+    ],
+    [
+     0.796,
+     0.333,
+     0.224
+    ],
+    [
+     0.78,
+     0.647,
+     0.788
+    ],
+    [
+     0.604,
+     0.247,
+     0.757
+    ],
+    [
+     0.855,
+     0.592,
+     0.208
+    ],
+    [
+     0.733,
+     0.145,
+     0.392
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.773,
+     0.565,
+     0.263
+    ],
+    [
+     0.463,
+     0.984,
+     0.361
+    ],
+    [
+     0.655,
+     0.11,
+     0.627
+    ]
+   ],
+   "gate_filament_name": [
+    "ABS+ Tough",
+    "",
+    "PLA+ HF",
+    "PLA+ Matte",
+    "ABS+ Basic",
+    "ABS+ Silk",
+    "TPU HF",
+    "TPU Basic",
+    "",
+    "PLA Silk",
+    "PLA+ Basic",
+    "PLA HF"
+   ],
+   "gate_initial_weight": [
+    1000,
+    -1,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    -1,
+    1000,
+    1000,
+    -1
+   ],
+   "gate_material": [
+    "ABS+",
+    "",
+    "PLA+",
+    "PLA+",
+    "ABS+",
+    "ABS+",
+    "TPU",
+    "TPU",
+    "",
+    "PLA",
+    "PLA+",
+    "PLA"
+   ],
+   "gate_remaining_weight": [
+    341,
+    -1,
+    410,
+    205,
+    838,
+    505,
+    2,
+    590,
+    -1,
+    258,
+    192,
+    -1
+   ],
+   "gate_speed_override": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "gate_spool_id": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "gate_spool_rfid": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "gate_status": [
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "gate_td": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "gate_td1_color": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "gate_temperature": [
+    248,
+    200,
+    240,
+    250,
+    210,
+    211,
+    235,
+    216,
+    200,
+    246,
+    231,
+    244
+   ],
+   "gate_vendor": [
+    "KVS",
+    "",
+    "KVS",
+    "Prusa",
+    "KVS",
+    "eSun",
+    "Prusa",
+    "KVS",
+    "",
+    "Prusa",
+    "Prusa",
+    "KVS"
+   ],
+   "has_bypass": true,
+   "homing": null,
+   "hotend_off_time": null,
+   "idle_timeout_time": 1731,
+   "is_homed": true,
+   "is_in_print": true,
+   "is_locked": true,
+   "is_paused": true,
+   "kalico": 0,
+   "last_tool": 0,
+   "last_toolchange": "< T0",
+   "next_tool": -1,
+   "nfc": [],
+   "num_gates": 12,
+   "num_toolchanges": 1,
+   "operation": "unload",
+   "pause_hint": "",
+   "pending_nfc_tag": null,
+   "pending_spool_id": -1,
+   "pending_spool_id_timeout": null,
+   "pending_td1": null,
+   "print_start_detection": 1,
+   "print_state": "paused",
+   "purge_change_min_volume": 0.0,
+   "reason_for_pause": "Simulated jam",
+   "runout": false,
+   "selector": {
+    "grip": "Released",
+    "has_bypass": false,
+    "servo": "Up"
+   },
+   "sensors": {
+    "extruder": false,
+    "toolhead": false
+   },
+   "slicer_color_rgb": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "slicer_purge": -1,
+   "slicer_tool_map": {
+    "initial_tool": null,
+    "purge_volumes": [],
+    "referenced_tools": [],
+    "skip_automap": false,
+    "tools": {},
+    "total_toolchanges": null
+   },
+   "spoolman_support": "push",
+   "sync_drive": false,
+   "sync_feedback_bias_modelled": 0.0,
+   "sync_feedback_bias_raw": 0.0,
+   "sync_feedback_enabled": 1,
+   "sync_feedback_flow_rate": 100.0,
+   "sync_feedback_flow_rate_calibrated": 100.0,
+   "sync_feedback_rd_correction": 0.0,
+   "sync_feedback_state": "inactive",
+   "sync_mode": 0,
+   "tangle_prevention": {
+    "active": false,
+    "boosted": false,
+    "enabled": true,
+    "release": 0.2,
+    "threshold": 0.3
+   },
+   "td1": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "telemetry_mode": "off",
+   "tool": -2,
+   "tool_extrusion_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tool_speed_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "toolchange_material_purge_volume": 0.0,
+   "toolchange_purge_volume": 0.0,
+   "ttg_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "unit": 0
+  },
+  "mmu_machine": {
+   "happy_hare_version": "4.3.0",
+   "num_gates": 12,
+   "num_units": 2,
+   "unit_0": {
+    "can_crossload": false,
+    "display_name": "ERCF-0",
+    "filament_always_gripped": false,
+    "filament_buffer": true,
+    "first_gate": 0,
+    "has_bypass": false,
+    "is_homed": false,
+    "multi_gear": false,
+    "name": "unit0",
+    "num_gates": 8,
+    "require_bowden_move": true,
+    "selector_type": "LinearServoSelector",
+    "variable_bowden_lengths": false,
+    "variable_rotation_distances": true,
+    "vendor": "ERCF",
+    "version": "1.1"
+   },
+   "unit_1": {
+    "can_crossload": true,
+    "display_name": "QuattroBox-1",
+    "environment_sensor": "temperature_sensor unit1_Chamber",
+    "fan": "fan_generic _unit1_fan",
+    "filament_always_gripped": true,
+    "filament_buffer": false,
+    "filament_heater": "heater_generic unit1_heater",
+    "first_gate": 8,
+    "has_bypass": false,
+    "is_homed": true,
+    "multi_gear": true,
+    "name": "unit1",
+    "num_gates": 4,
+    "require_bowden_move": true,
+    "selector_type": "VirtualSelector",
+    "variable_bowden_lengths": true,
+    "variable_rotation_distances": true,
+    "vendor": "QuattroBox",
+    "vent_servo": "mmu_servo unit1_vent_servo",
+    "version": "2.0"
+   }
+  },
+  "print_stats": {
+   "filament_used": 0.0,
+   "filename": "",
+   "info": {
+    "current_layer": null,
+    "total_layer": null
+   },
+   "message": "",
+   "print_duration": 0.0,
+   "state": "complete",
+   "total_duration": 0.0
+  }
+ }
+}

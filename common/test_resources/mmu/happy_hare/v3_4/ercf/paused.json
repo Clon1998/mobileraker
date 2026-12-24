@@ -1,0 +1,368 @@
+{
+ "_note": "Hand-written v3.4.2 shape (derived from the v4 ercf_mmu_cutter capture with v3 keys only, see extras/mmu/mmu.py of tag v3.4.2)",
+ "objects": [
+  "configfile",
+  "mmu",
+  "mmu_machine",
+  "filament_switch_sensor encoder",
+  "filament_switch_sensor extruder",
+  "filament_switch_sensor mmu_pre_gate_0",
+  "filament_switch_sensor mmu_pre_gate_1",
+  "filament_switch_sensor mmu_pre_gate_2",
+  "filament_switch_sensor mmu_pre_gate_3",
+  "filament_switch_sensor mmu_pre_gate_4",
+  "filament_switch_sensor mmu_pre_gate_5",
+  "filament_switch_sensor mmu_pre_gate_6",
+  "filament_switch_sensor mmu_pre_gate_7",
+  "filament_switch_sensor toolhead"
+ ],
+ "status": {
+  "configfile": {
+   "settings": {
+    "mmu": {
+     "happy_hare_version": 3.42
+    }
+   }
+  },
+  "filament_switch_sensor encoder": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor extruder": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_0": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_1": {
+   "enabled": true,
+   "filament_detected": false,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_2": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_3": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_4": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_5": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_6": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor mmu_pre_gate_7": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "filament_switch_sensor toolhead": {
+   "enabled": true,
+   "filament_detected": true,
+   "runout_suspended": true
+  },
+  "mmu": {
+   "action": "Idle",
+   "active_filament": {
+    "color": "bd6ac3",
+    "filament_name": "ABS+ Tough",
+    "material": "ABS+",
+    "spool_id": -1,
+    "td": null,
+    "temperature": 248,
+    "vendor": "KVS"
+   },
+   "bowden_progress": -1,
+   "clog_detection": false,
+   "clog_detection_enabled": false,
+   "enabled": true,
+   "encoder": {
+    "desired_headroom": 5.0,
+    "detection_length": 20.0,
+    "detection_mode": 0,
+    "enabled": false,
+    "encoder_pos": 0.0,
+    "flow_rate": 0,
+    "headroom": 20.0,
+    "min_headroom": 20.0
+   },
+   "endless_spool": 0,
+   "endless_spool_enabled": 0,
+   "endless_spool_groups": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "espooler_active": "",
+   "extruder_filament_remaining": 2.0,
+   "filament": "Loaded",
+   "filament_direction": 1,
+   "filament_pos": 10,
+   "filament_position": 788.94,
+   "gate": 0,
+   "gate_color": [
+    "bd6ac3",
+    "",
+    "622c48",
+    "cb5539",
+    "c7a5c9",
+    "9a3fc1",
+    "da9735",
+    "bb2564"
+   ],
+   "gate_color_rgb": [
+    [
+     0.741,
+     0.416,
+     0.765
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.384,
+     0.173,
+     0.282
+    ],
+    [
+     0.796,
+     0.333,
+     0.224
+    ],
+    [
+     0.78,
+     0.647,
+     0.788
+    ],
+    [
+     0.604,
+     0.247,
+     0.757
+    ],
+    [
+     0.855,
+     0.592,
+     0.208
+    ],
+    [
+     0.733,
+     0.145,
+     0.392
+    ]
+   ],
+   "gate_filament_name": [
+    "ABS+ Tough",
+    "",
+    "PLA+ HF",
+    "PLA+ Matte",
+    "ABS+ Basic",
+    "ABS+ Silk",
+    "TPU HF",
+    "TPU Basic"
+   ],
+   "gate_material": [
+    "ABS+",
+    "",
+    "PLA+",
+    "PLA+",
+    "ABS+",
+    "ABS+",
+    "TPU",
+    "TPU"
+   ],
+   "gate_speed_override": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "gate_spool_id": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "gate_status": [
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "gate_temperature": [
+    248,
+    200,
+    240,
+    250,
+    210,
+    211,
+    235,
+    216
+   ],
+   "grip": "Released",
+   "has_bypass": true,
+   "is_homed": true,
+   "is_in_print": true,
+   "is_locked": true,
+   "is_paused": true,
+   "last_tool": 0,
+   "last_toolchange": "> T0",
+   "next_tool": -1,
+   "num_gates": 8,
+   "num_toolchanges": 1,
+   "operation": "pause",
+   "pending_spool_id": -1,
+   "print_start_detection": 1,
+   "print_state": "pause_locked",
+   "reason_for_pause": "Simulated jam",
+   "runout": false,
+   "sensors": {
+    "encoder": true,
+    "extruder": true,
+    "mmu_gate": true,
+    "mmu_pre_gate": true,
+    "toolhead": true
+   },
+   "servo": "Up",
+   "slicer_color_rgb": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "slicer_tool_map": {
+    "initial_tool": null,
+    "purge_volumes": [],
+    "referenced_tools": [],
+    "skip_automap": false,
+    "tools": {},
+    "total_toolchanges": null
+   },
+   "spoolman_support": "push",
+   "sync_drive": false,
+   "tool": 0,
+   "tool_extrusion_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tool_speed_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "toolchange_purge_volume": 0.0,
+   "ttg_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "unit": 0
+  },
+  "mmu_machine": {
+   "num_units": 1,
+   "unit_0": {
+    "can_crossload": false,
+    "filament_always_gripped": false,
+    "first_gate": 0,
+    "has_bypass": false,
+    "multi_gear": false,
+    "name": "ERCF",
+    "num_gates": 8,
+    "require_bowden_move": true,
+    "selector_type": "LinearServoSelector",
+    "variable_bowden_lengths": false,
+    "variable_rotation_distances": true,
+    "vendor": "ERCF",
+    "version": "1.1sb"
+   }
+  }
+ }
+}

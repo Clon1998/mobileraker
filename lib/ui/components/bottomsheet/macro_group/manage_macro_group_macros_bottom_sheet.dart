@@ -8,6 +8,7 @@ import 'package:common/data/model/moonraker_db/settings/gcode_macro.dart';
 import 'package:common/data/model/moonraker_db/settings/macro_group.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
+import 'package:common/ui/components/sheet_back_button.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -82,6 +83,7 @@ class _Title extends StatelessWidget implements PreferredSizeWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ListTile(
+          leading: SheetBackButton.maybe(context),
           visualDensity: VisualDensity.compact,
           titleAlignment: ListTileTitleAlignment.center,
           title: Text(

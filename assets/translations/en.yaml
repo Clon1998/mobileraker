@@ -1592,6 +1592,8 @@ components:
       can still update each software on its own for free.
     update_rollback: Sorry, rolling back to the previous version is only available
       to Supporters.
+    mmu: Controlling the MMU from the app is only available to Supporters. Everyone
+      can see its state.
   machine_deletion_warning:
     title: Machine Deletion
     subtitle: It seems like you are not a Supporter. Only supports can have more than
@@ -1712,6 +1714,7 @@ components:
       unauthorized: Access Denied
   tool_channel_selector:
     active_toolhead: Active Toolhead
+    active_mmu_tool: Active MMU Tool
     no_tool:
       subtitle: No toolhead selected
       action: Tap to select a toolhead
@@ -1722,6 +1725,213 @@ components:
       select_toolhead: Select toolhead
       park_toolhead: Park toolhead
       park_toolhead_desc: Park the selected toolhead
+  mmu:
+    title: MMU
+    teaser: Supporters can load, unload and change tools from here
+    too_old:
+      title: Happy Hare {} is not supported
+      body: Update Happy Hare to {} or newer to see your MMU here.
+    gate: Gate {}
+    show_unit: Show {}
+    bypass: Bypass
+    tool_on_gate: "{tool} · Gate {gate}"
+    subtitle:
+      loaded: "{} loaded"
+      in_path: "{} partly loaded"
+      loading: "loading {}"
+      unloading: "unloading {}"
+      unloaded: unloaded
+      unknown: filament position unknown
+      bypass: bypass
+      units: "{} units"
+    state:
+      idle: idle
+      printing: printing
+      paused: paused
+      disabled: disabled
+    action:
+      idle: idle
+      loading: loading
+      unloading: unloading
+      selecting: selecting
+      homing: homing
+      checking: checking gates
+      ejecting: ejecting
+      recovering: recovering
+      formingTip: forming tip
+      cutting: cutting
+      heating: heating
+      purging: purging
+      preloading: preloading
+      other: busy
+    unlock: Unlock
+    select_tool: Select tool
+    actions:
+      check_gates: Check all gates
+      check_gates_hint: Finds out which gates hold filament
+      eject: Eject filament from gate {}
+      select_bypass: Select bypass
+      home: Home selector
+      recover: Recover state
+      recover_hint: Re-detects where the filament is
+      endless_spool: Endless spool
+      endless_spool_hint: Switches to a gate in the same group when a spool runs out
+      endless_spool_on: On · {} groups
+      endless_spool_on_single: On · 1 group
+      endless_spool_on_none: On · no groups set
+      enabled: MMU enabled
+      enabled_hint: Enabling resets the MMU state
+      tool_map: Tool → gate map
+      tool_map_hint: Choose which gate each tool loads from
+    confirm:
+      eject_title: "Eject the filament from gate {}?"
+      eject_body: The MMU unloads it if needed and pushes it out of the gate, so you can take the spool off.
+      eject_action: Eject
+      unload_title: Unload during the paused print?
+      unload_body: The print needs this filament loaded again before it can resume.
+      unload_action: Unload
+      mark_empty_title: "Mark gate {} as empty?"
+      mark_empty_body: Happy Hare clears the gate's filament details, including name, material, color and spool.
+      mark_empty_action: Mark empty
+      disable_title: Disable the MMU?
+      disable_body: Happy Hare stops handling tool changes until you enable it again. Enabling resets the MMU state.
+      disable_action: Disable
+    status:
+      title: MMU status
+      nothing_loaded: Nothing loaded
+      position: Filament position
+      position_hint: Only sensors this MMU has are shown.
+      node:
+        gate: Gate
+        encoder: Encoder
+        buffer: Buffer
+        bowden: Bowden
+        extruder: Extruder
+        gear: Gear
+        toolhead: Toolhead
+        nozzle: Nozzle
+      sensor:
+        detected: Filament
+        none: Empty
+        unknown: Unknown
+        failed: Failed here
+      gear_engaged: Engaged
+      gear_free: Free
+      selector: Selector
+      servo_up: servo up
+      servo_down: servo down
+      encoder: Encoder
+      sync: Sync feedback
+      flow: Flowguard
+      flow_ok: OK
+      flow_check: Check
+      tool_changes: Tool changes this print
+    tool_map:
+      title: Tool → gate map
+      hint: Which gate each tool loads from
+      hint_slicer: "Left: the print's slicer color. Right: what the gate holds."
+      pick_gate: Gate for T{}
+      empty: Empty
+      differs: Differs
+      reset: Reset 1:1
+    endless_spool:
+      title: Endless spool
+      hint: Gates in the same group back each other up. When one runs out during a print, the MMU carries on with another gate of its group.
+      enabled: Endless spool
+      auto_groups: Happy Hare builds the groups from material and color (endless_spool_auto_groups), so they can't be set here.
+      no_groups: No gates back each other up yet. Put at least two gates in the same group.
+      group: Group {}
+      alone: On its own
+      gates: Gates {}
+      section_groups: Groups
+      section_gates: Pair with a gate
+      pick_group: Group of gate {}
+      by_filament: Group by filament
+    recovery:
+      title_load: Failed to load {}
+      title_unload: Failed to unload {}
+      title_paused: MMU paused
+      title_ok: MMU
+      no_error: The MMU has no error right now.
+      retry: Retry {}
+      manual: Fixed it by hand?
+      manual_hint: Tell the MMU where the filament is now.
+      location:
+        unloaded: Unloaded
+        inBowden: In bowden
+        loaded: Loaded
+      confirm_title: "Set the filament position to {}?"
+      confirm_body: The MMU takes your word for it. If the filament is somewhere else, the next move may grind or jam it.
+      auto: Let the MMU detect it
+    gate_action:
+      load: Load this gate
+      load_hint: "Unloads {} first"
+      select: Move selector here
+      spool: Change spool
+      spool_title: Select spool
+      eject: Eject filament
+      mark_available: Mark as filled
+      edit: Edit gate
+    gate_sheet:
+      no_spool: No spool assigned
+      spool_info: "Spool #{id}"
+      spool_left: "{} left"
+      change: Change
+      availability: Availability
+      availability_state:
+        empty: Empty
+        available: Filled
+        buffered: Buffered
+        unknown: Unknown
+      material: Material
+      name: Name
+      color: Color
+      temperature: Temperature
+      from_spoolman: Spoolman provides the filament of this gate
+      speed: Load speed
+      tools: Tools
+      endless_spool_group: Endless spool group
+      endless_spool_group_value: "{} · gates {}"
+      endless_spool_group_none: On its own
+    unit_header: "{name} · GATES {first}–{last}"
+    unit_header_single: "{name} · GATE {first}"
+    drawing:
+      selector: SEL
+      hub: HUB
+      prep: P
+      load: L
+      bypass: BYP
+      dryer: "DRY {temp}°C {humidity}%RH"
+      espooler:
+        idle: idle
+        assist: ↻ assist
+        rewind: ↺ rewind
+        empty: empty
+    path:
+      gate: GATE
+      encoder: ENC
+      buffer: BUFFER
+      extruder: EXT
+      gear: GEAR
+      toolhead: TH
+      nozzle: NZ
+      bowden_progress: "bowden {} %"
+      bowden_progress_short: "{} %"
+      unknown: position unknown
+    readout:
+      servo: SERVO
+      encoder: "ENC {}"
+      sync: "SYNC {}"
+      buffer: "BUF {} mm"
+      espooler: "ESP {}"
+      flow_ok: FLOW OK
+      flow_check: FLOW CHECK
+      error_load: "ERR LOAD {}"
+      error_unload: "ERR UNLOAD {}"
+      error_paused: MMU PAUSED
+      error_sensor: "{} SENSOR OPEN"
+      error_detail: "bowden {} % · tap to recover ›"
+      error_detail_short: "tap to recover ›"
   segment_form_field:
     duplicate_error: Value already present.
 dialogs:

@@ -18,6 +18,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
+import '../components/sheet_back_button.dart';
+
 class SelectionBottomSheet<T> extends HookConsumerWidget {
   const SelectionBottomSheet({super.key, required this.arguments});
 
@@ -104,15 +106,7 @@ class _Title<T> extends HookWidget {
   Widget build(BuildContext context) {
     final node = useFocusNode();
 
-    final backButton = IconButton(
-      icon: const Icon(Icons.arrow_back),
-      tooltip: MaterialLocalizations
-          .of(context)
-          .backButtonTooltip,
-      onPressed: context.pop,
-    ).only((ModalRoute
-        .of(context)
-        ?.impliesAppBarDismissal == true));
+    final backButton = SheetBackButton.maybe(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -244,7 +238,11 @@ class _FilteredResults<T> extends StatelessWidget {
       shrinkWrap: true,
       // physics: const ClampingScrollPhysics(),
       children: [
-        for (final opt in result) _Entry(option: opt, selectedNotifier: selectedNotifier, onConfirmed: onConfirmed),
+        for (final (i, opt) in result.indexed) ...[
+          if (opt.section case final section? when i == 0 || result[i - 1].section != section)
+            _SectionHeader(title: section),
+          _Entry(option: opt, selectedNotifier: selectedNotifier, onConfirmed: onConfirmed),
+        ],
       ],
     );
   }
@@ -262,6 +260,23 @@ class _FilteredResults<T> extends StatelessWidget {
         .sortedBy<num>((e) => -e.$2) // Best match first
         .map((e) => e.$1)
         .toList();
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Text(
+        title.toUpperCase(),
+        style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 12, fontWeight: FontWeight.bold),
+      ),
+    );
   }
 }
 
@@ -395,7 +410,8 @@ class SelectionOption<T> {
     this.enabled = true,
     this.selected = false,
     this.horizontalTitleGap = 0,
-    this.titleAlignment
+    this.titleAlignment,
+    this.section,
   });
 
   final T value;
@@ -407,6 +423,9 @@ class SelectionOption<T> {
   final bool selected;
   final double horizontalTitleGap;
   final ListTileTitleAlignment? titleAlignment;
+
+  /// Heading of the part of the list this option belongs to. A header is shown where the section changes.
+  final String? section;
 
   @override
   bool operator ==(Object other) =>
@@ -420,8 +439,10 @@ class SelectionOption<T> {
           (identical(enabled, other.enabled) || enabled == other.enabled) &&
           (identical(horizontalTitleGap, other.horizontalTitleGap) || horizontalTitleGap == other.horizontalTitleGap) &&
           (identical(titleAlignment, other.titleAlignment) || titleAlignment == other.titleAlignment) &&
+          section == other.section &&
           (identical(selected, other.selected) || selected == other.selected);
 
   @override
-  int get hashCode => Object.hash(value, label, subtitle, leading, trailing, enabled, selected, horizontalTitleGap, titleAlignment);
+  int get hashCode =>
+      Object.hash(value, label, subtitle, leading, trailing, enabled, selected, horizontalTitleGap, titleAlignment, section);
 }

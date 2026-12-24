@@ -14,12 +14,13 @@ import 'package:smooth_sheets/smooth_sheets.dart';
 import 'package:test_support/test_support.dart';
 
 /// A router with an empty home page and the app's bottom sheet routes, mounted in the same modal sheet shell as in
-/// `app_router.dart`, so sheets can be opened through the real [BottomSheetServiceImpl].
-GoRouter sheetRouter() => GoRouter(
+/// `app_router.dart`, so sheets can be opened through the real [BottomSheetServiceImpl]. [home] replaces the empty
+/// page, e.g. to open a flow that needs a widget's context.
+GoRouter sheetRouter({Widget home = const SizedBox.expand()}) => GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (_, _) => const Scaffold(body: SizedBox.expand()),
+      builder: (_, _) => Scaffold(body: home),
     ),
     ShellRoute(
       pageBuilder: (context, state, child) => ModalSheetPage(

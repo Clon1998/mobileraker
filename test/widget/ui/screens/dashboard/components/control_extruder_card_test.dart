@@ -3,16 +3,24 @@
  * All rights reserved.
  */
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:common/data/dto/config/config_extruder.dart';
 import 'package:common/data/dto/config/config_file.dart';
+import 'package:common/data/dto/machine/gcode_macro.dart';
 import 'package:common/data/dto/machine/heaters/extruder.dart';
 import 'package:common/data/dto/machine/print_state_enum.dart';
+import 'package:common/data/dto/machine/printer.dart';
+import 'package:common/data/dto/machine/printer_builder.dart';
 import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/data/dto/server/klipper_system_info.dart';
 import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/moonraker/klipper_system_service.dart';
+import 'package:common/service/payment_service.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +37,18 @@ void main() {
   final machine = Fixtures.machine();
   late FakeJsonRpcClient rpc;
   late FakeDialogService dialogs;
+  late FakeBottomSheetService sheets;
+
+  /// A Happy Hare BoxTurtle with T0 loaded, captured from the simulator.
+  Printer happyHare() {
+    final json = jsonDecode(File('common/test_resources/mmu/happy_hare/v4_3/boxturtle/loaded.json').readAsStringSync());
+    final status = (json as Map<String, dynamic>)['status'] as Map<String, dynamic>;
+    final builder = PrinterBuilder.preview();
+    for (final key in ['mmu', 'mmu_machine']) {
+      builder.partialUpdateField(key, status);
+    }
+    return builder.build();
+  }
 
   ConfigExtruder extruderConfig(String name) => ConfigExtruder(
     name: name,
@@ -49,15 +69,18 @@ void main() {
     PrintState state = PrintState.standby,
     KlipperState klippy = KlipperState.ready,
     DialogResponse? dialogResponse,
+    Printer? mmu,
+    bool supporter = true,
   }) async {
     rpc = FakeJsonRpcClient();
     dialogs = FakeDialogService(response: dialogResponse);
+    sheets = FakeBottomSheetService();
     final names = [for (var i = 0; i < extruderCount; i++) i == 0 ? 'extruder' : 'extruder$i'];
     await tester.pumpApp(
       SingleChildScrollView(child: ControlExtruderCard(machineUUID: machine.uuid)),
       device: TestDevice.tablet,
       overrides: [
-        ...uiServiceOverrides(dialogs: dialogs),
+        ...uiServiceOverrides(dialogs: dialogs, bottomSheets: sheets),
         ...connectedMachineOverrides(
           machine,
           client: rpc,
@@ -65,10 +88,18 @@ void main() {
           printer: Fixtures.printer(state: state).copyWith(
             extruders: [for (var i = 0; i < extruderCount; i++) Extruder(num: i, temperature: temperature)],
             configFile: ConfigFile()..extruders = {for (final n in names) n: extruderConfig(n)},
+            mmu: mmu?.mmu,
+            mmuMachine: mmu?.mmuMachine,
+            // Happy Hare generates T macros without an `active` variable.
+            gcodeMacros: {
+              if (mmu != null)
+                for (var t = 0; t < 4; t++) 'T$t': GcodeMacro(name: 'T$t', vars: {'color': ''}),
+            },
           ),
         ),
         machineSettingsProvider(machine.uuid).overrideWithValue(AsyncData(MachineSettings())),
         klippySystemInfoProvider(machine.uuid).overrideWithBuild((_, _) => KlipperSystemInfo()),
+        isSupporterProvider.overrideWithValue(supporter),
       ],
     );
     await tester.pumpAndSettle();
@@ -187,5 +218,32 @@ void main() {
     expect(button(tester, 'Load').onPressed, isNull);
     expect(button(tester, 'Unload').onPressed, isNull);
     await tester.unmountApp();
+  });
+
+  group('on a printer whose extruder an MMU feeds', () {
+    testWidgets('shows the active MMU tool instead of the T macros', (tester) async {
+      await pumpCard(tester, mmu: happyHare());
+
+      expect(find.text('Active MMU Tool'), findsOneWidget);
+      expect(find.text('T0 · Gate 0'), findsOneWidget);
+      expect(find.text('No toolhead selected'), findsNothing);
+
+      await tester.tap(find.text('T0 · Gate 0'));
+      await tester.pumpAndSettle();
+
+      expect(sheets.shown.single.type, CommonSheetType.selections);
+      await tester.unmountApp();
+    });
+
+    testWidgets('opens the supporter dialog for non-supporters', (tester) async {
+      await pumpCard(tester, mmu: happyHare(), supporter: false);
+
+      await tester.tap(find.text('T0 · Gate 0'));
+      await tester.pumpAndSettle();
+
+      expect(dialogs.requests.single.type, CommonDialogs.supporterOnlyFeature);
+      expect(sheets.shown, isEmpty);
+      await tester.unmountApp();
+    });
   });
 }

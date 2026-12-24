@@ -13,6 +13,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
+import '../components/sheet_back_button.dart';
+
 class ColorPickerSheet extends HookConsumerWidget {
   const ColorPickerSheet({super.key, this.args});
 
@@ -47,12 +49,7 @@ class ColorPickerSheet extends HookConsumerWidget {
       preferredSize: const Size.fromHeight(kToolbarHeight),
       child: ListTile(
         visualDensity: VisualDensity.compact,
-        // Opened from another sheet (e.g. the Spoolman filters): back to it, like the selection sheet
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: context.pop,
-        ).only(ModalRoute.of(context)?.impliesAppBarDismissal == true),
+        leading: SheetBackButton.maybe(context),
         title: args?.title?.let(Text.new) ?? const Text('components.select_color_sheet.title').tr(),
       ),
     );

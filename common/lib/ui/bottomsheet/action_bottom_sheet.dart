@@ -15,6 +15,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
+import '../components/sheet_back_button.dart';
+
 class ActionBottomSheet extends ConsumerWidget {
   const ActionBottomSheet({super.key, required this.arguments});
 
@@ -24,15 +26,7 @@ class ActionBottomSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeData = Theme.of(context);
 
-    final backButton = IconButton(
-      icon: const Icon(Icons.arrow_back),
-      tooltip: MaterialLocalizations
-          .of(context)
-          .backButtonTooltip,
-      onPressed: context.pop,
-    ).only((ModalRoute
-        .of(context)
-        ?.impliesAppBarDismissal == true));
+    final backButton = SheetBackButton.maybe(context);
 
     return SheetContentScaffold(
       topBar: Column(

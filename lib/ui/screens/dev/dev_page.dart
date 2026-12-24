@@ -31,6 +31,7 @@ import 'package:common/util/extensions/date_time_extension.dart';
 import 'package:common/util/logger.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -47,6 +48,7 @@ import 'package:mobileraker_pro/ads/ad_block_unit.dart';
 import 'package:mobileraker_pro/ads/admobs.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/coddy_ad_gallery.dart';
 import 'package:mobileraker_pro/job_queue/service/job_queue_service.dart';
+import 'package:mobileraker_pro/mmu/ui/dev/mmu_prototype_panel.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 import 'package:mobileraker_pro/service/ui/dashboard_layout_service.dart';
 import 'package:path_provider/path_provider.dart';
@@ -218,6 +220,7 @@ class DevPage extends HookConsumerWidget {
 
     Widget body = ListView(
       children: [
+        if (kDebugMode) MmuPrototypePanel(machineUUID: selMachine.uuid),
         const CoddyAdGallery(),
         // HeaterSensorCard(machineUUID: selMachine.uuid),
         // GCodePreviewCard.preview(),

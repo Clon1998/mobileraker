@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../service/ui/dialog_service_impl.dart';
 
 class SnapshotWebcamSetting extends ConsumerWidget {
   const SnapshotWebcamSetting({
@@ -43,7 +42,7 @@ class SnapshotWebcamSetting extends ConsumerWidget {
           icon: const Icon(FontAwesome5Solid.hand_holding_heart),
           onPressed: () {
             dialogService.show(DialogRequest(
-              type: DialogType.supporterOnlyFeature,
+              type: CommonDialogs.supporterOnlyFeature,
               body: tr('components.supporter_only_feature.snapshot_webcam'),
             ));
           },

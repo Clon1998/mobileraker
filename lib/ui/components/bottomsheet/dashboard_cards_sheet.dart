@@ -5,6 +5,7 @@
 
 import 'package:common/data/model/hive/dashboard_component_type.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
+import 'package:common/ui/components/sheet_back_button.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +67,7 @@ class DashboardCardsBottomSheet extends HookWidget {
             children: [
               ListTile(
                 visualDensity: VisualDensity.compact,
+                leading: SheetBackButton.maybe(context),
                 titleAlignment: ListTileTitleAlignment.center,
                 title: Text(
                   'bottom_sheets.dashboard_cards.title',

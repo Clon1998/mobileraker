@@ -20,7 +20,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/dialog_service_impl.dart';
 import 'package:mobileraker/ui/screens/printers/edit/printer_edit_page.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:test_support/test_support.dart';
@@ -222,7 +221,7 @@ void main() {
     await tester.tap(find.byIcon(FontAwesome5Solid.hand_holding_heart));
     await tester.pumpAndSettle();
 
-    expect(dialogs.requests.single.type, DialogType.supporterOnlyFeature);
+    expect(dialogs.requests.single.type, CommonDialogs.supporterOnlyFeature);
   });
 
   testWidgets('supporters can pick a printer theme', (tester) async {

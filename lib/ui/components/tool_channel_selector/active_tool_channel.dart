@@ -16,6 +16,7 @@ class ActiveToolChannel extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.isChannel = false,
+    this.label,
   });
 
   final String name;
@@ -23,6 +24,9 @@ class ActiveToolChannel extends StatelessWidget {
   final String? prefix; // To use a different prefix than name itself
   final Color? color;
   final bool isChannel; // To distinguish between toolhead and channel. Primarly for the UI/TEXT
+
+  /// The small caption above [name], "Active Toolhead" by default.
+  final String? label;
 
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -60,7 +64,10 @@ class ActiveToolChannel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('components.tool_channel_selector.active_toolhead', style: themeData.textTheme.bodySmall?.copyWith(fontFamily: 'monospace')).tr(),
+                  Text(
+                    label ?? tr('components.tool_channel_selector.active_toolhead'),
+                    style: themeData.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+                  ),
                   Text(name),
                   if (subtitle?.isNotEmpty == true) Text(subtitle!, style: themeData.textTheme.bodySmall),
                 ],

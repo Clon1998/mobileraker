@@ -7,6 +7,8 @@ import 'package:common/data/dto/machine/beacon.dart';
 import 'package:common/data/dto/machine/bed_mesh/bed_mesh.dart';
 import 'package:common/data/dto/machine/filament_sensors/filament_sensor.dart';
 import 'package:common/data/dto/machine/gcode_macro.dart';
+import 'package:common/data/dto/machine/mmu/happy_hare/hh_machine_status.dart';
+import 'package:common/data/dto/machine/mmu/happy_hare/hh_mmu_status.dart';
 import 'package:common/data/dto/machine/pins/pin.dart';
 import 'package:common/data/dto/machine/print_stats.dart';
 import 'package:common/data/dto/machine/print_task_config.dart';
@@ -59,6 +61,8 @@ final Map<ConfigFileObjectIdentifiers, Function?> _partialUpdateMethodMappings =
   ConfigFileObjectIdentifiers.heater_generic: PrinterBuilder._updateGenericHeater,
   ConfigFileObjectIdentifiers.led: PrinterBuilder._updateLed,
   ConfigFileObjectIdentifiers.manual_probe: PrinterBuilder._updateManualProbe,
+  ConfigFileObjectIdentifiers.mmu: PrinterBuilder._updateMmu,
+  ConfigFileObjectIdentifiers.mmu_machine: PrinterBuilder._updateMmuMachine,
   ConfigFileObjectIdentifiers.motion_report: PrinterBuilder._updateMotionReport,
   ConfigFileObjectIdentifiers.neopixel: PrinterBuilder._updateLed,
   ConfigFileObjectIdentifiers.output_pin: PrinterBuilder._updatePin,
@@ -124,6 +128,8 @@ class PrinterBuilder {
         zThermalAdjust = printer.zThermalAdjust,
         beacon = printer.beacon,
         printTaskConfig = printer.printTaskConfig,
+        mmu = printer.mmu,
+        mmuMachine = printer.mmuMachine,
         currentFile = printer.currentFile;
 
   Toolhead? toolhead;
@@ -146,6 +152,8 @@ class PrinterBuilder {
   BedMesh? bedMesh;
   ZThermalAdjust? zThermalAdjust;
   Beacon? beacon;
+  HhMmuStatus? mmu; // Happy Hare
+  HhMachineStatus? mmuMachine; // Happy Hare
   Map<(ConfigFileObjectIdentifiers, String), NamedFan> fans = {};
   Map<String, TemperatureSensor> temperatureSensors = {};
   Map<(ConfigFileObjectIdentifiers, String), Pin> outputPins = {};
@@ -197,7 +205,9 @@ class PrinterBuilder {
       filamentSensors: Map.unmodifiable(filamentSensors),
       zThermalAdjust: zThermalAdjust,
       beacon: beacon,
-      printTaskConfig: printTaskConfig
+      printTaskConfig: printTaskConfig,
+      mmu: mmu,
+      mmuMachine: mmuMachine,
     );
     return printer;
   }
@@ -332,6 +342,25 @@ class PrinterBuilder {
 
   static PrinterBuilder _updateManualProbe(Map<String, dynamic> json, PrinterBuilder builder) {
     return builder..manualProbe = ManualProbe.partialUpdate(builder.manualProbe, json);
+  }
+
+  // The MMU view is best effort: a malformed MMU status keeps the last good value instead of failing the printer.
+  static PrinterBuilder _updateMmu(Map<String, dynamic> json, PrinterBuilder builder) {
+    try {
+      return builder..mmu = HhMmuStatus.partialUpdate(builder.mmu, json);
+    } catch (e, s) {
+      talker.warning('Could not parse the Happy Hare mmu status, keeping the previous one', e, s);
+      return builder;
+    }
+  }
+
+  static PrinterBuilder _updateMmuMachine(Map<String, dynamic> json, PrinterBuilder builder) {
+    try {
+      return builder..mmuMachine = HhMachineStatus.partialUpdate(builder.mmuMachine, json);
+    } catch (e, s) {
+      talker.warning('Could not parse the Happy Hare mmu_machine status, keeping the previous one', e, s);
+      return builder;
+    }
   }
 
   static PrinterBuilder _updateMotionReport(Map<String, dynamic> json, PrinterBuilder builder) {

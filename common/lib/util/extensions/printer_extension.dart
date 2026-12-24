@@ -126,3 +126,8 @@ extension CombinedSensorExtension on Printer {
     return output;
   }
 }
+
+extension MmuPrinterExtension on Printer {
+  /// Whether the printer runs a supported MMU software (Happy Hare).
+  bool get hasMmu => mmu != null || queryableObjects.contains('mmu');
+}

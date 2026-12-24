@@ -35,6 +35,9 @@ import 'temperature_sensor.dart';
 import 'toolhead.dart';
 import 'virtual_sd_card.dart';
 
+import 'mmu/happy_hare/hh_machine_status.dart';
+import 'mmu/happy_hare/hh_mmu_status.dart';
+
 part 'printer.freezed.dart';
 
 @freezed
@@ -62,6 +65,8 @@ sealed class Printer with _$Printer {
     ZThermalAdjust? zThermalAdjust,
     Beacon? beacon,
     PrintTaskConfig? printTaskConfig, // Custom Snapmaker U1 object!
+    HhMmuStatus? mmu, // Happy Hare
+    HhMachineStatus? mmuMachine, // Happy Hare
     @Default({}) Map<(ConfigFileObjectIdentifiers, String), NamedFan> fans,
     @Default({}) Map<String, TemperatureSensor> temperatureSensors,
     @Default({}) Map<(ConfigFileObjectIdentifiers, String), Pin> outputPins,

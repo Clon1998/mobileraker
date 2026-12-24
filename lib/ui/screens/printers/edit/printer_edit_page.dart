@@ -623,7 +623,7 @@ class _ThemeSelector extends HookConsumerWidget {
             icon: const Icon(FontAwesome5Solid.hand_holding_heart),
             onPressed: () => dialogService.show(
               DialogRequest(
-                type: DialogType.supporterOnlyFeature,
+                type: CommonDialogs.supporterOnlyFeature,
                 body: tr('components.supporter_only_feature.printer_theme'),
               ),
             ),
