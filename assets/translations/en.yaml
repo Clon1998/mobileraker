@@ -1744,6 +1744,7 @@ components:
       unloaded: unloaded
       unknown: filament position unknown
       bypass: bypass
+      units: "{} units"
     state:
       idle: idle
       printing: printing
