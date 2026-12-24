@@ -7,9 +7,12 @@ import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobileraker/routing/app_router.dart';
+import 'package:mobileraker/service/deep_link/deep_link.dart';
+import 'package:mobileraker/service/deep_link/deep_link_service.dart';
 import 'package:mobileraker/ui/screens/printers/add/printers_add_controller.dart';
 import 'package:mobileraker/ui/screens/printers/add/printers_add_page.dart';
 import 'package:test_support/test_support.dart';
@@ -26,6 +29,7 @@ void main() {
     bool supporter = true,
     int maxNonSupporterMachines = 0,
     int existingMachines = 0,
+    AddPrinterLink? pendingLink,
   }) async {
     machines = FakeMachineService();
     final router = GoRouter(
@@ -45,6 +49,7 @@ void main() {
         ),
         isSupporterProvider.overrideWithValue(supporter),
         testConnectionControllerProvider.overrideWith(() => _FixedConnectionTest(connection)),
+        if (pendingLink != null) pendingAddPrinterLinkProvider.overrideWith(() => _InitialLink(pendingLink)),
       ],
     );
     await tester.pumpAndSettle();
@@ -186,6 +191,63 @@ void main() {
     expect(field('Client timeout'), findsOneWidget);
   });
 
+  group('add-printer link', () {
+    testWidgets('fills in the simple form, the user still tests and confirms', (tester) async {
+      await pumpPage(
+        tester,
+        pendingLink: AddPrinterLink(url: Uri.parse('https://192.0.2.10:7125'), name: 'Workshop', apiKey: 'abc'),
+      );
+
+      expect(find.text('Hint - Simple Mode'), findsOneWidget, reason: 'skips the mode step');
+      expect(find.text('Workshop'), findsOneWidget);
+      expect(find.text('192.0.2.10:7125'), findsOneWidget);
+      expect(find.text('abc'), findsOneWidget);
+      expect(machines.added, isEmpty);
+
+      await tapText(tester, 'Test Connection');
+      await tapText(tester, 'Continue');
+
+      final added = machines.added.single;
+      expect(added.name, 'Workshop');
+      expect(added.httpUri, Uri.parse('https://192.0.2.10:7125'));
+      expect(added.apiKey, 'abc');
+    });
+
+    testWidgets('uses the advanced form for an address with a path', (tester) async {
+      await pumpPage(tester, pendingLink: AddPrinterLink(url: Uri.parse('https://example.com/printer')));
+
+      expect(find.text('Hint - Advanced Mode'), findsOneWidget);
+      expect(find.text('https://example.com/printer'), findsOneWidget);
+      expect(find.text('My Printer'), findsOneWidget, reason: 'default name without one in the link');
+    });
+
+    testWidgets('a link that arrives while the page is open replaces the input', (tester) async {
+      await pumpPage(tester);
+      await tapText(tester, 'Simple');
+      await fillSimpleForm(tester, name: 'Typed', url: 'typed.local');
+
+      final container = ProviderScope.containerOf(tester.element(find.byType(PrinterAddPage)));
+      container.read(pendingAddPrinterLinkProvider.notifier).set(AddPrinterLink(url: Uri.parse('http://kiln.local')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('kiln.local'), findsOneWidget);
+      expect(find.text('typed.local'), findsNothing);
+      expect(container.read(pendingAddPrinterLinkProvider), isNull, reason: 'consumed');
+    });
+
+    testWidgets('non-supporters at the machine limit still see the limit', (tester) async {
+      await pumpPage(
+        tester,
+        supporter: false,
+        maxNonSupporterMachines: 1,
+        existingMachines: 1,
+        pendingLink: AddPrinterLink(url: Uri.parse('http://kiln.local')),
+      );
+
+      expect(find.textContaining("You've reached the machine limit"), findsOneWidget);
+    });
+  });
+
   testWidgets('non-supporters at the machine limit can not add another machine', (tester) async {
     await pumpPage(tester, supporter: false, maxNonSupporterMachines: 2, existingMachines: 2);
 
@@ -210,4 +272,13 @@ class _FixedConnectionTest extends TestConnectionController {
     final machine = ref.watch(printerAddViewControllerProvider).machineToAdd!;
     return result.copyWith(httpUri: machine.httpUri);
   }
+}
+
+class _InitialLink extends PendingAddPrinterLink {
+  _InitialLink(this.link);
+
+  final AddPrinterLink link;
+
+  @override
+  DeepLink? build() => link;
 }

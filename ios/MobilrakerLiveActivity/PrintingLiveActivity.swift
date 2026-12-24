@@ -30,6 +30,7 @@ struct PrintingLiveActivity: Widget {
             // nil renders the opaque default background, a clear tint lets the system's glass platter show through (iOS 26+)
             .activityBackgroundTint(activityUsesSystemGlass ? Color.clear : Color.black.opacity(0.55))
             .activitySystemActionForegroundColor(activityUsesSystemGlass ? nil : Color(UIColor.label.dark))
+            .widgetURL(PrintActivity(context).openPrinterURL)
         } dynamicIsland: { context in
             let activity = PrintActivity(context)
             // The island is always black
@@ -154,6 +155,7 @@ struct PrintingLiveActivity: Widget {
                 }
             }
             .keylineTint(colorWithRGBA(activity.printerColorDark))
+            .widgetURL(activity.openPrinterURL)
         }
         
         if #available(iOS 18.0, *) {

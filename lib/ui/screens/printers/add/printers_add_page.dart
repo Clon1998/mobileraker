@@ -262,6 +262,7 @@ class _SimpleUrlInputStepScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final simpleFormState = ref.watch(simpleFormControllerProvider);
     final simpleFormController = ref.watch(simpleFormControllerProvider.notifier);
+    final link = ref.watch(printerAddViewControllerProvider.select((s) => s.link));
 
     final nameFocusNode = useFocusNode();
     final addFocusNode = useFocusNode();
@@ -288,7 +289,7 @@ class _SimpleUrlInputStepScreen extends HookConsumerWidget {
             labelText: 'pages.printer_edit.general.displayname'.tr(),
           ),
           name: 'simple.name',
-          initialValue: tr('pages.printer_add.initial_name'),
+          initialValue: link?.name ?? tr('pages.printer_add.initial_name'),
           validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
           onSubmitted: (txt) => simpleFormController.focusNext('simple.name', nameFocusNode, addFocusNode),
           textInputAction: TextInputAction.next,
@@ -297,7 +298,7 @@ class _SimpleUrlInputStepScreen extends HookConsumerWidget {
           focusNode: addFocusNode,
           keyboardType: TextInputType.url,
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          // initialValue: simpleFormState.httpUri?.skipScheme(),
+          initialValue: link?.url.authority,
           decoration: InputDecoration(
             labelText: 'pages.printer_edit.general.printer_addr'.tr(),
             hintText: tr('pages.printer_add.simple_form.url_hint'),
@@ -330,6 +331,7 @@ class _SimpleUrlInputStepScreen extends HookConsumerWidget {
                   helperMaxLines: 3,
                 ),
                 name: 'simple.apikey',
+                initialValue: link?.apiKey,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (txt) => simpleFormController.proceed(),
               ),
@@ -373,6 +375,7 @@ class _AdvancedInputStepScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     var advancedFormState = ref.watch(advancedFormControllerProvider);
     var advancedFormController = ref.watch(advancedFormControllerProvider.notifier);
+    final link = ref.watch(printerAddViewControllerProvider.select((s) => s.link));
 
     final nameFocusNode = useFocusNode();
     final addressFocusNode = useFocusNode();
@@ -400,7 +403,7 @@ class _AdvancedInputStepScreen extends HookConsumerWidget {
             labelText: 'pages.printer_edit.general.displayname'.tr(),
           ),
           name: 'advanced.name',
-          initialValue: tr('pages.printer_add.initial_name'),
+          initialValue: link?.name ?? tr('pages.printer_add.initial_name'),
           validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
           onSubmitted: (txt) => advancedFormController.focusNext('advanced.name', nameFocusNode, addressFocusNode),
           textInputAction: TextInputAction.next,
@@ -414,7 +417,7 @@ class _AdvancedInputStepScreen extends HookConsumerWidget {
           ),
           name: 'advanced.http',
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          // initialValue: advancedFormState.httpUri?.toString(),
+          initialValue: link?.url.toString(),
           validator: FormBuilderValidators.compose([
             FormBuilderValidators.required(),
             MobilerakerFormBuilderValidator.url(),
@@ -459,6 +462,7 @@ class _AdvancedInputStepScreen extends HookConsumerWidget {
                   helperMaxLines: 3,
                 ),
                 name: 'advanced.apikey',
+                initialValue: link?.apiKey,
                 onSubmitted: (txt) => advancedFormController.focusNext('advanced.localTimeout', apiFocusNode),
                 textInputAction: TextInputAction.next,
               ),

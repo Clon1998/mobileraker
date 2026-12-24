@@ -71,6 +71,27 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Links are handled by app_links (DeepLinkService), not by Flutter's router integration. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
+            <!-- App Links, verified through https://mobileraker.com/.well-known/assetlinks.json -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="mobileraker.com" />
+                <data android:path="/add-printer" />
+                <data android:pathPrefix="/printer/" />
+            </intent-filter>
+            <!-- Same links with the custom scheme, e.g. mobileraker://printer/<uuid> from a Live Activity -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mobileraker" />
+                <data android:host="add-printer" />
+                <data android:host="printer" />
+            </intent-filter>
         </activity>
         <meta-data
                 android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -94,7 +115,10 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Only the login callbacks, other mobileraker:// links go to MainActivity -->
                 <data android:scheme="mobileraker" />
+                <data android:host="octoeverywhere" />
+                <data android:host="obico" />
             </intent-filter>
         </activity>
 

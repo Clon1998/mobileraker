@@ -130,6 +130,15 @@ extension PrintActivity {
     var printerName: String {
         return self.attributes.machineName
     }
+
+    /// Opens the app on this activity's printer when the activity is tapped. Handled by the app's DeepLinkService.
+    var openPrinterURL: URL? {
+        guard let machineUUID = self.attributes.machineUUID,
+              let encoded = machineUUID.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else {
+            return nil
+        }
+        return URL(string: "mobileraker://printer/\(encoded)")
+    }
     
     var printerStateLabel: String {
         self.attributes.stateLabels[self.printerState] ?? self.printerState.capitalized

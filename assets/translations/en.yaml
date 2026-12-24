@@ -2268,6 +2268,10 @@ notifications:
       name: Print Progress Updates - {}
       desc: Notifications regarding the print progress.
       title: Print progress of {}
+deep_links:
+  printer_not_found:
+    title: Printer not found
+    body: The link opens a printer that isn't set up in Mobileraker on this device.
 form_validators:
   simple_url: 'Input only allows URL components: Hostname and Port. IPv6 addresses with a port require brackets, e.g. [2001:db8::1]:7125'
   disallow_mdns: mDNS (.local) addresses are not supported

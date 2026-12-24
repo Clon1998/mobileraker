@@ -32,6 +32,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/app_setup.dart';
 import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/service/ui/snackbar_service_impl.dart';
+import 'package:mobileraker/ui/components/deep_link_initializer.dart';
 import 'package:mobileraker/ui/components/macro_prompt_watcher.dart';
 import 'package:mobileraker/ui/components/responsive_builder.dart';
 import 'package:mobileraker/ui/components/theme_builder.dart';
@@ -185,7 +186,8 @@ class MyApp extends ConsumerWidget {
                 ],
                 supportedLocales: context.supportedLocales,
                 locale: context.locale,
-                builder: (context, child) => MacroPromptWatcher(child: child ?? const SizedBox.shrink()),
+                builder: (context, child) =>
+                    DeepLinkInitializer(child: MacroPromptWatcher(child: child ?? const SizedBox.shrink())),
               );
             },
           ),

@@ -164,6 +164,7 @@ dependencies:
   geekyants_flutter_gauges: ^1.0.3
   pretty_qr_code: ^3.3.0
   dotted_border: ^3.0.1
+  app_links: ^7.2.2
 
 dev_dependencies:
   flutter_test:

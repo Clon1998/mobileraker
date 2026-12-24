@@ -40,6 +40,8 @@ import 'package:hashlib/hashlib.dart';
 import 'package:hashlib_codecs/hashlib_codecs.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mobileraker/routing/app_router.dart';
+import 'package:mobileraker/service/deep_link/deep_link.dart';
+import 'package:mobileraker/service/deep_link/deep_link_service.dart';
 // import 'package:mobileraker/ui/screens/printers/components/http_headers.dart';
 import 'package:mobileraker/ui/screens/qr_scanner/qr_scanner_page.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -61,6 +63,11 @@ class PrinterAddViewController extends _$PrinterAddViewController {
   PrinterAddState build() {
     var isSupporter = ref.watch(isSupporterProvider);
     var maxNonSupporterMachines = ref.watch(remoteConfigIntProvider('non_suporters_max_printers'));
+    // Fill in the form from an add-printer link, also when one arrives while the page is open. Deferred, as a
+    // provider can't change another provider while it builds.
+    ref.listen(pendingAddPrinterLinkProvider, (_, next) {
+      if (next != null) Future.microtask(_applyPendingLink);
+    }, fireImmediately: true);
     if (!isSupporter && maxNonSupporterMachines > 0) {
       // The demo printer never counts towards the limit.
       ref.read(allMachinesProvider.selectAsync((data) => data.where((m) => !m.isDemo).length)).then((value) {
@@ -173,6 +180,24 @@ class PrinterAddViewController extends _$PrinterAddViewController {
     if (!isPop) previousStep();
   }
 
+  void _applyPendingLink() {
+    if (!ref.mounted) return;
+    final link = ref.read(pendingAddPrinterLinkProvider.notifier).take();
+    if (link != null) applyLink(link);
+  }
+
+  /// Fills in the form from an add-printer link. Picks the expert mode if the address has a path, which the simple
+  /// form can't hold. The user still tests and confirms the printer.
+  void applyLink(AddPrinterLink link) {
+    if (state.nonSupporterError != null) return;
+    talker.info('Filling in the add-printer form from $link');
+    // New form state, so the fields pick up the link's values as their initial values.
+    ref.invalidate(formKeyProvider);
+    ref.invalidate(simpleFormControllerProvider);
+    ref.invalidate(advancedFormControllerProvider);
+    state = state.copyWith(isExpert: link.needsExpertForm, step: 1, machineToAdd: null, link: link);
+  }
+
   selectMode(bool isExpert) {
     if (isExpert != state.isExpert) {
       ref.invalidate(formKeyProvider);
@@ -220,7 +245,10 @@ class SimpleFormController extends _$SimpleFormController {
   FormBuilderFieldState get _apiKeyField => _formState.fields['simple.apikey']!;
 
   @override
-  SimpleFormState build() => const SimpleFormState();
+  SimpleFormState build() {
+    final link = ref.read(printerAddViewControllerProvider).link;
+    return SimpleFormState(isHttps: link?.url.isScheme('https') ?? false);
+  }
 
   toggleProtocol() {
     state = state.copyWith(isHttps: !state.isHttps);
@@ -228,9 +256,14 @@ class SimpleFormController extends _$SimpleFormController {
 
   openQrScanner(BuildContext context) async {
     Barcode? qr = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => const QrScannerPage()));
-    if (qr?.rawValue != null) {
-      _apiKeyField.didChange(qr!.rawValue);
+    final raw = qr?.rawValue;
+    if (raw == null || !ref.mounted) return;
+    // An add-printer link fills in the whole form, anything else is taken as the API key.
+    if (Uri.tryParse(raw)?.let(DeepLink.tryParse) case AddPrinterLink link) {
+      ref.read(printerAddViewControllerProvider.notifier).applyLink(link);
+      return;
     }
+    _apiKeyField.didChange(raw);
   }
 
   proceed() {
@@ -288,9 +321,14 @@ class AdvancedFormController extends _$AdvancedFormController {
 
   openQrScanner(BuildContext context) async {
     Barcode? qr = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => const QrScannerPage()));
-    if (qr?.rawValue != null) {
-      _apiKeyField.didChange(qr!.rawValue);
+    final raw = qr?.rawValue;
+    if (raw == null || !ref.mounted) return;
+    // An add-printer link fills in the whole form, anything else is taken as the API key.
+    if (Uri.tryParse(raw)?.let(DeepLink.tryParse) case AddPrinterLink link) {
+      ref.read(printerAddViewControllerProvider.notifier).applyLink(link);
+      return;
     }
+    _apiKeyField.didChange(raw);
   }
 
   proceed() {
@@ -441,6 +479,8 @@ sealed class PrinterAddState with _$PrinterAddState {
     @Default(false) bool isExpert,
     @Default(0) int step,
     Machine? machineToAdd,
+    /// The add-printer link the form was filled in from.
+    AddPrinterLink? link,
     // This might be usefull later maybe.
     bool? addedMachine,
   }) = _PrinterAddState;
