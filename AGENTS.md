@@ -45,7 +45,8 @@ generation, models use freezed, local storage is Hive.
 - Shapes and colors come from the theme. No hardcoded corner radii.
 - Pickers and menus are bottom sheets opened through `BottomSheetService`, not popup menus.
 - Don't use an `IconButton` as `ListTile.leading` in card headers; it shifts the title compared to other cards.
-- Only edit `assets/translations/en.yaml`; the other languages come from Crowdin.
+- Keep `assets/translations/en.yaml` and `assets/translations/de.yaml` in sync: every new or changed key goes into
+  both. The other languages come from Crowdin; never edit them.
 
 ## Compatibility
 
