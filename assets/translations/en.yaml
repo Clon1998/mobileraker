@@ -1727,7 +1727,6 @@ components:
       park_toolhead_desc: Park the selected toolhead
   mmu:
     title: MMU
-    more: More
     teaser: Supporters can load, unload and change tools from here
     too_old:
       title: Happy Hare {} is not supported
@@ -1780,7 +1779,6 @@ components:
       endless_spool_on: On · {} groups
       endless_spool_on_single: On · 1 group
       endless_spool_on_none: On · no groups set
-      endless_spool_off: "Off"
       enabled: MMU enabled
       enabled_hint: Enabling resets the MMU state
       tool_map: Tool → gate map
@@ -1827,8 +1825,6 @@ components:
       flow: Flowguard
       flow_ok: OK
       flow_check: Check
-      on: On
-      off: Off
       tool_changes: Tool changes this print
     tool_map:
       title: Tool → gate map
@@ -1836,10 +1832,8 @@ components:
       hint_slicer: "Left: the print's slicer color. Right: what the gate holds."
       pick_gate: Gate for T{}
       empty: Empty
-      unknown: Unknown
       differs: Differs
       reset: Reset 1:1
-      apply: Apply
     endless_spool:
       title: Endless spool
       hint: Gates in the same group back each other up. When one runs out during a print, the MMU carries on with another gate of its group.
@@ -1853,7 +1847,6 @@ components:
       section_gates: Pair with a gate
       pick_group: Group of gate {}
       by_filament: Group by filament
-      apply: Apply
     recovery:
       title_load: Failed to load {}
       title_unload: Failed to unload {}
@@ -1869,12 +1862,10 @@ components:
         loaded: Loaded
       confirm_title: "Set the filament position to {}?"
       confirm_body: The MMU takes your word for it. If the filament is somewhere else, the next move may grind or jam it.
-      confirm_action: Confirm
       auto: Let the MMU detect it
     gate_action:
       load: Load this gate
       load_hint: "Unloads {} first"
-      unload: Unload
       select: Move selector here
       spool: Change spool
       spool_title: Select spool
@@ -1902,7 +1893,6 @@ components:
       endless_spool_group: Endless spool group
       endless_spool_group_value: "{} · gates {}"
       endless_spool_group_none: On its own
-      none: None
     unit_header: "{name} · GATES {first}–{last}"
     unit_header_single: "{name} · GATE {first}"
     drawing:
