@@ -576,7 +576,10 @@ class _Body extends HookWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (!_isGcodePath(filePath) || constraints.maxWidth < _listDetailMinWidth) return ResponsiveLimit(child: list);
+        // The app's breakpoint like the other pages (it follows the Tablet UI setting), plus enough width for two panes.
+        if (!_isGcodePath(filePath) || !context.isLargerThanCompact || constraints.maxWidth < _listDetailMinWidth) {
+          return ResponsiveLimit(child: list);
+        }
 
         // List-detail on larger layouts (tablets, foldables): the details of gcode files are shown next to the list
         // instead of as their own page.
