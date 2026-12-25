@@ -128,21 +128,15 @@ pages:
           Екструдер: {}°C
           Стіл: {}°C
   setting:
-    title: Налаштування додатку
     general:
       title: Основне
       ems_confirm: Підтвердження Аварійної зупинки
       always_baby: Завжди показувати картку Babystepping
       num_edit: Використовувати клавіатуру для введення чисел
-      start_with_overview: Показати @:pages.overview.title за замовчуванням
       use_offset_pos: Показати координати з застосованим зміщенням.
       language: Мова
     notification:
-      title: Сповіщення
       no_permission_title: Немає дозволу на сповіщення!
-      no_permission_desc: |-
-        Не можливо відобразити сповіщення.
-        Запит дозволу за натисканням!
       ios_notifications_title: Доставка сповіщень на IOS
       ios_notifications_desc: |-
         Сповіщення вимагають, щоб mobileraker був відкритий принаймні один раз та працював у фоновому режимі..
