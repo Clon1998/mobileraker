@@ -409,7 +409,6 @@ pages:
         insufficient_filament_title: 耗材不足
         material_mismatch_title: 材料不匹配
   setting:
-    title: 应用设置
     general:
       title: 通用设置
       ems_confirm: 紧急停止时是否需要确认
@@ -417,16 +416,11 @@ pages:
       always_baby: 始终显示 Z轴偏移 选项卡
       always_baby_hint: 总是在仪表盘上显示Z偏移模块
       num_edit: 使用键盘进行数字输入
-      num_edit_hint: 使用数字键盘来输入数字，而不是滑块
-      start_with_overview: show @:pages.overview.title默认
-      start_with_overview_hint: 启动APP后的默认页面为总预览页面，并非打印机的仪表盘页面
       use_offset_pos: 显示使用偏移量的坐标。
       use_offset_pos_hint: 将偏移添加到显示坐标上
       lcFullCam: 横向全屏显示摄像头
       lcFullCam_hint: 在全屏模式下切换摄像头到横屏模式
       language: 语言
-      companion: "想要接收远程通知吗？\n学习如何在移动设备上设置"
-      companion_link: GitHub 官方页面
       sliders_grouping: 编组滑杆模块
       sliders_grouping_hint: 将所有滑块分类为一个模块
       time_format: 时间格式
@@ -446,7 +440,6 @@ pages:
     ui:
       appearance:
         title: 外观
-        subtitle: 主题、亮度与自定义主题
         theme_section: 主题
         custom_themes: 自定义主题
         custom_themes_empty: 暂无自定义主题。点击“新建主题”即可创建。
@@ -506,15 +499,11 @@ pages:
         default: 默认样式
         classic: 紧凑样式
     notification:
-      title: 消息通知
       progress_label: 打印进度通知
       progress_helper: 打印进度通知的更新间隔
       state_label: 打印状态通知
       state_helper: 选择在活动打印任务期间触发通知的状态
       no_permission_title: 没有通知权限！
-      no_permission_desc: |-
-        无权限的情况下无法显示通知。
-        单击弹出通知授权窗口！
       no_firebase_title: 无法显示通知
       no_firebase_desc: |-
         Mobileaker无法向设备发送任何通知。
@@ -524,9 +513,6 @@ pages:
         通知要求至少一次打开一次通知，并在后台。
         仍然可以通过操作系统阻止一些通知！
       missing_companion_title: 找不到配套软件！
-      missing_companion_body: |-
-        似乎没有安装配套软件，因此以下计算机无法发送通知：｛｝
-        点击了解更多信息！
       enable_live_activity: 启用实时活动
       enable_live_activity_helper: 除默认进度通知外，启用活动的使用
       opt_out_marketing: 营销通知
@@ -538,33 +524,12 @@ pages:
       snapshot_webcam_helper: 选择用于快照通知的摄像头。
       snapshot_webcam_type_unsupported: 不支持的摄像头类型！
       snapshot_webcam_disabled: 不要包含摄像头快照
-      ignore_filament_sensors_label: 忽略耗材传感器
-      ignore_filament_sensors_helper: 选择被激活时不应触发通知的耗材传感器。适用于 MMU多耗材单元 配置中的传感器。
       ignore_filament_sensors_empty: 未找到传感器
-      global: 通知设置
-      global_helper: 为您的设备与打印机配置通知规则。
-      custom_settings_title: 自定义通知设置
-      custom_settings_helper: 为当前打印机设置自定义配置以覆盖全局配置。
-      enable_custom_settings: 启用自定义设置
-      enable_custom_settings_helper: 不再沿用全局设置，而是使用此处指定的配置。
-      hardware_settings_title: 硬件通知设置
-      hardware_settings_helper: 配置特定硬件的通知规则。
-      machine_notification_title: "{} - 通知 - 设置"
-      notification_settings_title: 通知 - 设置
-      general_settings_title: 全局通知设置
-      general_settings_helper: 配置应用通知权限与常规通知偏好设置。
-      global_settings_title: 全局通知设置
-      global_settings_helper: 配置从所有连接的打印机接收的通知类型。
-      device_specific_title: 设备特定通知设置
-      device_specific_helper: 查看并配置单个打印机的通知设置。
       error_loading_printers_title: 打印机加载失败
       error_loading_printers_body: 加载打印机时发生意外错误。请稍后再试。
       no_devices_found: 未找到设备
-      configure_btn: 配置
       not_connected_btn: 未连接
     data:
-      title: 导入 & 导出数据
-      helper: 备份或迁移您的应用数据
       export:
         title: 导出应用数据
         helper: 将所有打印机、布局及设置保存为文件，以便备份或迁移
@@ -575,7 +540,6 @@ pages:
         title: 数据已导入！
         message: 已导入 {} 个打印机与 {} 个布局。
     developer:
-      title: 开发者
       crashlytics: 启用崩溃报告
       reset_fcm_token:
         title: 重置通知令牌
