@@ -1,6 +1,28 @@
-In general # Mobileraker - Changelog
+# Mobileraker - Changelog
 
 ## [2.9.18] - 2027-01-xx
+
+### Enhancements
+
+- **MMU Support (Happy Hare)**: A new MMU dashboard card for printers running Happy Hare (v3.4 and v4). It shows the
+  gates with their filament colors and spools, the selector and the loaded tool, also for setups with several units.
+  Units that are not in use collapse, and large units wrap into rows. Tap a gate for its details and moves, and open
+  sheets for the MMU status, the tool to gate map (with the slicer's tool colors), endless spool groups, actions and
+  error recovery. Risky actions ask for confirmation, and manual moves are limited while printing. The Extruder card
+  shows the active MMU tool.
+
+  *Note: Everyone can see the MMU's state. Controlling the MMU from the app is available exclusively for
+  "Supporters".*
+
+- **Settings Redesign**: The settings page is now a list of categories with a search bar. Search finds settings by
+  name and description, and switches work right in the results. All rows share one layout, pickers open selection
+  sheets, and the options of the console, files and G-code preview are listed too. Warnings show on the main page and
+  in their category. On large screens the categories and the selected category are shown side by side. The Developer
+  section is now called Privacy & Diagnostics, and backup has its own category.
+
+- **Links to Printers**: Links on mobileraker.com open the app. An add-printer link (also as a QR code) fills in the
+  add-printer form, and a printer link opens that printer's dashboard. Tapping a Live Activity now opens the printer
+  that is printing.
 
 ### Bug Fixes
 
@@ -9,6 +31,13 @@ In general # Mobileraker - Changelog
 - **Live Activity on CarPlay and Apple Watch (iOS)**: Fixed the Toolpath style on CarPlay and the Apple Watch. The
   print picture, the printer name and the state were cut off, and the toolpath looked oversized. The faded background
   of the Toolpath and Spool styles now also reaches the edge of the tile.
+- **Filament Sensor Dialog with an MMU**: The gate and path sensors of Happy Hare no longer open the "Filament Sensor
+  Triggered" dialog during every tool change. The MMU handles a runout itself; other sensors still warn.
+- **Account Deletion**: Deleting your account now waits until it is done and shows an error if you need to sign in
+  again first.
+- **Bottom Sheets**: Stacked sheets show a back button, and the first sheet no longer has a close button that only
+  took up room.
+- **Files on Tablets**: The file manager's side-by-side layout now follows the Tablet UI setting.
 
 ## [2.9.17] - 2026-12-13
 
