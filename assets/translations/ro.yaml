@@ -126,21 +126,15 @@ pages:
           Extruder: {}°C
           Pat: {}°C
   setting:
-    title: Aplicație - Setări
     general:
       title: Generale
       ems_confirm: Confirmă Oprire-Urgentă
       always_baby: Arată mereu reglaj fin
       num_edit: Folosește tastatură pentru introducerea numerelor
-      start_with_overview: Arată @:pages.overview.title implicit
       use_offset_pos: Arată coordonate cu decalaj aplicat.
       language: Limbă
     notification:
-      title: Notificare
       no_permission_title: Nu există permisiuni pentru notificări!
-      no_permission_desc: |-
-        Nu pot afișa notificări.
-        Solicită permisiunea cu un click!
       ios_notifications_title: Livrare notificări IOS
       ios_notifications_desc: |-
         Notificările necesită ca Mobileraker să fie deschis cel puțin o data și să fie activ în fundal.
