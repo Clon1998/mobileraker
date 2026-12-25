@@ -31,6 +31,10 @@
 - **Live Activity on CarPlay and Apple Watch (iOS)**: Fixed the Toolpath style on CarPlay and the Apple Watch. The
   print picture, the printer name and the state were cut off, and the toolpath looked oversized. The faded background
   of the Toolpath and Spool styles now also reaches the edge of the tile.
+- **Notifications Stopping After a Companion Update**: When the companion reports that your device's notification
+  token no longer works, the app now requests a new one by itself, at most once a day. Before, it kept handing the
+  old token back, so no notifications arrived until you reset the token in the settings. Needs an up-to-date
+  companion.
 - **Filament Sensor Dialog with an MMU**: The gate and path sensors of Happy Hare no longer open the "Filament Sensor
   Triggered" dialog during every tool change. The MMU handles a runout itself; other sensors still warn.
 - **Account Deletion**: Deleting your account now waits until it is done and shows an error if you need to sign in
