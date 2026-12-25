@@ -267,7 +267,6 @@ struct SmallSpoolPrintLockScreenView: View {
         .background(alignment: .topTrailing) {
             FadedPrintBackground(activity: activity, size: 140, offset: CGSize(width: 50, height: -28))
         }
-        .clipped()
     }
 }
 
