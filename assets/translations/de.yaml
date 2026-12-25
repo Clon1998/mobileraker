@@ -439,24 +439,24 @@ pages:
           Das Material der Datei {} stimmt nicht mit dem Material der aktiven Spule {} überein.
           Tippen Sie, um die aktive Spule zu ändern.
   setting:
-    title: App - Einstellungen
+    title: Einstellungen
     general:
       title: Allgemein
       ems_confirm: Bestätigung für Not-Aus
       ems_confirm_hint: Zeige eine Bestätigungsdialog, bevor der Notaus-Befehl gesendet wird
       always_baby: Z-Versatz Karte
       always_baby_hint: Zeige die Z-Versatz Karte immer auf dem Dashboard
-      num_edit: Tastatur für Zahleneingabe
-      num_edit_hint: Nutze die Tastatur für die Eingabe von Zahlen
-      start_with_overview: Übersichtsseite beim Start öffnen
-      start_with_overview_hint: Öffne die Übersichtsseite beim Start der App
+      num_edit: Zahleneingabe
+      num_edit_hint: Wie Sie Temperaturen, Geschwindigkeiten und andere Werte einstellen
+      num_edit_slider: Schieberegler
+      num_edit_slider_hint: Stellen Sie Temperaturen, Lüftergeschwindigkeiten und andere Werte per Schieberegler ein
+      num_edit_keyboard: Tastatur
+      num_edit_keyboard_hint: Geben Sie den genauen Wert über die Zahlentastatur ein
       use_offset_pos: Koordinaten Offset
       use_offset_pos_hint: Füge den Offset zu den angezeigten Koordinaten hinzu
       lcFullCam: Vollbild-Webcam im Querformat
       lcFullCam_hint: Vollbild-Webcam verwendet das Querformat
       language: Sprache
-      companion: "Möchten Sie Remote-Benachrichtigungen erhalten?\nErfahren Sie, wie Sie den Mobileraker-Companion auf Ihrem Drucker installieren können:"
-      companion_link: Offiziellen GitHub-Seite
       sliders_grouping: Gruppiere Schieberegler Karten
       sliders_grouping_hint: Gruppiere Schieberegler Karten in einer Karte
       time_format: Zeitformat
@@ -473,10 +473,15 @@ pages:
       medium_ui_hint: Aktiviert das Tablet-UI für größere Bildschirme
       keep_screen_on: Bildschirm aktiviert lassen
       keep_screen_on_hint: Verhindert, dass sich der Bildschirm ausschaltet, solange die App aktiv ist
+      start_page: Startseite
+      start_page_dashboard: Drucker-Dashboard
+      start_page_hint: Die Seite, mit der die App startet
+      start_page_dashboard_hint: Status und Steuerung des ausgewählten Druckers
+      start_page_overview_hint: Alle Ihre Drucker auf einen Blick
     ui:
       appearance:
         title: Aussehen
-        subtitle: Design, Helligkeit und benutzerdefinierte Designs
+        custom_themes_hint: Eigene Designs erstellen, importieren und bearbeiten
         theme_section: Design
         custom_themes: Eigene Designs
         custom_themes_empty: Es sind noch keine benutzerdefinierten Designs vorhanden. Tippe auf „Neues Design“, um eines zu erstellen.
@@ -545,18 +550,16 @@ pages:
         title: Übersichts - Karten Stil
         default: Standard
         classic: Kompakt
+        hint: Aussehen der Druckerkarten in der Übersicht auf Smartphones
       show_recent_prints: Zuletzt gedruckte Dateien anzeigen
       show_recent_prints_hint: Zeigt die zuletzt gedruckten Dateien auf der Statuskarte, solange der Drucker bereit ist
     notification:
-      title: Benachrichtigung
       progress_label: Druckfortschritt Benachrichtigungen
       progress_helper: Intervall für Druckfortschritt Benachrichtigungen.
       state_label: Druck-Zustand Benachrichtigung
       state_helper: Wähle Zustände aus, die während eines aktiven Druckvorgangs Benachrichtigungen auslösen.
       no_permission_title: Keine Benachrichtigungserlaubnis!
-      no_permission_desc: |-
-        Kann keine Benachrichtigungen anzeigen.
-        Erlaubnis erteilen, indem Sie hier drücken!
+      no_permission_desc: Mobileraker darf auf diesem Gerät keine Benachrichtigungen anzeigen.
       no_firebase_title: Benachrichtigungen können nicht angezeigt werden
       no_firebase_desc: |-
         Mobileraker kann keine Benachrichtigungen an das Gerät senden.
@@ -566,8 +569,7 @@ pages:
         Benachrichtigungen erfordern, dass Mobileraker mindestens einmal geöffnet werden und im Hintergrund offen bleibt.
         Trotzdem können einige Benachrichtigungen vom Betriebssystem blockiert werden!
       missing_companion_title: Companion wurde nicht gefunden!
-      missing_companion_body: |-
-        Es scheint, dass der Companion nicht installiert ist und daher die folgenden Maschinen keine Benachrichtigungen senden können: {}
+      missing_companion_body: 'Der Companion ist nicht installiert, daher können diese Drucker keine Benachrichtigungen senden: {}'
       enable_live_activity: Aktiviere Live Activity
       enable_live_activity_helper: Aktiviert Live-Aktivitäten in Ergänzung zu den standardmäßigen Druckfortschritt Benachrichtigungen.
       live_activity_style: Live Activity Stil
@@ -585,35 +587,27 @@ pages:
       snapshot_webcam_helper: Wähle die Webcam, welche für Benachrichtigungs-Schnappschüsse genutzt wird.
       snapshot_webcam_type_unsupported: Webcam-Typ nicht unterstützt
       snapshot_webcam_disabled: Webcam-Schnappschüsse deaktivieren
-      ignore_filament_sensors_label: Filamentsensoren ignorieren
-      ignore_filament_sensors_helper: Wählen Sie Filamentsensoren aus, die bei Aktivierung keine Benachrichtigungen auslösen sollen. Nützlich für Sensoren in MMU-Konfigurationen.
       ignore_filament_sensors_empty: Keine Sensoren gefunden
-      global: Benachrichtigungsverhalten
-      global_helper: Benachrichtigungsverhalten für Ihr Gerät und Ihre Maschinen konfigurieren.
-      custom_settings_title: Benutzerdefiniertes Benachrichtigungsverhalten
-      custom_settings_helper: Überschreibe die globalen Einstellungen mit benutzerdefinierten Konfigurationen für diesen speziellen Drucker.
-      enable_custom_settings: Benutzerdefinierte Einstellungen aktivieren
-      enable_custom_settings_helper: Anstatt die globalen Einstellungen zu übernehmen, verwende die hier angegebenen.
-      hardware_settings_title: Hardware-Benachrichtigungsverhalten
-      hardware_settings_helper: Konfiguriere hardwarespezifisches Benachrichtigungsverhalten.
-      machine_notification_title: "{} - Benachrichtigungsverhalten"
-      notification_settings_title: Benachrichtigungsverhalten
-      general_settings_title: Allgemeines Benachrichtigungsverhalten
-      general_settings_helper: Konfiguriere App-weite Benachrichtigungsberechtigungen und allgemeine Benachrichtigungspräferenzen.
-      global_settings_title: Globales Benachrichtigungsverhalten
-      global_settings_helper: Konfiguriere, welche Benachrichtigungen du von allen verbundenen Druckern erhältst.
-      device_specific_title: Gerätespezifisches Benachrichtigungsverhalten
-      device_specific_helper: Konfiguriere das Benachrichtigungsverhalten für einzelne Drucker.
       error_loading_printers_title: Fehler beim Laden der Drucker
       error_loading_printers_body: Ein unerwarteter Fehler ist beim Laden der Drucker aufgetreten. Bitte versuche es später erneut.
       no_devices_found: Keine Geräte gefunden
-      inherits_global_tooltip: Verwendet die globalen Benachrichtigungseinstellungen
-      custom_settings_tooltip: Verwendet eigene Benachrichtigungseinstellungen
-      configure_btn: Konfigurieren
       not_connected_btn: Nicht verbunden
+      companion_setup: Companion einrichten
+      printer:
+        title: "{} · Benachrichtigungen"
+        own: Eigene Einstellungen verwenden
+        own_hint: Wenn aus, gelten für diesen Drucker die Einstellungen der Benachrichtigungsseite
+        section_general: Benachrichtigungen
+        section_printer: Nur dieser Drucker
+        section_printer_note: Gilt immer, mit oder ohne eigene Einstellungen.
+        sensors: Filamentsensoren
+        sensors_hint: Sensoren, die beim Auslösen benachrichtigen. Schalten Sie z. B. die einer MMU aus.
+        status_follows: Wie oben
+        status_own: Eigene Einstellungen
+        status_no_companion: Kein Companion
+        missing_companion_body: Auf diesem Drucker ist der Companion nicht installiert, daher kann er keine Benachrichtigungen senden. Was Sie hier einstellen, gilt, sobald er installiert ist.
+      companion_setup_hint: Für Push-Benachrichtigungen braucht jeder Drucker den Mobileraker Companion
     data:
-      title: Datenimport und -export
-      helper: Sichern oder übertragen Sie Ihre App-Daten
       export:
         title: Daten exportieren
         helper: Speichern Sie alle Ihre Maschinen, Layouts und Einstellungen in einer Datei, um sie zu sichern oder zu übertragen
@@ -624,7 +618,6 @@ pages:
         title: Daten importiert!
         message: '{} Maschinen und {} Layouts importiert.'
     developer:
-      title: Entwickler
       crashlytics: Crashlytics-Berichterstattung aktivieren
       reset_fcm_token:
         title: Benachrichtigungs-Token zurücksetzen
@@ -635,8 +628,92 @@ pages:
         success_title: Token zurückgesetzt
         success: Benachrichtigungs-Token erfolgreich zurückgesetzt.
         cooldown: Wieder verfügbar in {} Stunden.
+      debug_logs: Debug-Logs
+      debug_logs_hint: App-Log ansehen und teilen
+    search_hint: Einstellungen durchsuchen
+    search_empty: Keine Einstellung passt zu "{}"
+    search_empty_hint: Versuchen Sie ein anderes Wort, etwa "Design" oder "Konsole".
+    issues:
+      one: "{} Problem"
+      other: "{} Probleme"
+    categories:
+      general:
+        title: Allgemein
+        subtitle: Sprache, Zeitformat, Startseite
+      appearance:
+        subtitle: Design, Helligkeit, Layout
+      printer:
+        title: Drucker & Dashboard
+        subtitle: Sicherheitsabfragen, Eingaben, Karten, Dialoge
+      notifications:
+        title: Benachrichtigungen
+        subtitle: Fortschritt, Druckstatus, pro Drucker
+      tools:
+        title: Werkzeug-Einstellungen
+        subtitle: Konsole, Dateien, G-Code-Vorschau
+        note: Dieselben Optionen wie unter dem Zahnrad im jeweiligen Werkzeug. Änderungen gelten an beiden Stellen.
+      data:
+        title: Sicherung & Übertragung
+        subtitle: Drucker, Layouts und Designs exportieren oder importieren
+      privacy:
+        title: Datenschutz & Diagnose
+        subtitle: Absturzberichte, Einwilligung, Logs
+      about:
+        title: Über
+        subtitle: Version, Lizenzen, Rechtliches
+    sections:
+      region: Region
+      app: App
+      layout: Layout
+      safety: Sicherheit
+      controls: Steuerung
+      dashboard: Dashboard
+      popups: Dialoge
+      this_device: Dieses Gerät
+      per_printer: Pro Drucker
+      per_printer_note: Drucker nutzen die Einstellungen oben, solange sie keine eigenen haben.
+      more: Mehr
+      console: Konsole
+      group_console: Gruppenkonsole
+      files: Dateien
+      gcode_preview: G-Code-Vorschau
+      backup: Sicherung
+      privacy: Datenschutz
+      diagnostics: Diagnose
+      legal: Rechtliches
+    about:
+      source: Quellcode auf GitHub
+      licenses: Open-Source-Lizenzen
+    keywords:
+      language: sprache übersetzung locale
+      time_format: uhr uhrzeit 12h 24h
+      start_page: start home übersicht overview
+      keep_screen_on: bildschirm display sperre standby wach
+      theme: farbe design theme
+      theme_mode: dunkel hell dark mode nacht
+      medium_ui: tablet querformat foldable großer bildschirm
+      ems_confirm: not-aus notaus e-stop emergency
+      num_edit: tastatur schieberegler zahl eingabe
+      always_baby: z-offset babystep karte
+      eta_sources: restzeit schätzung eta
+      filament_sensor_dialog: filament sensor runout
+      lcFullCam: webcam drehen querformat vollbild
+      per_printer: drucker maschine eigene
+      companion: push remote github
+      reset_fcm_token: fcm token verkauft drucker benachrichtigungen
+      console: konsole terminal gcode
+      group_console: konsole übersicht gruppe mehrere drucker
+      files: dateien dateimanager
+      gcode_preview: gcode vorschau viewer 3d
+      backup: export import sicherung wiederherstellen json
+      crashlytics: absturz absturzberichte crash firebase entwickler
+      debug_logs: logs talker entwickler
+      source: github open source quellcode
+      licenses: lizenzen open source
+      consent: einwilligung dsgvo datenschutz werbung daten gdpr
     imprint: Privatsphäre/Impressum
     ump_dialog: Datenschutz & Einwilligung
+    consent_hint: Verwalten Sie, wie Werbung Ihre Daten nutzen darf (DSGVO)
   printer_edit:
     title: Bearbeiten {}
     import_settings: Importeinstellungen
