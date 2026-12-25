@@ -172,22 +172,17 @@ pages:
         body: |-
           Ekstruder: {}°C
   setting:
-    title: Uygulama ayarları
     general:
       title: Genel
       ems_confirm: Acil Durdurmayı Onaylayın
       always_baby: Her zaman Z-Ofset Kartını göster
       num_edit: Sayı girişi için klavyeyi kullanın
-      start_with_overview: Varsayılan olarak @:pages.overview.title'ı göster
       use_offset_pos: Koordinatları ofset uygulanmış halde göster.
       lcFullCam: Yatay Görünümde Tam Ekran Web Kamerası
       language: Dil
       sliders_grouping: Grup Kaydırma Kartları
     notification:
-      title: Bildiri
       no_permission_title: Bildirim İzni Yok!
-      no_permission_desc: |-
-        Bildirimler görüntülenemiyor.
       no_firebase_title: Bildirimler görüntülenemiyor
       no_firebase_desc: |-
         Mobileraker cihaza herhangi bir bildirim gönderemez.
@@ -195,11 +190,8 @@ pages:
       ios_notifications_desc: |-
         Bildirimler mobileraker'ın en az bir kez açılmasını ve arka planda olmasını gerektirir.
       missing_companion_title: Arkadaş bulunamadı!
-      missing_companion_body: |-
-        Tamamlayıcının yüklü olmadığı anlaşılıyor ve bu nedenle aşağıdaki makineler bildirim gönderemiyor: {}
       enable_live_activity: Canlı Etkinliği Etkinleştir
     developer:
-      title: Geliştirici
       crashlytics: Crashlytics raporlamasını etkinleştir
     imprint: Gizlilik/Künye
   printer_edit:
