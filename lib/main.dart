@@ -12,7 +12,7 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/service/ui/theme_service.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/fold_bridge.dart';
 import 'package:common/ui/components/keep_screen_on_trigger.dart';
 import 'package:common/ui/locale_spy.dart';
@@ -154,10 +154,15 @@ class MyApp extends ConsumerWidget {
       assetLoader: const YamlAssetLoader(),
       errorWidget: (e) {
         return MaterialApp(
-          home: ErrorCard(
-            title: const Text('Can not load language files!'),
-            body: Text(
-              'I am sorry. An unexpected error occurred while loading the language files.\nPlease submit this error to the developer via github: www.github.com/Clon1998/mobileraker\n\n\Error:\n$e',
+          home: Center(
+            child: NoticeCard(
+              severity: NoticeSeverity.error,
+              margin: const EdgeInsets.all(4),
+              icon: const Icon(Icons.error_outline),
+              title: const Text('Can not load language files!'),
+              body: Text(
+                'I am sorry. An unexpected error occurred while loading the language files.\nPlease submit this error to the developer via github: www.github.com/Clon1998/mobileraker\n\n\Error:\n$e',
+              ),
             ),
           ),
         );
@@ -250,13 +255,18 @@ class _WarmUpError extends StatelessWidget {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              child: ErrorCard(
-                title: const Text('Error while starting Mobileraker!'),
-                body: isStartupErr
-                    ? Text('${e.message}\n\nStackTrace:\n$stackTrace')
-                    : Text(
-                        'I am sorry...\nSomething unexpected happened.\nPlease report this bug to the developer!\n\n$e\n$stackTrace',
-                      ),
+              child: Center(
+                child: NoticeCard(
+                  severity: NoticeSeverity.error,
+                  margin: const EdgeInsets.all(4),
+                  icon: const Icon(Icons.error_outline),
+                  title: const Text('Error while starting Mobileraker!'),
+                  body: isStartupErr
+                      ? Text('${e.message}\n\nStackTrace:\n$stackTrace')
+                      : Text(
+                          'I am sorry...\nSomething unexpected happened.\nPlease report this bug to the developer!\n\n$e\n$stackTrace',
+                        ),
+                ),
               ),
             ),
           ),

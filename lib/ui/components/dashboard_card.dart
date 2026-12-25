@@ -5,7 +5,7 @@
 
 import 'package:common/data/model/hive/dashboard_component.dart';
 import 'package:common/data/model/hive/dashboard_component_type.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/misc.dart';
 import 'package:flutter/material.dart';
@@ -112,10 +112,15 @@ class DasboardCard extends StatelessWidget {
       DashboardComponentType.gcodePreview => GCodePreviewCard(machineUUID: machineUUID),
       DashboardComponentType.gcodeConsole => ConsoleCard(machineUUID: machineUUID),
       DashboardComponentType.mmu => MmuCard(machineUUID: machineUUID),
-      _ => ErrorCard(
+      _ => Center(
+        child: NoticeCard(
+          severity: NoticeSeverity.error,
+          margin: const EdgeInsets.all(4),
+          icon: const Icon(Icons.error_outline),
           title: const Text('Unknown card type'),
           body: Text('The card type $type is not supported'),
         ),
+      ),
     };
   }
 

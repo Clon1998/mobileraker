@@ -4,7 +4,7 @@
  */
 
 import 'package:common/service/app_router.dart';
-import 'package:common/ui/components/info_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/nav/nav_drawer_view.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -25,12 +25,16 @@ class ToolPage extends HookConsumerWidget {
       padding: const EdgeInsets.all(4.0),
         child: ListView(
           children: [
-            const InfoCard(
-              leading: Icon(Icons.info_outline),
-              title: Text('Work in progress'),
-              body: Text(
-                'This page is still work in progress. More tools and links will be added in the future.',
-                // textAlign: TextAlign.center,
+            const Center(
+              child: NoticeCard(
+                severity: NoticeSeverity.info,
+                margin: EdgeInsets.all(4),
+                icon: Icon(Icons.info_outline),
+                title: Text('Work in progress'),
+                body: Text(
+                  'This page is still work in progress. More tools and links will be added in the future.',
+                  // textAlign: TextAlign.center,
+                ),
               ),
             ),
             // Text(

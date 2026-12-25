@@ -507,7 +507,7 @@ void main() {
 
       expect(find.text('Material Mismatch'), findsOneWidget);
       expect(find.text('Insufficient filament'), findsOneWidget);
-      expect(find.widgetWithText(OutlinedButton, 'Change spool'), findsNWidgets(2));
+      expect(find.widgetWithText(TextButton, 'Change spool'), findsNWidgets(2));
       expect(find.textContaining('200'), findsWidgets, reason: '200 g left on the spool');
       await tester.unmountApp();
     });

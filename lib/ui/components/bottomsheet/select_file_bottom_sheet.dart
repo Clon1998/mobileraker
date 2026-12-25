@@ -21,7 +21,7 @@ import 'package:common/service/moonraker/file_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/simple_error_widget.dart';
 import 'package:common/util/extensions/number_format_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -214,25 +214,23 @@ class _FileListError extends ConsumerWidget {
       );
     }
 
-    return ErrorCard(
-      title: const Text('Unable to fetch files!'),
-      body: Column(
-        children: [
-          Text('The following error occued while trying to fetch files:n$error'),
-          TextButton(
-            // onPressed: model.showPrinterFetchingErrorDialog,
-            onPressed: () => ref
-                .read(dialogServiceProvider)
-                .show(
-                  DialogRequest(
-                    type: CommonDialogs.stacktrace,
-                    title: error.runtimeType.toString(),
-                    body: 'Exception:\n$error\n\n$stack',
-                  ),
-                ),
-            child: const Text('Show Full Error'),
-          ),
-        ],
+    return Center(
+      child: NoticeCard(
+        severity: NoticeSeverity.error,
+        margin: const EdgeInsets.all(4),
+        icon: const Icon(Icons.error_outline),
+        title: const Text('Unable to fetch files!'),
+        body: Text('The following error occurred while trying to fetch files:\n$error'),
+        onTap: () => ref
+            .read(dialogServiceProvider)
+            .show(
+              DialogRequest(
+                type: CommonDialogs.stacktrace,
+                title: error.runtimeType.toString(),
+                body: 'Exception:\n$error\n\n$stack',
+              ),
+            ),
+        actionLabel: const Text('Show Full Error'),
       ),
     );
   }

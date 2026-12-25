@@ -12,7 +12,7 @@ import 'package:common/data/model/hive/machine.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
-import 'package:common/ui/components/info_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -382,10 +382,14 @@ GoRouter goRouterImpl(Ref ref) {
                 title: tr('pages.changelog.title'),
                 mdRoot: Uri.parse('https://raw.githubusercontent.com/Clon1998/mobileraker/master/docs/changelog.md'),
                 mdHuman: Uri.parse('https://github.com/Clon1998/mobileraker/blob/master/docs/changelog.md'),
-                topWidget: InfoCard(
-                  leading: const Icon(FontAwesome.code_fork),
-                  title: const Text('components.app_version_display.installed_version').tr(),
-                  body: const AppVersionText(prefix: 'Mobileraker'),
+                topWidget: Center(
+                  child: NoticeCard(
+                    severity: NoticeSeverity.info,
+                    margin: const EdgeInsets.all(4),
+                    icon: const Icon(FontAwesome.code_fork),
+                    title: const Text('components.app_version_display.installed_version').tr(),
+                    body: const AppVersionText(prefix: 'Mobileraker'),
+                  ),
                 ),
               ),
             ),

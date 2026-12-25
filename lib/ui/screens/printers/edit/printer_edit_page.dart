@@ -29,7 +29,7 @@ import 'package:common/service/ui/theme_service.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:common/ui/components/simple_error_widget.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/klippy_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -421,12 +421,14 @@ class _Body extends ConsumerWidget {
                 Consumer(
                   builder: (context, ref, _) {
                     final status = ref.watch(permissionStatusProvider(Permission.location)).value;
-                    return WarningCard(
+                    return NoticeCard(
+                      severity: NoticeSeverity.warning,
+                      margin: const EdgeInsets.only(top: 16),
                       show: status?.isGranted == false,
                       // We use false here because if true or loading (null) we don't want to show the warning
                       title: const Text('pages.printer_edit.wifi_access_warning.title').tr(),
-                      subtitle: const Text('pages.printer_edit.wifi_access_warning.subtitle').tr(),
-                      leadingIcon: const Icon(Icons.wifi_off_outlined),
+                      body: const Text('pages.printer_edit.wifi_access_warning.subtitle').tr(),
+                      icon: const Icon(Icons.wifi_off_outlined),
                       actionLabel: const Text('general.grant_permission').tr(),
                       onTap: () async {
                         var lastStatus = status;

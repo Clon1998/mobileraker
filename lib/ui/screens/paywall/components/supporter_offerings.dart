@@ -6,7 +6,7 @@
 import 'dart:io';
 
 import 'package:common/service/payment_service.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/time_util.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -26,9 +26,14 @@ class SupporterOfferings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (packets == null || packets!.isEmpty) {
-      return ErrorCard(
-        title: const Text('pages.paywall.supporter_tier_list.error_title').tr(),
-        body: const Text('pages.paywall.supporter_tier_list.error_body').tr(),
+      return Center(
+        child: NoticeCard(
+          severity: NoticeSeverity.error,
+          margin: const EdgeInsets.all(4),
+          icon: const Icon(Icons.error_outline),
+          title: const Text('pages.paywall.supporter_tier_list.error_title').tr(),
+          body: const Text('pages.paywall.supporter_tier_list.error_body').tr(),
+        ),
       );
     }
 

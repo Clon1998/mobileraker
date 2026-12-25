@@ -13,7 +13,7 @@ import 'package:common/service/moonraker/file_service.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/service/selected_machine_service.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
 import 'package:common/util/extensions/remote_file_extension.dart';
 import 'package:common/util/logger.dart';
@@ -105,9 +105,14 @@ class _VideoPlayerPageState extends ConsumerState<VideoPlayerPage> {
         body = const Center(child: CircularProgressIndicator());
       }
     } else if (error != null) {
-      body = ErrorCard(
-        title: const Text('Could not load video File...'),
-        body: Text('Error while loading file: $error'),
+      body = Center(
+        child: NoticeCard(
+          severity: NoticeSeverity.error,
+          margin: const EdgeInsets.all(4),
+          icon: const Icon(Icons.error_outline),
+          title: const Text('Could not load video File...'),
+          body: Text('Error while loading file: $error'),
+        ),
       );
     } else {
       body = CustomVideoPlayer(customVideoPlayerController: _customVideoPlayerController);

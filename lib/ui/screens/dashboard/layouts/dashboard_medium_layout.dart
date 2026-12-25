@@ -12,7 +12,7 @@ import 'package:common/data/model/hive/dashboard_tab.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/ui/components/pull_to_refresh_printer.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -79,14 +79,16 @@ class DashboardMediumLayout extends HookConsumerWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              WarningCard(
-                leadingIcon: const Icon(Icons.dashboard_customize),
+              NoticeCard(
+                severity: NoticeSeverity.info,
+                icon: const Icon(Icons.dashboard_customize),
                 margin: const EdgeInsets.all(4),
                 title: const Text('pages.customizing_dashboard.editing_card.title').tr(),
-                subtitle: const Text('pages.customizing_dashboard.editing_card.body').tr(),
+                body: const Text('pages.customizing_dashboard.editing_card.body').tr(),
               ),
               if (!ref.watch(canUseProFeaturesProvider(machineUUID)))
-                WarningCard(
+                NoticeCard(
+                  severity: NoticeSeverity.info,
                   margin: const EdgeInsets.all(4),
                   title: Padding(
                     padding: const EdgeInsets.all(8.0),

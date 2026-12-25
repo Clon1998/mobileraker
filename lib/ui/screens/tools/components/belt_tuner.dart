@@ -5,7 +5,7 @@
 
 import 'package:common/service/misc_providers.dart';
 import 'package:common/ui/components/responsive_limit.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -171,14 +171,16 @@ class _PeakFrequency extends HookConsumerWidget {
 
     return Column(
       children: [
-        WarningCard(
+        NoticeCard(
+          severity: NoticeSeverity.warning,
+          margin: const EdgeInsets.only(top: 16),
           show: ref
                   .watch(permissionStatusProvider(Permission.microphone).selectAs((data) => !data.isGranted))
                   .value ==
               true,
           title: const Text('pages.beltTuner.permissionWarning.title').tr(),
-          subtitle: const Text('pages.beltTuner.permissionWarning.subtitle').tr(),
-          leadingIcon: const Icon(Icons.mic_off),
+          body: const Text('pages.beltTuner.permissionWarning.subtitle').tr(),
+          icon: const Icon(Icons.mic_off),
           actionLabel: const Text('general.grant_permission').tr(),
           onTap: controller.requestPermission,
         ),

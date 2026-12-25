@@ -8,8 +8,7 @@ import 'package:common/service/payment_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/animation/animated_size_and_fade.dart';
 import 'package:common/ui/components/async_button_.dart';
-import 'package:common/ui/components/error_card.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/logger.dart';
@@ -61,12 +60,15 @@ class _CardBody extends ConsumerWidget {
     final AsyncValue<fba.User?> user = ref.watch(_userBottomSheetControllerProvider.selectAs((d) => d.user));
 
     final Widget widget = switch (user) {
-      AsyncError() => const ErrorCard(
+      AsyncError() => const Center(
+        child: NoticeCard(
+          severity: NoticeSeverity.error,
+          margin: EdgeInsets.all(4),
+          icon: Icon(Icons.error_outline),
           title: Text('Error loading User management'),
-          body: Text(
-            'An unexpected error occurred while loading the User management. Please try again later.',
-          ),
+          body: Text('An unexpected error occurred while loading the User management. Please try again later.'),
         ),
+      ),
       AsyncValue(hasValue: true, value: fba.User(isAnonymous: false)) => const _Profile(key: Key('profile')),
       _ => const _Login(key: Key('Login')),
     };
@@ -289,14 +291,16 @@ class _EmailVerification extends HookConsumerWidget {
 
     final pending = useState(false);
 
-    return WarningCard(
+    return NoticeCard(
+      severity: NoticeSeverity.warning,
+      margin: const EdgeInsets.only(top: 16),
       show: isVerified.hasValue && isVerified.value != true,
-      leadingIcon: Icon(pending.value ? Icons.mark_email_unread_outlined : Icons.email_outlined),
+      icon: Icon(pending.value ? Icons.mark_email_unread_outlined : Icons.email_outlined),
       title: Text(
         'bottom_sheets.profile.email_verification.title',
         style: Theme.of(context).textTheme.titleMedium,
       ).tr(gender: pending.value ? 'pending' : 'not_verified'),
-      subtitle: Column(
+      body: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

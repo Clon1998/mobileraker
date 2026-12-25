@@ -15,7 +15,7 @@ import 'package:common/service/misc_providers.dart';
 import 'package:common/service/selected_machine_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/components/connection/klippy_provider_guard.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/extensions/uri_extension.dart';
@@ -60,9 +60,14 @@ class MachineConnectionGuard extends ConsumerWidget {
           onConnected: onConnected,
         ),
         AsyncError(:var error) => ResponsiveLimit(
-          child: ErrorCard(
-            title: const Text('components.connection_watcher.error_selecting_machine').tr(),
-            body: Text(error.toString()),
+          child: Center(
+            child: NoticeCard(
+              severity: NoticeSeverity.error,
+              margin: const EdgeInsets.all(4),
+              icon: const Icon(Icons.error_outline),
+              title: const Text('components.connection_watcher.error_selecting_machine').tr(),
+              body: Text(error.toString()),
+            ),
           ),
         ),
         _ => const CircularProgressIndicator.adaptive(),

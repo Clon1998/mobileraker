@@ -26,7 +26,7 @@ import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/ui/animation/animated_size_and_fade.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/build_context_extension.dart';
 import 'package:common/util/extensions/gcode_file_extension.dart';
@@ -552,25 +552,27 @@ class _SpoolWarnings extends ConsumerWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        WarningCard(
+        NoticeCard(
+          severity: NoticeSeverity.warning,
           show: model.materialMissmatch != null,
           onTap: onChangeSpool,
           actionLabel: const Text('pages.files.details.spoolman_warnings.change_spool').tr(),
           margin: const EdgeInsets.all(4),
-          leadingIcon: const Icon(Icons.layers_clear),
+          icon: const Icon(Icons.layers_clear),
           title: const Text('pages.files.details.spoolman_warnings.material_mismatch_title').tr(),
-          subtitle: const Text(
+          body: const Text(
             'pages.files.details.spoolman_warnings.material_mismatch_body',
           ).tr(args: [model.file.filamentTypes.toSet().join(', '), model.materialMissmatch ?? '--']),
         ),
-        WarningCard(
+        NoticeCard(
+          severity: NoticeSeverity.warning,
           show: model.insufficientFilament != null,
           onTap: onChangeSpool,
           actionLabel: const Text('pages.files.details.spoolman_warnings.change_spool').tr(),
           margin: const EdgeInsets.all(4),
-          leadingIcon: const Icon(Icons.scale),
+          icon: const Icon(Icons.scale),
           title: const Text('pages.files.details.spoolman_warnings.insufficient_filament_title').tr(),
-          subtitle: const Text(
+          body: const Text(
             'pages.files.details.spoolman_warnings.insufficient_filament_body',
           ).tr(args: [model.insufficientFilament?.let(numFormat.formatGrams) ?? '--']),
         ),

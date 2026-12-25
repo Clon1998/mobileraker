@@ -9,7 +9,7 @@ import 'package:common/data/dto/config/config_bed_screws.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/print_bed_painter.dart';
 import 'package:common/ui/dialog/mobileraker_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -150,9 +150,14 @@ class _BedScrewAdjustDialog extends ConsumerWidget {
                         ],
                       ),
                       error: (e, s) => IntrinsicHeight(
-                        child: ErrorCard(
-                          title: const Text('Error loading Bed Screw'),
-                          body: Text(e.toString()),
+                        child: Center(
+                          child: NoticeCard(
+                            severity: NoticeSeverity.error,
+                            margin: const EdgeInsets.all(4),
+                            icon: const Icon(Icons.error_outline),
+                            title: const Text('Error loading Bed Screw'),
+                            body: Text(e.toString()),
+                          ),
                         ),
                       ),
                       loading: () => IntrinsicHeight(

@@ -29,7 +29,7 @@ import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/ui/components/simple_error_widget.dart';
 import 'package:common/ui/components/skeletons/skeleton_box.dart';
 import 'package:common/ui/components/switch_printer_app_bar.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/theme/theme_pack.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -798,11 +798,12 @@ class _UpdaterCard extends HookConsumerWidget {
             ),
           ),
           if (issue != null)
-            WarningCard(
+            NoticeCard(
+              severity: NoticeSeverity.warning,
               margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              leadingIcon: const Icon(Icons.warning_amber),
+              icon: const Icon(Icons.warning_amber),
               title: Text('pages.updates.issue.${issue.name}.title').tr(),
-              subtitle: Text(_issueBody(updater, issue)),
+              body: Text(_issueBody(updater, issue)),
               // Only git repos can be repaired from here.
               onTap: updater.canRecover && !blocked
                   ? () => _recover(_containerOf(ref), machineUUID, updater, isSupporter: isSupporter)
@@ -1310,11 +1311,12 @@ class _UpdaterPane extends ConsumerWidget {
               ),
             ),
             if (issue != null)
-              WarningCard(
+              NoticeCard(
+                severity: NoticeSeverity.warning,
                 margin: const EdgeInsets.all(4),
-                leadingIcon: const Icon(Icons.warning_amber),
+                icon: const Icon(Icons.warning_amber),
                 title: Text('pages.updates.issue.${issue.name}.title').tr(),
-                subtitle: Text(_UpdaterCard._issueBody(updater, issue)),
+                body: Text(_UpdaterCard._issueBody(updater, issue)),
               ),
             Card(
               child: Column(

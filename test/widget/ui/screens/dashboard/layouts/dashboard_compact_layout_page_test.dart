@@ -128,6 +128,9 @@ void main() {
       await pumpPage(tester, editing: true);
 
       await tester.scrollUntilVisible(find.text('Remove Page'), 300, scrollable: find.byType(Scrollable).first);
+      // Fully into view: scrollUntilVisible stops as soon as the text peeks in, possibly below its tap point.
+      await tester.ensureVisible(find.text('Remove Page'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Add Card'));
       await tester.tap(find.text('Remove Page'));
       await tester.pumpAndSettle();

@@ -7,7 +7,7 @@ import 'dart:math';
 
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/firebase/remote_config.dart';
-import 'package:common/ui/components/info_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -393,10 +393,14 @@ class _ActiveServiceInfo extends ConsumerWidget {
       _ => throw Exception('Unknown client type'),
     };
 
-    return InfoCard(
-      leading: ClientTypeIndicator(clientType: model.activeClientType!, iconSize: 32),
-      title: const Text('bottom_sheets.add_remote_con.active_service_info.title').tr(),
-      body: const Text('bottom_sheets.add_remote_con.active_service_info.body').tr(args: [serviceName]),
+    return Center(
+      child: NoticeCard(
+        severity: NoticeSeverity.info,
+        margin: const EdgeInsets.all(4),
+        icon: ClientTypeIndicator(clientType: model.activeClientType!, iconSize: 32),
+        title: const Text('bottom_sheets.add_remote_con.active_service_info.title').tr(),
+        body: const Text('bottom_sheets.add_remote_con.active_service_info.body').tr(args: [serviceName]),
+      ),
     );
   }
 }

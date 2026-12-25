@@ -16,7 +16,7 @@ import 'package:common/service/moonraker/file_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/logger.dart';
@@ -120,9 +120,6 @@ class _ConfigFileDetailsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeData = Theme.of(context);
-    final textStyleOnError = TextStyle(color: themeData.colorScheme.onErrorContainer);
-
     return AsyncValueWidget(
       value: ref.watch(_configFilePageControllerProvider(machineUUID, file)),
       loading: (prog) {
@@ -131,20 +128,12 @@ class _ConfigFileDetailsPage extends HookConsumerWidget {
         );
       },
       error: (e, s) => Center(
-        child: ErrorCard(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: Icon(Octicons.issue_opened, color: themeData.colorScheme.onErrorContainer),
-                title: Text('Error while loading file!', style: textStyleOnError),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(e.toString(), style: textStyleOnError),
-              ),
-            ],
-          ),
+        child: NoticeCard(
+          severity: NoticeSeverity.error,
+          margin: const EdgeInsets.all(4),
+          icon: const Icon(Octicons.issue_opened),
+          title: const Text('Error while loading file!'),
+          body: Text(e.toString()),
         ),
       ),
       data: (model) {

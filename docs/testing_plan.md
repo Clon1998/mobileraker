@@ -186,7 +186,7 @@ Constructor-driven, no or one provider. Quick wins that also prove the harness.
 | `SliderOrTextInput` | slider ↔ text switch, value clamping, `onChange` only on commit, lock state |
 | `SingleValueSelector` | selection, disabled state |
 | `AsyncButton` / `AsyncGuard` | loading → data → error, button disabled while running, error widget shown |
-| `WarningCard`, `ErrorCard`, `SimpleErrorWidget`, `InfoCard` | title/body/action rendering, action callback |
+| `NoticeCard`, `SimpleErrorWidget` | title/body/action rendering, action callback, severity tints |
 | `SpoolWidget`, `PrintBedPainter` | colour/size props (small paint checks) |
 | `ResponsiveLimit` | max width applied per breakpoint |
 | `SwitchPrinterAppBar` | _moved to phase 2 (needs machine fixtures)_ |

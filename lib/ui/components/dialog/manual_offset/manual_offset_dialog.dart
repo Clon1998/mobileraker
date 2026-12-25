@@ -5,7 +5,7 @@
 
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/animation/animated_size_and_fade.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/single_value_selector.dart';
 import 'package:common/ui/dialog/mobileraker_dialog.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -133,9 +133,14 @@ class ManualOffsetDialog extends HookConsumerWidget {
                         const Divider(thickness: 1),
                       ],
                     ),
-                    error: (e, s) => ErrorCard(
-                      title: const Text('Error loading Bed Screw'),
-                      body: Text(e.toString()),
+                    error: (e, s) => Center(
+                      child: NoticeCard(
+                        severity: NoticeSeverity.error,
+                        margin: const EdgeInsets.all(4),
+                        icon: const Icon(Icons.error_outline),
+                        title: const Text('Error loading Bed Screw'),
+                        body: Text(e.toString()),
+                      ),
                     ),
                     loading: () => SpinKitWave(
                       size: 33,

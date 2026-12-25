@@ -10,7 +10,7 @@ import 'package:common/network/dio_provider.dart';
 import 'package:common/service/moonraker/file_service.dart';
 import 'package:common/service/selected_machine_service.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/remote_file_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -69,9 +69,14 @@ class _ImageFilePageState extends ConsumerState<ImageFilePage> {
               progressIndicatorBuilder: (ctx, url, downloadProgress) =>
                   CircularProgressIndicator(value: downloadProgress.progress),
               errorWidget: (ctx, url, error) {
-                return ErrorCard(
-                  title: const Text('Error loading image'),
-                  body: Text('Unexpected error while loading image:\n\n$error'),
+                return Center(
+                  child: NoticeCard(
+                    severity: NoticeSeverity.error,
+                    margin: const EdgeInsets.all(4),
+                    icon: const Icon(Icons.error_outline),
+                    title: const Text('Error loading image'),
+                    body: Text('Unexpected error while loading image:\n\n$error'),
+                  ),
                 );
               },
             ),

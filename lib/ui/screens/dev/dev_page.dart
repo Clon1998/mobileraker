@@ -41,6 +41,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iabtcf_consent_info/iabtcf_consent_info.dart';
+import 'package:mobileraker/ui/screens/dev/notice_gallery.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
@@ -220,6 +221,7 @@ class DevPage extends HookConsumerWidget {
 
     Widget body = ListView(
       children: [
+        const NoticeGallery(),
         if (kDebugMode) MmuPrototypePanel(machineUUID: selMachine.uuid),
         const CoddyAdGallery(),
         // HeaterSensorCard(machineUUID: selMachine.uuid),

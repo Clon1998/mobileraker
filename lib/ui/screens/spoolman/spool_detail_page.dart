@@ -13,7 +13,7 @@ import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/ui/components/spool_widget.dart';
-import 'package:common/ui/components/warning_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/number_format_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/logger.dart';
@@ -160,13 +160,14 @@ class _SpoolDetailPage extends HookConsumerWidget {
 
           child: ListView(
             children: [
-              WarningCard(
+              NoticeCard(
+                severity: NoticeSeverity.warning,
                 show: spool.archived,
                 margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-                leadingIcon: const Icon(Icons.archive),
-                // leadingIcon: Icon(Icons.layers_clear),
+                icon: const Icon(Icons.archive),
+                // icon: Icon(Icons.layers_clear),
                 title: const Text('pages.spoolman.spool_details.archived_warning.title').tr(),
-                subtitle: const Text('pages.spoolman.spool_details.archived_warning.body').tr(),
+                body: const Text('pages.spoolman.spool_details.archived_warning.body').tr(),
               ),
               _SpoolInfo(machineUUID: machineUUID),
               SpoolmanTagsCard(machineUUID: machineUUID, entity: spool),

@@ -5,7 +5,7 @@
 
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
-import 'package:common/ui/components/info_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -272,13 +272,14 @@ class _SimpleUrlInputStepScreen extends HookConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        InfoCard(
-          leading: const Icon(Icons.info_outline),
-          title: const Text('pages.printer_add.simple_form.hint_title').tr(),
-          body: const Text(
-            'pages.printer_add.simple_form.hint_body',
-            textAlign: TextAlign.justify,
-          ).tr(),
+        Center(
+          child: NoticeCard(
+            severity: NoticeSeverity.info,
+            margin: const EdgeInsets.all(4),
+            icon: const Icon(Icons.info_outline),
+            title: const Text('pages.printer_add.simple_form.hint_title').tr(),
+            body: const Text('pages.printer_add.simple_form.hint_body', textAlign: TextAlign.justify).tr(),
+          ),
         ),
         SectionHeader(title: tr('pages.setting.general.title')),
         FormBuilderTextField(
@@ -386,13 +387,14 @@ class _AdvancedInputStepScreen extends HookConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        InfoCard(
-          leading: const Icon(Icons.warning_amber),
-          title: const Text('pages.printer_add.advanced_form.hint_title').tr(),
-          body: const Text(
-            'pages.printer_add.advanced_form.hint_body',
-            textAlign: TextAlign.justify,
-          ).tr(),
+        Center(
+          child: NoticeCard(
+            severity: NoticeSeverity.warning,
+            margin: const EdgeInsets.all(4),
+            icon: const Icon(Icons.warning_amber),
+            title: const Text('pages.printer_add.advanced_form.hint_title').tr(),
+            body: const Text('pages.printer_add.advanced_form.hint_body', textAlign: TextAlign.justify).tr(),
+          ),
         ),
         SectionHeader(title: tr('pages.setting.general.title')),
         FormBuilderTextField(

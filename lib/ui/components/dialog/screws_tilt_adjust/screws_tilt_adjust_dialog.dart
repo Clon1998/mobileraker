@@ -9,7 +9,7 @@ import 'package:common/data/dto/machine/screws_tilt_adjust/screws_tilt_adjust.da
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
-import 'package:common/ui/components/error_card.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/dialog/mobileraker_dialog.dart';
 import 'package:common/util/logger.dart';
 import 'package:common/util/misc.dart';
@@ -88,9 +88,14 @@ class _BedScrewAdjustDialog extends ConsumerWidget {
                   ),
                 AsyncData(value: var data) => _ScrewsTiltResult(model: data),
                 AsyncError(error: var e) => IntrinsicHeight(
-                    child: ErrorCard(
-                      title: const Text('Error loading Screws Tilt Adjust data'),
-                      body: Text(e.toString()),
+                    child: Center(
+                      child: NoticeCard(
+                        severity: NoticeSeverity.error,
+                        margin: const EdgeInsets.all(4),
+                        icon: const Icon(Icons.error_outline),
+                        title: const Text('Error loading Screws Tilt Adjust data'),
+                        body: Text(e.toString()),
+                      ),
                     ),
                   ),
                 _ => const SizedBox.shrink(),
