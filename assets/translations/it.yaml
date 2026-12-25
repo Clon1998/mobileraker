@@ -151,22 +151,16 @@ pages:
           Estrusore: {}°C
           Piatto: {}°C
   setting:
-    title: App - Impostazioni
     general:
       title: Generale
       ems_confirm: Conferma Stop-Emergenza
       always_baby: Mostra opzioni Z-Offset
       num_edit: Utilizza la tastiera per l'inserimento dei numeri
-      start_with_overview: Mostra @:pages.overview.title predefinita
       use_offset_pos: Mostra le coordinate con l'offset applicato.
       lcFullCam: Webcam a Schermo Intero in Orizzontale
       language: Lingua
     notification:
-      title: Notifiche
       no_permission_title: Nessun Autorizzazione di Notifica!
-      no_permission_desc: |-
-        Impossibile visualizzare le notifiche.
-        Richiedi il permesso cliccando!
       no_firebase_title: Impossibile visualizzare le notifiche
       no_firebase_desc: |-
         Mobileraker non è in grado di inviare alcuna notifica al dispositivo.
@@ -176,11 +170,7 @@ pages:
         Le notifiche richiedono che mobileraker sia aperto almeno una volta e sia in background.
         Alcune notifiche potrebbero essere bloccate dal sistema operativo!
       missing_companion_title: Companion non trovata!
-      missing_companion_body: |-
-        Sembra che la Companion non sia stata installata, pertanto la stampante non può inviare le notifiche: {}
-        Clicca per saperne di piu!
     developer:
-      title: Sviluppatore
       crashlytics: Attiva la segnalazione dei Crashlytics
   printer_edit:
     title: Modifica {}
