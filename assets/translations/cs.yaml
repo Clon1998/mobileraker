@@ -385,7 +385,6 @@ pages:
         insufficient_filament_title: Nedostatek filamentu
         material_mismatch_title: Neshoda materiálu
   setting:
-    title: Aplikace - Nastavení
     general:
       title: Obecné
       ems_confirm: Potvrdit nouzové zastavení
@@ -393,16 +392,11 @@ pages:
       always_baby: Odsazení Z panel
       always_baby_hint: Vždy zobrazovat Z-Offset kartě na přehledu
       num_edit: Režim vstupu čísla
-      num_edit_hint: Použít číselnou klávesnici pro zadávání čísel namísto posuvníků
-      start_with_overview: Nastavit @:pages.overview.title jako úvodní stránku
-      start_with_overview_hint: Spustit aplikaci na stránce přehledu místo přehledu tiskárny
       use_offset_pos: Odsazení pozice
       use_offset_pos_hint: Přidat odsazení k zobrazeným souřadnicím
       lcFullCam: Orientace kamery na celou obrazovku
       lcFullCam_hint: Přepnout kameru na šířku v režimu celé obrazovky
       language: Jazyk
-      companion: "Chcete dostávat vzdálená oznámení?\nNaučte se, jak nastavit Mobileraker rozšíření na"
-      companion_link: Oficiální GitHub stránka
       sliders_grouping: Seskupit posuvné karty
       sliders_grouping_hint: Seřadit všechny posuvníky do jedné karty
       time_format: Formát času
@@ -425,15 +419,11 @@ pages:
         default: Výchozí
         classic: Kompaktní
     notification:
-      title: Oznámení
       progress_label: Oznámení o průběhu tisku
       progress_helper: Aktualizovat interval pro oznámení průběhu tisku
       state_label: Oznámení o stavu tisku
       state_helper: Vyberte stavy, které spouštějí oznámení během aktivních tiskových úloh.
       no_permission_title: Žádné oprávnění pro oznámení!
-      no_permission_desc: |-
-        Nelze zobrazit oznámení.
-        Požádat o oprávnění kliknutím!
       no_firebase_title: Nelze zobrazit oznámení
       no_firebase_desc: |-
         Mobileraker nemůže doručit žádné oznámení do zařízení.
@@ -442,10 +432,6 @@ pages:
       ios_notifications_desc: |-
         Oznámení vyžadují, aby byl Mobileraker otevřen alespoň jednou a aby byl na pozadí. Pořád ale mohou být některá oznámení blokována operačním systémem.
       missing_companion_title: Rozšíření nebylo nalezeno!
-      missing_companion_body: |-
-        Vypadá to, že rozšíření není nainstalováno a proto následující stroje nemohou odesílat oznámení: {}
-
-        Klikněte pro více informací!
       enable_live_activity: Povolit živou aktivitu
       enable_live_activity_helper: Povolí využití živé aktivity navíc k výchozím oznámením o průběhu.
       opt_out_marketing: Marketingová oznámení
@@ -457,33 +443,12 @@ pages:
       snapshot_webcam_helper: Vyberte webkameru pro snímky oznámení.
       snapshot_webcam_type_unsupported: Tato webkamera není podporována!
       snapshot_webcam_disabled: Nezahrnout webcam snímky
-      ignore_filament_sensors_label: Vyloučit senzory Filament
-      ignore_filament_sensors_helper: Vyberte senzory filamentu, které by neměly spouštět oznámení. Užitečné pro senzory v MMU sestavách.
       ignore_filament_sensors_empty: Nebyly nalezeny žádné senzory
-      global: Nastavení oznámení
-      global_helper: Nastavte chování oznámení pro vaše zařízení a stroje.
-      custom_settings_title: Vlastní nastavení oznámení
-      custom_settings_helper: Přepsat globální nastavení vlastními konfiguracemi pro tento konkrétní stroj.
-      enable_custom_settings: Povolit vlastní nastavení
-      enable_custom_settings_helper: Namísto zdědění globálních nastavení, použijte zadané prvky.
-      hardware_settings_title: Nastavení hardwarových oznámení
-      hardware_settings_helper: Konfigurace chování oznámení specifické pro hardware.
-      machine_notification_title: "{} - Oznámení - Nastavení"
-      notification_settings_title: Nastavení oznámení
-      general_settings_title: Obecná nastavení oznámení
-      general_settings_helper: Konfigurace oprávnění oznámení úrovně aplikace a obecných nastavení oznámení.
-      global_settings_title: Globální nastavení oznámení
-      global_settings_helper: Nastavte, která oznámení obdržíte ze všech připojených strojů.
-      device_specific_title: Nastavení oznámení pro specifické stroje
-      device_specific_helper: Zobrazit a konfigurovat nastavení oznámení pro jednotlivé stroje.
       error_loading_printers_title: Chyba při načítání tiskáren
       error_loading_printers_body: Při načítání tiskáren došlo k neočekávané chybě. Opakujte akci později.
       no_devices_found: Nebyla nalezena žádná zařízení
-      configure_btn: Konfigurace
       not_connected_btn: Nepřipojeno
     data:
-      title: Import a Export dat
-      helper: Zálohovat nebo přenést data aplikace
       export:
         title: Exportovat data aplikace
         helper: Uložte všechny své stroje, rozložení a nastavení do souboru pro zálohování nebo přenos
@@ -494,7 +459,6 @@ pages:
         title: Data byla importována!
         message: Importováno {} strojů a {} rozložení.
     developer:
-      title: Vývojář
       crashlytics: Povolit hlášení Crashlytics
     imprint: Soukromí/Impressum
     ump_dialog: Soukromí & Nastavení souhlasu
