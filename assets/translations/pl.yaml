@@ -370,20 +370,16 @@ pages:
         insufficient_filament_title: Niewystarczająca ilość filamentu
         material_mismatch_title: Niedopasowanie materiałów
   setting:
-    title: Ustawienia aplikacji
     general:
       title: Ogólne
       ems_confirm: Potwierdź zatrzymanie awaryjne
       ems_confirm_hint: Wyświetlaj okno potwierdzenia przed wysłaniem polecenia zatrzymania awaryjnego
       always_baby: Tryb karty Z-Offset
       always_baby_hint: Zawsze wyświetlaj kartę Z-Offset na pulpicie
-      start_with_overview: Ustaw @:pages.overview.title jako stronę startową
       use_offset_pos: Pozycja Offsetu
       lcFullCam: Orientacja kamery na pełnym ekranie
       lcFullCam_hint: Przełącz kamerę na tryb poziomy w trybie pełnoekranowym
       language: Język
-      companion: "Czy chcesz otrzymywać zdalne powiadomienia?\nDowiedz się, jak skonfigurować dodatek Mobileraker Companion na"
-      companion_link: Oficjalna strona GitHub
       sliders_grouping: Grupuj karty z suwakami
       sliders_grouping_hint: Zgrupuj wszystkie suwaki w jedną kartę
       time_format: Format czasu
@@ -400,13 +396,9 @@ pages:
       keep_screen_on: Utrzymuj ekran w stanie czuwania
       keep_screen_on_hint: Zapobiegaj wyłączaniu ekranu, gdy aplikacja jest aktywna
     notification:
-      title: Powiadomienia
       progress_label: Powiadomienie o postępie drukowania
       state_label: Powiadomienie o stanie druku
       no_permission_title: Brak uprawnień do powiadomień!
-      no_permission_desc: |-
-        Nie można wyświetlić powiadomień.
-        Poproś o zgodę poprzez kliknięcie!
       no_firebase_title: Nie mogę wyświetlić powiadomień
       no_firebase_desc: |-
         Mobileraker nie może dostarczać żadnych powiadomień na to urządzenie.
@@ -420,7 +412,6 @@ pages:
       opt_out_marketing_error: Błąd podczas ładowania preferencji marketingowych, spróbuj ponownie później.
       use_progressbar_notification: Włącz powiadomienie z paskiem postępu
     developer:
-      title: Deweloper
       crashlytics: Włącz raportowanie Crashlytics
     imprint: Prywatność / Impressum
     ump_dialog: Ustawienia prywatności i zgody
