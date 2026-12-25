@@ -1,4 +1,4 @@
-# Mobileraker - Changelog
+In general # Mobileraker - Changelog
 
 ## [2.9.18] - 2027-01-xx
 
@@ -6,6 +6,9 @@
 
 - **Webcams on older Moonraker versions**: Fixed webcams that could not be deleted, showed up twice or had the wrong
   name in the printer settings when using an older Moonraker version (v0.8.0 and earlier builds).
+- **Live Activity on CarPlay and Apple Watch (iOS)**: Fixed the Toolpath style on CarPlay and the Apple Watch. The
+  print picture, the printer name and the state were cut off, and the toolpath looked oversized. The faded background
+  of the Toolpath and Spool styles now also reaches the edge of the tile.
 
 ## [2.9.17] - 2026-12-13
 
