@@ -493,16 +493,11 @@ pages:
       num_edit_slider_hint: Drag a slider to set temperatures, fan speeds and other values
       num_edit_keyboard: Keyboard
       num_edit_keyboard_hint: Type the exact value with the number keyboard
-      start_with_overview: Set @:pages.overview.title as Startup Page
-      start_with_overview_hint: Start the app with the overview page instead of the
-        active printer's dashboard
       use_offset_pos: Position Offset
       use_offset_pos_hint: Add the offset to the displayed coordinates
       lcFullCam: Fullscreen Camera Orientation
       lcFullCam_hint: Switch camera to landscape in fullscreen mode
       language: Language
-      companion: "Want to receive remote notifications?\nLearn how to set up Mobileraker's Companion on the"
-      companion_link: Official GitHub page
       sliders_grouping: Group Slider Cards
       sliders_grouping_hint: Group all sliders into one card
       time_format: Time Format
@@ -532,7 +527,6 @@ pages:
     ui:
       appearance:
         title: Appearance
-        subtitle: Theme, brightness & custom themes
         custom_themes_hint: Create, import and edit your own themes
         theme_section: Theme
         custom_themes: Custom Themes
@@ -606,7 +600,6 @@ pages:
       show_recent_prints: Show Recent Prints
       show_recent_prints_hint: Offers the last printed files on the status card while the printer is idle
     notification:
-      title: Notification
       progress_label: Print-Progress Notification
       progress_helper: Update interval for print progress notification.
       state_label: Print-State Notification
@@ -642,31 +635,10 @@ pages:
       snapshot_webcam_helper: Select webcam for notification snapshots.
       snapshot_webcam_type_unsupported: Webcam type not supported!
       snapshot_webcam_disabled: Dont include webcam snapshots
-      ignore_filament_sensors_label: Exclude Filament Sensors
-      ignore_filament_sensors_helper: Select filament sensors that should not trigger notifications when activated. Useful for sensors in MMU setups.
       ignore_filament_sensors_empty: No sensors found
-      global: Notification Settings
-      global_helper: Configure the notification behavior for your device and machines.
-      custom_settings_title: Custom Notification Settings
-      custom_settings_helper: Override global settings with custom configurations for this specific machine.
-      enable_custom_settings: Enable Custom Settings
-      enable_custom_settings_helper: Instead of inheriting the global settings, use the ones specified here.
-      hardware_settings_title: Hardware Notification Settings
-      hardware_settings_helper: Configure hardware-specific notification behaviors.
-      machine_notification_title: "{} - Notification - Settings"
-      notification_settings_title: Notification - Settings
-      general_settings_title: General Notification Settings
-      general_settings_helper: Configure app-level notification permissions and general notification preferences.
-      global_settings_title: Global Notification Settings
-      global_settings_helper: Configure which notifications you receive from all connected machines.
-      device_specific_title: Device Specific Notification Settings
-      device_specific_helper: View and configure notification settings for individual machines.
       error_loading_printers_title: Error loading printers
       error_loading_printers_body: An unexpected error occurred while loading printers. Please try again later.
       no_devices_found: No devices found
-      inherits_global_tooltip: Uses the global notification settings
-      custom_settings_tooltip: Uses custom notification settings
-      configure_btn: Configure
       not_connected_btn: Not connected
       companion_setup: Set Up the Companion
       printer:
@@ -684,8 +656,6 @@ pages:
         missing_companion_body: The companion is not installed on this printer, so it can not send notifications. Settings you change here apply once it is installed.
       companion_setup_hint: Remote notifications need Mobileraker's Companion on each printer
     data:
-      title: Data Import & Export
-      helper: Backup or transfer your app data
       export:
         title: Export App Data
         helper: Save all your machines, layouts and settings to a file for backup or transfer
@@ -697,7 +667,6 @@ pages:
         title: Data imported!
         message: Imported {} machines and {} layouts.
     developer:
-      title: Developer
       crashlytics: Enable Crashlytics reporting
       reset_fcm_token:
         title: Reset Notification Token

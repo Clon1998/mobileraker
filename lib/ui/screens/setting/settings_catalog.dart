@@ -388,7 +388,12 @@ List<SettingsEntry> _itemEntries(String prefix, List<SettingItem> items) {
           title: () => title,
           subtitle: subtitle == null ? null : () => subtitle,
           keywords: _kw(prefix),
-          builder: (_) => SettingItemTile(setting: item, padding: const EdgeInsets.symmetric(horizontal: 16)),
+          // Same padding and height as the other settings rows: 16 before, 24 after (the ListTile default).
+          builder: (_) => SettingItemTile(
+            setting: item,
+            padding: const EdgeInsetsDirectional.only(start: 16, end: 24),
+            compact: false,
+          ),
         ),
   ];
 }

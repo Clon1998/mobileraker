@@ -51,9 +51,7 @@ class _SettingsList extends ConsumerWidget {
       child: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16) + MediaQuery.viewPaddingOf(context),
         shrinkWrap: true,
-        children: [
-          for (final setting in arguments.settings) SettingItemTile(setting: setting),
-        ],
+        children: [for (final setting in arguments.settings) SettingItemTile(setting: setting)],
       ),
     );
   }
@@ -62,36 +60,46 @@ class _SettingsList extends ConsumerWidget {
 /// Renders one [SettingItem]. Used by the settings sheet and by the app's settings page, which shows the same items
 /// with the default list tile padding.
 class SettingItemTile extends StatelessWidget {
-  const SettingItemTile({super.key, required this.setting, this.padding = EdgeInsets.zero});
+  const SettingItemTile({super.key, required this.setting, this.padding = EdgeInsets.zero, this.compact = true});
 
   final SettingItem setting;
 
   /// Horizontal padding of the tile. The sheet already pads its list, so it uses none.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
+
+  /// Compact rows fit the sheet; the settings pages use the normal row height of their other rows.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     return switch (setting) {
-      SwitchSettingItem s => _BoolSetting(setting: s, contentPadding: padding),
-      NumSettingItem s => Padding(padding: padding, child: _DoubleSetting(setting: s)),
-      ChoiceSettingItem s => _ChoiceSetting(setting: s, contentPadding: padding),
-      StringListSettingItem s => Padding(padding: padding, child: _StringListSetting(setting: s)),
+      SwitchSettingItem s => _BoolSetting(setting: s, contentPadding: padding, compact: compact),
+      NumSettingItem s => Padding(
+        padding: padding,
+        child: _DoubleSetting(setting: s),
+      ),
+      ChoiceSettingItem s => _ChoiceSetting(setting: s, contentPadding: padding, compact: compact),
+      StringListSettingItem s => Padding(
+        padding: padding,
+        child: _StringListSetting(setting: s, compact: compact),
+      ),
       DividerSettingItem s => Divider(height: s.height),
     };
   }
 }
 
 class _BoolSetting extends ConsumerWidget {
-  const _BoolSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero});
+  const _BoolSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero, this.compact = true});
 
   final SwitchSettingItem setting;
-  final EdgeInsets contentPadding;
+  final EdgeInsetsGeometry contentPadding;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SwitchListTile(
       contentPadding: contentPadding,
-      visualDensity: VisualDensity.compact,
+      visualDensity: compact ? VisualDensity.compact : null,
       value: ref.watch(boolSettingProvider(setting.settingKey, setting.defaultValue)),
       title: Text(setting.title),
       subtitle: setting.subtitle?.let(Text.new),
@@ -121,10 +129,11 @@ class _DoubleSetting extends ConsumerWidget {
 }
 
 class _ChoiceSetting extends ConsumerWidget {
-  const _ChoiceSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero});
+  const _ChoiceSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero, this.compact = true});
 
   final ChoiceSettingItem setting;
-  final EdgeInsets contentPadding;
+  final EdgeInsetsGeometry contentPadding;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -136,7 +145,7 @@ class _ChoiceSetting extends ConsumerWidget {
 
     return ListTile(
       contentPadding: contentPadding,
-      visualDensity: VisualDensity.compact,
+      visualDensity: compact ? VisualDensity.compact : null,
       title: Text(setting.title),
       subtitle: setting.subtitle?.let(Text.new),
       // Same as the settings pages: the value in primary, grey while disabled, cut so the title keeps its room.
@@ -159,7 +168,9 @@ class _ChoiceSetting extends ConsumerWidget {
   // Opened as a genuine tap on this already-settled sheet — safe, unlike pushing a second
   // sheet programmatically right after the first one's own push resolves (see group_actions_fab.dart).
   Future<void> _pick(BuildContext context, WidgetRef ref, dynamic current) async {
-    final result = await ref.read(bottomSheetServiceProvider).show(
+    final result = await ref
+        .read(bottomSheetServiceProvider)
+        .show(
           BottomSheetConfig(
             type: CommonSheetType.selections,
             data: SelectionBottomSheetArgs(
@@ -183,9 +194,10 @@ class _ChoiceSetting extends ConsumerWidget {
 }
 
 class _StringListSetting extends HookConsumerWidget {
-  const _StringListSetting({super.key, required this.setting});
+  const _StringListSetting({super.key, required this.setting, this.compact = true});
 
   final StringListSettingItem setting;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -213,7 +225,7 @@ class _StringListSetting extends HookConsumerWidget {
       children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
-          visualDensity: VisualDensity.compact,
+          visualDensity: compact ? VisualDensity.compact : null,
           title: Text(setting.title),
           subtitle: setting.subtitle?.let(Text.new),
           enabled: setting.enabled,

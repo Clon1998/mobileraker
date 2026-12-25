@@ -452,15 +452,11 @@ pages:
       num_edit_slider_hint: Stellen Sie Temperaturen, Lüftergeschwindigkeiten und andere Werte per Schieberegler ein
       num_edit_keyboard: Tastatur
       num_edit_keyboard_hint: Geben Sie den genauen Wert über die Zahlentastatur ein
-      start_with_overview: Übersichtsseite beim Start öffnen
-      start_with_overview_hint: Öffne die Übersichtsseite beim Start der App
       use_offset_pos: Koordinaten Offset
       use_offset_pos_hint: Füge den Offset zu den angezeigten Koordinaten hinzu
       lcFullCam: Vollbild-Webcam im Querformat
       lcFullCam_hint: Vollbild-Webcam verwendet das Querformat
       language: Sprache
-      companion: "Möchten Sie Remote-Benachrichtigungen erhalten?\nErfahren Sie, wie Sie den Mobileraker-Companion auf Ihrem Drucker installieren können:"
-      companion_link: Offiziellen GitHub-Seite
       sliders_grouping: Gruppiere Schieberegler Karten
       sliders_grouping_hint: Gruppiere Schieberegler Karten in einer Karte
       time_format: Zeitformat
@@ -485,7 +481,6 @@ pages:
     ui:
       appearance:
         title: Aussehen
-        subtitle: Design, Helligkeit und benutzerdefinierte Designs
         custom_themes_hint: Eigene Designs erstellen, importieren und bearbeiten
         theme_section: Design
         custom_themes: Eigene Designs
@@ -559,7 +554,6 @@ pages:
       show_recent_prints: Zuletzt gedruckte Dateien anzeigen
       show_recent_prints_hint: Zeigt die zuletzt gedruckten Dateien auf der Statuskarte, solange der Drucker bereit ist
     notification:
-      title: Benachrichtigung
       progress_label: Druckfortschritt Benachrichtigungen
       progress_helper: Intervall für Druckfortschritt Benachrichtigungen.
       state_label: Druck-Zustand Benachrichtigung
@@ -593,31 +587,10 @@ pages:
       snapshot_webcam_helper: Wähle die Webcam, welche für Benachrichtigungs-Schnappschüsse genutzt wird.
       snapshot_webcam_type_unsupported: Webcam-Typ nicht unterstützt
       snapshot_webcam_disabled: Webcam-Schnappschüsse deaktivieren
-      ignore_filament_sensors_label: Filamentsensoren ignorieren
-      ignore_filament_sensors_helper: Wählen Sie Filamentsensoren aus, die bei Aktivierung keine Benachrichtigungen auslösen sollen. Nützlich für Sensoren in MMU-Konfigurationen.
       ignore_filament_sensors_empty: Keine Sensoren gefunden
-      global: Benachrichtigungsverhalten
-      global_helper: Benachrichtigungsverhalten für Ihr Gerät und Ihre Maschinen konfigurieren.
-      custom_settings_title: Benutzerdefiniertes Benachrichtigungsverhalten
-      custom_settings_helper: Überschreibe die globalen Einstellungen mit benutzerdefinierten Konfigurationen für diesen speziellen Drucker.
-      enable_custom_settings: Benutzerdefinierte Einstellungen aktivieren
-      enable_custom_settings_helper: Anstatt die globalen Einstellungen zu übernehmen, verwende die hier angegebenen.
-      hardware_settings_title: Hardware-Benachrichtigungsverhalten
-      hardware_settings_helper: Konfiguriere hardwarespezifisches Benachrichtigungsverhalten.
-      machine_notification_title: "{} - Benachrichtigungsverhalten"
-      notification_settings_title: Benachrichtigungsverhalten
-      general_settings_title: Allgemeines Benachrichtigungsverhalten
-      general_settings_helper: Konfiguriere App-weite Benachrichtigungsberechtigungen und allgemeine Benachrichtigungspräferenzen.
-      global_settings_title: Globales Benachrichtigungsverhalten
-      global_settings_helper: Konfiguriere, welche Benachrichtigungen du von allen verbundenen Druckern erhältst.
-      device_specific_title: Gerätespezifisches Benachrichtigungsverhalten
-      device_specific_helper: Konfiguriere das Benachrichtigungsverhalten für einzelne Drucker.
       error_loading_printers_title: Fehler beim Laden der Drucker
       error_loading_printers_body: Ein unerwarteter Fehler ist beim Laden der Drucker aufgetreten. Bitte versuche es später erneut.
       no_devices_found: Keine Geräte gefunden
-      inherits_global_tooltip: Verwendet die globalen Benachrichtigungseinstellungen
-      custom_settings_tooltip: Verwendet eigene Benachrichtigungseinstellungen
-      configure_btn: Konfigurieren
       not_connected_btn: Nicht verbunden
       companion_setup: Companion einrichten
       printer:
@@ -635,8 +608,6 @@ pages:
         missing_companion_body: Auf diesem Drucker ist der Companion nicht installiert, daher kann er keine Benachrichtigungen senden. Was Sie hier einstellen, gilt, sobald er installiert ist.
       companion_setup_hint: Für Push-Benachrichtigungen braucht jeder Drucker den Mobileraker Companion
     data:
-      title: Datenimport und -export
-      helper: Sichern oder übertragen Sie Ihre App-Daten
       export:
         title: Daten exportieren
         helper: Speichern Sie alle Ihre Maschinen, Layouts und Einstellungen in einer Datei, um sie zu sichern oder zu übertragen
@@ -647,7 +618,6 @@ pages:
         title: Daten importiert!
         message: '{} Maschinen und {} Layouts importiert.'
     developer:
-      title: Entwickler
       crashlytics: Crashlytics-Berichterstattung aktivieren
       reset_fcm_token:
         title: Benachrichtigungs-Token zurücksetzen
