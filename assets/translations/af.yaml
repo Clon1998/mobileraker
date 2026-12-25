@@ -154,22 +154,16 @@ pages:
           Ekstruder: {}°C
           Bed: {}°C
   setting:
-    title: Toep - Instellings
     general:
       title: Algemeen
       ems_confirm: Bevestig Noodstop
       always_baby: Wys Altyd Babastapkaart
       num_edit: Gebruik skeutelbord om nommers in te voer
-      start_with_overview: Wys @:pages.overview.title by verstek
       use_offset_pos: Wys koördinate met afset ingesluit.
       lcFullCam: Volskerm-Webcam in Landskap
       language: Taal
     notification:
-      title: Kennisgewing
       no_permission_title: Geen Magtiging vir Kennisgewings nie!
-      no_permission_desc: |-
-        Kan nie kennisgewings vertoon nie.
-        Vra vir toestemming deur te klik!
       no_firebase_title: Kan nie kennisgewings vertoon nie
       no_firebase_desc: |-
         Mobileraker kan nie enige kennisgewings aan die toestel stuur nie.
@@ -179,11 +173,7 @@ pages:
         Kennisgewings vereis dat mobileraker ten minste een keer oopgemaak word en in die agtergrond bly loop.
         Sommige kennisgewings mag steeds geblok word deur die OS!
       missing_companion_title: Hulpgenoot nie gevind!
-      missing_companion_body: |-
-        Dit lyk of die hulpgenoot dalk nie geïnstalleer is nie en daarom kan die volgende masjiene nie kennisgewings stuur nie: {}
-        Druk om meer hieroor te leer!
     developer:
-      title: Onwikkelaar
       crashlytics: Skakel Crashlytics rapportering aan
     imprint: Privaatheid/Impressum
   printer_edit:
