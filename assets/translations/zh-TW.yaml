@@ -398,7 +398,6 @@ pages:
         insufficient_filament_title: 耗材不足
         material_mismatch_title: 材質不相符
   setting:
-    title: App 設定
     general:
       title: 一般
       ems_confirm: 確認緊急停止
@@ -406,16 +405,11 @@ pages:
       always_baby: 始終顯示 Z 偏移卡片
       always_baby_hint: 始終在儀表板上顯示 Z 偏移卡片
       num_edit: 數字輸入模式
-      num_edit_hint: 使用數字鍵盤輸入數值，而非滑桿
-      start_with_overview: 將 @:pages.overview.title 設定為起始頁面
-      start_with_overview_hint: 啟動app時顯示總覽頁面，而非啟動列印機的儀表板
       use_offset_pos: 位置偏移
       use_offset_pos_hint: 增加一個偏移到所顯示的座標軸
       lcFullCam: 全螢幕時鏡頭方向
       lcFullCam_hint: 在全螢幕模式下將攝影機切換為橫向模式。
       language: 語言
-      companion: "是否要接收遠端通知？\n了解如何在此處設定 Mobileraker Companion："
-      companion_link: 官方 GitHub 頁面
       sliders_grouping: 編組滑桿卡片
       sliders_grouping_hint: 編組所有滑桿在一張卡片中
       time_format: 時間格式
@@ -440,15 +434,11 @@ pages:
         default: 預設
         classic: 精簡
     notification:
-      title: 通知
       progress_label: 列印進度通知
       progress_helper: 列印進度通知的更新間隔
       state_label: 列印狀態通知
       state_helper: 選擇在進行中的列印工作中觸發通知的狀態
       no_permission_title: 沒有通知權限！
-      no_permission_desc: |-
-        無法顯示通知。
-        請點擊以請求權限！
       no_firebase_title: 無法顯示通知
       no_firebase_desc: |-
         Mobileraker 無法將通知傳送到您的裝置。
@@ -458,10 +448,6 @@ pages:
         通知需要至少打開一次 Mobileraker 並保持在背景運行。
         不過某些通知可能仍會被操作系統阻擋！
       missing_companion_title: 未找到 Companion！
-      missing_companion_body: |-
-        看起來尚未安裝 Companion，因此以下機器無法發送通知： {}
-
-        點擊了解更多！
       enable_live_activity: 啟用即時活動
       enable_live_activity_helper: 啟用即時活動，並且除了預設的進度通知外，還能使用即時活動功能。
       opt_out_marketing: 行銷通知
@@ -473,33 +459,12 @@ pages:
       snapshot_webcam_helper: 選擇用於通知快照的網路攝影機。
       snapshot_webcam_type_unsupported: 不支援此網路攝影機類型！
       snapshot_webcam_disabled: 不包含網路攝影機快照
-      ignore_filament_sensors_label: 排除耗材感測器
-      ignore_filament_sensors_helper: 請選擇觸發時「不需要」發送通知的感測器。適用於多色換料系統（MMU/ERCF）。
       ignore_filament_sensors_empty: 未發現感測器
-      global: 通知設定
-      global_helper: 設定您的裝置與機器的通知行為。
-      custom_settings_title: 自訂通知設定
-      custom_settings_helper: "覆蓋全域設定，針對此機器使用自訂配置。\n"
-      enable_custom_settings: 啟用自訂設定
-      enable_custom_settings_helper: 不繼承全域設定，改用此處指定的設定。
-      hardware_settings_title: 硬體通知設定
-      hardware_settings_helper: 配置硬體專屬的通知行為。
-      machine_notification_title: "{} - 通知 - 設定"
-      notification_settings_title: 通知 - 設定
-      general_settings_title: 一般通知設定
-      general_settings_helper: 設定應用程式通知權限與一般通知偏好。
-      global_settings_title: 全域通知設定
-      global_settings_helper: 設定從所有連線機器接收的通知。
-      device_specific_title: 各裝置通知設定
-      device_specific_helper: 檢視並設定各別機器的通知設定。
       error_loading_printers_title: 載入印表機時發生錯誤
       error_loading_printers_body: 載入印表機時發生了意外錯誤。請稍後再試。
       no_devices_found: 未發現裝置
-      configure_btn: 設定
       not_connected_btn: 未連線
     data:
-      title: 資料匯入與匯出
-      helper: 備份或轉移您的 App 資料
       export:
         title: 匯出 App 資料
         helper: 將所有機器、佈局與設定儲存至檔案以便備份或轉移
@@ -510,7 +475,6 @@ pages:
         title: 資料已匯入！
         message: 已匯入 {} 台機器與 {} 個佈局。
     developer:
-      title: 開發者
       crashlytics: 啟用 Crashlytics 報告
     imprint: 隱私權政策 / 法律聲明
     ump_dialog: 隱私權與同意設定
