@@ -142,22 +142,16 @@ pages:
           Extruder: {}°C
           Bouwplaat: {}°C
   setting:
-    title: App - Instellingen
     general:
       title: Algemeen
       ems_confirm: Noodstop bevestigen
       always_baby: Babystappenvenster altijd weergeven
       num_edit: Toetsenbord gebruiken voor getalinvoer
-      start_with_overview: Show @:pages.overview.title by default
       use_offset_pos: Coördinaten met verschuivingen weergeven
       lcFullCam: Camera op volledig scherm in landschapmodus
       language: Taal
     notification:
-      title: Notificatie
       no_permission_title: Geen toestemming voor meldingen!
-      no_permission_desc: |-
-        Meldingen weergeven niet mogelijk.
-        Vraag om toestemming door te klikken!
       no_firebase_title: Meldingen weergeven niet mogelijk
       no_firebase_desc: |-
         Mobileraker kan geen notificaties naar het apparaat sturen.
@@ -167,11 +161,7 @@ pages:
         Meldingen vereisen dat Mobileraker minstens een keer geopend is en zich op de achtergrond bevindt.
         Sommige meldingen worden misschien geblokkeerd door het besturingssysteem!
       missing_companion_title: Companion niet gevonden!
-      missing_companion_body: |-
-        Het lijkt erop dat de companion niet is geïnstalleerd, waardoor de volgende machines geen meldingen kunnen versturen: {}
-        Klik voor meer informatie!
     developer:
-      title: Ontwikkelaar
       crashlytics: Crashlytics rapportering inschakelen
   printer_edit:
     import_settings: Instellingen Importeren
