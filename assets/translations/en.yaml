@@ -479,7 +479,7 @@ pages:
         material_mismatch_body: |-
           The file's material {} does not match the active spool's material {}.
   setting:
-    title: App - Settings
+    title: Settings
     general:
       title: General
       ems_confirm: Confirm Emergency-Stop
@@ -488,7 +488,11 @@ pages:
       always_baby: Z-Offset Card Mode
       always_baby_hint: Always show the Z-Offset card on the dashboard
       num_edit: Number Input Mode
-      num_edit_hint: Use a number keyboard for number inputs instead of sliders
+      num_edit_hint: How you set temperatures, speeds and other values
+      num_edit_slider: Slider
+      num_edit_slider_hint: Drag a slider to set temperatures, fan speeds and other values
+      num_edit_keyboard: Keyboard
+      num_edit_keyboard_hint: Type the exact value with the number keyboard
       start_with_overview: Set @:pages.overview.title as Startup Page
       start_with_overview_hint: Start the app with the overview page instead of the
         active printer's dashboard
@@ -520,10 +524,16 @@ pages:
         landscape mode
       keep_screen_on: Keep Screen Awake
       keep_screen_on_hint: Prevent the screen from turning off while the app is active
+      start_page: Start Page
+      start_page_dashboard: Printer Dashboard
+      start_page_hint: The page the app opens with
+      start_page_dashboard_hint: Status and controls of the selected printer
+      start_page_overview_hint: All your printers at a glance
     ui:
       appearance:
         title: Appearance
         subtitle: Theme, brightness & custom themes
+        custom_themes_hint: Create, import and edit your own themes
         theme_section: Theme
         custom_themes: Custom Themes
         custom_themes_empty: No custom themes yet. Tap "New Theme" to create one.
@@ -592,6 +602,7 @@ pages:
         title: Overview - Machine Card Style
         default: Default
         classic: Compact
+        hint: Look of the printer cards on the Overview page on phones
       show_recent_prints: Show Recent Prints
       show_recent_prints_hint: Offers the last printed files on the status card while the printer is idle
     notification:
@@ -601,9 +612,7 @@ pages:
       state_label: Print-State Notification
       state_helper: Select states that trigger notifications during active print jobs.
       no_permission_title: No Notification Permission!
-      no_permission_desc: |-
-        Can not display notifications.
-        Request permission by clicking!
+      no_permission_desc: Mobileraker is not allowed to show notifications on this device.
       no_firebase_title: Can not display notifications
       no_firebase_desc: |-
         Mobileraker can not deliver any notifications to the device.
@@ -613,10 +622,7 @@ pages:
         Notifications require Mobileraker to be opened at least once and be in the background.
         Still some notifications might be blocked by the OS!
       missing_companion_title: Companion not found!
-      missing_companion_body: |-
-        It seems like the companion is not installed, and therefore the following machines can not send notifications: {}
-
-        Tap to learn more!
+      missing_companion_body: 'The companion is not installed, so these printers can not send notifications: {}'
       enable_live_activity: Enable Live Activity
       enable_live_activity_helper: Enables the usage of live activity in addition
         to the default progress notifications.
@@ -662,6 +668,21 @@ pages:
       custom_settings_tooltip: Uses custom notification settings
       configure_btn: Configure
       not_connected_btn: Not connected
+      companion_setup: Set Up the Companion
+      printer:
+        title: "{} · Notifications"
+        own: Use Own Settings
+        own_hint: When off, this printer follows the settings on the Notifications page
+        section_general: Notifications
+        section_printer: This Printer Only
+        section_printer_note: These always apply, with or without own settings.
+        sensors: Filament Sensors
+        sensors_hint: Sensors that send a notification when triggered. Turn off the ones of an MMU, for example.
+        status_follows: Follows above
+        status_own: Own settings
+        status_no_companion: No companion
+        missing_companion_body: The companion is not installed on this printer, so it can not send notifications. Settings you change here apply once it is installed.
+      companion_setup_hint: Remote notifications need Mobileraker's Companion on each printer
     data:
       title: Data Import & Export
       helper: Backup or transfer your app data
@@ -687,8 +708,92 @@ pages:
         success_title: Token Reset
         success: Notification token reset successfully.
         cooldown: Available again in {} hours.
+      debug_logs: Debug Logs
+      debug_logs_hint: View and share the app log
+    search_hint: Search settings
+    search_empty: No settings match "{}"
+    search_empty_hint: Try another word, like "theme" or "console".
+    issues:
+      one: "{} issue"
+      other: "{} issues"
+    categories:
+      general:
+        title: General
+        subtitle: Language, time format, start page
+      appearance:
+        subtitle: Theme, brightness, layout
+      printer:
+        title: Printer & Dashboard
+        subtitle: Safety prompts, inputs, cards, pop-ups
+      notifications:
+        title: Notifications
+        subtitle: Progress, print states, per printer
+      tools:
+        title: Tool Settings
+        subtitle: Console, files, G-code preview
+        note: The same options as the gear in each tool. Changing them here changes them there.
+      data:
+        title: Backup & Transfer
+        subtitle: Export or import printers, layouts and themes
+      privacy:
+        title: Privacy & Diagnostics
+        subtitle: Crash reports, consent, logs
+      about:
+        title: About
+        subtitle: Version, licenses, legal
+    sections:
+      region: Region
+      app: App
+      layout: Layout
+      safety: Safety
+      controls: Controls
+      dashboard: Dashboard
+      popups: Pop-ups
+      this_device: This Device
+      per_printer: Per Printer
+      per_printer_note: Printers use the settings above unless you give them their own.
+      more: More
+      console: Console
+      group_console: Group Console
+      files: Files
+      gcode_preview: G-code Preview
+      backup: Backup
+      privacy: Privacy
+      diagnostics: Diagnostics
+      legal: Legal
+    about:
+      source: Source Code on GitHub
+      licenses: Open Source Licenses
+    keywords:
+      language: locale translation
+      time_format: clock 12h 24h am pm
+      start_page: startup home overview launch
+      keep_screen_on: sleep display lock timeout
+      theme: color colour ui
+      theme_mode: dark mode light mode night
+      medium_ui: tablet landscape foldable large screen
+      ems_confirm: e-stop estop emergency halt kill
+      num_edit: keyboard slider number input
+      always_baby: z-offset babystep baby stepping card
+      eta_sources: remaining time estimate eta
+      filament_sensor_dialog: runout filament sensor
+      lcFullCam: webcam rotate landscape fullscreen
+      per_printer: printer machine override
+      companion: push remote github
+      reset_fcm_token: fcm token stale sold machine notifications
+      console: console terminal gcode
+      group_console: console overview group multiple printers
+      files: file manager
+      gcode_preview: gcode viewer preview 3d
+      backup: export import backup restore json
+      crashlytics: crash reports developer firebase
+      debug_logs: talker logs developer
+      source: github open source
+      licenses: licenses open source
+      consent: consent gdpr privacy ads data protection
     imprint: Privacy/Impressum
     ump_dialog: Privacy & Consent Settings
+    consent_hint: Manage how ads may use your data (GDPR)
   printer_edit:
     title: Edit {}
     import_settings: Import Settings

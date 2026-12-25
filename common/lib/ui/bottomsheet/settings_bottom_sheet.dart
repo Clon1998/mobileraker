@@ -52,29 +52,45 @@ class _SettingsList extends ConsumerWidget {
         padding: EdgeInsets.symmetric(horizontal: 16) + MediaQuery.viewPaddingOf(context),
         shrinkWrap: true,
         children: [
-          for (final setting in arguments.settings)
-            switch (setting) {
-              SwitchSettingItem() => _BoolSetting(setting: setting),
-              NumSettingItem() => _DoubleSetting(setting: setting),
-              ChoiceSettingItem() => _ChoiceSetting(setting: setting),
-              StringListSettingItem() => _StringListSetting(setting: setting),
-              DividerSettingItem() => Divider(height: setting.height),
-            },
+          for (final setting in arguments.settings) SettingItemTile(setting: setting),
         ],
       ),
     );
   }
 }
 
+/// Renders one [SettingItem]. Used by the settings sheet and by the app's settings page, which shows the same items
+/// with the default list tile padding.
+class SettingItemTile extends StatelessWidget {
+  const SettingItemTile({super.key, required this.setting, this.padding = EdgeInsets.zero});
+
+  final SettingItem setting;
+
+  /// Horizontal padding of the tile. The sheet already pads its list, so it uses none.
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (setting) {
+      SwitchSettingItem s => _BoolSetting(setting: s, contentPadding: padding),
+      NumSettingItem s => Padding(padding: padding, child: _DoubleSetting(setting: s)),
+      ChoiceSettingItem s => _ChoiceSetting(setting: s, contentPadding: padding),
+      StringListSettingItem s => Padding(padding: padding, child: _StringListSetting(setting: s)),
+      DividerSettingItem s => Divider(height: s.height),
+    };
+  }
+}
+
 class _BoolSetting extends ConsumerWidget {
-  const _BoolSetting({super.key, required this.setting});
+  const _BoolSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero});
 
   final SwitchSettingItem setting;
+  final EdgeInsets contentPadding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: contentPadding,
       visualDensity: VisualDensity.compact,
       value: ref.watch(boolSettingProvider(setting.settingKey, setting.defaultValue)),
       title: Text(setting.title),
@@ -105,9 +121,10 @@ class _DoubleSetting extends ConsumerWidget {
 }
 
 class _ChoiceSetting extends ConsumerWidget {
-  const _ChoiceSetting({super.key, required this.setting});
+  const _ChoiceSetting({super.key, required this.setting, this.contentPadding = EdgeInsets.zero});
 
   final ChoiceSettingItem setting;
+  final EdgeInsets contentPadding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -118,19 +135,21 @@ class _ChoiceSetting extends ConsumerWidget {
     final themeData = Theme.of(context);
 
     return ListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: contentPadding,
       visualDensity: VisualDensity.compact,
       title: Text(setting.title),
       subtitle: setting.subtitle?.let(Text.new),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            setting.labelBuilder(current),
-            style: themeData.textTheme.bodyMedium?.copyWith(color: themeData.colorScheme.primary),
+      // Same as the settings pages: the value in primary, grey while disabled, cut so the title keeps its room.
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.35),
+        child: Text(
+          setting.labelBuilder(current),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: themeData.textTheme.bodyMedium?.copyWith(
+            color: setting.enabled ? themeData.colorScheme.primary : themeData.disabledColor,
           ),
-          Icon(Icons.chevron_right, color: themeData.disabledColor),
-        ],
+        ),
       ),
       enabled: setting.enabled,
       onTap: () => _pick(context, ref, current),

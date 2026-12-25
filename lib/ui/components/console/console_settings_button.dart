@@ -26,25 +26,7 @@ class ConsoleSettingsButton extends ConsumerWidget {
             type: CommonSheetType.changeSettings,
             data: SettingsBottomSheetArgs(
               title: tr('bottom_sheets.console_settings.title'),
-              settings: [
-                SwitchSettingItem(
-                  settingKey: AppSettingKeys.reverseConsole,
-                  title: tr('bottom_sheets.console_settings.reverse.title'),
-                  subtitle: tr('bottom_sheets.console_settings.reverse.subtitle'),
-                ),
-                SwitchSettingItem(
-                  settingKey: AppSettingKeys.filterTemperatureResponse,
-                  title: tr('bottom_sheets.console_settings.filter_temp_responses.title'),
-                  subtitle: tr('bottom_sheets.console_settings.filter_temp_responses.subtitle'),
-                ),
-                SwitchSettingItem(
-                  settingKey: AppSettingKeys.consoleShowTimestamp,
-                  title: tr('bottom_sheets.console_settings.show_timestamps.title'),
-                  subtitle: tr('bottom_sheets.console_settings.show_timestamps.subtitle'),
-                ),
-                const DividerSettingItem(),
-                consoleFiltersSettingItem(),
-              ],
+              settings: consoleSettingItems(),
             ),
           ),
         );
@@ -52,6 +34,27 @@ class ConsoleSettingsButton extends ConsumerWidget {
     );
   }
 }
+
+/// Items of the console settings sheet. The settings page lists the same items.
+List<SettingItem> consoleSettingItems() => [
+  SwitchSettingItem(
+    settingKey: AppSettingKeys.reverseConsole,
+    title: tr('bottom_sheets.console_settings.reverse.title'),
+    subtitle: tr('bottom_sheets.console_settings.reverse.subtitle'),
+  ),
+  SwitchSettingItem(
+    settingKey: AppSettingKeys.filterTemperatureResponse,
+    title: tr('bottom_sheets.console_settings.filter_temp_responses.title'),
+    subtitle: tr('bottom_sheets.console_settings.filter_temp_responses.subtitle'),
+  ),
+  SwitchSettingItem(
+    settingKey: AppSettingKeys.consoleShowTimestamp,
+    title: tr('bottom_sheets.console_settings.show_timestamps.title'),
+    subtitle: tr('bottom_sheets.console_settings.show_timestamps.subtitle'),
+  ),
+  const DividerSettingItem(),
+  consoleFiltersSettingItem(),
+];
 
 /// Settings sheet item to edit the user's custom console filters (regex), shared by the machine and group console.
 StringListSettingItem consoleFiltersSettingItem() => StringListSettingItem(

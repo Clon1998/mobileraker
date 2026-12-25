@@ -4,6 +4,7 @@
  */
 
 import 'package:common/service/machine_service.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -11,51 +12,39 @@ import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/ui/screens/setting/setting_controller.dart';
 
-import 'animation_settings.dart';
+/// Whether the warning below is shown. Watches, so call it during build.
+bool companionMissing(WidgetRef ref) =>
+    ref.watch(machinesWithoutCompanionProvider.selectAs((machines) => machines.isNotEmpty)).value == true;
 
 class CompanionMissingWarning extends ConsumerWidget {
-  const CompanionMissingWarning({super.key});
+  const CompanionMissingWarning({super.key, this.margin = EdgeInsets.zero, this.machineUuid});
+
+  final EdgeInsets margin;
+
+  /// Limits the warning to this printer, e.g. on its own notification settings page.
+  final String? machineUuid;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var machinesWithoutCompanion =
-        ref.watch(machinesWithoutCompanionProvider.selectAs((value) => value.map((e) => e.name)));
-
-    var themeData = Theme.of(context);
-    return Material(
-      type: MaterialType.transparency,
-      child: AnimatedSwitcher(
-        transitionBuilder: (child, anim) => SizeTransition(
-          sizeFactor: anim,
-          child: FadeTransition(opacity: anim, child: child),
-        ),
-        duration: kSettingPageWarningDuration,
-        child: switch (machinesWithoutCompanion) {
-          AsyncData(value: final machineNames) when machineNames.isNotEmpty => Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: ListTile(
-                onTap: ref.read(settingPageControllerProvider.notifier).openCompanion,
-                tileColor: themeData.colorScheme.errorContainer,
-                textColor: themeData.colorScheme.onErrorContainer,
-                iconColor: themeData.colorScheme.onErrorContainer,
-                // onTap: ref
-                //     .watch(notificationPermissionControllerProvider.notifier)
-                //     .requestPermission,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(15)),
-                ),
-                leading: const Icon(Entypo.uninstall, size: 40),
-                title: const Text(
-                  'pages.setting.notification.missing_companion_title',
-                ).tr(),
-                subtitle: const Text(
-                  'pages.setting.notification.missing_companion_body',
-                ).tr(args: [machineNames.join(', ')]),
-              ),
-            ),
-          _ => SizedBox.shrink(),
-        },
-      ),
+    // Joined to a String, so the select compares by value.
+    final names = ref
+        .watch(
+          machinesWithoutCompanionProvider.selectAs(
+            (m) => m.where((e) => machineUuid == null || e.uuid == machineUuid).map((e) => e.name).join(', '),
+          ),
+        )
+        .value;
+    return NoticeCard(
+      severity: NoticeSeverity.error,
+      show: names?.isNotEmpty == true,
+      margin: margin,
+      onTap: ref.read(settingPageControllerProvider.notifier).openCompanion,
+      icon: const Icon(Entypo.uninstall),
+      title: const Text('pages.setting.notification.missing_companion_title').tr(),
+      body: machineUuid == null
+          ? Text('pages.setting.notification.missing_companion_body').tr(args: [names ?? ''])
+          : const Text('pages.setting.notification.printer.missing_companion_body').tr(),
+      actionLabel: const Text('pages.setting.notification.companion_setup').tr(),
     );
   }
 }

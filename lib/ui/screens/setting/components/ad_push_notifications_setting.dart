@@ -33,10 +33,7 @@ class AdPushNotificationsSetting extends ConsumerWidget {
         errorText: tr('pages.setting.notification.opt_out_marketing_error').only(consentState.hasError),
       ),
       child: ListTile(
-        dense: true,
-        isThreeLine: false,
         enabled: enabled,
-        contentPadding: EdgeInsets.zero,
         title: Text(ConsentEntryType.marketingNotifications.title).tr(),
         subtitle: Text(ConsentEntryType.marketingNotifications.shortDescription).tr(),
         trailing: AsyncSwitch(

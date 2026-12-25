@@ -197,37 +197,7 @@ class _BroadcastInput extends ConsumerWidget {
                             type: CommonSheetType.changeSettings,
                             data: SettingsBottomSheetArgs(
                               title: tr('pages.overview.group_console.settings.title'),
-                              settings: [
-                                SwitchSettingItem(
-                                  settingKey: groupConsoleReverseKey,
-                                  title: tr('bottom_sheets.console_settings.reverse.title'),
-                                  subtitle: tr('bottom_sheets.console_settings.reverse.subtitle'),
-                                ),
-                                SwitchSettingItem(
-                                  settingKey: groupConsoleFilterTemperatureKey,
-                                  title: tr('bottom_sheets.console_settings.filter_temp_responses.title'),
-                                  subtitle: tr('bottom_sheets.console_settings.filter_temp_responses.subtitle'),
-                                  defaultValue: true,
-                                ),
-                                SwitchSettingItem(
-                                  settingKey: groupConsoleShowTimestampKey,
-                                  title: tr('bottom_sheets.console_settings.show_timestamps.title'),
-                                  subtitle: tr('bottom_sheets.console_settings.show_timestamps.subtitle'),
-                                  defaultValue: true,
-                                ),
-                                const DividerSettingItem(),
-                                ChoiceSettingItem<GroupConsoleIndicatorMode>(
-                                  settingKey: AppSettingKeys.groupConsoleIndicatorMode,
-                                  title: tr('pages.overview.group_console.settings.indicator_title'),
-                                  subtitle: tr('pages.overview.group_console.settings.indicator_subtitle'),
-                                  options: GroupConsoleIndicatorMode.values,
-                                  labelBuilder: (mode) => tr(mode.labelTranslationKey),
-                                  optionSubtitleBuilder: (mode) => tr(mode.descriptionTranslationKey),
-                                  defaultValue: GroupConsoleIndicatorMode.machineName,
-                                ),
-                                const DividerSettingItem(),
-                                consoleFiltersSettingItem(),
-                              ],
+                              settings: groupConsoleSettingItems(),
                             ),
                           ),
                         ),
@@ -238,3 +208,36 @@ class _BroadcastInput extends ConsumerWidget {
     );
   }
 }
+
+/// Items of the group console settings sheet. The settings page lists the same items.
+List<SettingItem> groupConsoleSettingItems() => [
+  SwitchSettingItem(
+    settingKey: groupConsoleReverseKey,
+    title: tr('bottom_sheets.console_settings.reverse.title'),
+    subtitle: tr('bottom_sheets.console_settings.reverse.subtitle'),
+  ),
+  SwitchSettingItem(
+    settingKey: groupConsoleFilterTemperatureKey,
+    title: tr('bottom_sheets.console_settings.filter_temp_responses.title'),
+    subtitle: tr('bottom_sheets.console_settings.filter_temp_responses.subtitle'),
+    defaultValue: true,
+  ),
+  SwitchSettingItem(
+    settingKey: groupConsoleShowTimestampKey,
+    title: tr('bottom_sheets.console_settings.show_timestamps.title'),
+    subtitle: tr('bottom_sheets.console_settings.show_timestamps.subtitle'),
+    defaultValue: true,
+  ),
+  const DividerSettingItem(),
+  ChoiceSettingItem<GroupConsoleIndicatorMode>(
+    settingKey: AppSettingKeys.groupConsoleIndicatorMode,
+    title: tr('pages.overview.group_console.settings.indicator_title'),
+    subtitle: tr('pages.overview.group_console.settings.indicator_subtitle'),
+    options: GroupConsoleIndicatorMode.values,
+    labelBuilder: (mode) => tr(mode.labelTranslationKey),
+    optionSubtitleBuilder: (mode) => tr(mode.descriptionTranslationKey),
+    defaultValue: GroupConsoleIndicatorMode.machineName,
+  ),
+  const DividerSettingItem(),
+  consoleFiltersSettingItem(),
+];

@@ -17,24 +17,24 @@ import 'package:common/data/repository/fcm/device_fcm_settings_repository_impl.d
 import 'package:common/service/machine_fcm_settings_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/moonraker/webcam_service.dart';
+import 'package:common/service/payment_service.dart';
+import 'package:common/service/ui/dialog_service_interface.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/responsive_limit.dart';
+import 'package:common/ui/components/skeletons/skeleton_box.dart';
 import 'package:common/util/extensions/async_ext.dart';
-import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/extensions/ref_extension.dart';
 import 'package:common/util/logger.dart';
+import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/components/async_value_widget.dart';
-import 'package:mobileraker/ui/screens/setting/components/ignore_filament_sensors_notification_setting.dart';
-import 'package:mobileraker/ui/screens/setting/components/snapshot_webcam_setting.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shimmer/shimmer.dart';
 
-import '../components/print_state_notification_setting.dart';
-import '../components/progress_notification_interval_setting.dart';
-import '../components/section_header.dart';
+import '../components/companion_missing_warning.dart';
+import '../components/settings_tiles.dart';
 
 part 'machine_notification_settings_page.freezed.dart';
 part 'machine_notification_settings_page.g.dart';
@@ -46,110 +46,191 @@ class MachineNotificationSettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Widget body = _Body(machine: machine);
-
+    final model = ref.watch(_machineNotificationSettingsPageControllerProvider(machine));
+    // .tr() doesn't make a widget depend on the language, so the rows (mostly const) kept the old texts after a
+    // language change. Reading the locale rebuilds this page, and the key rebuilds the rows below it.
+    final locale = context.locale;
 
     return Scaffold(
-      appBar: AppBar(title: Text('pages.setting.notification.machine_notification_title'.tr(args: [machine.name]))),
-      body: SafeArea(child: body),
+      appBar: AppBar(title: Text('pages.setting.notification.printer.title'.tr(args: [machine.name]))),
+      body: SafeArea(
+        // Top aligned like the other settings pages.
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ResponsiveLimit(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),
+              child: KeyedSubtree(
+                key: ValueKey(locale),
+                child: switch (model) {
+                  AsyncValue(hasValue: true, :final value) => _Settings(machine: machine, model: value!),
+                  AsyncError(:final error) => Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: NoticeCard(
+                      icon: const Icon(Icons.error_outline),
+                      title: Text('pages.setting.notification.error_loading_printers_title'.tr()),
+                      body: Text(error.toString()),
+                    ),
+                  ),
+                  _ => const _SettingsSkeleton(),
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
 
-class _Body extends ConsumerWidget {
-  const _Body({super.key, required this.machine});
-
-  final Machine machine;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final model = ref.watch(_machineNotificationSettingsPageControllerProvider(machine));
-
-    return AsyncValueWidget(
-      debugLabel: 'MachineNotificationSettingsPage-Body',
-      skipLoadingOnReload: true,
-      value: model,
-      data: (data) => _BodyData(machine: machine, model: data),
-    );
-  }
-}
-
-class _BodyData extends ConsumerWidget {
-  const _BodyData({super.key, required this.machine, required this.model});
+class _Settings extends ConsumerWidget {
+  const _Settings({required this.machine, required this.model});
 
   final Machine machine;
   final _Model model;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isSupporter = ref.watch(isSupporterProvider);
     final controller = ref.read(_machineNotificationSettingsPageControllerProvider(machine).notifier);
+    final settings = model.deviceFcmSettings.settings;
+    final ownSettings = !settings.inheritGlobalSettings;
 
-    final themeData = Theme.of(context);
-    final inheritGlobalSettings = model.deviceFcmSettings.settings.inheritGlobalSettings;
+    // On older Moonraker versions the name was stored instead of the uid.
+    final selectedWebcam =
+        model.webcams.where((e) => e.uid == settings.snapshotWebcam).firstOrNull ??
+        model.webcams.where((e) => e.name == settings.snapshotWebcam).firstOrNull;
+    String sensorId(FilamentSensor sensor) => '${sensor.kind.name}#${sensor.name}';
+    final sensors = model.sensors.sortedBy((e) => e.name);
 
-    return Center(
-      child: ResponsiveLimit(
-        child: ListView(
-          padding: const EdgeInsets.all(8.0),
-          children: <Widget>[
-            SectionHeader(title: 'pages.setting.notification.custom_settings_title'.tr()),
-            Text('pages.setting.notification.custom_settings_helper'.tr(), style: themeData.textTheme.bodySmall),
-            Gap(8),
-            InputDecorator(
-              decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
-              child: SwitchListTile(
-                title: Text('pages.setting.notification.enable_custom_settings'.tr()),
-                subtitle: Text('pages.setting.notification.enable_custom_settings_helper'.tr()),
-                dense: true,
-                isThreeLine: false,
-                contentPadding: EdgeInsets.zero,
-                value: !inheritGlobalSettings,
-                onChanged: controller.onUseCustomChanged,
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CompanionMissingWarning(machineUuid: machine.uuid, margin: const EdgeInsets.only(top: 8)),
+        SettingsGroup(
+          title: 'pages.setting.notification.printer.section_general'.tr(),
+          children: [
+            SwitchListTile(
+              title: Text('pages.setting.notification.printer.own'.tr()),
+              subtitle: Text('pages.setting.notification.printer.own_hint'.tr()),
+              value: ownSettings,
+              onChanged: controller.onUseCustomChanged,
             ),
             if (Platform.isAndroid)
-              InputDecorator(
-                decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
-                child: SwitchListTile(
-                  title: const Text('pages.setting.notification.use_progressbar_notification').tr(),
-                  subtitle: const Text('pages.setting.notification.use_progressbar_notification_helper').tr(),
-                  dense: true,
-                  isThreeLine: false,
-                  contentPadding: EdgeInsets.zero,
-                  value: model.deviceFcmSettings.settings.androidProgressbar,
-                  onChanged: controller.onAndroidProgressbarChanged.unless(inheritGlobalSettings),
-                ),
+              SwitchListTile(
+                title: const Text('pages.setting.notification.use_progressbar_notification').tr(),
+                subtitle: const Text('pages.setting.notification.use_progressbar_notification_helper').tr(),
+                value: settings.androidProgressbar,
+                onChanged: ownSettings ? controller.onAndroidProgressbarChanged : null,
               ),
-            ProgressNotificationIntervalSetting(
-              value: ProgressNotificationMode.fromValue(model.deviceFcmSettings.settings.progress),
-              onChanged: controller.onProgressNotificationModeChanged.unless(inheritGlobalSettings),
+            SettingsPickerTile<ProgressNotificationMode>(
+              enabled: ownSettings,
+              title: 'pages.setting.notification.progress_label'.tr(),
+              helper: 'pages.setting.notification.progress_helper'.tr(),
+              value: ProgressNotificationMode.fromValue(settings.progress),
+              options: ProgressNotificationMode.values,
+              labelBuilder: (m) => m.progressNotificationModeStr(),
+              onChanged: controller.onProgressNotificationModeChanged,
             ),
-            PrintStateNotificationSetting(
-              activeStates: model.deviceFcmSettings.settings.states,
-              onChanged: controller.onPrintStateNotificationChanged.unless(inheritGlobalSettings),
-            ),
-            Gap(8),
-            SectionHeader(title: 'pages.setting.notification.hardware_settings_title'.tr()),
-            Text('pages.setting.notification.hardware_settings_helper'.tr(), style: themeData.textTheme.bodySmall),
-            SnapshotWebcamSetting(
-              availableWebcams: model.webcams,
-              // On older moonraker versions the name was stored instead of the uid.
-              selectedWebcam:
-                  model.webcams
-                      .where((e) => e.uid == model.deviceFcmSettings.settings.snapshotWebcam)
-                      .firstOrNull ??
-                  model.webcams
-                      .where((e) => e.name == model.deviceFcmSettings.settings.snapshotWebcam)
-                      .firstOrNull,
-              onChanged: controller.onSnapshotWebcamChanged,
-            ),
-            IgnoreFilamentSensorsNotificationSetting(
-              filamentSensors: model.sensors.sortedBy((e) => e.name),
-              excludedSensors: model.deviceFcmSettings.settings.excludeFilamentSensors,
-              onChanged: controller.onIgnoreFilamentSensorChanged,
+            ChipsSettingTile<PrintState>(
+              enabled: ownSettings,
+              title: 'pages.setting.notification.state_label'.tr(),
+              subtitle: 'pages.setting.notification.state_helper'.tr(),
+              options: PrintState.values,
+              selected: settings.states,
+              labelBuilder: (s) => s.displayName,
+              onChanged: (next) {
+                for (final state in PrintState.values) {
+                  if (next.contains(state) != settings.states.contains(state)) {
+                    controller.onPrintStateNotificationChanged(state, next.contains(state));
+                  }
+                }
+              },
             ),
           ],
         ),
+        SettingsGroup(
+          title: 'pages.setting.notification.printer.section_printer'.tr(),
+          note: 'pages.setting.notification.printer.section_printer_note'.tr(),
+          children: [
+            SettingsPickerTile<WebcamInfo?>(
+              title: 'pages.setting.notification.snapshot_webcam_label'.tr(),
+              helper: 'pages.setting.notification.snapshot_webcam_helper'.tr(),
+              value: isSupporter ? selectedWebcam : null,
+              options: [null, ...model.webcams],
+              labelBuilder: (webcam) => webcam?.name ?? 'general.disabled'.tr(),
+              optionSubtitleBuilder: (webcam) => switch (webcam) {
+                null => 'pages.setting.notification.snapshot_webcam_disabled'.tr(),
+                _ when !webcam.service.companionSupported =>
+                  'pages.setting.notification.snapshot_webcam_type_unsupported'.tr(),
+                _ => webcam.streamUrl.toString(),
+              },
+              optionEnabledBuilder: (webcam) => webcam?.service.companionSupported ?? true,
+              onChanged: controller.onSnapshotWebcamChanged,
+              onLockedTap: isSupporter
+                  ? null
+                  : () => ref
+                        .read(dialogServiceProvider)
+                        .show(
+                          DialogRequest(
+                            type: CommonDialogs.supporterOnlyFeature,
+                            body: tr('components.supporter_only_feature.snapshot_webcam'),
+                          ),
+                        ),
+            ),
+            ChipsSettingTile<FilamentSensor>(
+              title: 'pages.setting.notification.printer.sensors'.tr(),
+              subtitle: 'pages.setting.notification.printer.sensors_hint'.tr(),
+              emptyText: 'pages.setting.notification.ignore_filament_sensors_empty'.tr(),
+              options: sensors,
+              selected: {
+                for (final sensor in sensors)
+                  if (!settings.excludeFilamentSensors.contains(sensorId(sensor))) sensor,
+              },
+              labelBuilder: (sensor) => beautifyName(sensor.name),
+              onChanged: (next) {
+                for (final sensor in sensors) {
+                  final notify = next.contains(sensor);
+                  if (notify == settings.excludeFilamentSensors.contains(sensorId(sensor))) {
+                    controller.onIgnoreFilamentSensorChanged(sensor, notify);
+                  }
+                }
+              },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Stand-in for the two groups while the printer's settings load.
+class _SettingsSkeleton extends StatelessWidget {
+  const _SettingsSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final themeData = Theme.of(context);
+    Widget tile() => const ListTile(
+      title: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.5, child: SkeletonBox(height: 14)),
+      subtitle: Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.8, child: SkeletonBox(height: 10)),
+      ),
+    );
+
+    return Shimmer.fromColors(
+      baseColor: Colors.grey,
+      highlightColor: themeData.colorScheme.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SettingsGroup(
+            title: 'pages.setting.notification.printer.section_general'.tr(),
+            children: [tile(), tile(), tile()],
+          ),
+          SettingsGroup(title: 'pages.setting.notification.printer.section_printer'.tr(), children: [tile(), tile()]),
+        ],
       ),
     );
   }

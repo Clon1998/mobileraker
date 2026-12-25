@@ -4,53 +4,31 @@
  */
 
 import 'package:common/service/notification_service.dart';
+import 'package:common/ui/components/notice_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'animation_settings.dart';
-
 part 'notification_firebase_warning.g.dart';
 
+/// Whether the warning below is shown. Watches, so call it during build.
+bool notificationFirebaseMissing(WidgetRef ref) => ref.watch(notificationFirebaseAvailableProvider).value == false;
+
 class NotificationFirebaseWarning extends ConsumerWidget {
-  const NotificationFirebaseWarning({super.key});
+  const NotificationFirebaseWarning({super.key, this.margin = EdgeInsets.zero});
+
+  final EdgeInsets margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var themeData = Theme.of(context);
-
-    return Material(
-      type: MaterialType.transparency,
-      child: AnimatedSwitcher(
-        transitionBuilder: (child, anim) => SizeTransition(
-          sizeFactor: anim,
-          child: FadeTransition(opacity: anim, child: child),
-        ),
-        duration: kSettingPageWarningDuration,
-        child: (ref.watch(notificationFirebaseAvailableProvider).value != false)
-            ? const SizedBox.shrink()
-            : Padding(
-                key: UniqueKey(),
-                padding: const EdgeInsets.only(top: 16),
-                child: ListTile(
-                  tileColor: themeData.colorScheme.errorContainer,
-                  textColor: themeData.colorScheme.onErrorContainer,
-                  iconColor: themeData.colorScheme.onErrorContainer,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(15)),
-                  ),
-                  leading: const Icon(
-                    Icons.notifications_paused,
-                    size: 40,
-                  ),
-                  title: const Text(
-                    'pages.setting.notification.no_firebase_title',
-                  ).tr(),
-                  subtitle: const Text('pages.setting.notification.no_firebase_desc').tr(),
-                ),
-              ),
-      ),
+    return NoticeCard(
+      severity: NoticeSeverity.error,
+      show: notificationFirebaseMissing(ref),
+      margin: margin,
+      icon: const Icon(Icons.notifications_paused),
+      title: const Text('pages.setting.notification.no_firebase_title').tr(),
+      body: const Text('pages.setting.notification.no_firebase_desc').tr(),
     );
   }
 }

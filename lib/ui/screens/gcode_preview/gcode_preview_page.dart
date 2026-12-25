@@ -337,8 +337,16 @@ class _LivePreview extends HookConsumerWidget {
 BottomSheetConfig gCodeVisualizerSettingsSheetConfig() {
   return BottomSheetConfig(
     type: CommonSheetType.changeSettings,
-    data: SettingsBottomSheetArgs(title: tr('components.gcode_preview_settings_sheet.title'), settings: [
-      SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showGrid, title: tr('components.gcode_preview_settings_sheet.show_grid.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_travel.subtitle')),
+    data: SettingsBottomSheetArgs(
+      title: tr('components.gcode_preview_settings_sheet.title'),
+      settings: gCodeVisualizerSettingItems(),
+    ),
+  );
+}
+
+/// Items of the G-code preview settings sheet. The settings page lists the same items.
+List<SettingItem> gCodeVisualizerSettingItems() => [
+      SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showGrid, title: tr('components.gcode_preview_settings_sheet.show_grid.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_grid.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showAxes, title: tr('components.gcode_preview_settings_sheet.show_axes.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_axes.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showNextLayer, title: tr('components.gcode_preview_settings_sheet.show_next_layer.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_next_layer.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showPreviousLayer, title: tr('components.gcode_preview_settings_sheet.show_previous_layer.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_previous_layer.subtitle')),
@@ -348,7 +356,4 @@ BottomSheetConfig gCodeVisualizerSettingsSheetConfig() {
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showExtrusion, title: tr('components.gcode_preview_settings_sheet.show_extrusion.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_extrusion.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showRetraction, title: tr('components.gcode_preview_settings_sheet.show_retraction.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_retraction.subtitle')),
       SwitchSettingItem(settingKey: GCodeVisualizerSettingsKey.showTravel, title: tr('components.gcode_preview_settings_sheet.show_travel.title'), subtitle: tr('components.gcode_preview_settings_sheet.show_travel.subtitle')),
-
-    ]),
-  );
-}
+];

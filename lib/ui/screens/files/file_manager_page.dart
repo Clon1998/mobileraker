@@ -1243,20 +1243,7 @@ class _ModernFileManagerController extends _$ModernFileManagerController {
         type: CommonSheetType.changeSettings,
         data: SettingsBottomSheetArgs(
           title: tr('bottom_sheets.file_manager_settings.title'),
-          settings: [
-            SwitchSettingItem(
-              settingKey: AppSettingKeys.hideBackupFiles,
-              title: tr('bottom_sheets.file_manager_settings.hide_backup_files.title'),
-              subtitle: tr('bottom_sheets.file_manager_settings.hide_backup_files.subtitle'),
-              defaultValue: false,
-            ),
-            SwitchSettingItem(
-              settingKey: AppSettingKeys.showHiddenFiles,
-              title: tr('bottom_sheets.file_manager_settings.show_hidden_files.title'),
-              subtitle: tr('bottom_sheets.file_manager_settings.show_hidden_files.subtitle'),
-              defaultValue: false,
-            ),
-          ],
+          settings: fileManagerSettingItems(),
         ),
       ),
     );
@@ -1685,3 +1672,19 @@ sealed class _Model with _$Model {
 
   bool get isOperationActive => isUploading || isDownloading;
 }
+
+/// Items of the file manager settings sheet. The settings page lists the same items.
+List<SettingItem> fileManagerSettingItems() => [
+  SwitchSettingItem(
+    settingKey: AppSettingKeys.hideBackupFiles,
+    title: tr('bottom_sheets.file_manager_settings.hide_backup_files.title'),
+    subtitle: tr('bottom_sheets.file_manager_settings.hide_backup_files.subtitle'),
+    defaultValue: false,
+  ),
+  SwitchSettingItem(
+    settingKey: AppSettingKeys.showHiddenFiles,
+    title: tr('bottom_sheets.file_manager_settings.show_hidden_files.title'),
+    subtitle: tr('bottom_sheets.file_manager_settings.show_hidden_files.subtitle'),
+    defaultValue: false,
+  ),
+];

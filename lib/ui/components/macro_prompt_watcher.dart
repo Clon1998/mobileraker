@@ -39,12 +39,18 @@ class MacroPromptWatcher extends ConsumerStatefulWidget {
 // Pages a prompt must not cover. It is shown once the user leaves them.
 final Set<String> _excludedRoutes = {
   AppRoute.settings.name,
+  AppRoute.settings_general.name,
   AppRoute.settings_appearance.name,
+  AppRoute.settings_appearance_customThemes.name,
   AppRoute.settings_appearance_customThemeNew.name,
   AppRoute.settings_appearance_customThemeEdit.name,
   AppRoute.settings_notification.name,
   AppRoute.settings_notification_device.name,
+  AppRoute.settings_printer.name,
+  AppRoute.settings_tools.name,
   AppRoute.settings_data.name,
+  AppRoute.settings_privacy.name,
+  AppRoute.settings_about.name,
   AppRoute.supportDev.name,
   AppRoute.supportDev_benefits.name,
   AppRoute.imprint.name,

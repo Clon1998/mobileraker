@@ -44,16 +44,15 @@ import 'package:mobileraker/ui/screens/paywall/perks/supporter_benefits_page.dar
 import 'package:mobileraker/ui/screens/printers/add/printers_add_page.dart';
 import 'package:mobileraker/ui/screens/printers/edit/printer_edit_page.dart';
 import 'package:mobileraker/ui/screens/qr_scanner/qr_scanner_page.dart';
-import 'package:mobileraker/ui/screens/setting/data/data_settings_page.dart';
 import 'package:mobileraker/ui/screens/setting/imprint/imprint_view.dart';
 import 'package:mobileraker/ui/screens/setting/log/log_page.dart';
-import 'package:mobileraker/ui/screens/setting/notification/notification_settings_page.dart';
+import 'package:mobileraker/ui/screens/setting/settings_category_page.dart';
 import 'package:mobileraker/ui/screens/setting/setting_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/filament_detail_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/spool_detail_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/spoolman_page.dart';
 import 'package:mobileraker/ui/screens/spoolman/vendor_detail_page.dart';
-import 'package:mobileraker/ui/screens/themes/appearance_page.dart';
+import 'package:mobileraker/ui/screens/themes/custom_themes_page.dart';
 import 'package:mobileraker/ui/screens/themes/custom_theme_editor_page.dart';
 import 'package:mobileraker/ui/screens/tools/components/belt_tuner.dart';
 import 'package:mobileraker/ui/screens/updates/update_manager_page.dart';
@@ -96,12 +95,18 @@ enum AppRoute implements RouteDefinitionMixin {
   history_job,
   updates,
   settings,
+  settings_general,
   settings_appearance,
+  settings_appearance_customThemes,
   settings_appearance_customThemeNew,
   settings_appearance_customThemeEdit,
   settings_notification,
   settings_notification_device,
+  settings_printer,
+  settings_tools,
   settings_data,
+  settings_privacy,
+  settings_about,
   imprint,
   dev,
   faq,
@@ -288,47 +293,53 @@ GoRouter goRouterImpl(Ref ref) {
             name: AppRoute.settings.name,
             pageBuilder: railDestination(ref, (context, state) => const SettingPage()),
             routes: [
-              GoRoute(
-                path: 'appearance',
-                parentNavigatorKey: rootNavigatorKey,
-                name: AppRoute.settings_appearance.name,
-                builder: (context, state) => const AppearancePage(),
+              _settingsCategoryRoute('general', AppRoute.settings_general),
+              _settingsCategoryRoute(
+                'appearance',
+                AppRoute.settings_appearance,
                 routes: [
                   GoRoute(
-                    path: 'theme/new',
+                    path: 'themes',
                     parentNavigatorKey: rootNavigatorKey,
-                    name: AppRoute.settings_appearance_customThemeNew.name,
-                    builder: (context, state) => const CustomThemeEditorPage(),
-                    pageBuilder: GoTransitions.fullscreenDialog,
-                  ),
-                  GoRoute(
-                    path: 'theme/edit',
-                    parentNavigatorKey: rootNavigatorKey,
-                    name: AppRoute.settings_appearance_customThemeEdit.name,
-                    builder: (context, state) => CustomThemeEditorPage(initialPack: state.extra as CustomThemePack),
-                    pageBuilder: GoTransitions.fullscreenDialog,
+                    name: AppRoute.settings_appearance_customThemes.name,
+                    builder: (context, state) => const CustomThemesPage(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        parentNavigatorKey: rootNavigatorKey,
+                        name: AppRoute.settings_appearance_customThemeNew.name,
+                        builder: (context, state) => const CustomThemeEditorPage(),
+                        pageBuilder: GoTransitions.fullscreenDialog,
+                      ),
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootNavigatorKey,
+                        name: AppRoute.settings_appearance_customThemeEdit.name,
+                        builder: (context, state) => CustomThemeEditorPage(initialPack: state.extra as CustomThemePack),
+                        pageBuilder: GoTransitions.fullscreenDialog,
+                      ),
+                    ],
                   ),
                 ],
               ),
-              GoRoute(
+              _settingsCategoryRoute('printer', AppRoute.settings_printer),
+              _settingsCategoryRoute(
+                'notifications',
+                AppRoute.settings_notification,
                 path: 'notification',
-                name: AppRoute.settings_notification.name,
-                pageBuilder: railSubPage((context, state) => NotificationSettingsPage()),
                 routes: [
                   GoRoute(
                     path: 'device',
                     name: AppRoute.settings_notification_device.name,
                     parentNavigatorKey: rootNavigatorKey,
-                    pageBuilder: GoTransitions.fullscreenDialog,
                     builder: (context, state) => MachineNotificationSettingsPage(machine: state.extra as Machine),
                   ),
                 ],
               ),
-              GoRoute(
-                path: 'data',
-                name: AppRoute.settings_data.name,
-                pageBuilder: railSubPage((context, state) => const DataSettingsPage()),
-              ),
+              _settingsCategoryRoute('tools', AppRoute.settings_tools),
+              _settingsCategoryRoute('data', AppRoute.settings_data),
+              _settingsCategoryRoute('privacy', AppRoute.settings_privacy),
+              _settingsCategoryRoute('about', AppRoute.settings_about),
             ],
           ),
           GoRoute(
@@ -591,5 +602,18 @@ GoRouter goRouterImpl(Ref ref) {
       ),
     ],
     // errorBuilder: (context, state) => const NotFoundScreen(),
+  );
+}
+
+/// A settings category page next to the rail. The route's extra may name an entry to scroll to, e.g. from a search
+/// result.
+GoRoute _settingsCategoryRoute(String categoryId, AppRoute route, {String? path, List<RouteBase> routes = const []}) {
+  return GoRoute(
+    path: path ?? categoryId,
+    name: route.name,
+    pageBuilder: railSubPage(
+      (context, state) => SettingsCategoryPage(categoryId: categoryId, focusEntryId: state.extra as String?),
+    ),
+    routes: routes,
   );
 }

@@ -9,17 +9,14 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:common/data/model/sheet_action_mixin.dart';
 import 'package:common/service/payment_service.dart';
-import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/service/ui/theme_service.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
-import 'package:common/ui/theme/theme_pack.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker_pro/custom_themes/data/model/custom_theme_pack.dart';
@@ -33,136 +30,26 @@ import '../../../routing/app_router.dart';
 import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
 import '../setting/components/section_header.dart';
 
-class AppearancePage extends ConsumerWidget {
-  const AppearancePage({super.key});
+/// The user's own themes (supporter feature). Theme and brightness are picked on the Appearance settings page.
+class CustomThemesPage extends ConsumerWidget {
+  const CustomThemesPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('pages.setting.ui.appearance.title').tr()),
-      body: Center(
+      appBar: AppBar(title: const Text('pages.setting.ui.appearance.custom_themes').tr()),
+      body: const Center(
         child: ResponsiveLimit(
           child: CustomScrollView(
             slivers: [
-              const SliverPadding(
+              SliverPadding(
                 padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
-                sliver: SliverToBoxAdapter(child: _ThemeSection()),
-              ),
-              const SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
                 sliver: SliverToBoxAdapter(child: _CustomThemesSectionHeader()),
               ),
-              const _CustomThemesSliverContent(),
+              _CustomThemesSliverContent(),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _ThemeSection extends ConsumerWidget {
-  const _ThemeSection();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Column(
-      children: [
-        SectionHeader(title: 'pages.setting.ui.appearance.theme_section'.tr()),
-        const _ThemeSelector(),
-        const _ThemeModeSelector(),
-      ],
-    );
-  }
-}
-
-class _ThemeSelector extends ConsumerWidget {
-  const _ThemeSelector();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeService = ref.watch(themeServiceProvider);
-    final themePackList = themeService.themePacks;
-
-    final systemThemeIdx = ref.watch(intSettingProvider(AppSettingKeys.themePack)).clamp(0, themePackList.length - 1);
-    final currentSystemThemePack = themePackList.elementAtOrNull(systemThemeIdx) ?? themePackList.firstOrNull;
-    if (currentSystemThemePack == null) return const SizedBox.shrink();
-
-    final activeTheme = ref.watch(activeThemeProvider).value;
-    final usesSystemTheme = currentSystemThemePack == activeTheme?.themePack;
-
-    final themeData = Theme.of(context);
-    return InputDecorator(
-      isEmpty: false,
-      decoration: InputDecoration(
-        labelStyle: themeData.textTheme.labelLarge,
-        labelText: 'pages.setting.general.system_theme'.tr(),
-        helperText: usesSystemTheme ? null : 'pages.setting.general.printer_theme_warning'.tr(),
-        helperMaxLines: 3,
-      ),
-      child: DropdownButton<ThemePack>(
-        value: currentSystemThemePack,
-        isExpanded: true,
-        isDense: true,
-        underline: const SizedBox.shrink(),
-        items: themePackList.map((theme) {
-          final brandingIcon = themeData.brightness == Brightness.light ? theme.brandingIcon : theme.brandingIconDark;
-          return DropdownMenuItem(
-            value: theme,
-            child: Row(
-              spacing: 8,
-              children: [
-                Image(
-                  height: 32,
-                  width: 32,
-                  image: brandingIcon ?? Svg('assets/vector/mr_logo.svg'),
-                  semanticLabel: theme.name,
-                ),
-                Flexible(child: Text(theme.name)),
-              ],
-            ),
-          );
-        }).toList(),
-        onChanged: (ThemePack? themePack) {
-          if (themePack == null) return;
-          if (usesSystemTheme) {
-            themeService.selectThemePack(themePack);
-          } else {
-            themeService.updateSystemThemePack(themePack);
-          }
-        },
-      ),
-    );
-  }
-}
-
-class _ThemeModeSelector extends ConsumerWidget {
-  const _ThemeModeSelector();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeService = ref.watch(themeServiceProvider);
-
-    final currentMode = ref.watch(activeThemeProvider.select((d) => d.value?.themeMode)) ?? ThemeMode.system;
-    return InputDecorator(
-      isEmpty: false,
-      decoration: InputDecoration(
-        labelStyle: Theme.of(context).textTheme.labelLarge,
-        labelText: 'pages.setting.general.system_theme_mode'.tr(),
-      ),
-      child: DropdownButton<ThemeMode>(
-        value: currentMode,
-        isExpanded: true,
-        isDense: true,
-        underline: const SizedBox.shrink(),
-        items: [
-          for (final mode in ThemeMode.values)
-            DropdownMenuItem(
-              value: mode,
-              child: const Text('theme_mode').tr(gender: mode.name),
-            ),
-        ],
-        onChanged: (ThemeMode? themeMode) => themeService.selectThemeMode(themeMode ?? ThemeMode.system),
       ),
     );
   }
