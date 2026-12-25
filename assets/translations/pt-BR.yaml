@@ -378,7 +378,6 @@ pages:
         insufficient_filament_title: Filamento insuficiente
         material_mismatch_title: Incompatibilidade de Material
   setting:
-    title: Configurações do Aplicativo
     general:
       title: Geral
       ems_confirm: Confirmação de Parada de Emergência
@@ -386,16 +385,11 @@ pages:
       always_baby: Sempre Mostrar Tela de Z-Offset
       always_baby_hint: Sempre mostrar o cartão de deslocamento Z no painel
       num_edit: Teclado para Entrada de Números
-      num_edit_hint: Usar um teclado numérico para entradas numéricas em vez de controles deslizantes
-      start_with_overview: Iniciar com a Visão Geral de @:pages.overview.title
-      start_with_overview_hint: Iniciar o aplicativo com a página de visão geral em vez do painel da impressora ativa
       use_offset_pos: Mostrar Coordenadas com Offset
       use_offset_pos_hint: Adicionar o deslocamento às coordenadas exibidas
       lcFullCam: Orientação da Câmera em Tela Cheia
       lcFullCam_hint: Alternar a câmera para modo paisagem em tela cheia
       language: Idioma
-      companion: "Deseja receber notificações remotas?\nSaiba como configurar o Companion do Mobileraker na"
-      companion_link: Página oficial do GitHub
       sliders_grouping: Agrupar Cartões de Controles Deslizantes
       sliders_grouping_hint: Agrupar todos os controles deslizantes em um único cartão
       time_format: Formato de Hora
@@ -418,15 +412,11 @@ pages:
         default: Padrão
         classic: Compacto
     notification:
-      title: Notificação
       progress_label: Notificação de Progresso de Impressão
       progress_helper: Intervalo de atualização para notificação de progresso de impressão
       state_label: Notificação de Estado de Impressão
       state_helper: Selecionar estados que acionam notificações durante trabalhos de impressão ativos
       no_permission_title: Sem Permissão para Notificações!
-      no_permission_desc: |-
-        Não é possível exibir notificações.
-        Conceda permissão tocando aqui!
       no_firebase_title: Não é possível exibir notificações
       no_firebase_desc: |-
         O Mobileraker não consegue entregar notificações ao dispositivo.
@@ -436,10 +426,6 @@ pages:
         As notificações exigem que o Mobileraker seja aberto pelo menos uma vez e permaneça em segundo plano.
         No entanto, algumas notificações podem ser bloqueadas pelo sistema operacional!
       missing_companion_title: Companion não encontrado!
-      missing_companion_body: |-
-        Parece que o companion não está instalado, e portanto as seguintes máquinas não podem enviar notificações: {}
-
-        Toque para saber mais!
       enable_live_activity: Ativar Atividade ao Vivo
       enable_live_activity_helper: Ativa o uso de atividade ao vivo além das notificações de progresso padrão
       opt_out_marketing: Notificações de Marketing
@@ -451,32 +437,12 @@ pages:
       snapshot_webcam_helper: Selecione a webcam para snapshots.
       snapshot_webcam_type_unsupported: Tipo de webcam não suportado!
       snapshot_webcam_disabled: Não incluir snapshots
-      ignore_filament_sensors_label: Excluir sensores de Filamentos
-      ignore_filament_sensors_helper: Selecione sensores de filtragem que não devem disparar notificações quando ativado. Útil para sensores nas configurações MMU.
       ignore_filament_sensors_empty: Nenhum sensor encontrado
-      global: Configurações de Notificação
-      global_helper: Configure o comportamento de notificação para o seu dispositivo e máquinas.
-      custom_settings_title: Configurações de Notificação
-      custom_settings_helper: Sobrescrever configurações globais com configurações personalizadas para esta máquina específica.
-      enable_custom_settings: Ativar configurações personalizadas
-      enable_custom_settings_helper: Em vez de herdar as configurações globais, use as especificadas aqui.
-      hardware_settings_title: Configurações de Notificação
-      hardware_settings_helper: Configurar comportamentos de notificação específicos do hardware.
-      machine_notification_title: "{} - Configurações de Notificação"
-      notification_settings_title: Configurações de Notificação
-      general_settings_title: Configurações de Notificação
-      general_settings_helper: Configurar permissões de notificação ao nível do aplicativo e preferências de notificação gerais.
-      global_settings_title: Configurações globais de notificação
-      global_settings_helper: Configurar quais notificações você recebe de todas as máquinas conectadas.
-      device_specific_title: Configurações de notificação específica do dispositivo
-      device_specific_helper: Exibir e configurar as configurações de notificação para máquinas individuais.
       error_loading_printers_title: Erro ao carregar as impressoras
       error_loading_printers_body: Ocorreu um erro inesperado ao carregar e-mails. Por favor tente novamente mais tarde.
       no_devices_found: Nenhum dispositivo encontrado
-      configure_btn: Configurar
       not_connected_btn: Não conectado
     developer:
-      title: Desenvolvedor
       crashlytics: Ativar relatórios Crashlytics
     imprint: Privacidade/Impressum
     ump_dialog: Configurações de Privacidade e Consentimento
