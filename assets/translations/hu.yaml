@@ -387,7 +387,6 @@ pages:
         insufficient_filament_title: Elégtelen nyomtatószál
         material_mismatch_title: Anyagi eltérés
   setting:
-    title: Alkalmazás - Beállítások
     general:
       title: Általános
       ems_confirm: Vészleállítás megerősítése
@@ -395,16 +394,11 @@ pages:
       always_baby: Z-Eltolás kártyamód
       always_baby_hint: Mindig jelenítse meg a Z-Eltolás kártyát a műszerfalon
       num_edit: Számbevitelhez billentyűzet használata
-      num_edit_hint: Számbillentyűk használata a számbemenethez csúszkák helyett
-      start_with_overview: '@:pages.overview.title mutatása alapesetben'
-      start_with_overview_hint: Alkalmazás indítása az áttekintő oldallal az aktív nyomtató műszerfala helyett
       use_offset_pos: Koordináták megjelenítése adott eltolás mellett
       use_offset_pos_hint: Hozzáadja az eltolást a megjelenített koordinátákhoz
       lcFullCam: Teljes képernyős webkamera fekvő helyzetben
       lcFullCam_hint: A kamera tájképre váltása teljes képernyős módban
       language: Nyelv
-      companion: "Szeretnél távoli értesítéseket kapni?\nIsmerd meg a Mobileraker's Companion beállításának módját a"
-      companion_link: Hivatalos GitHub oldal
       sliders_grouping: Csúszó kártyák csoportosítása
       sliders_grouping_hint: Minden csúszka egy kártyába csoportosítása
       time_format: Időformátum
@@ -427,15 +421,11 @@ pages:
         default: Alapértelmezett
         classic: Kompakt
     notification:
-      title: Értesítés
       progress_label: Nyomtatás-előrehaladási értesítés
       progress_helper: Frissítési időköz a nyomtatási folyamatról szóló értesítéshez
       state_label: Nyomtatás-állapot értesítés
       state_helper: Az aktív nyomtatási értesítéseket kiváltó állapotok kiválasztása
       no_permission_title: Nincs értesítési engedély!
-      no_permission_desc: |-
-        Az értesítések nem jeleníthetők meg.
-        Kérj engedélyt kattintással!
       no_firebase_title: Az értesítések nem jeleníthetők meg
       no_firebase_desc: |-
         A Mobileraker nem tud értesítést küldeni az eszközre.
@@ -445,9 +435,6 @@ pages:
         Az értesítésekhez a Mobilerakert legalább egyszer meg kell nyitni, és a háttérben kell futnia.
         Előfordulhat, hogy néhány értesítést még mindig letiltott az operációs rendszer!
       missing_companion_title: Társ nem található!
-      missing_companion_body: |-
-        Úgy tűnik, hogy a társ nincs telepítve, ezért a következő gépek nem tudnak értesítést küldeni: {}
-        Koppints további információért!
       enable_live_activity: Élő tevékenység engedélyezése
       enable_live_activity_helper: Engedélyezi az élő tevékenységeket az alapértelmezett előrehaladási értesítések mellett
       opt_out_marketing: Marketing értesítések
@@ -459,33 +446,12 @@ pages:
       snapshot_webcam_helper: Válaszd ki a webkamerát az értesítési pillanatképekhez.
       snapshot_webcam_type_unsupported: Nem támogatott webkamera típus!
       snapshot_webcam_disabled: Ne tartalmazzon webkamerás felvételeket
-      ignore_filament_sensors_label: Szálérzékelők kizárása
-      ignore_filament_sensors_helper: Válaszd ki azokat a szálérzékelőket, amelyek aktiválásakor nem kérsz értesítéseket. Hasznos az MMU beállításokban lévő érzékelők esetében.
       ignore_filament_sensors_empty: Nem találtam érzékelőket
-      global: Értesítési beállítások
-      global_helper: Állítsd be a készülék és a gépek értesítési viselkedését.
-      custom_settings_title: Egyéni értesítési beállítások
-      custom_settings_helper: A globális beállítások felülírása az adott gépre vonatkozó egyéni konfigurációkkal.
-      enable_custom_settings: Egyéni beállítások aktiválása
-      enable_custom_settings_helper: Ahelyett, hogy a globális beállításokat örökölné, használja az itt megadottakat.
-      hardware_settings_title: Hardveres értesítési beállítások
-      hardware_settings_helper: Hardver-specifikus értesítési viselkedés konfigurálása.
-      machine_notification_title: "{} - Értesítés - Beállítások"
-      notification_settings_title: Értesítés - Beállítások
-      general_settings_title: Általános értesítési beállítások
-      general_settings_helper: Alkalmazásszintű értesítési engedélyek és általános értesítési beállítások konfigurálása.
-      global_settings_title: Globális értesítési beállítások
-      global_settings_helper: Beállíthatod, hogy milyen értesítéseket kapj az összes csatlakoztatott géptől.
-      device_specific_title: Eszközspecifikus értesítési beállítások
-      device_specific_helper: Az egyes gépek értesítési beállításainak megtekintése és konfigurálása.
       error_loading_printers_title: Nyomtatók betöltési hibája
       error_loading_printers_body: Váratlan hiba történt a nyomtatók betöltése közben. Kérjük, próbáld újra később.
       no_devices_found: Nem találtam eszközt
-      configure_btn: Konfigurálás
       not_connected_btn: Nem csatlakozik
     data:
-      title: Adatok importálása és exportálása
-      helper: Az alkalmazás adatainak biztonsági mentése vagy átvitele
       export:
         title: Alkalmazásadatok exportálása
         helper: Minden gépet, elrendezést és beállítást mentse egy fájlba biztonsági másolat vagy átvitel céljából
@@ -496,7 +462,6 @@ pages:
         title: Adatok importálva!
         message: Importált {} gépek és {} elrendezések.
     developer:
-      title: Fejlesztő
       crashlytics: Crashlytics jelentések engedélyezése
     imprint: Adatvédelem/Impresszum
     ump_dialog: Adatvédelmi és hozzájárulási beállítások
