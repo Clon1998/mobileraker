@@ -47,6 +47,9 @@ sealed class DeviceFcmSettings with _$DeviceFcmSettings {
     required NotificationSettings settings,
     Map<String, dynamic>? snap,
     APNs? apns,
+    /// Set by the companion when the push backend reported [fcmToken] as no longer registered. The companion then
+    /// empties [fcmToken] and pauses the pushes until the app writes a new token.
+    DateTime? fcmTokenUnregisteredAt,
   }) = _DeviceFcmSettings;
 
   // Implementing the fallback factory constructor
@@ -65,6 +68,16 @@ sealed class DeviceFcmSettings with _$DeviceFcmSettings {
 
 
   factory DeviceFcmSettings.fromJson(Map<String, dynamic> json) => _$DeviceFcmSettingsFromJson(json);
+
+  /// Whether the companion reported the token of this entry as dead and the device did not get a new token since.
+  /// [tokenRenewedAt] is when the device last requested a new token, null if it never did.
+  ///
+  /// Only the marker counts: an empty token alone also happens on devices without FCM (e.g. no Play Services).
+  bool isTokenReportedDead(DateTime? tokenRenewedAt) {
+    final reportedAt = fcmTokenUnregisteredAt;
+    if (reportedAt == null || fcmToken.isNotEmpty) return false;
+    return tokenRenewedAt == null || tokenRenewedAt.isBefore(reportedAt);
+  }
 
   Map<String, dynamic> delta(DeviceFcmSettings other) {
     final delta = <String, dynamic>{};

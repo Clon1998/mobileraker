@@ -33,6 +33,9 @@ DeviceFcmSettingsService deviceFcmSettingsService(Ref ref) {
   return DeviceFcmSettingsService(ref);
 }
 
+/// How often the app requests a new FCM token at most, automatically or by the reset in the settings
+const fcmTokenRenewCooldown = Duration(hours: 24);
+
 /// Service responsible for handling logic related to device FCM (settings)
 class DeviceFcmSettingsService {
   DeviceFcmSettingsService(this.ref)
@@ -86,13 +89,64 @@ class DeviceFcmSettingsService {
       // Get the latest local settings
       final localDeviceFcm = await _latest(machine.name);
 
-      final latest = await machineFcmService.applyLocalDeviceDeltaIfNeeded(localDeviceFcm);
+      final tokenRenewedAt = _tokenRenewedAt;
+      final latest = await machineFcmService.applyLocalDeviceDeltaIfNeeded(
+        localDeviceFcm,
+        tokenRenewedAt: tokenRenewedAt,
+      );
       talker.info('[DeviceFcmService] Latest DeviceFcmSettings: $latest');
+
+      if (latest?.isTokenReportedDead(tokenRenewedAt) == true) {
+        await renewDeadFcmToken();
+      }
     } catch (e, s) {
       talker.warning('[DeviceFcmService] Error syncing device FCM to machine.', e, s);
     } finally {
       keepAliveLink.close();
     }
+  }
+
+  /// When the device last requested a new FCM token, by [renewDeadFcmToken] or the reset in the settings
+  DateTime? get _tokenRenewedAt => _settingService.read<DateTime?>(UtilityKeys.fcmTokenLastReset, null);
+
+  /// Deletes the device's FCM token after a companion reported it as no longer registered, so Firebase issues a new
+  /// one. Firebase never replaces a token on its own just because the push backend can't deliver to it.
+  /// The new token reaches all printers through the sync of [fcmTokenProvider].
+  ///
+  /// Runs at most once per [fcmTokenRenewCooldown], shared with the reset in the settings: if the push backend can't
+  /// use new tokens either, renewing on every sync would not help. Several printers reporting at once renew once.
+  Future<void> renewDeadFcmToken() => _renewal ??= _renewDeadFcmToken().whenComplete(() => _renewal = null);
+
+  Future<void>? _renewal;
+
+  Future<void> _renewDeadFcmToken() async {
+    final lastRenewal = _tokenRenewedAt;
+    if (lastRenewal != null && DateTime.now().difference(lastRenewal) < fcmTokenRenewCooldown) {
+      talker.warning(
+        '[DeviceFcmService] FCM token was reported as no longer registered, but it was renewed at $lastRenewal '
+        'already. Not renewing again before the cooldown ends',
+      );
+      return;
+    }
+
+    final notificationService = ref.read(notificationServiceProvider);
+    if (!await notificationService.isFirebaseAvailable()) {
+      talker.warning('[DeviceFcmService] FCM token was reported as no longer registered, but FCM is not available');
+      return;
+    }
+
+    talker.warning('[DeviceFcmService] FCM token was reported as no longer registered, requesting a new one');
+    try {
+      if (!await notificationService.deleteFirebaseToken()) {
+        talker.warning('[DeviceFcmService] Could not delete the FCM token');
+        return;
+      }
+    } catch (e, s) {
+      talker.warning('[DeviceFcmService] Could not delete the FCM token', e, s);
+      return;
+    }
+    await _settingService.write(UtilityKeys.fcmTokenLastReset, DateTime.now());
+    ref.invalidate(fcmTokenProvider);
   }
 
   /// Removes all stored fcm tokens+configs from the machines moonraker database

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/service/device_fcm_settings_service.dart';
 import 'package:common/service/notification_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
@@ -20,7 +21,8 @@ class FcmTokenResetTile extends ConsumerStatefulWidget {
 }
 
 class FcmTokenResetTileState extends ConsumerState<FcmTokenResetTile> {
-  static const _cooldown = Duration(hours: 24);
+  // Shared with the automatic renewal after a companion reported the token as no longer registered
+  static const _cooldown = fcmTokenRenewCooldown;
 
   DateTime? _lastReset;
 

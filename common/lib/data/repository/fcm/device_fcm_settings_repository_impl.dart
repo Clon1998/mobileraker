@@ -37,7 +37,7 @@ class DeviceFcmSettingsRepositoryImpl extends DeviceFcmSettingsRepository {
   final MoonrakerDatabaseClient _databaseService;
 
   /// Part of [DeviceFcmSettings], but written by the companion or the APNsRepository
-  static const _companionFields = {'snap', 'apns'};
+  static const _companionFields = {'snap', 'apns', 'fcmTokenUnregisteredAt'};
 
   @override
   Future<Map<String, DeviceFcmSettings>> all() async {

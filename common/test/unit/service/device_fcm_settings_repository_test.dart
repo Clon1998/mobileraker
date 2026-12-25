@@ -91,6 +91,16 @@ void main() {
     expect(newSettings['states'], isEmpty);
   });
 
+  test('the app never writes the marker of an unregistered token, the companion owns it', () async {
+    stored = {...asStored(settings), 'fcmToken': '', 'fcmTokenUnregisteredAt': '2026-12-20T03:51:20.904123+00:00'};
+
+    // e.g. an entry the app read before the companion marked the token again
+    await update(settings.copyWith(fcmToken: 'new-token', fcmTokenUnregisteredAt: DateTime.utc(2026, 12, 1)));
+
+    final written = {for (final c in writes()) c.params['key']};
+    expect(written, {'$key.lastModified', '$key.fcmToken'});
+  });
+
   test('nothing is replaced if the entry can not be read', () async {
     stored = JRpcTimeoutError('timeout');
 

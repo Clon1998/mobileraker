@@ -55,11 +55,18 @@ class MachineFcmSettingsService {
   /// The method ensures efficient updates by only writing to storage when actual
   /// changes are detected, minimizing network operations and database writes.
   ///
+  /// If the companion reported the token as dead (see [DeviceFcmSettings.isTokenReportedDead]) and the device did not
+  /// get a new token since [tokenRenewedAt], the local token is the dead one and is not written back. The returned
+  /// settings then still report the dead token, so the caller can request a new one.
+  ///
   /// @param localDeviceFcm The local device settings to compare and potentially apply
+  /// @param tokenRenewedAt When the device last requested a new FCM token, null if it never did
   /// @return The updated settings if changes were made, or the current settings if no changes
   ///         were needed. Returns null if no current settings exist and no update was performed.
-
-  Future<DeviceFcmSettings?> applyLocalDeviceDeltaIfNeeded(DeviceFcmSettings localDeviceFcm) async {
+  Future<DeviceFcmSettings?> applyLocalDeviceDeltaIfNeeded(
+    DeviceFcmSettings localDeviceFcm, {
+    DateTime? tokenRenewedAt,
+  }) async {
     // Get the current settings for the machine
     final currentDeviceFcm = await repository.get(machineUUID);
 
@@ -78,6 +85,13 @@ class MachineFcmSettingsService {
       String? fcmToken = delta['fcmToken'];
       if (fcmToken?.isEmpty == true) {
         // If the token is empty, we should not update it
+        delta.remove('fcmToken');
+      } else if (fcmToken != null && currentDeviceFcm.isTokenReportedDead(tokenRenewedAt)) {
+        // Writing the dead token back would only resume pushes that fail again
+        talker.warning(
+          '[MachineFcmSettingsService] The companion reported the FCM token as no longer registered at '
+          '${currentDeviceFcm.fcmTokenUnregisteredAt}, not writing it back',
+        );
         delta.remove('fcmToken');
       }
 
