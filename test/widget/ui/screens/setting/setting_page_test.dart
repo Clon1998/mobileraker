@@ -10,6 +10,7 @@ import 'package:common/service/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobileraker/ui/screens/setting/setting_page.dart';
+import 'package:mobileraker/ui/screens/setting/settings_category_page.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:test_support/test_support.dart';
 
@@ -24,9 +25,14 @@ class _FakeNotificationService extends Fake implements NotificationService {
 void main() {
   setUpWidgetTests();
 
-  Future<void> pumpSettings(WidgetTester tester, {List<Machine> withoutCompanion = const []}) async {
+  Future<void> pumpSettings(
+    WidgetTester tester, {
+    List<Machine> withoutCompanion = const [],
+    TestDevice device = TestDevice.phone,
+  }) async {
     await tester.pumpApp(
       const SettingPage(),
+      device: device,
       overrides: [
         ...uiServiceOverrides(),
         notificationServiceProvider.overrideWithValue(_FakeNotificationService()),
@@ -147,5 +153,48 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+  });
+
+  group('on a tablet', () {
+    Finder detail(Finder finder) => find.descendant(of: find.byType(SettingsCategoryBody), matching: finder);
+
+    testWidgets('shows the first category next to the list, selected', (tester) async {
+      await pumpSettings(tester, device: TestDevice.tablet);
+
+      expect(find.byType(SettingsCategoryBody), findsOneWidget);
+      expect(detail(find.text('Start Page')), findsOneWidget);
+      expect(tester.widget<ListTile>(find.widgetWithText(ListTile, 'General')).selected, isTrue);
+    });
+
+    testWidgets('a category opens next to the list instead of as its own page', (tester) async {
+      await pumpSettings(tester, device: TestDevice.tablet);
+
+      await tester.tap(find.text('Tool Settings'));
+      await tester.pumpAndSettle();
+
+      expect(detail(find.text('Console')), findsOneWidget);
+      expect(detail(find.text('Start Page')), findsNothing);
+      expect(tester.widget<ListTile>(find.widgetWithText(ListTile, 'Tool Settings')).selected, isTrue);
+      expect(tester.widget<ListTile>(find.widgetWithText(ListTile, 'General')).selected, isFalse);
+    });
+
+    testWidgets('a search result opens its category next to the results', (tester) async {
+      await pumpSettings(tester, device: TestDevice.tablet);
+      await tester.tap(find.text('Tool Settings'));
+      await tester.pumpAndSettle();
+
+      await search(tester, 'keep screen');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('General ›'));
+      await tester.pump();
+
+      expect(detail(find.text('Keep Screen Awake')), findsOneWidget);
+      // The results stay.
+      expect(find.byType(SearchBar), findsOneWidget);
+      expect(find.textContaining('General ›'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+    });
   });
 }

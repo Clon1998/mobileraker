@@ -17,8 +17,30 @@ import 'settings_catalog.dart';
 import 'settings_model.dart';
 
 /// One settings category. [focusEntryId], e.g. from a search result, scrolls to that entry and highlights it.
-class SettingsCategoryPage extends HookConsumerWidget {
+class SettingsCategoryPage extends StatelessWidget {
   const SettingsCategoryPage({super.key, required this.categoryId, this.focusEntryId});
+
+  final String categoryId;
+  final String? focusEntryId;
+
+  @override
+  Widget build(BuildContext context) {
+    // Reading the locale rebuilds the title after a language change, see SettingsCategoryBody.
+    context.locale;
+    final category = settingsCatalog().firstWhere((c) => c.id == categoryId);
+    return RailScaffold(
+      appBar: AppBar(leading: RailScaffold.impliedLeadingOf(context), title: Text(category.title)),
+      body: SafeArea(
+        child: SettingsCategoryBody(categoryId: categoryId, focusEntryId: focusEntryId),
+      ),
+    );
+  }
+}
+
+/// The sections of one category, without a page around them: the category page shows it, and on large screens the
+/// settings page shows it next to the categories.
+class SettingsCategoryBody extends HookConsumerWidget {
+  const SettingsCategoryBody({super.key, required this.categoryId, this.focusEntryId});
 
   final String categoryId;
   final String? focusEntryId;
@@ -38,7 +60,7 @@ class SettingsCategoryPage extends HookConsumerWidget {
 
     final category = settingsCatalog().firstWhere((c) => c.id == categoryId);
     // .tr() doesn't make a widget depend on the language, so the rows (mostly const) kept the old texts after a
-    // language change. Reading the locale rebuilds this page, and the key rebuilds the rows below it.
+    // language change. Reading the locale rebuilds this body, and the key rebuilds the rows below it.
     final locale = context.locale;
 
     Widget entry(SettingsEntry e) {
@@ -47,32 +69,27 @@ class SettingsCategoryPage extends HookConsumerWidget {
       return _Highlight(key: focusKey, child: child);
     }
 
-    return RailScaffold(
-      appBar: AppBar(leading: RailScaffold.impliedLeadingOf(context), title: Text(category.title)),
-      body: SafeArea(
-        // Top aligned: a short category must not be centered vertically.
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ResponsiveLimit(
-            // Not a lazy list: the focused entry must be built to scroll to it, and a category is short.
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),
-              child: Column(
-                key: ValueKey(locale),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final warning in category.warnings) warning(const EdgeInsets.only(top: 8)),
-                  for (final section in category.sections)
-                    if (section.entries.where((e) => e.visible(context, ref)).toList() case final entries
-                        when entries.isNotEmpty)
-                      SettingsGroup(
-                        title: section.titleKey?.tr(),
-                        note: section.noteKey?.tr(),
-                        children: [for (final e in entries) entry(e)],
-                      ),
-                ],
-              ),
-            ),
+    // Top aligned: a short category must not be centered vertically.
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ResponsiveLimit(
+        // Not a lazy list: the focused entry must be built to scroll to it, and a category is short.
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),
+          child: Column(
+            key: ValueKey(locale),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final warning in category.warnings) warning(const EdgeInsets.only(top: 8)),
+              for (final section in category.sections)
+                if (section.entries.where((e) => e.visible(context, ref)).toList() case final entries
+                    when entries.isNotEmpty)
+                  SettingsGroup(
+                    title: section.titleKey?.tr(),
+                    note: section.noteKey?.tr(),
+                    children: [for (final e in entries) entry(e)],
+                  ),
+            ],
           ),
         ),
       ),

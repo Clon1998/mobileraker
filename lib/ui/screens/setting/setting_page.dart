@@ -3,10 +3,13 @@
  * All rights reserved.
  */
 
+import 'dart:math' as math;
+
 import 'package:common/ui/components/nav/nav_drawer_view.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
 import 'package:common/ui/components/notice_card.dart';
 import 'package:common/ui/components/responsive_limit.dart';
+import 'package:common/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -16,6 +19,7 @@ import 'package:mobileraker/ui/components/app_version_text.dart';
 
 import 'components/settings_category_avatar.dart';
 import 'components/settings_tiles.dart';
+import 'settings_category_page.dart';
 import 'settings_catalog.dart';
 import 'settings_model.dart';
 
@@ -45,60 +49,90 @@ class _Body extends HookConsumerWidget {
     // Debounced so results don't rebuild on every keystroke. Clearing the field shows the categories right away.
     final debouncedQuery = useDebounced(rawQuery, const Duration(milliseconds: 300)) ?? '';
     final query = rawQuery.isEmpty ? '' : debouncedQuery;
+    // The category shown next to the list on large screens; unused in the single-pane layout.
+    final selection = useValueNotifier<_Selection>((categoryId: settingsCatalog().first.id, focusEntryId: null));
     final themeData = Theme.of(context);
     final catalog = settingsCatalog();
     // .tr() doesn't make a widget depend on the language, so the rows (mostly const) kept the old texts after a
     // language change. Reading the locale rebuilds this page, and the key rebuilds the rows below it.
     final locale = context.locale;
 
-    return Center(
-      child: ResponsiveLimit(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: SearchBar(
-                controller: controller,
-                hintText: 'pages.setting.search_hint'.tr(),
-                elevation: const WidgetStatePropertyAll(0),
-                backgroundColor: WidgetStatePropertyAll(themeData.colorScheme.surfaceContainerHigh),
-                padding: const WidgetStatePropertyAll(EdgeInsetsDirectional.only(start: 16, end: 8)),
-                leading: const Icon(Icons.search),
-                trailing: [
-                  if (rawQuery.isNotEmpty)
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-                      icon: const Icon(Icons.close),
-                      onPressed: controller.clear,
-                    ),
-                ],
-              ),
-            ),
-            // The search bar stays outside, so its text survives a language change.
-            KeyedSubtree(
-              key: ValueKey(locale),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (query.isEmpty) ...[
-                    for (final category in catalog)
-                      for (final warning in category.warnings) warning(const EdgeInsets.only(bottom: 12)),
-                    for (final group in settingsHubGroups)
-                      _CategoryCard(categories: [for (final i in group) catalog[i]]),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Center(child: AppVersionText(prefix: tr('components.app_version_display.version'))),
-                    ),
-                  ] else
-                    ..._results(context, searchSettings(context, ref, catalog, query), query),
-                ],
-              ),
-            ),
-          ],
+    final list = ListView(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: SearchBar(
+            controller: controller,
+            hintText: 'pages.setting.search_hint'.tr(),
+            elevation: const WidgetStatePropertyAll(0),
+            backgroundColor: WidgetStatePropertyAll(themeData.colorScheme.surfaceContainerHigh),
+            padding: const WidgetStatePropertyAll(EdgeInsetsDirectional.only(start: 16, end: 8)),
+            leading: const Icon(Icons.search),
+            trailing: [
+              if (rawQuery.isNotEmpty)
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                  icon: const Icon(Icons.close),
+                  onPressed: controller.clear,
+                ),
+            ],
+          ),
         ),
-      ),
+        // The search bar stays outside, so its text survives a language change.
+        KeyedSubtree(
+          key: ValueKey(locale),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (query.isEmpty) ...[
+                for (final category in catalog)
+                  for (final warning in category.warnings) warning(const EdgeInsets.only(bottom: 12)),
+                for (final group in settingsHubGroups) _CategoryCard(categories: [for (final i in group) catalog[i]]),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(child: AppVersionText(prefix: tr('components.app_version_display.version'))),
+                ),
+              ] else
+                ..._results(context, searchSettings(context, ref, catalog, query), query),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // The app's breakpoint like the other pages (it follows the Tablet UI setting), plus enough width for two panes.
+        if (!context.isLargerThanCompact || constraints.maxWidth < _listDetailMinWidth) {
+          return Center(child: ResponsiveLimit(child: list));
+        }
+
+        // List-detail on large screens (tablets, unfolded foldables), like the file manager: the categories and the
+        // search stay on the left, the selected category is shown on the right instead of as its own page.
+        return _SettingsSelection(
+          notifier: selection,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(width: math.min(_maxListWidth, constraints.maxWidth * 0.4), child: list),
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: ValueListenableBuilder(
+                  valueListenable: selection,
+                  builder: (context, selected, _) => SettingsCategoryBody(
+                    // A new selection starts at the top, or at the focused entry.
+                    key: ValueKey(selected),
+                    categoryId: selected.categoryId,
+                    focusEntryId: selected.focusEntryId,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -135,6 +169,8 @@ class _CategoryTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final issues = category.issueCount?.call(ref) ?? 0;
     final themeData = Theme.of(context);
+    // Only in the list-detail layout: the category shown on the right.
+    final selected = _SettingsSelection.maybeOf(context)?.value.categoryId == category.id;
     return ListTile(
       leading: SettingsCategoryAvatar(icon: category.icon, seedColor: category.seedColor),
       title: Text(category.title),
@@ -151,7 +187,9 @@ class _CategoryTile extends ConsumerWidget {
               label: Text(plural('pages.setting.issues', issues)),
             )
           : null,
-      onTap: () => context.goNamed(category.route.name),
+      selected: selected,
+      selectedTileColor: themeData.colorScheme.primary.withValues(alpha: 0.12),
+      onTap: () => _openCategory(context, category),
     );
   }
 }
@@ -174,7 +212,7 @@ class _SearchHitCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           InkWell(
-            onTap: () => context.goNamed(hit.category.route.name, extra: hit.entry.id),
+            onTap: () => _openCategory(context, hit.category, focusEntryId: hit.entry.id),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
               child: Row(
@@ -229,5 +267,31 @@ class _NoResults extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Min. width of the settings page for the list-detail layout.
+const double _listDetailMinWidth = 720;
+
+/// Max. width of the category list in the list-detail layout, the selected category takes the rest.
+const double _maxListWidth = 400;
+
+typedef _Selection = ({String categoryId, String? focusEntryId});
+
+/// The category shown in the detail pane of the list-detail layout. Only present if the layout is used.
+class _SettingsSelection extends InheritedNotifier<ValueNotifier<_Selection>> {
+  const _SettingsSelection({required super.notifier, required super.child});
+
+  static ValueNotifier<_Selection>? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_SettingsSelection>()?.notifier;
+}
+
+/// Opens [categoryId] (scrolled to [focusEntryId]): in the detail pane if there is one, otherwise as its own page.
+void _openCategory(BuildContext context, SettingsCategory category, {String? focusEntryId}) {
+  final selection = _SettingsSelection.maybeOf(context);
+  if (selection != null) {
+    selection.value = (categoryId: category.id, focusEntryId: focusEntryId);
+  } else {
+    context.goNamed(category.route.name, extra: focusEntryId);
   }
 }
