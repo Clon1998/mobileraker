@@ -283,8 +283,23 @@ class RailScaffold extends StatefulWidget {
     );
   }
 
+  /// Query parameter for pages pushed as a detour, e.g. from the Supporter perks: with `true`, the page shows a back
+  /// button instead of the drawer on phones, so it is clear how to return. Other pushed pages keep the drawer.
+  static const backButtonParam = 'back';
+
   @override
   State<RailScaffold> createState() => _RailScaffoldState();
+}
+
+/// Whether the page of [context] was pushed with [RailScaffold.backButtonParam] and can be popped.
+bool _showsBackInsteadOfDrawer(BuildContext context) {
+  if (ModalRoute.of(context)?.impliesAppBarDismissal != true) return false;
+  if (GoRouter.maybeOf(context) == null) return false;
+  try {
+    return GoRouterState.of(context).uri.queryParameters[RailScaffold.backButtonParam] == 'true';
+  } on GoError {
+    return false;
+  }
 }
 
 class _RailScaffoldState extends State<RailScaffold> {
@@ -304,7 +319,7 @@ class _RailScaffoldState extends State<RailScaffold> {
 
       return Scaffold(
         appBar: widget.appBar,
-        drawer: widget.drawer,
+        drawer: _showsBackInsteadOfDrawer(context) ? null : widget.drawer,
         floatingActionButton: widget.floatingActionButton,
         floatingActionButtonLocation: widget.floatingActionButtonLocation,
         bottomNavigationBar: widget.bottomNavigationBar,
