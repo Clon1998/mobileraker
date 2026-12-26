@@ -50,6 +50,7 @@ import 'package:mobileraker_pro/ads/admobs.dart';
 import 'package:mobileraker_pro/ads/coddy/ui/coddy_ad_gallery.dart';
 import 'package:mobileraker_pro/job_queue/service/job_queue_service.dart';
 import 'package:mobileraker_pro/mmu/ui/dev/mmu_prototype_panel.dart';
+import 'paywall_gallery.dart';
 import 'package:mobileraker_pro/mobileraker_pro.dart';
 import 'package:mobileraker_pro/service/ui/dashboard_layout_service.dart';
 import 'package:path_provider/path_provider.dart';
@@ -221,6 +222,7 @@ class DevPage extends HookConsumerWidget {
 
     Widget body = ListView(
       children: [
+        if (kDebugMode) const PaywallGallery(),
         const NoticeGallery(),
         if (kDebugMode) MmuPrototypePanel(machineUUID: selMachine.uuid),
         const CoddyAdGallery(),
