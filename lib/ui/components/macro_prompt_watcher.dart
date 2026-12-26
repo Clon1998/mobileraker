@@ -52,6 +52,7 @@ final Set<String> _excludedRoutes = {
   AppRoute.settings_privacy.name,
   AppRoute.settings_about.name,
   AppRoute.supportDev.name,
+  AppRoute.supportDev_detour.name,
   AppRoute.supportDev_benefits.name,
   AppRoute.imprint.name,
   AppRoute.dev.name,

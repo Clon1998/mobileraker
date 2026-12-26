@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/firebase/remote_config.dart';
 import 'package:common/service/selected_machine_service.dart';
@@ -275,10 +276,11 @@ VoidCallback _openAction(BuildContext context, WidgetRef ref, SupporterPerk perk
 
 /// The feature of [perk], or the page it is part of. Null for none (ad-free).
 VoidCallback? _destination(BuildContext context, WidgetRef ref, SupporterPerk perk) {
-  // A detour: the page shows a back button that returns to the perks.
+  // A detour: the page shows a back button that returns to the perks. The paywall on the root navigator can't push
+  // pages of the shell, there the page replaces the stack.
   void push(String location) {
     final uri = Uri.parse(location);
-    context.push(
+    GoRouter.of(context).pushOrGo(
       uri.replace(queryParameters: {...uri.queryParameters, RailScaffold.backButtonParam: 'true'}).toString(),
     );
   }

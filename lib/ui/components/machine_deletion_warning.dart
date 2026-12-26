@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/firebase/remote_config.dart';
@@ -15,7 +16,6 @@ import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/routing/app_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'machine_deletion_warning.g.dart';
@@ -56,7 +56,7 @@ class _MachineDeletionWarningController extends _$MachineDeletionWarningControll
   navigateToSupporterPage() {
     ref
         .read(goRouterProvider)
-        .pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.unlimitedPrinters.paywallQuery);
+        .pushPaywall(perk: SupporterPerk.unlimitedPrinters);
   }
 }
 

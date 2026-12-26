@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/dto/remote_config/developer_announcement_entry.dart';
 import 'package:common/data/dto/remote_config/developer_announcement_entry_type.dart';
 import 'package:common/service/app_router.dart';
@@ -19,7 +20,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../routing/app_router.dart';
 import 'adaptive_horizontal_page.dart';
 
 part 'remote_announcements.g.dart';
@@ -59,7 +59,7 @@ class _RemoteAnnouncementsController extends _$RemoteAnnouncementsController {
   }
 
   navigateToSupporterPage() {
-    ref.read(goRouterProvider).pushNamed(AppRoute.supportDev.name);
+    ref.read(goRouterProvider).pushPaywall();
   }
 }
 

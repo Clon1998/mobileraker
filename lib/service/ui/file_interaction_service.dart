@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:io';
 
@@ -429,7 +430,7 @@ class FileInteractionService {
           message: tr('components.supporter_only_feature.job_queue'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _goRouter.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.jobQueue.paywallQuery),
+              _goRouter.pushPaywall(perk: SupporterPerk.jobQueue),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -492,7 +493,7 @@ class FileInteractionService {
           message: tr('components.supporter_only_feature.fleet_print'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _goRouter.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.fleetPrint.paywallQuery),
+              _goRouter.pushPaywall(perk: SupporterPerk.fleetPrint),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -527,10 +528,7 @@ class FileInteractionService {
           message: tr('components.supporter_only_feature.full_file_management'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _goRouter.pushNamed(
-                AppRoute.supportDev.name,
-                queryParameters: SupporterPerk.fullFileManagement.paywallQuery,
-              ),
+              _goRouter.pushPaywall(perk: SupporterPerk.fullFileManagement),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -709,10 +707,7 @@ class FileInteractionService {
           message: tr('components.supporter_only_feature.full_file_management'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _goRouter.pushNamed(
-                AppRoute.supportDev.name,
-                queryParameters: SupporterPerk.fullFileManagement.paywallQuery,
-              ),
+              _goRouter.pushPaywall(perk: SupporterPerk.fullFileManagement),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),

@@ -5,6 +5,7 @@
 
 // ignore_for_file: avoid-passing-async-when-sync-expected
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:convert';
 
@@ -49,7 +50,6 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
 import 'package:mobileraker/ui/components/async_value_widget.dart';
@@ -719,7 +719,7 @@ class _DashboardPageController extends _$DashboardPageController {
           message: tr('components.supporter_only_feature.custom_dashboard'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _router.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.customDashboard.paywallQuery),
+              _router.pushPaywall(perk: SupporterPerk.customDashboard),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -744,7 +744,7 @@ class _DashboardPageController extends _$DashboardPageController {
           message: tr('components.supporter_only_feature.custom_dashboard'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _router.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.customDashboard.paywallQuery),
+              _router.pushPaywall(perk: SupporterPerk.customDashboard),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -785,7 +785,7 @@ class _DashboardPageController extends _$DashboardPageController {
           message: tr('components.supporter_only_feature.custom_dashboard'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _router.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.customDashboard.paywallQuery),
+              _router.pushPaywall(perk: SupporterPerk.customDashboard),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
@@ -837,7 +837,7 @@ class _DashboardPageController extends _$DashboardPageController {
           message: tr('components.supporter_only_feature.custom_dashboard'),
           mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
           onMainButtonTapped: () =>
-              _router.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.customDashboard.paywallQuery),
+              _router.pushPaywall(perk: SupporterPerk.customDashboard),
           closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),

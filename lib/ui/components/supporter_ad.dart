@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/util/extensions/go_router_extension.dart';
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/payment_service.dart';
@@ -13,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/routing/app_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'supporter_ad.g.dart';
@@ -43,7 +43,7 @@ class _SupporterAdController extends _$SupporterAdController {
   }
 
   navigateToSupporterPage() {
-    ref.read(goRouterProvider).pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.adFree.paywallQuery);
+    ref.read(goRouterProvider).pushPaywall(perk: SupporterPerk.adFree);
   }
 }
 

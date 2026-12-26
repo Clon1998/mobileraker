@@ -125,6 +125,7 @@ enum AppRoute implements RouteDefinitionMixin {
   changelog,
   talker_logscreen,
   supportDev,
+  supportDev_detour,
   supportDev_benefits,
   tool,
   tool_beltTuner,
@@ -420,42 +421,7 @@ GoRouter goRouterImpl(Ref ref) {
           GoRoute(
             path: '/paywall',
             name: AppRoute.supportDev.name,
-            pageBuilder: railDestination(
-              ref,
-              (context, state) {
-                final page = PaywallPage(perk: SupporterPerk.tryParse(state.uri.queryParameters['feature']));
-                // Debug builds always count as Supporter; the dev page's paywall gallery previews the other view.
-                if (kDebugMode && state.uri.queryParameters[paywallDebugAsNonSupporterParam] == 'true') {
-                  return ProviderScope(
-                    overrides: [
-                      isSupporterProvider.overrideWithValue(false),
-                      isSupporterAsyncProvider.overrideWithValue(const AsyncData(false)),
-                    ],
-                    child: page,
-                  );
-                }
-                final debugStatus = kDebugMode ? state.uri.queryParameters[paywallDebugSupporterParam] : null;
-                if (debugStatus != null && debugSupporterStatuses.containsKey(debugStatus)) {
-                  return ProviderScope(
-                    overrides: [
-                      supporterStatusProvider.overrideWithValue(debugSupporterStatuses[debugStatus]),
-                      paywallDebugFakeSaleProvider.overrideWithValue(debugStatus == 'sale'),
-                    ],
-                    child: page,
-                  );
-                }
-                return page;
-              },
-            ),
-            routes: [
-              GoRoute(
-                path: 'benefits',
-                parentNavigatorKey: rootNavigatorKey,
-                name: AppRoute.supportDev_benefits.name,
-                pageBuilder: GoTransitions.fullscreenDialog,
-                builder: (context, state) => const SupporterBenefitsPage(),
-              ),
-            ],
+            pageBuilder: railDestination(ref, (context, state) => _paywallPage(state)),
           ),
           GoRoute(
             path: '/dev',
@@ -585,6 +551,19 @@ GoRouter goRouterImpl(Ref ref) {
           return FullCamPage(b['machine'], b['selectedCam']);
         },
       ),
+      // The paywall on the root navigator, for locked features on pages outside the shell (see pushPaywall).
+      GoRoute(
+        path: '/supporter',
+        name: AppRoute.supportDev_detour.name,
+        builder: (context, state) => _paywallPage(state),
+      ),
+      // On the root navigator, so both paywall routes can push it.
+      GoRoute(
+        path: '/supporter-benefits',
+        name: AppRoute.supportDev_benefits.name,
+        pageBuilder: GoTransitions.fullscreenDialog,
+        builder: (context, state) => const SupporterBenefitsPage(),
+      ),
       GoRoute(
         path: '/graph',
         name: AppRoute.graph.name,
@@ -654,4 +633,30 @@ GoRoute _settingsCategoryRoute(String categoryId, AppRoute route, {String? path,
     ),
     routes: routes,
   );
+}
+
+/// The paywall, opened with the perk of the `feature` query parameter.
+Widget _paywallPage(GoRouterState state) {
+  final page = PaywallPage(perk: SupporterPerk.tryParse(state.uri.queryParameters['feature']));
+  // Debug builds always count as Supporter; the dev page's paywall gallery previews the other view.
+  if (kDebugMode && state.uri.queryParameters[paywallDebugAsNonSupporterParam] == 'true') {
+    return ProviderScope(
+      overrides: [
+        isSupporterProvider.overrideWithValue(false),
+        isSupporterAsyncProvider.overrideWithValue(const AsyncData(false)),
+      ],
+      child: page,
+    );
+  }
+  final debugStatus = kDebugMode ? state.uri.queryParameters[paywallDebugSupporterParam] : null;
+  if (debugStatus != null && debugSupporterStatuses.containsKey(debugStatus)) {
+    return ProviderScope(
+      overrides: [
+        supporterStatusProvider.overrideWithValue(debugSupporterStatuses[debugStatus]),
+        paywallDebugFakeSaleProvider.overrideWithValue(debugStatus == 'sale'),
+      ],
+      child: page,
+    );
+  }
+  return page;
 }
