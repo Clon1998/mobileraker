@@ -1581,6 +1581,9 @@ pages:
   temp_chart:
     title: Temperature Chart
     chart_y_axis: Temperature [°C]
+    load_error:
+      title: Could not load the temperatures
+      body: The temperature history of this printer could not be loaded.
 components:
   machine_status:
     connection_error: Connection failed

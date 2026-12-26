@@ -1272,6 +1272,9 @@ pages:
   temp_chart:
     title: Temperaturverlauf
     chart_y_axis: Temperatur [°C]
+    load_error:
+      title: Temperaturen konnten nicht geladen werden
+      body: Der Temperaturverlauf dieses Druckers konnte nicht geladen werden.
 components:
   machine_status:
     connection_error: Verbindung fehlgeschlagen

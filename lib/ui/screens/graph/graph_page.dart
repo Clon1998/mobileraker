@@ -13,6 +13,7 @@ import 'package:common/service/payment_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/ui/components/demo_pro_badge.dart';
+import 'package:common/ui/components/simple_error_widget.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
 import 'package:common/util/extensions/async_ext.dart';
 import 'package:common/util/extensions/object_extension.dart';
@@ -55,7 +56,6 @@ class _GraphPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.watch(_graphPageControllerProvider(machineUUID).notifier);
     return Scaffold(
       appBar: AppBar(
         title: TitleWithDemoProBadge(title: Text('pages.temp_chart.title').tr()),
@@ -67,7 +67,9 @@ class _GraphPage extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            onPressed: controller.openFilterSheet,
+            onPressed: () => ref
+                .read(bottomSheetServiceProvider)
+                .show(BottomSheetConfig(type: SheetType.graphSettings, data: machineUUID)),
             icon: Icon(Icons.legend_toggle),
           ),
         ],
@@ -84,14 +86,37 @@ class _Body extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var isSupporter = ref.watch(canUseProFeaturesProvider(machineUUID));
-    if (!isSupporter && ref.watch(remoteConfigBoolProvider('graph_page_pay'))) {
+    final isSupporter = ref.watch(canUseProFeaturesProvider(machineUUID));
+    final graphPagePay = ref.watch(remoteConfigBoolProvider('graph_page_pay'));
+    // The chart's controller reads both with requireValue, so it may only be built once both have data.
+    final printer = ref.watch(printerProvider(machineUUID).select((d) => (hasValue: d.hasValue, hasError: d.hasError)));
+    final stores = ref.watch(
+      temperatureStoresProvider(machineUUID).select((d) => (hasValue: d.hasValue, hasError: d.hasError)),
+    );
+
+    if (!isSupporter && graphPagePay) {
       return Center(
         child: SupporterOnlyFeature(text: const Text('components.supporter_only_feature.graph_page').tr()),
       );
     }
 
-    return _Plot(machineUUID: machineUUID);
+    if (printer.hasValue && stores.hasValue) return _Plot(machineUUID: machineUUID);
+
+    if (printer.hasError || stores.hasError) {
+      return Center(
+        child: SimpleErrorWidget(
+          title: const Text('pages.temp_chart.load_error.title').tr(),
+          body: const Text('pages.temp_chart.load_error.body').tr(),
+          action: TextButton.icon(
+            onPressed: () => ref.invalidate(temperatureStoresProvider(machineUUID)),
+            icon: const Icon(Icons.restart_alt_outlined),
+            label: const Text('general.retry').tr(),
+          ),
+        ),
+      );
+    }
+
+    return const Center(child: CircularProgressIndicator());
   }
 }
 
@@ -167,8 +192,6 @@ class _GraphPageController extends _$GraphPageController {
 
   DateTime _last = DateTime(1990);
 
-  BottomSheetService get _bottomSheetService => ref.read(bottomSheetServiceProvider);
-
   @override
   (double maxTemperature, List<CartesianSeries> series) build(String machineUUID) {
     // For now we DO not directly watch since this is somewhat trickery as we use UI controllers from SF charts
@@ -212,11 +235,6 @@ class _GraphPageController extends _$GraphPageController {
     final key = target ? targetSeriesKey(ctrlKey) : temperatureSeriesKey(ctrlKey);
     _seriesControllers[key]?.isVisible = value;
   }
-
-  void openFilterSheet() => _bottomSheetService.show(BottomSheetConfig(
-        type: SheetType.graphSettings,
-        data: machineUUID,
-      ));
 
   String temperatureSeriesKey((ConfigFileObjectIdentifiers, String) entry) => '${entry.$1.name} ${entry.$2}';
 
