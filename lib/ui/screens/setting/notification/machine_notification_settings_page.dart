@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -173,7 +174,7 @@ class _Settings extends ConsumerWidget {
                         .read(dialogServiceProvider)
                         .show(
                           DialogRequest(
-                            type: CommonDialogs.supporterOnlyFeature,
+                            type: CommonDialogs.supporterOnlyFeature, data: SupporterPerk.notification,
                             body: tr('components.supporter_only_feature.snapshot_webcam'),
                           ),
                         ),

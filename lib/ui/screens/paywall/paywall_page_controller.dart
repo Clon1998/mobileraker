@@ -5,6 +5,8 @@
 
 import 'dart:io';
 
+import 'package:common/data/enums/supporter_perk.dart';
+import 'package:common/service/firebase/analytics.dart';
 import 'package:common/service/firebase/remote_config.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
@@ -109,6 +111,18 @@ class PaywallPageController extends _$PaywallPageController {
     if (dialogResponse?.confirmed == true) {
       talker.info('User selected tip package: ${dialogResponse?.data}');
       makePurchase(dialogResponse!.data as Package);
+    }
+  }
+
+  /// Records which locked feature opened the paywall (`none` for other entry points): a Firebase event to count the
+  /// openings, and a RevenueCat attribute so a purchase can be traced back to the feature.
+  Future<void> trackOpened(SupporterPerk? perk) async {
+    final feature = perk?.id ?? 'none';
+    try {
+      await ref.read(analyticsProvider).logEvent(name: 'paywall_open', parameters: {'feature': feature});
+      if (perk != null) await Purchases.setAttributes({'paywall_feature': feature});
+    } catch (e) {
+      talker.warning('[Paywall] Could not track the paywall opening', e);
     }
   }
 

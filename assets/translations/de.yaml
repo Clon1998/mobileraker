@@ -1020,6 +1020,22 @@ pages:
         title: Flotten-Druck
         subtitle: Senden Sie einen Druckauftrag an mehrere Drucker gleichzeitig!
         detail: Verteilen Sie einen Druckauftrag mit nur einem Fingertipp auf Ihre gesamte Drucker-Flotte – ideal für Druckfarmen und Umgebungen mit mehreren Druckern.
+      gcode_preview_perk:
+        title: G-Code-Vorschau
+        subtitle: Jede Schicht vor und während des Drucks sehen!
+        detail: Gehen Sie jede Schicht einer Datei in 2D und 3D durch und verfolgen Sie den laufenden Druck live, damit Sie Probleme erkennen, bevor sie Filament verschwenden.
+      graph_perk:
+        title: Temperaturverlauf
+        subtitle: Diagramme aller Heizungen und Sensoren!
+        detail: Verfolgen Sie die Temperaturen aller Heizungen, Lüfter und Sensoren über die Zeit, um PID-Werte einzustellen und defekte Teile früh zu erkennen.
+      update_manager_perk:
+        title: Update Manager Plus
+        subtitle: Alles mit einem Tipp aktualisieren, bei Bedarf zurück!
+        detail: Halten Sie Klipper, Moonraker und alle Erweiterungen mit einem Tipp aktuell und kehren Sie zur vorherigen Version zurück, falls ein Update Probleme macht.
+      mmu_perk:
+        title: MMU-Steuerung
+        subtitle: Steuern Sie Ihre Multi-Material-Einheit aus der App!
+        detail: Wählen Sie Werkzeuge, laden und entladen Sie Filament und verwalten Sie die Gates Ihrer Happy Hare MMU direkt vom Handy aus.
       advanced_perk:
         title: Erweiterte Einstellungen
         short: Vollständige Funktionen
@@ -1052,6 +1068,12 @@ pages:
       subtitle: Du trägst dazu bei, Mobileraker für alle besser zu machen und genießt gleichzeitig Premiumfunktionen und ein werbefreies Erlebnis. Danke, dass du Teil unserer Maker-Community bist!
       offering_title: Ändere deine Unterstützer-Stufe
       cancel_btn: Abonnement kündigen
+    feature_view:
+      eyebrow: Unterstützer-Funktion
+      title: "{} freischalten"
+      also_included: Ebenfalls enthalten
+      see_all: Alle ansehen
+      see_plans: Zu den Stufen
     subscribe_view:
       title: Werden Sie ein Mobileraker-Unterstützer!
       subtitle: Mobileraker bietet ein schnelles und verlässliche mobile Ul für Klipper, inspiriert von der Maker-Community. Während grundlegende Funktionen kostenlos bleiben, sind Premiumfunktionen und ein werbefreies Erlebnis nur für Unterstützer verfügbar.

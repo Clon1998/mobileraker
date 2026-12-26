@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/data/enums/webcam_service_type.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/moonraker_db/webcam_info.dart';
@@ -224,7 +225,7 @@ class _CamFormBody extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (cam.service.forSupporters && !ref.watch(canUseProFeaturesProvider(machine.uuid)))
-          SupporterOnlyFeature(
+          SupporterOnlyFeature(perk: SupporterPerk.webrtc, 
             text: const Text('components.supporter_only_feature.webcam').tr(args: [cam.service.name.titleCase()]),
           ),
         FormBuilderTextField(

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:math';
 
 import 'package:common/data/dto/config/config_file.dart';
@@ -56,7 +57,10 @@ class _Body extends HookConsumerWidget {
     final isSup = ref.watch(canUseProFeaturesProvider(machineUUID));
     if (!isSup) {
       return Center(
-        child: SupporterOnlyFeature(text: const Text('components.supporter_only_feature.gcode_preview').tr()),
+        child: SupporterOnlyFeature(
+          perk: SupporterPerk.gcodePreview,
+          text: const Text('components.supporter_only_feature.gcode_preview').tr(),
+        ),
       );
     }
 

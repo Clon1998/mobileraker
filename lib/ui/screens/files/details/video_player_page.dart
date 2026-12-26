@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:async';
 
 import 'package:appinio_video_player/appinio_video_player.dart';
@@ -78,7 +79,10 @@ class _VideoPlayerPageState extends ConsumerState<VideoPlayerPage> {
         body = Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SupporterOnlyFeature(text: const Text('components.supporter_only_feature.timelaps_share').tr()),
+            SupporterOnlyFeature(
+              perk: SupporterPerk.fullFileManagement,
+              text: const Text('components.supporter_only_feature.timelaps_share').tr(),
+            ),
             ElevatedButton(
               onPressed: () => setState(() {
                 fileDownloadProgress = null;

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/data/dto/update_manager/updater_info.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
@@ -67,7 +68,10 @@ class UpdateRecoverBottomSheet extends ConsumerWidget {
             if (!isSupporter)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 20, 28, 0),
-                child: SupporterOnlyFeature(text: const Text('bottom_sheets.update_recover.supporter').tr()),
+                child: SupporterOnlyFeature(
+                  perk: SupporterPerk.updateManager,
+                  text: const Text('bottom_sheets.update_recover.supporter').tr(),
+                ),
               ),
           ],
         ),

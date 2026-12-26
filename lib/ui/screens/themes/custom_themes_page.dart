@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -163,7 +164,7 @@ class _CustomThemesSliverContent extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Center(
-            child: SupporterOnlyFeature(
+            child: SupporterOnlyFeature(perk: SupporterPerk.themeEditor, 
               text: const Text('components.supporter_only_feature.custom_themes').tr(),
             ),
           ),

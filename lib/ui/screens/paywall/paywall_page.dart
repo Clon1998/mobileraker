@@ -5,6 +5,7 @@
 
 import 'dart:io';
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/ui/components/nav/nav_drawer_view.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
@@ -17,6 +18,7 @@ import 'package:common/util/svg/gray_scale_color_mapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -26,24 +28,58 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:mobileraker/ui/screens/paywall/paywall_page_controller.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 
+import 'components/feature_showcase.dart';
 import 'components/supporter_benefits.dart';
 import 'components/supporter_offerings.dart';
 import 'components/supporter_tipping.dart';
 
 class PaywallPage extends HookConsumerWidget {
-  const PaywallPage({super.key});
+  const PaywallPage({super.key, this.perk});
+
+  /// The locked feature that opened the paywall. The paywall then leads with it instead of the logo.
+  final SupporterPerk? perk;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isSupporter = ref.watch(isSupporterProvider);
+    useEffect(() {
+      if (!isSupporter) ref.read(paywallPageControllerProvider.notifier).trackOpened(perk);
+      return null;
+    }, [perk]);
+
+    // The feature showcase pushes the plans below the fold on phones: a button scrolls down to them, and hides once
+    // they are on screen.
+    final scrollController = useScrollController();
+    final plansKey = useMemoized(GlobalKey.new);
+    final showPlansButton = useState(perk != null);
+    void updatePlansButton() {
+      if (perk == null) return;
+      final box = plansKey.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) return;
+      showPlansButton.value = box.localToGlobal(Offset.zero).dy > MediaQuery.sizeOf(context).height * 0.75;
+    }
+
+    useEffect(() {
+      scrollController.addListener(updatePlansButton);
+      return () => scrollController.removeListener(updatePlansButton);
+    }, [perk]);
     Widget body = LayoutBuilder(
       builder: (context, constraints) {
         // Two columns on wide layouts (tablets, foldables), the logo then heads the intro column.
         final wide = constraints.maxWidth >= _twoColumnMinWidth;
-        return CustomScrollView(
+        // Also when the content changes size, e.g. once the plans are loaded, not only on scrolling.
+        return NotificationListener<ScrollMetricsNotification>(
+          onNotification: (_) {
+            updatePlansButton();
+            return false;
+          },
+          child: CustomScrollView(
+      controller: scrollController,
       physics: const ClampingScrollPhysics().only(context.isCompact),
       slivers: [
-        if (context.isCompact)
+        if (context.isCompact && perk != null)
+          SliverAppBar(pinned: true, title: Text(tr('pages.paywall.title'))),
+        if (context.isCompact && perk == null)
           SliverAppBar(
             expandedHeight: 210,
             floating: false,
@@ -52,7 +88,7 @@ class PaywallPage extends HookConsumerWidget {
               background: SvgPicture.asset(alignment: Alignment.topCenter, 'assets/vector/mr_logo.svg', colorMapper: GrayScaleColorMapper().unless(isSupporter),),
             ),
           ),
-        if (context.isLargerThanCompact && !wide)
+        if (context.isLargerThanCompact && !wide && perk == null)
           SliverToBoxAdapter(child: SvgPicture.asset(height: 210, 'assets/vector/mr_logo.svg', colorMapper: GrayScaleColorMapper().unless(isSupporter),)),
         SliverSafeArea(
           top: false,
@@ -62,19 +98,37 @@ class PaywallPage extends HookConsumerWidget {
               builder: (context, constraints) => SliverToBoxAdapter(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.remainingPaintExtent),
-                  child: ResponsiveLimit(child: _PaywallPage(wide: wide)),
+                  child: ResponsiveLimit(child: _PaywallPage(wide: wide, perk: perk, plansKey: plansKey)),
                 ),
               ),
             ),
           ),
         ),
       ],
-    );
+    ),
+        );
       },
     );
     return RailScaffold(
       appBar: AppBar(title: Text(tr('pages.paywall.title'))).unless(context.isCompact),
       drawer: const NavigationDrawerWidget(),
+      floatingActionButton: perk == null || isSupporter || MediaQuery.sizeOf(context).width >= _twoColumnMinWidth
+          ? null
+          : AnimatedScale(
+              scale: showPlansButton.value ? 1 : 0,
+              duration: kThemeAnimationDuration,
+              child: FloatingActionButton.extended(
+                onPressed: () {
+                  final plans = plansKey.currentContext;
+                  if (plans != null) {
+                    Scrollable.ensureVisible(plans, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
+                  }
+                },
+                icon: const Icon(Icons.keyboard_double_arrow_down),
+                label: const Text('pages.paywall.feature_view.see_plans').tr(),
+              ),
+            ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       body: LoaderOverlay(
         overlayWidgetBuilder: (_) => Center(
           child: Column(
@@ -99,9 +153,12 @@ const double _twoColumnMinWidth = 720;
 /// Lays out the paywall's [intro] (header, benefits) and its [purchase] section (offerings, tips, footer): one column,
 /// or two columns side by side on [wide] layouts, so the offerings are visible without scrolling.
 class _PaywallLayout extends ConsumerWidget {
-  const _PaywallLayout({required this.wide, required this.intro, required this.purchase});
+  const _PaywallLayout({required this.wide, required this.intro, required this.purchase, this.showLogo = true});
 
   final bool wide;
+
+  /// Whether the intro column starts with the logo on wide layouts.
+  final bool showLogo;
 
   final List<Widget> intro;
 
@@ -124,7 +181,7 @@ class _PaywallLayout extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [const _Logo(height: 140), ...intro],
+            children: [if (showLogo) const _Logo(height: 140), ...intro],
           ),
         ),
         const Gap(16),
@@ -160,9 +217,14 @@ class _Logo extends ConsumerWidget {
 }
 
 class _PaywallPage extends ConsumerWidget {
-  const _PaywallPage({super.key, required this.wide});
+  const _PaywallPage({super.key, required this.wide, this.perk, this.plansKey});
 
   final bool wide;
+
+  final SupporterPerk? perk;
+
+  /// Marks the plans, so the page can scroll to them.
+  final GlobalKey? plansKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -180,7 +242,7 @@ class _PaywallPage extends ConsumerWidget {
         .when(
           data: (data) {
             showsOfferings = true;
-            return _PaywallOfferingsContainer(model: data, wide: wide);
+            return _PaywallOfferingsContainer(model: data, wide: wide, perk: perk, plansKey: plansKey);
           },
           error: (e, s) {
             if (e is PlatformException && e.code == '3') {
@@ -200,7 +262,7 @@ class _PaywallPage extends ConsumerWidget {
         );
 
     // On wide layouts the logo is part of the offerings' two-column layout, the other states show it above them.
-    if (!wide || showsOfferings) return content;
+    if (!wide || showsOfferings || perk != null) return content;
     return Column(mainAxisSize: MainAxisSize.min, children: [const _Logo(height: 210), content]);
   }
 }
@@ -424,37 +486,56 @@ class _FetchErrorWidget extends ConsumerWidget {
 }
 
 class _PaywallOfferingsContainer extends ConsumerWidget {
-  const _PaywallOfferingsContainer({super.key, required this.model, required this.wide});
+  const _PaywallOfferingsContainer({super.key, required this.model, required this.wide, this.perk, this.plansKey});
 
   final PaywallPageState model;
 
   final bool wide;
+
+  final SupporterPerk? perk;
+
+  final GlobalKey? plansKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ref.watch(isSupporterProvider)
         ? _ManagementView(model: model, wide: wide)
-        : _SubscriptionView(model: model, wide: wide);
+        : _SubscriptionView(model: model, wide: wide, perk: perk, plansKey: plansKey);
   }
 }
 
 class _SubscriptionView extends ConsumerWidget {
-  const _SubscriptionView({super.key, required this.model, required this.wide});
+  const _SubscriptionView({super.key, required this.model, required this.wide, this.perk, this.plansKey});
 
   final PaywallPageState model;
 
   final bool wide;
+
+  final SupporterPerk? perk;
+
+  final GlobalKey? plansKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final controller = ref.read(paywallPageControllerProvider.notifier);
 
+    final perk = this.perk;
     return _PaywallLayout(
       wide: wide,
-      intro: [_Header(), const SupporterBenefits(), Gap(16)],
+      showLogo: perk == null,
+      intro: perk == null
+          ? [_Header(), const SupporterBenefits(), Gap(16)]
+          : [
+              PaywallFeatureShowcase(perk: perk),
+              Gap(16),
+              PaywallOtherPerks(exclude: perk),
+              _Header(compact: true),
+              Gap(8),
+            ],
       purchase: [
         Padding(
+          key: plansKey,
           padding: const EdgeInsets.all(4.0),
           child: Text(
             'pages.paywall.subscribe_view.offering_title',
@@ -559,7 +640,10 @@ class _ManagementView extends ConsumerWidget {
 }
 
 class _Header extends ConsumerWidget {
-  const _Header({super.key});
+  const _Header({super.key, this.compact = false});
+
+  /// Only the rating and the stats, without title and subtitle.
+  final bool compact;
 
   Widget _buildStatItem({
     required BuildContext context,
@@ -650,11 +734,12 @@ class _Header extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        _buildHeader(
-          context: context,
-          titleKey: 'pages.paywall.$key.title',
-          subtitleKey: 'pages.paywall.$key.subtitle',
-        ),
+        if (!compact)
+          _buildHeader(
+            context: context,
+            titleKey: 'pages.paywall.$key.title',
+            subtitleKey: 'pages.paywall.$key.subtitle',
+          ),
         _buildRatingBadge(context),
         _buildStatsRow(context),
       ],

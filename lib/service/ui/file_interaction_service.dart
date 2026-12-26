@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:io';
 
 import 'package:common/common.dart';
@@ -426,6 +427,10 @@ class FileInteractionService {
           type: SnackbarType.warning,
           title: tr('components.supporter_only_feature.dialog_title'),
           message: tr('components.supporter_only_feature.job_queue'),
+          mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
+          onMainButtonTapped: () =>
+              _goRouter.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.jobQueue.paywallQuery),
+          closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
       );
@@ -485,6 +490,10 @@ class FileInteractionService {
           type: SnackbarType.warning,
           title: tr('components.supporter_only_feature.dialog_title'),
           message: tr('components.supporter_only_feature.fleet_print'),
+          mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
+          onMainButtonTapped: () =>
+              _goRouter.pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.fleetPrint.paywallQuery),
+          closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
       );
@@ -516,6 +525,13 @@ class FileInteractionService {
           type: SnackbarType.warning,
           title: tr('components.supporter_only_feature.dialog_title'),
           message: tr('components.supporter_only_feature.full_file_management'),
+          mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
+          onMainButtonTapped: () =>
+              _goRouter.pushNamed(
+                AppRoute.supportDev.name,
+                queryParameters: SupporterPerk.fullFileManagement.paywallQuery,
+              ),
+          closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
       );
@@ -691,6 +707,13 @@ class FileInteractionService {
           type: SnackbarType.warning,
           title: tr('components.supporter_only_feature.dialog_title'),
           message: tr('components.supporter_only_feature.full_file_management'),
+          mainButtonTitle: tr('pages.paywall.benefits.become_supporter'),
+          onMainButtonTapped: () =>
+              _goRouter.pushNamed(
+                AppRoute.supportDev.name,
+                queryParameters: SupporterPerk.fullFileManagement.paywallQuery,
+              ),
+          closeOnMainButtonTapped: true,
           duration: const Duration(seconds: 5),
         ),
       );

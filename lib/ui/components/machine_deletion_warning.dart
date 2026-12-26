@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/firebase/remote_config.dart';
 import 'package:common/service/machine_service.dart';
@@ -53,7 +54,9 @@ class _MachineDeletionWarningController extends _$MachineDeletionWarningControll
   }
 
   navigateToSupporterPage() {
-    ref.read(goRouterProvider).pushNamed(AppRoute.supportDev.name);
+    ref
+        .read(goRouterProvider)
+        .pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.unlimitedPrinters.paywallQuery);
   }
 }
 

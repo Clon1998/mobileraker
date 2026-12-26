@@ -5,7 +5,9 @@
 
 import 'dart:async';
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/payment_service.dart';
+import 'package:common/service/perk_preview_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,10 +39,16 @@ void main() {
     WidgetTester tester,
     TestDevice device, {
     FutureOr<PaywallPageState> Function()? state,
+    SupporterPerk? perk,
   }) async {
     await tester.pumpRouterApp(
       GoRouter(
-        routes: [GoRoute(path: '/', builder: (_, _) => const PaywallPage())],
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => PaywallPage(perk: perk),
+          ),
+        ],
       ),
       device: device,
       overrides: [
@@ -48,6 +56,7 @@ void main() {
         isSupporterProvider.overrideWithValue(false),
         customerInfoProvider.overrideWith(_NoCustomerInfo.new),
         paywallPageControllerProvider.overrideWith(() => _FakePaywall(state ?? () => const PaywallPageState())),
+        perkPreviewsProvider.overrideWith((_) async => const {}),
       ],
     );
     // Loading states animate continuously, so no pumpAndSettle.
@@ -98,5 +107,28 @@ void main() {
     await pumpPaywall(tester, TestDevice.tablet, state: () => throw StateError('store down'));
 
     expect(logo, findsOneWidget);
+  });
+
+  group('opened by a locked feature', () {
+    testWidgets('leads with that feature instead of the logo and the generic benefits', (tester) async {
+      await pumpPaywall(tester, TestDevice.phone, perk: SupporterPerk.spoolman);
+
+      expect(find.text('Unlock Spoolman-UI'), findsOneWidget);
+      expect(find.text('Also included'), findsOneWidget);
+      expect(logo, findsNothing);
+      expect(intro, findsNothing);
+      // The feature itself is not listed again among the other perks.
+      expect(find.widgetWithText(Chip, 'Spoolman-UI'), findsNothing);
+    });
+
+    testWidgets('from 720 the feature heads the left column, the purchase section stays on the right', (tester) async {
+      await pumpPaywall(tester, TestDevice.tablet, perk: SupporterPerk.fleetPrint);
+      final half = TestDevice.tablet.size.width / 2;
+      final title = find.text('Unlock Fleet Print');
+
+      expect(logo, findsNothing);
+      expect(tester.getCenter(title).dx, lessThan(half));
+      expect(tester.getCenter(purchase).dx, greaterThan(half));
+    });
   });
 }

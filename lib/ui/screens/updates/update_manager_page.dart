@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -1037,7 +1038,11 @@ void _showLog(ProviderContainer container, String machineUUID) {
 }
 
 void _showSupporterOnly(ProviderContainer container, String bodyKey) {
-  container.read(dialogServiceProvider).show(DialogRequest(type: CommonDialogs.supporterOnlyFeature, body: tr(bodyKey)));
+  container
+      .read(dialogServiceProvider)
+      .show(
+        DialogRequest(type: CommonDialogs.supporterOnlyFeature, data: SupporterPerk.updateManager, body: tr(bodyKey)),
+      );
 }
 
 /// Asks how to repair the repo of [updater] and does it.

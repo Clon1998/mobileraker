@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/app_router.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/ui/components/mobileraker_icon_button.dart';
@@ -42,7 +43,7 @@ class _SupporterAdController extends _$SupporterAdController {
   }
 
   navigateToSupporterPage() {
-    ref.read(goRouterProvider).pushNamed(AppRoute.supportDev.name);
+    ref.read(goRouterProvider).pushNamed(AppRoute.supportDev.name, queryParameters: SupporterPerk.adFree.paywallQuery);
   }
 }
 

@@ -5,6 +5,7 @@
 
 // ignore_for_file: avoid-passing-async-when-sync-expected
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:ui';
 
 import 'package:common/data/model/hive/dashboard_component.dart';
@@ -92,7 +93,7 @@ class DashboardMediumLayout extends HookConsumerWidget {
                   margin: const EdgeInsets.all(4),
                   title: Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: SupporterOnlyFeature(
+                    child: SupporterOnlyFeature(perk: SupporterPerk.customDashboard, 
                       text: const Text('components.supporter_only_feature.custom_dashboard').tr(),
                     ),
                   ),

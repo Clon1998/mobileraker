@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:collection/collection.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/service/machine_service.dart';
@@ -28,7 +29,7 @@ class PrinterGroupsPage extends ConsumerWidget {
     Widget body = isSupporter
         ? const _GroupList()
         : Center(
-            child: SupporterOnlyFeature(
+            child: SupporterOnlyFeature(perk: SupporterPerk.printerGroups, 
               text: const Text('components.supporter_only_feature.printer_groups').tr(),
             ),
           );

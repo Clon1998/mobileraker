@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/ui/animation/SizeAndFadeTransition.dart';
 import 'package:common/ui/components/notice_card.dart';
@@ -38,7 +39,7 @@ class PrinterAddPage extends HookConsumerWidget {
             ? Center(
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: SupporterOnlyFeature(
+                  child: SupporterOnlyFeature(perk: SupporterPerk.unlimitedPrinters, 
                     header: Flexible(
                       child: ConstrainedBox(
                         constraints: BoxConstraints.loose(const Size(256, 256)),

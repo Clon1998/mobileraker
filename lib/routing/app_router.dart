@@ -41,6 +41,7 @@ import 'package:mobileraker/ui/screens/markdown/mark_down_page.dart';
 import 'package:mobileraker/ui/screens/overview/overview_page.dart';
 import 'package:mobileraker/ui/screens/paywall/paywall_page.dart';
 import 'package:mobileraker/ui/screens/paywall/perks/supporter_benefits_page.dart';
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:mobileraker/ui/screens/printers/add/printers_add_page.dart';
 import 'package:mobileraker/ui/screens/printers/edit/printer_edit_page.dart';
 import 'package:mobileraker/ui/screens/qr_scanner/qr_scanner_page.dart';
@@ -63,6 +64,9 @@ import 'package:mobileraker_pro/spoolman/dto/get_filament.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_spool.dart';
 import 'package:mobileraker_pro/spoolman/dto/get_vendor.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:common/service/payment_service.dart';
+import 'package:flutter/foundation.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
 import '../ui/screens/dashboard/customizable_dashboard_page.dart';
@@ -79,6 +83,9 @@ import '../ui/screens/tools/bedMesh/bed_mesh_page.dart';
 import '../ui/screens/tools/tool_page.dart';
 
 part 'app_router.g.dart';
+
+/// Debug builds only: the paywall query parameter that shows it as to a non-Supporter.
+const paywallDebugAsNonSupporterParam = 'debug_as_non_supporter';
 
 enum AppRoute implements RouteDefinitionMixin {
   dashBoard,
@@ -408,7 +415,23 @@ GoRouter goRouterImpl(Ref ref) {
           GoRoute(
             path: '/paywall',
             name: AppRoute.supportDev.name,
-            pageBuilder: railDestination(ref, (context, state) => const PaywallPage()),
+            pageBuilder: railDestination(
+              ref,
+              (context, state) {
+                final page = PaywallPage(perk: SupporterPerk.tryParse(state.uri.queryParameters['feature']));
+                // Debug builds always count as Supporter; the dev page's paywall gallery previews the other view.
+                if (kDebugMode && state.uri.queryParameters[paywallDebugAsNonSupporterParam] == 'true') {
+                  return ProviderScope(
+                    overrides: [
+                      isSupporterProvider.overrideWithValue(false),
+                      isSupporterAsyncProvider.overrideWithValue(const AsyncData(false)),
+                    ],
+                    child: page,
+                  );
+                }
+                return page;
+              },
+            ),
             routes: [
               GoRoute(
                 path: 'benefits',

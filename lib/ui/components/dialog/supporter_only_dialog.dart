@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/components/supporter_only_feature.dart';
 import 'package:common/ui/dialog/mobileraker_dialog.dart';
@@ -30,7 +31,11 @@ class SupporterOnlyDialog extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ).tr(),
           const SizedBox(height: 16.0),
-          SupporterOnlyFeature(text: Text(request.body!)),
+          // The gate passes the perk it locks as the request's data.
+          SupporterOnlyFeature(
+            text: Text(request.body!),
+            perk: request.data is SupporterPerk ? request.data as SupporterPerk : null,
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

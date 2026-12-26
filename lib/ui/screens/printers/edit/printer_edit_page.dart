@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:collection/collection.dart';
 import 'package:common/data/dto/octoeverywhere/app_portal_result.dart';
 import 'package:common/data/enums/machine_action_enum.dart';
@@ -625,7 +626,7 @@ class _ThemeSelector extends HookConsumerWidget {
             icon: const Icon(FontAwesome5Solid.hand_holding_heart),
             onPressed: () => dialogService.show(
               DialogRequest(
-                type: CommonDialogs.supporterOnlyFeature,
+                type: CommonDialogs.supporterOnlyFeature, data: SupporterPerk.printerTheme,
                 body: tr('components.supporter_only_feature.printer_theme'),
               ),
             ),

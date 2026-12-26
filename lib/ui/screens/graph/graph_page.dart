@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:collection/collection.dart';
 import 'package:common/data/dto/config/config_file_object_identifiers_enum.dart';
 import 'package:common/data/model/time_series_entry.dart';
@@ -96,7 +97,10 @@ class _Body extends ConsumerWidget {
 
     if (!isSupporter && graphPagePay) {
       return Center(
-        child: SupporterOnlyFeature(text: const Text('components.supporter_only_feature.graph_page').tr()),
+        child: SupporterOnlyFeature(
+          perk: SupporterPerk.graph,
+          text: const Text('components.supporter_only_feature.graph_page').tr(),
+        ),
       );
     }
 

@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'dart:math' as math;
 
 import 'package:common/data/enums/sort_kind_enum.dart';
@@ -131,7 +132,10 @@ class _Body extends ConsumerWidget {
     var isSupporter = ref.watch(canUseProFeaturesOnSelectedProvider);
     if (!isSupporter && ref.watch(remoteConfigBoolProvider('spoolman_page_pay'))) {
       return Center(
-        child: SupporterOnlyFeature(text: const Text('components.supporter_only_feature.spoolman_page').tr()),
+        child: SupporterOnlyFeature(
+          perk: SupporterPerk.spoolman,
+          text: const Text('components.supporter_only_feature.spoolman_page').tr(),
+        ),
       );
     }
 

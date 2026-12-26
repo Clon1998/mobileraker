@@ -1284,6 +1284,22 @@ pages:
         title: Printer Groups
         subtitle: Save reusable groups of printers!
         detail: Organize your printers into named groups and apply one with a single tap in Fleet Print — perfect for print farms you send the same file to over and over.
+      gcode_preview_perk:
+        title: G-Code Preview
+        subtitle: See every layer before and while it prints!
+        detail: Step through each layer of a file in 2D and 3D, and follow the current print live, so you spot problems before they waste filament.
+      graph_perk:
+        title: Temperature History
+        subtitle: Charts of all heaters and sensors!
+        detail: Follow the temperatures of every heater, fan and sensor over time to tune PID values and catch failing parts early.
+      update_manager_perk:
+        title: Update Manager Plus
+        subtitle: Update everything in one tap, roll back if needed!
+        detail: Keep Klipper, Moonraker and all extensions up to date with a single tap, and return to the previous version if an update causes trouble.
+      mmu_perk:
+        title: MMU Control
+        subtitle: Control your multi-material unit from the app!
+        detail: Select tools, load and unload filament and manage gates of your Happy Hare MMU right from your phone.
       advanced_perk:
         title: Advanced Controls
         short: Full capabilities
@@ -1319,6 +1335,12 @@ pages:
       subtitle: You're helping to make Mobileraker better for everyone while enjoying premium features and an ad-free experience. Thank you for being part of our maker community!
       offering_title: Change your Supporter Tier
       cancel_btn: Cancel Subscription
+    feature_view:
+      eyebrow: Supporter feature
+      title: Unlock {}
+      also_included: Also included
+      see_all: See all
+      see_plans: See plans
     subscribe_view:
       title: Become a Mobileraker Supporter!
       subtitle: Mobileraker provides a fast and reliable mobile Ul for Klipper, inspired by the maker community. While essential features remain free, premium features and an ad-free experience are available to supporters.

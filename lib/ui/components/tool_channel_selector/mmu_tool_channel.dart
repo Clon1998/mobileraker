@@ -3,6 +3,7 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/ui/components/async_guard.dart';
@@ -52,7 +53,7 @@ class _MmuToolChannel extends ConsumerWidget {
             .read(dialogServiceProvider)
             .show(
               DialogRequest(
-                type: CommonDialogs.supporterOnlyFeature,
+                type: CommonDialogs.supporterOnlyFeature, data: SupporterPerk.mmu,
                 body: tr('components.supporter_only_feature.mmu'),
               ),
             );

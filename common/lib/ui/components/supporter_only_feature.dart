@@ -3,16 +3,20 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:go_router/go_router.dart';
 
 class SupporterOnlyFeature extends StatelessWidget {
-  const SupporterOnlyFeature({super.key, required this.text, this.header});
+  const SupporterOnlyFeature({super.key, required this.text, this.header, this.perk});
 
   final Widget text;
   final Widget? header;
+
+  /// The perk this gate locks. The paywall then opens with that perk's showcase.
+  final SupporterPerk? perk;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +35,7 @@ class SupporterOnlyFeature extends StatelessWidget {
         DefaultTextStyle(textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall!, child: text),
         TextButton(
             onPressed: () {
-              context.pushNamed('supportDev');
+              context.pushNamed('supportDev', queryParameters: perk?.paywallQuery ?? const {});
             },
             child: const Text('components.supporter_only_feature.button').tr())
       ],

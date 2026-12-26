@@ -3,14 +3,16 @@
  * All rights reserved.
  */
 
+import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/service/firebase/remote_config.dart';
+import 'package:common/service/perk_preview_service.dart';
 import 'package:common/ui/components/responsive_limit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:mobileraker/ui/screens/paywall/components/perk_preview_image.dart';
 
 class SupporterBenefitsPage extends StatelessWidget {
   const SupporterBenefitsPage({super.key});
@@ -34,6 +36,9 @@ class _Content extends ConsumerWidget {
     final hasAds =
         ref.watch(remoteConfigBoolProvider('use_admobs')) ||
         ref.watch(remoteConfigStringProvider('ad_provider')) == 'coddy';
+    // Spoolman and the temperature chart are only locked while these remote switches are on.
+    final spoolmanPay = ref.watch(remoteConfigBoolProvider('spoolman_page_pay'));
+    final graphPay = ref.watch(remoteConfigBoolProvider('graph_page_pay'));
 
     return Column(
       children: [
@@ -64,92 +69,15 @@ class _Content extends ConsumerWidget {
                   color: themeData.colorScheme.tertiary,
                 ),
               ).tr(),
-              _Tile(
-                icon: Icons.space_dashboard_outlined,
-                perk: 'custom_dashboard_perk',
-                color: Colors.blue,
-                colorForground: Colors.white,
-              ),
-              if (maxNonSupporterMachines >= 0)
-                _Tile(
-                  icon: MaterialCommunityIcons.printer_3d_nozzle_outline,
-                  perk: 'unlimited_printers_perk',
-                  color: Colors.green,
-                  colorForground: Colors.white,
-                ),
-              if (hasAds)
-                _Tile(
-                  icon: Icons.shield_outlined,
-                  perk: 'ad_free_perk',
-                  color: Colors.red,
-                  colorForground: Colors.white,
-                ),
-              _Tile(
-                icon: Icons.notifications_outlined,
-                perk: 'notification_perk',
-                color: Colors.amber,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.palette_outlined,
-                perk: 'theme_perk',
-                color: Colors.purple,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.format_color_fill_sharp,
-                perk: 'theme_editor_perk',
-                color: Colors.cyan,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.dark_mode_outlined,
-                perk: 'printer_theme_perk',
-                color: Colors.deepPurple,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.videocam_outlined,
-                perk: 'webrtc_perk',
-                color: Colors.indigo,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Entypo.database,
-                perk: 'job_queue_perk',
-                color: Colors.orange,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.queue_outlined,
-                perk: 'spoolman_perk',
-                color: Colors.teal,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.folder_special_outlined,
-                perk: 'full_file_management_perk',
-                color: Colors.cyan,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.device_hub,
-                perk: 'fleet_print_perk',
-                color: Colors.deepOrange,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.workspaces_outline,
-                perk: 'printer_groups_perk',
-                color: Colors.blueGrey,
-                colorForground: Colors.white,
-              ),
-              _Tile(
-                icon: Icons.support_agent,
-                perk: 'contact_perk',
-                color: Colors.pink,
-                colorForground: Colors.white,
-              ),
+              for (final perk in SupporterPerk.values)
+                if (switch (perk) {
+                  SupporterPerk.unlimitedPrinters => maxNonSupporterMachines >= 0,
+                  SupporterPerk.adFree => hasAds,
+                  SupporterPerk.spoolman => spoolmanPay,
+                  SupporterPerk.graph => graphPay,
+                  _ => true,
+                })
+                  _Tile(perk: perk),
             ],
           ),
         ),
@@ -167,22 +95,14 @@ class _Content extends ConsumerWidget {
   }
 }
 
-class _Tile extends StatelessWidget {
-  const _Tile({
-    super.key,
-    required this.icon,
-    required this.color,
-    required this.colorForground,
-    required this.perk,
-  });
+class _Tile extends ConsumerWidget {
+  const _Tile({required this.perk});
 
-  final IconData icon;
-  final Color color;
-  final Color colorForground;
-  final String perk;
+  final SupporterPerk perk;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preview = ref.watch(perkPreviewsProvider.select((d) => d.value?[perk.previewKey]));
     final themeData = Theme.of(context);
 
     return Padding(
@@ -195,28 +115,30 @@ class _Tile extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: color, width: 1),
+          side: BorderSide(color: perk.color, width: 1),
           borderRadius: BorderRadius.circular(8),
         ),
         leading: DecoratedBox(
           decoration: BoxDecoration(
-            color: color,
+            color: perk.color,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Padding(
             padding: const EdgeInsets.all(9.0),
-            child: Icon(icon, size: 30, color: colorForground),
+            child: Icon(perk.icon, size: 30, color: Colors.white),
           ),
         ),
-        title: Text('pages.paywall.benefits.$perk.title').tr(),
-        subtitle: Text('pages.paywall.benefits.$perk.subtitle').tr(),
+        title: Text('${perk.translationPrefix}.title').tr(),
+        subtitle: Text('${perk.translationPrefix}.subtitle').tr(),
         children: [
           Divider(
             thickness: 1,
             height: 1,
           ),
           Gap(4),
-          Text('pages.paywall.benefits.$perk.detail').tr(),
+          Text('${perk.translationPrefix}.detail').tr(),
+          if (preview != null)
+            Padding(padding: const EdgeInsets.only(top: 8), child: PerkPreviewImage(preview: preview)),
         ],
       ),
     );
