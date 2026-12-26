@@ -440,6 +440,10 @@ pages:
           Tippen Sie, um die aktive Spule zu ändern.
   setting:
     title: Einstellungen
+    supporter:
+      active: Alle Unterstützer-Funktionen freigeschaltet
+      become: Unterstützer werden
+      become_subtitle: Eigene Dashboards, Themes, unbegrenzt Drucker und mehr
     general:
       title: Allgemein
       ems_confirm: Bestätigung für Not-Aus
@@ -1068,6 +1072,93 @@ pages:
       subtitle: Du trägst dazu bei, Mobileraker für alle besser zu machen und genießt gleichzeitig Premiumfunktionen und ein werbefreies Erlebnis. Danke, dass du Teil unserer Maker-Community bist!
       offering_title: Ändere deine Unterstützer-Stufe
       cancel_btn: Abonnement kündigen
+    status:
+      plan:
+        lifetime: Lebenslanger Unterstützer
+        monthly: Monatlicher Unterstützer
+        yearly: Jährlicher Unterstützer
+        subscription: Unterstützer
+        promotional: Unterstützer
+        unknown: Unterstützer
+      since: Unterstützer seit {}
+      no_expiry: Läuft nie ab
+      renews_on: Verlängert sich am {}
+      ends_on: Endet am {}
+      trial_until: Kostenloser Test bis {}
+      thanks: Danke! Du hilfst, Mobileraker unabhängig zu halten, und alle Unterstützer-Funktionen sind für dich freigeschaltet.
+      new_perks:
+        one: '{} neu'
+        other: '{} neu'
+      perks_active:
+        one: '{} Unterstützer-Funktion freigeschaltet'
+        other: '{} Unterstützer-Funktionen freigeschaltet'
+      manage: Abonnement verwalten
+      billing_issue:
+        title: Zahlung fehlgeschlagen
+        body: Der Store konnte deine letzte Verlängerung nicht abbuchen. Aktualisiere deine Zahlungsmethode, um deine Unterstützer-Funktionen zu behalten.
+      sale:
+        title: Lebenslang ist im Angebot
+        body: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten. Dein Abo endet nicht von selbst, kündige es also danach.
+        button: Lebenslang für {} holen
+    perk_groups:
+      new: Neu für dich
+      new_badge: NEU
+      monitoring: Überwachung
+      printing: Drucken und Dateien
+      printers: Viele Drucker
+      look: Dein Look
+      extras: Extras
+    perk_where:
+      title: Wo du es findest
+      custom_dashboard:
+        path: "Dashboard › auf eine freie Stelle lange drücken"
+        note: "Karten hinzufügen, verschieben und in der Größe ändern, dann das Layout speichern."
+      unlimited_printers:
+        path: "Menü › Drucker verwalten › Drucker hinzufügen"
+      ad_free:
+        path: "Überall in der App"
+      notification:
+        path: "Einstellungen › Benachrichtigungen"
+        note: "Braucht den Mobileraker-Companion auf deinem Drucker."
+      theme:
+        path: "Einstellungen › Aussehen › UI-Design"
+      theme_editor:
+        path: "Einstellungen › Aussehen › Eigene Designs"
+      printer_theme:
+        path: "Menü › Zahnrad neben dem Druckernamen › Design"
+      webrtc:
+        path: "Menü › Zahnrad neben dem Druckernamen › Webcams"
+        note: "Wähle WebRTC als Dienst der Webcam."
+      job_queue:
+        path: "Dateien › ⋯ einer G-Code-Datei › Zur Warteschlange hinzufügen"
+        note: "Die Warteschlange selbst öffnest du über den Menü-Button auf dem Dashboard."
+      spoolman:
+        path: "Menü › Spoolman"
+        note: "Braucht Spoolman auf deinem Drucker."
+      full_file_management:
+        path: "Dateien › ⋯ neben einer Datei oder einem Ordner"
+      fleet_print:
+        path: "Dateien › ⋯ einer G-Code-Datei › Flotten-Druck"
+        note: "Braucht mindestens zwei Drucker."
+      printer_groups:
+        path: "Menü › Drucker verwalten › Druckergruppen"
+      gcode_preview:
+        path: "Dateien › ⋯ einer G-Code-Datei › Vorschau"
+        note: "Gibt es auch als Karte für dein Dashboard."
+      graph:
+        path: "Dashboard › auf den Graphen einer Temperatur-Kachel tippen"
+      update_manager:
+        path: "Menü › Update Manager"
+      mmu:
+        path: "Dashboard › MMU-Karte"
+        note: "Wird bei Druckern mit Happy Hare angezeigt."
+    perk_sheet:
+      open: Zeig es mir
+    support_more:
+      title: Noch mehr unterstützen
+      switch_title: Zu Lebenslang wechseln
+      switch_subtitle: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten
+      all_plans: Alle Pläne
     feature_view:
       eyebrow: Unterstützer-Funktion
       title: "{} freischalten"

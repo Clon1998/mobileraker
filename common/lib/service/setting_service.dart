@@ -226,6 +226,8 @@ enum UtilityKeys implements KeyValueStoreKey {
   fullCamSensors('fullCamSensors'),
   // Epoch millis
   coddyAdsHiddenUntil('coddyAdsHiddenUntil', 0),
+  // Ids of the Supporter perks the Supporter view has shown; the others are marked as new. Unset before the first visit.
+  seenSupporterPerks('seenSupporterPerks'),
   ;
 
   @override

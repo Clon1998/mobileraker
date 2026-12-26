@@ -39,6 +39,8 @@ import 'package:mobileraker/ui/screens/graph/graph_page.dart';
 import 'package:mobileraker/ui/screens/history/history_page.dart';
 import 'package:mobileraker/ui/screens/markdown/mark_down_page.dart';
 import 'package:mobileraker/ui/screens/overview/overview_page.dart';
+import 'package:mobileraker/ui/screens/dev/paywall_gallery.dart';
+import 'package:mobileraker/ui/screens/paywall/components/supporter_status_card.dart';
 import 'package:mobileraker/ui/screens/paywall/paywall_page.dart';
 import 'package:mobileraker/ui/screens/paywall/perks/supporter_benefits_page.dart';
 import 'package:common/data/enums/supporter_perk.dart';
@@ -86,6 +88,9 @@ part 'app_router.g.dart';
 
 /// Debug builds only: the paywall query parameter that shows it as to a non-Supporter.
 const paywallDebugAsNonSupporterParam = 'debug_as_non_supporter';
+
+/// Debug builds only: the paywall shows this Supporter status, see `debugSupporterStatuses`.
+const paywallDebugSupporterParam = 'debug_supporter';
 
 enum AppRoute implements RouteDefinitionMixin {
   dashBoard,
@@ -425,6 +430,16 @@ GoRouter goRouterImpl(Ref ref) {
                     overrides: [
                       isSupporterProvider.overrideWithValue(false),
                       isSupporterAsyncProvider.overrideWithValue(const AsyncData(false)),
+                    ],
+                    child: page,
+                  );
+                }
+                final debugStatus = kDebugMode ? state.uri.queryParameters[paywallDebugSupporterParam] : null;
+                if (debugStatus != null && debugSupporterStatuses.containsKey(debugStatus)) {
+                  return ProviderScope(
+                    overrides: [
+                      supporterStatusProvider.overrideWithValue(debugSupporterStatuses[debugStatus]),
+                      paywallDebugFakeSaleProvider.overrideWithValue(debugStatus == 'sale'),
                     ],
                     child: page,
                   );

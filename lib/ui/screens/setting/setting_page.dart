@@ -19,6 +19,7 @@ import 'package:mobileraker/ui/components/app_version_text.dart';
 
 import 'components/settings_category_avatar.dart';
 import 'components/settings_tiles.dart';
+import 'components/supporter_settings_tile.dart';
 import 'settings_category_page.dart';
 import 'settings_catalog.dart';
 import 'settings_model.dart';
@@ -89,6 +90,7 @@ class _Body extends HookConsumerWidget {
               if (query.isEmpty) ...[
                 for (final category in catalog)
                   for (final warning in category.warnings) warning(const EdgeInsets.only(bottom: 12)),
+                const SupporterSettingsTile(margin: EdgeInsets.only(bottom: 12)),
                 for (final group in settingsHubGroups) _CategoryCard(categories: [for (final i in group) catalog[i]]),
                 Padding(
                   padding: const EdgeInsets.only(top: 8),

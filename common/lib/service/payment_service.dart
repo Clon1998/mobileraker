@@ -20,6 +20,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:stringr/stringr.dart';
 
 import '../data/model/firestore/supporters.dart';
+import '../data/model/supporter_status.dart';
 import 'firebase/firestore.dart';
 import 'notification_service.dart';
 import 'selected_machine_service.dart';
@@ -82,6 +83,15 @@ FutureOr<bool> isSupporterAsync(Ref ref) async {
   if (kDebugMode) return true;
   var customerInfo = await ref.watch(customerInfoProvider.future);
   return customerInfo.entitlements.active.containsKey('Supporter') == true;
+}
+
+/// The Supporter status shown in the app (plan, renewal), or null for non-Supporters. Unlike [isSupporter], debug
+/// builds don't fake it.
+@Riverpod(keepAlive: true)
+SupporterStatus? supporterStatus(Ref ref) {
+  final customerInfo = ref.watch(customerInfoProvider).value;
+  if (customerInfo == null) return null;
+  return SupporterStatus.fromCustomerInfo(customerInfo);
 }
 
 /// Whether Pro features can be used for the printer [machineUUID]: by supporters, and by everyone on the demo printer

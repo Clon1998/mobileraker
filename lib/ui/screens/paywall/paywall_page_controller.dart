@@ -159,8 +159,14 @@ class PaywallPageController extends _$PaywallPageController {
   }
 
   openManagement() async {
-    var managementUrl = ref.read(customerInfoProvider.selectAs((data) => data.managementURL)).value;
-    // logger.wtf(managementUrl);
+    // RevenueCat has no link for every purchase; the store's subscription page lists them all.
+    final managementUrl =
+        ref.read(customerInfoProvider.selectAs((data) => data.managementURL)).value ??
+        (Platform.isAndroid
+            ? 'https://play.google.com/store/account/subscriptions'
+            : Platform.isIOS || Platform.isMacOS
+            ? 'https://apps.apple.com/account/subscriptions'
+            : null);
     if (managementUrl == null) return;
 
     if (await canLaunchUrlString(managementUrl)) {

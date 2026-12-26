@@ -480,6 +480,10 @@ pages:
           The file's material {} does not match the active spool's material {}.
   setting:
     title: Settings
+    supporter:
+      active: All Supporter features unlocked
+      become: Become a Supporter
+      become_subtitle: Custom dashboards, themes, unlimited printers and more
     general:
       title: General
       ems_confirm: Confirm Emergency-Stop
@@ -1335,6 +1339,93 @@ pages:
       subtitle: You're helping to make Mobileraker better for everyone while enjoying premium features and an ad-free experience. Thank you for being part of our maker community!
       offering_title: Change your Supporter Tier
       cancel_btn: Cancel Subscription
+    status:
+      plan:
+        lifetime: Lifetime Supporter
+        monthly: Monthly Supporter
+        yearly: Yearly Supporter
+        subscription: Supporter
+        promotional: Supporter
+        unknown: Supporter
+      since: Supporter since {}
+      no_expiry: Never expires
+      renews_on: Renews on {}
+      ends_on: Ends on {}
+      trial_until: Free trial until {}
+      thanks: Thank you! You help keep Mobileraker independent, and all Supporter features are unlocked for you.
+      new_perks:
+        one: '{} new'
+        other: '{} new'
+      perks_active:
+        one: '{} Supporter feature unlocked'
+        other: '{} Supporter features unlocked'
+      manage: Manage subscription
+      billing_issue:
+        title: Payment failed
+        body: The store couldn't charge your last renewal. Update your payment method to keep your Supporter features.
+      sale:
+        title: Lifetime is on sale
+        body: Pay once and keep all Supporter features for good. Your subscription doesn't end by itself, so cancel it afterwards.
+        button: Get Lifetime for {}
+    perk_groups:
+      new: New for you
+      new_badge: NEW
+      monitoring: Monitoring
+      printing: Printing and files
+      printers: Many printers
+      look: Your look
+      extras: Extras
+    perk_where:
+      title: Where to find it
+      custom_dashboard:
+        path: "Dashboard › long-press an empty spot"
+        note: "Add, move and resize cards, then save your layout."
+      unlimited_printers:
+        path: "Menu › Manage Printers › Add Printer"
+      ad_free:
+        path: "Everywhere in the app"
+      notification:
+        path: "Settings › Notifications"
+        note: "Needs the Mobileraker companion on your printer."
+      theme:
+        path: "Settings › Appearance › UI Theme"
+      theme_editor:
+        path: "Settings › Appearance › Custom Themes"
+      printer_theme:
+        path: "Menu › gear next to the printer's name › Theme"
+      webrtc:
+        path: "Menu › gear next to the printer's name › Webcams"
+        note: "Choose WebRTC as the webcam's service."
+      job_queue:
+        path: "Files › ⋯ of a G-code file › Add to Print Queue"
+        note: "The queue itself opens from the dashboard's menu button."
+      spoolman:
+        path: "Menu › Spoolman"
+        note: "Needs Spoolman on your printer."
+      full_file_management:
+        path: "Files › ⋯ next to a file or folder"
+      fleet_print:
+        path: "Files › ⋯ of a G-code file › Fleet Print"
+        note: "Needs at least two printers."
+      printer_groups:
+        path: "Menu › Manage Printers › Printer Groups"
+      gcode_preview:
+        path: "Files › ⋯ of a G-code file › Preview"
+        note: "Also available as a card for your dashboard."
+      graph:
+        path: "Dashboard › tap the graph of a temperature tile"
+      update_manager:
+        path: "Menu › Update Manager"
+      mmu:
+        path: "Dashboard › MMU card"
+        note: "Shown for printers running Happy Hare."
+    perk_sheet:
+      open: Show me
+    support_more:
+      title: Support even more
+      switch_title: Switch to Lifetime
+      switch_subtitle: Pay once and keep every Supporter feature for good
+      all_plans: All plans
     feature_view:
       eyebrow: Supporter feature
       title: Unlock {}

@@ -42,6 +42,7 @@ import '../../ui/components/bottomsheet/non_printing_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
+import '../../ui/components/bottomsheet/supporter_perk_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/user_bottom_sheet.dart';
 
 enum SheetType implements BottomSheetIdentifierMixin {
@@ -58,6 +59,7 @@ enum SheetType implements BottomSheetIdentifierMixin {
   updateRecover,
   updateLog,
   powerDevices,
+  supporterPerk,
 }
 
 BottomSheetService bottomSheetServiceImpl(Ref ref) => BottomSheetServiceImpl(ref);
@@ -394,6 +396,21 @@ class BottomSheetServiceImpl implements BottomSheetService {
           key: state.pageKey,
           name: state.name,
           child: UpdateRecoverBottomSheet(updater: state.extra as UpdaterInfo),
+        );
+      },
+    ),
+    GoRoute(
+      name: SheetType.supporterPerk.name,
+      path: '/sheet/supporter-perk',
+      pageBuilder: (context, state) {
+        assert(state.extra is SupporterPerkSheetArgs, 'Invalid extra data for SupporterPerkSheetArgs');
+
+        // SheetContentScaffold
+        return PagedSheetPage(
+          scrollConfiguration: const SheetScrollConfiguration(),
+          key: state.pageKey,
+          name: state.name,
+          child: SupporterPerkBottomSheet(args: state.extra as SupporterPerkSheetArgs),
         );
       },
     ),

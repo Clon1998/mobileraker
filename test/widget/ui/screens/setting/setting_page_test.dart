@@ -35,6 +35,7 @@ void main() {
       device: device,
       overrides: [
         ...uiServiceOverrides(),
+        ...remoteConfigOverrides(),
         notificationServiceProvider.overrideWithValue(_FakeNotificationService()),
         machinesWithoutCompanionProvider.overrideWith((_) async => withoutCompanion),
         versionInfoProvider.overrideWith(

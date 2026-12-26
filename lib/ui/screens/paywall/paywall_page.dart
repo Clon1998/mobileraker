@@ -30,6 +30,9 @@ import 'package:progress_indicators/progress_indicators.dart';
 
 import 'components/feature_showcase.dart';
 import 'components/supporter_benefits.dart';
+import 'components/supporter_perks_overview.dart';
+import 'components/supporter_status_card.dart';
+import 'components/supporter_support_more.dart';
 import 'components/supporter_offerings.dart';
 import 'components/supporter_tipping.dart';
 
@@ -575,7 +578,7 @@ class _SubscriptionView extends ConsumerWidget {
   }
 }
 
-class _ManagementView extends ConsumerWidget {
+class _ManagementView extends HookConsumerWidget {
   const _ManagementView({super.key, required this.model, required this.wide});
 
   final PaywallPageState model;
@@ -586,53 +589,32 @@ class _ManagementView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final supOrigin = ref.watch(supportBoughtOnThisPlatformProvider);
     final hasSubAndLifetime = ref.watch(hasSubscriptionAndLifetimeProvider);
+    // The perks new on this visit stay marked while the page is open, then count as seen.
+    final unseen = unseenSupporterPerks(ref);
+    final newPerks = useMemoized(() => unseen);
+    useEffect(() {
+      Future.microtask(() => markSupporterPerksSeen(ref));
+      return null;
+    }, const []);
 
-    var textTheme = Theme.of(context).textTheme;
     final controller = ref.read(paywallPageControllerProvider.notifier);
     return _PaywallLayout(
       wide: wide,
       intro: [
-        _Header(),
-        if (supOrigin == false) ...[const _SubscriptionManagementNotice(), Gap(8)],
-        const SupporterBenefits(),
+        SupporterStatusCard(
+          paywallPackages: model.paywallOfferings,
+          iapPromos: model.iapPromos,
+          onPurchase: controller.makePurchase,
+          newPerkCount: newPerks.length,
+        ),
+        if (supOrigin == false) ...[Gap(8), const _SubscriptionManagementNotice()],
         if (hasSubAndLifetime) ...[Gap(8), const _SubLifetimeWarning()],
         Gap(16),
+        SupporterPerksOverview(newPerks: newPerks),
       ],
       purchase: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Text(
-            'pages.paywall.manage_view.offering_title',
-            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-          ).tr(),
-        ),
+        SupporterSupportMore(model: model),
         Gap(8),
-        SupporterOfferings(
-          packets: model.paywallOfferings,
-          iapPromos: model.iapPromos,
-          purchasePackage: controller.makePurchase,
-        ),
-        Gap(16),
-        if (model.tipAvailable)
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                spacing: 8,
-                children: <Widget>[
-                  Expanded(child: Divider(thickness: 1)),
-                  Text('pages.paywall.tipping.divider', style: textTheme.bodySmall).tr(),
-                  Expanded(child: Divider(thickness: 1)),
-                ],
-              ),
-              Gap(16),
-              TippingCard(
-                tipOffering: model.tipsOffering!,
-                onTipSelected: controller.makePurchase,
-                onMoreTipOptionsSelected: controller.onTippingPressed,
-              ),
-            ],
-          ),
         _Footer(),
       ],
     );
@@ -753,9 +735,11 @@ class _Footer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(paywallPageControllerProvider.notifier);
-    final isSupporter = ref.watch(isSupporterProvider);
+    // Supporters reach the developer and manage their subscription from the perk tiles and the status card.
+    // Subscribers manage their subscription from the status card at the top.
     final canCancel =
-        (ref.watch(customerInfoProvider.selectAs((data) => data.managementURL != null)).value == true);
+        (ref.watch(customerInfoProvider.selectAs((data) => data.managementURL != null)).value == true) &&
+        ref.watch(supporterStatusProvider.select((s) => s?.plan.isSubscription != true));
 
     return Theme(
       data: Theme.of(context).copyWith(
@@ -780,11 +764,6 @@ class _Footer extends ConsumerWidget {
             onPressed: controller.openPrivacyPolicy,
             child: Text('pages.paywall.privacy_policy').tr(),
           ),
-          if (isSupporter)
-            TextButton(
-              onPressed: controller.openDevContact,
-              child: const Text('pages.paywall.contact_dialog.title').tr(),
-            ),
           if (canCancel)
             TextButton(onPressed: controller.openManagement, child: Text('pages.paywall.manage_view.cancel_btn').tr()),
         ],
