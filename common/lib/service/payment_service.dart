@@ -141,26 +141,6 @@ bool? supportBoughtOnThisPlatform(Ref ref) {
 }
 
 @Riverpod(keepAlive: true)
-bool hasSubscriptionAndLifetime(Ref ref) {
-  CustomerInfo? customerInfo = ref.watch(customerInfoProvider).value;
-
-  if (customerInfo == null) return false;
-
-  final ent = customerInfo.entitlements.active['Supporter'];
-  final subEnt = customerInfo.entitlements.active['supporter_subscription'];
-
-  customerInfo.entitlements.active.forEach((_, action) {
-    talker.warning('Action: ${action}');
-  });
-
-  talker.warning('Ent: $ent');
-  talker.warning('SubEnt: $subEnt');
-
-  if (subEnt == null || ent == null) return false;
-  return subEnt.isActive && ent.isActive && subEnt.productIdentifier != ent.productIdentifier;
-}
-
-@Riverpod(keepAlive: true)
 PaymentService paymentService(Ref ref) {
   return PaymentService(ref);
 }

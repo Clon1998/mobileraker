@@ -8,6 +8,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../util/extensions/object_extension.dart';
 import '../enums/supporter_plan.dart';
+import 'supporter_subscription.dart';
 
 part 'supporter_status.freezed.dart';
 
@@ -34,6 +35,9 @@ sealed class SupporterStatus with _$SupporterStatus {
 
     /// Where it was bought.
     @Default(Store.unknownStore) Store store,
+
+    /// A subscription that still runs besides a status that never ends (lifetime or promotional). Null otherwise.
+    SupporterSubscription? extraSubscription,
   }) = _SupporterStatus;
 
   const SupporterStatus._();
@@ -52,7 +56,8 @@ sealed class SupporterStatus with _$SupporterStatus {
 
     final subscription = active[subscriptionEntitlement];
     final expiresAt = supporter.expirationDate?.let(DateTime.tryParse);
-    // Someone with lifetime and a subscription keeps the Supporter status for good, so lifetime wins.
+    // Someone with lifetime and a subscription keeps the Supporter status for good, so lifetime wins. The
+    // subscription still renews, so it is kept as [extraSubscription].
     final isLifetime = expiresAt == null;
     final source = isLifetime ? supporter : (subscription ?? supporter);
     final sourceExpiresAt = source.expirationDate?.let(DateTime.tryParse);
@@ -74,6 +79,19 @@ sealed class SupporterStatus with _$SupporterStatus {
       billingIssue: !isLifetime && source.billingIssueDetectedAt != null,
       trial: !isLifetime && source.periodType == PeriodType.trial,
       store: supporter.store,
+      extraSubscription: isLifetime && subscription != null ? _subscriptionOf(subscription) : null,
+    );
+  }
+
+  static SupporterSubscription _subscriptionOf(EntitlementInfo subscription) {
+    final expiresAt = subscription.expirationDate?.let(DateTime.tryParse);
+    return SupporterSubscription(
+      plan: _periodOf(subscription, expiresAt),
+      expiresAt: expiresAt,
+      willRenew: subscription.willRenew,
+      billingIssue: subscription.billingIssueDetectedAt != null,
+      trial: subscription.periodType == PeriodType.trial,
+      store: subscription.store,
     );
   }
 

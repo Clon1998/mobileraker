@@ -3,8 +3,11 @@
  * All rights reserved.
  */
 
+import 'dart:io';
+
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/data/model/supporter_status.dart';
+import 'package:common/data/model/supporter_subscription.dart';
 import 'package:common/service/payment_service.dart';
 import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/async_ext.dart';
@@ -27,23 +30,40 @@ final paywallDebugFakeSaleProvider = Provider<bool>((ref) => false);
 /// Since when and until when [status] lasts, one line each. Empty for non-Supporters.
 List<String> supporterStatusLines(BuildContext context, SupporterStatus? status) {
   if (status == null) return const [];
-  final format = DateFormat.yMMMd(context.locale.toLanguageTag());
-  String date(DateTime d) => format.format(d.toLocal());
-
   final since = status.since;
-  final expiresAt = status.expiresAt;
   return [
-    if (since != null) 'pages.paywall.status.since'.tr(args: [date(since)]),
-    if (expiresAt == null)
-      'pages.paywall.status.no_expiry'.tr()
-    else if (status.trial)
-      'pages.paywall.status.trial_until'.tr(args: [date(expiresAt)])
-    else if (status.willRenew)
-      'pages.paywall.status.renews_on'.tr(args: [date(expiresAt)])
-    else
-      'pages.paywall.status.ends_on'.tr(args: [date(expiresAt)]),
+    if (since != null) 'pages.paywall.status.since'.tr(args: [_formatDate(context, since)]),
+    _renewalLine(context, expiresAt: status.expiresAt, trial: status.trial, willRenew: status.willRenew),
   ];
 }
+
+String _formatDate(BuildContext context, DateTime date) =>
+    DateFormat.yMMMd(context.locale.toLanguageTag()).format(date.toLocal());
+
+String _renewalLine(BuildContext context, {DateTime? expiresAt, required bool trial, required bool willRenew}) {
+  if (expiresAt == null) return 'pages.paywall.status.no_expiry'.tr();
+  final date = _formatDate(context, expiresAt);
+  if (trial) return 'pages.paywall.status.trial_until'.tr(args: [date]);
+  if (willRenew) return 'pages.paywall.status.renews_on'.tr(args: [date]);
+  return 'pages.paywall.status.ends_on'.tr(args: [date]);
+}
+
+/// The store this app buys from on this device.
+Store get _thisStore => Platform.isAndroid
+    ? Store.playStore
+    : Platform.isMacOS
+    ? Store.macAppStore
+    : Store.appStore;
+
+/// The store's name for the user, or null if there is none to show.
+String? _storeName(Store store) => switch (store) {
+  Store.appStore => 'pages.paywall.status.store.app_store'.tr(),
+  Store.macAppStore => 'pages.paywall.status.store.mac_app_store'.tr(),
+  Store.playStore => 'pages.paywall.status.store.play_store'.tr(),
+  Store.amazon => 'pages.paywall.status.store.amazon'.tr(),
+  Store.stripe || Store.rcBilling || Store.paddle => 'pages.paywall.status.store.web'.tr(),
+  _ => null,
+};
 
 /// The Supporter's own status at the top of the paywall: plan, since when, renewal, a billing problem, and a running
 /// lifetime sale for subscribers.
@@ -165,6 +185,10 @@ class SupporterStatusCard extends ConsumerWidget {
                   onTap: canManage ? ref.read(paywallPageControllerProvider.notifier).openManagement : null,
                 ),
               ],
+              if (status?.extraSubscription case final subscription?) ...[
+                const Gap(12),
+                _ExtraSubscription(subscription: subscription, hasManagementUrl: hasManagementUrl),
+              ],
               if (sale != null) ...[const Gap(12), _LifetimeSale(sale: sale, onPurchase: onPurchase)],
               if (showManage)
                 Align(
@@ -195,6 +219,93 @@ class SupporterStatusCard extends ConsumerWidget {
         (fake ? _fakePromo(lifetime) : null);
     if (promo == null) return null;
     return (regular: lifetime, promo: promo);
+  }
+}
+
+/// A subscription that still renews besides lifetime: its plan, renewal, store and a way to manage it. Makes clear
+/// that it adds nothing, so nobody pays twice without knowing.
+class _ExtraSubscription extends ConsumerWidget {
+  const _ExtraSubscription({required this.subscription, required this.hasManagementUrl});
+
+  final SupporterSubscription subscription;
+
+  final bool hasManagementUrl;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = Theme.of(context);
+    final scheme = themeData.colorScheme;
+    final textTheme = themeData.textTheme;
+    final store = subscription.store;
+    final storeName = _storeName(store);
+    // The store page of another platform can't be opened here; web purchases have RevenueCat's link.
+    final otherStore = _iapStores.contains(store) && store != _thisStore;
+    final canManage = store == _thisStore || (!otherStore && hasManagementUrl);
+
+    final renewal = _renewalLine(
+      context,
+      expiresAt: subscription.expiresAt,
+      trial: subscription.trial,
+      willRenew: subscription.willRenew,
+    );
+
+    return Card.filled(
+      margin: EdgeInsets.zero,
+      color: scheme.surface,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.autorenew, size: 20, color: scheme.primary),
+                const Gap(8),
+                Expanded(
+                  child: Text(
+                    'pages.paywall.status.extra_subscription.plan.${subscription.plan.name}',
+                    style: textTheme.titleSmall,
+                  ).tr(),
+                ),
+              ],
+            ),
+            const Gap(4),
+            Text(
+              storeName == null ? renewal : '$renewal · $storeName',
+              style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            if (subscription.billingIssue) ...[
+              const Gap(4),
+              Text(
+                'pages.paywall.status.extra_subscription.billing_issue',
+                style: textTheme.bodySmall?.copyWith(color: scheme.error),
+              ).tr(),
+            ],
+            const Gap(6),
+            Text('pages.paywall.status.extra_subscription.body', style: textTheme.bodySmall).tr(),
+            if (otherStore && storeName != null) ...[
+              const Gap(6),
+              Text(
+                'pages.paywall.status.extra_subscription.other_store',
+                style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ).tr(args: [storeName]),
+            ],
+            if (canManage)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: ref.read(paywallPageControllerProvider.notifier).openManagement,
+                  icon: const Icon(Icons.open_in_new, size: 18),
+                  label: const Text('pages.paywall.status.manage').tr(),
+                ),
+              )
+            else
+              const Gap(8),
+          ],
+        ),
+      ),
+    );
   }
 }
 

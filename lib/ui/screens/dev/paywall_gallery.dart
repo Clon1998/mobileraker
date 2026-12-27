@@ -6,6 +6,7 @@
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:common/data/enums/supporter_plan.dart';
 import 'package:common/data/model/supporter_status.dart';
+import 'package:common/data/model/supporter_subscription.dart';
 import 'package:common/service/perk_preview_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,17 @@ final Map<String, SupporterStatus> debugSupporterStatuses = () {
   );
   return {
     'lifetime': SupporterStatus(plan: SupporterPlan.lifetime, since: since, store: store),
+    'lifetime+sub': SupporterStatus(
+      plan: SupporterPlan.lifetime,
+      since: since,
+      store: store,
+      extraSubscription: SupporterSubscription(
+        plan: SupporterPlan.monthly,
+        expiresAt: now.add(const Duration(days: 12)),
+        willRenew: true,
+        store: store,
+      ),
+    ),
     'monthly': monthly,
     'yearly': monthly.copyWith(plan: SupporterPlan.yearly, expiresAt: now.add(const Duration(days: 200))),
     'cancelled': monthly.copyWith(willRenew: false, expiresAt: now.add(const Duration(days: 5))),

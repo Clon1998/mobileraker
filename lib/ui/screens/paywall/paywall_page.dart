@@ -588,7 +588,6 @@ class _ManagementView extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final supOrigin = ref.watch(supportBoughtOnThisPlatformProvider);
-    final hasSubAndLifetime = ref.watch(hasSubscriptionAndLifetimeProvider);
     // The perks new on this visit stay marked while the page is open, then count as seen.
     final unseen = unseenSupporterPerks(ref);
     final newPerks = useMemoized(() => unseen);
@@ -608,7 +607,6 @@ class _ManagementView extends HookConsumerWidget {
           newPerkCount: newPerks.length,
         ),
         if (supOrigin == false) ...[Gap(8), const _SubscriptionManagementNotice()],
-        if (hasSubAndLifetime) ...[Gap(8), const _SubLifetimeWarning()],
         Gap(16),
         SupporterPerksOverview(newPerks: newPerks),
       ],
@@ -736,10 +734,12 @@ class _Footer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(paywallPageControllerProvider.notifier);
     // Supporters reach the developer and manage their subscription from the perk tiles and the status card.
-    // Subscribers manage their subscription from the status card at the top.
+    // Subscribers, also those with lifetime besides, manage their subscription from the status card at the top.
     final canCancel =
         (ref.watch(customerInfoProvider.selectAs((data) => data.managementURL != null)).value == true) &&
-        ref.watch(supporterStatusProvider.select((s) => s?.plan.isSubscription != true));
+        ref.watch(
+          supporterStatusProvider.select((s) => s?.plan.isSubscription != true && s?.extraSubscription == null),
+        );
 
     return Theme(
       data: Theme.of(context).copyWith(
@@ -819,49 +819,3 @@ class _SubscriptionManagementNotice extends StatelessWidget {
     );
   }
 }
-
-/// Card to show when the user has a subscription + lifetime supporter status to warn them
-class _SubLifetimeWarning extends StatelessWidget {
-  const _SubLifetimeWarning({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final themeData = Theme.of(context);
-
-    return Card(
-      elevation: 0,
-      color: themeData.colorScheme.errorContainer.withValues(alpha: 0.2),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: themeData.colorScheme.error, width: 0.5),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-        child: DefaultTextStyle(
-          style: themeData.textTheme.bodySmall!,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(Icons.volunteer_activism_outlined, size: 20, color: themeData.colorScheme.error),
-                  const Gap(4),
-                  Text(
-                    'pages.paywall.sup_lifetime_warning.title',
-                    style: themeData.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-                  ).tr(),
-                ],
-              ),
-              const Gap(8),
-              Text('pages.paywall.sup_lifetime_warning.subtitle').tr(),
-              const Gap(16),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-

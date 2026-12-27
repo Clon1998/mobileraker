@@ -63,6 +63,7 @@ void main() {
     expect(status.expiresAt, DateTime.utc(2027, 1, 10, 10));
     expect(status.willRenew, isTrue);
     expect(status.billingIssue, isFalse);
+    expect(status.extraSubscription, isNull);
   });
 
   test('a yearly subscription that was cancelled and has a billing issue', () {
@@ -107,6 +108,32 @@ void main() {
     )!;
     expect(status.plan, SupporterPlan.lifetime);
     expect(status.expiresAt, isNull);
+    expect(status.extraSubscription?.plan, SupporterPlan.monthly);
+    expect(status.extraSubscription?.expiresAt, DateTime.utc(2027, 1, 10, 10));
+    expect(status.extraSubscription?.willRenew, isTrue);
+  });
+
+  test('the extra subscription keeps its own store and billing issue', () {
+    final sub = _ent(
+      'supporter_subscription',
+      purchased: '2026-06-01T00:00:00Z',
+      expires: '2027-06-01T00:00:00Z',
+      store: Store.appStore,
+      billingIssue: '2026-12-01T00:00:00Z',
+    );
+    final status = SupporterStatus.fromCustomerInfo(
+      _info([_ent('Supporter', purchased: '2026-12-15T00:00:00Z'), sub]),
+    )!;
+    expect(status.store, Store.playStore);
+    expect(status.extraSubscription?.store, Store.appStore);
+    expect(status.extraSubscription?.plan, SupporterPlan.yearly);
+    expect(status.extraSubscription?.willRenew, isFalse);
+    expect(status.extraSubscription?.billingIssue, isTrue);
+  });
+
+  test('only lifetime has no extra subscription', () {
+    final status = SupporterStatus.fromCustomerInfo(_info([_ent('Supporter', purchased: '2025-03-14T10:00:00Z')]))!;
+    expect(status.extraSubscription, isNull);
   });
 
   test('a status granted in RevenueCat is promotional', () {

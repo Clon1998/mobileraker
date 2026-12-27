@@ -1509,15 +1509,6 @@ pages:
       other_btn: Other Amount
       divider: Or show your appreciation
 
-    sup_lifetime_warning:
-      title: Subscription Notice
-      subtitle: |-
-        We noticed you have both lifetime access and an active subscription.
-        While lifetime access includes all features, you can keep your subscription to support ongoing development.
-        
-        Please note that lifetime access doesn't automatically cancel existing subscriptions - you'll need to do this manually if you choose to.
-        
-        We appreciate your support either way!
     sup_origin_warning:
       title: External Platform Subscription
       subtitle: You are a supporter, but your supporter status was bought on a different platform! You can still use all premium features, but you can not manage your subscription here!
@@ -1557,6 +1548,20 @@ pages:
       billing_issue:
         title: Payment failed
         body: The store couldn't charge your last renewal. Update your payment method to keep your Supporter features.
+      extra_subscription:
+        plan:
+          monthly: Monthly subscription still active
+          yearly: Yearly subscription still active
+          subscription: Subscription still active
+        body: You already have all Supporter features for good, so this subscription adds nothing new. Keep it if you want to support development, or cancel it at any time.
+        other_store: Bought in {}. Manage it on a device that uses this store.
+        billing_issue: Payment failed. Update your payment method or cancel the subscription.
+      store:
+        app_store: App Store
+        mac_app_store: Mac App Store
+        play_store: Google Play
+        amazon: Amazon Appstore
+        web: Web
       sale:
         title: Lifetime is on sale
         body: Pay once and keep all Supporter features for good. Your subscription doesn't end by itself, so cancel it afterwards.
@@ -1620,6 +1625,9 @@ pages:
       switch_title: Switch to Lifetime
       switch_subtitle: Pay once and keep every Supporter feature for good
       all_plans: All plans
+      subscription_title: Support monthly or yearly
+      subscription_subtitle: Unlocks nothing new, you already have every feature
+      subscription_hint: You already have all Supporter features for good. A subscription on top is extra support for ongoing development only, and you can cancel it at any time.
     feature_view:
       eyebrow: Supporter feature
       title: Unlock {}

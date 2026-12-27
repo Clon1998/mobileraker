@@ -15,7 +15,8 @@ import '../paywall_page_controller.dart';
 import 'supporter_offerings.dart';
 import 'supporter_tipping.dart';
 
-/// Bottom of the Supporter view: switching to lifetime, the other plans and tips. Lifetime Supporters only see tips.
+/// Bottom of the Supporter view: switching to lifetime, the other plans and tips. Lifetime Supporters can add a
+/// monthly or yearly subscription on top, worded so that nobody expects new features from it.
 class SupporterSupportMore extends ConsumerWidget {
   const SupporterSupportMore({super.key, required this.model});
 
@@ -24,6 +25,7 @@ class SupporterSupportMore extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final plan = ref.watch(supporterStatusProvider.select((s) => s?.plan));
+    final hasExtraSubscription = ref.watch(supporterStatusProvider.select((s) => s?.extraSubscription != null));
     final controller = ref.read(paywallPageControllerProvider.notifier);
     final themeData = Theme.of(context);
 
@@ -35,8 +37,15 @@ class SupporterSupportMore extends ConsumerWidget {
     // A running sale is offered in the status card at the top already.
     final showSwitch = plan?.isSubscription == true && lifetime != null && !onSale;
     final showPlans = !isLifetime && model.paywallOfferings.isNotEmpty;
+    // Lifetime (or a promotional status) already unlocks everything; a subscription on top is only extra support.
+    // One that already runs, from any store, is shown in the status card and not offered again.
+    final neverEnds = plan == SupporterPlan.lifetime || plan == SupporterPlan.promotional;
+    final subscriptions = neverEnds && !hasExtraSubscription
+        ? model.paywallOfferings.where((p) => p.storeProduct.productCategory == ProductCategory.subscription).toList()
+        : const <Package>[];
+    final showSupportSubscription = subscriptions.isNotEmpty;
 
-    if (!showSwitch && !showPlans && !model.tipAvailable) return const SizedBox.shrink();
+    if (!showSwitch && !showPlans && !showSupportSubscription && !model.tipAvailable) return const SizedBox.shrink();
 
     return Card.filled(
       margin: EdgeInsets.zero,
@@ -70,10 +79,38 @@ class SupporterSupportMore extends ConsumerWidget {
                 collapsedShape: const Border(),
                 childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                 children: [
-                  SupporterOfferings(
-                    packets: model.paywallOfferings,
-                    iapPromos: model.iapPromos,
-                    purchasePackage: controller.makePurchase,
+                  // The plans paint with Ink on the nearest Material; without their own, that is the card, outside
+                  // the expansion's clip, so they would show through the header while it opens.
+                  Material(
+                    type: MaterialType.transparency,
+                    child: SupporterOfferings(
+                      packets: model.paywallOfferings,
+                      iapPromos: model.iapPromos,
+                      purchasePackage: controller.makePurchase,
+                    ),
+                  ),
+                ],
+              ),
+            if (showSupportSubscription)
+              ExpansionTile(
+                leading: const Icon(Icons.autorenew),
+                title: const Text('pages.paywall.support_more.subscription_title').tr(),
+                subtitle: const Text('pages.paywall.support_more.subscription_subtitle').tr(),
+                shape: const Border(),
+                collapsedShape: const Border(),
+                childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                    child: Text(
+                      'pages.paywall.support_more.subscription_hint',
+                      style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
+                    ).tr(),
+                  ),
+                  Material(
+                    type: MaterialType.transparency,
+                    child: SupporterOfferings(packets: subscriptions, purchasePackage: controller.makePurchase),
                   ),
                 ],
               ),

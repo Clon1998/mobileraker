@@ -1246,15 +1246,6 @@ pages:
       disclaimer: Spenden-Pakete sind nicht erstattungsfähig und bieten keine zusätzlichen Funktionen.
       other_btn: Andere Menge
       divider: Oder zeigen Sie Ihre Wertschätzung
-    sup_lifetime_warning:
-      title: Abonnement-Hinweis
-      subtitle: |-
-        Wir haben festgestellt, dass Sie sowohl einen lebenslangen Zugang als auch ein aktives Abonnement haben.
-        Der lebenslange Zugang umfasst bereits alle Features. Sie können aber auch Ihr Abonnement behalten, um die laufende Entwicklung zu fördern.
-
-        Bitte beachten Sie, dass der Lifetime-Zugang bestehende Abonnements nicht automatisch kündigt - Sie müssen dies manuell tun, falls Sie es wünschen.
-
-        In jedem Fall sind wir Ihnen für Ihre Unterstützung dankbar!
     sup_origin_warning:
       title: Externes Plattform-Abonnement
       subtitle: "Sie sind Unterstützer, aber Ihr Unterstützerstatus wurde auf einer anderen Plattform erworben! \n\nSie können weiterhin alle Premium-Funktionen nutzen, aber Sie können Ihr Abonnement hier nicht verwalten!"
@@ -1292,6 +1283,20 @@ pages:
       billing_issue:
         title: Zahlung fehlgeschlagen
         body: Der Store konnte deine letzte Verlängerung nicht abbuchen. Aktualisiere deine Zahlungsmethode, um deine Unterstützer-Funktionen zu behalten.
+      extra_subscription:
+        plan:
+          monthly: Monatliches Abo läuft noch
+          yearly: Jährliches Abo läuft noch
+          subscription: Abo läuft noch
+        body: Du hast alle Unterstützer-Funktionen schon für immer, dieses Abo bringt also nichts Neues dazu. Behalte es, wenn du die Entwicklung unterstützen willst, oder kündige es jederzeit.
+        other_store: Gekauft über {}. Verwalte es auf einem Gerät, das diesen Store nutzt.
+        billing_issue: Zahlung fehlgeschlagen. Aktualisiere deine Zahlungsmethode oder kündige das Abo.
+      store:
+        app_store: App Store
+        mac_app_store: Mac App Store
+        play_store: Google Play
+        amazon: Amazon Appstore
+        web: Web
       sale:
         title: Lebenslang ist im Angebot
         body: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten. Dein Abo endet nicht von selbst, kündige es also danach.
@@ -1355,6 +1360,9 @@ pages:
       switch_title: Zu Lebenslang wechseln
       switch_subtitle: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten
       all_plans: Alle Pläne
+      subscription_title: Monatlich oder jährlich unterstützen
+      subscription_subtitle: Schaltet nichts Neues frei, du hast schon alle Funktionen
+      subscription_hint: Du hast schon alle Unterstützer-Funktionen für immer. Ein Abo obendrauf ist nur eine zusätzliche Unterstützung der Weiterentwicklung und jederzeit kündbar.
     feature_view:
       eyebrow: Unterstützer-Funktion
       title: "{} freischalten"
