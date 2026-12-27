@@ -10,6 +10,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../components/printer_edit_form.dart';
+import '../components/printer_edit_scope.dart';
 import '../printer_edit_section.dart';
 import 'printer_settings_section_form.dart';
 
@@ -47,8 +48,10 @@ class PhoneSettingsSectionForm extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final machine = ref.watch(machineProvider(machineUUID));
+    final scope = PrinterEditScope.maybeOf(context);
     final start = useRef<Machine?>(null);
-    start.value ??= machine.value;
+    // Next to the hub a save restarts the pane before machineProvider has reloaded: start from what was saved.
+    start.value ??= scope?.saved as Machine? ?? machine.value;
 
     final initial = start.value;
     if (initial == null) {
@@ -67,9 +70,13 @@ class PhoneSettingsSectionForm extends HookConsumerWidget {
       notices: notices,
       onDiscarded: onDiscarded,
       onSave: (values) async {
-        final latest = ref.read(machineProvider(machineUUID)).value ?? initial;
+        final machineService = ref.read(machineServiceProvider);
+        // From storage: machineProvider reloads only after the Hive event of the last save.
+        final latest =
+            await machineService.fetchMachine(machineUUID) ?? ref.read(machineProvider(machineUUID)).value ?? initial;
         final updated = apply(latest, values);
-        await ref.read(machineServiceProvider).updateMachine(updated);
+        await machineService.updateMachine(updated);
+        scope?.rememberSaved(updated);
         onSaved?.call(updated);
       },
       children: childrenBuilder(context, initial),

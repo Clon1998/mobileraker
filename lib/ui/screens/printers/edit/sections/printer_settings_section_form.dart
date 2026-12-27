@@ -89,8 +89,10 @@ class PrinterSettingsSectionForm<T> extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final machine = ref.watch(machineProvider(machineUUID)).value;
     final settings = ref.watch(machineSettingsProvider(machineUUID));
+    final scope = PrinterEditScope.maybeOf(context);
     final start = useRef<MachineSettings?>(null);
-    start.value ??= settings.value;
+    // Next to the hub a save restarts the pane while the settings still reload: start from what was saved.
+    start.value ??= scope?.saved as MachineSettings? ?? settings.value;
     final block = watchPrinterSaveBlock(ref, machineUUID, section, machine?.name ?? '');
 
     final clientState = ref.watch(jrpcClientStateProvider(machineUUID)).value;
@@ -112,14 +114,19 @@ class PrinterSettingsSectionForm<T> extends HookConsumerWidget {
       trackedFields: const [printerEditValueField],
       saveBlockedReason: block?.reason,
       notices: [if (block != null) block.notice],
-      onSave: (values) => _save(ref, machine, initial, values[printerEditValueField] as T),
+      onSave: (values) => _save(ref, scope, machine, initial, values[printerEditValueField] as T),
       children: [fieldBuilder(context, valueOf(initial))],
     );
   }
 
-  Future<void> _save(WidgetRef ref, Machine machine, MachineSettings initial, T value) async {
-    final latest = ref.read(machineSettingsProvider(machineUUID)).value ?? initial;
-    await ref.read(machineServiceProvider).updateSettings(machine, apply(latest, value));
+  Future<void> _save(WidgetRef ref, PrinterEditScope? scope, Machine machine, MachineSettings initial, T value) async {
+    // While the settings reload (e.g. right after the last save) they still hold the old value; the page's start is
+    // newer then.
+    final stored = ref.read(machineSettingsProvider(machineUUID));
+    final latest = (stored.isLoading ? null : stored.value) ?? initial;
+    final updated = apply(latest, value);
+    await ref.read(machineServiceProvider).updateSettings(machine, updated);
+    scope?.rememberSaved(updated);
   }
 }
 

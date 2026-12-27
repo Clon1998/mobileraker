@@ -301,8 +301,12 @@ void main() {
       expect(row(tester, 'Connection').selected, isFalse);
     });
 
-    testWidgets('saving keeps the section open next to the list', (tester) async {
-      final h = await openHub(tester, device: TestDevice.tablet);
+    // The providers reload after a save and still hold the old values meanwhile, like in the app: longer than the
+    // frames until the pane has restarted.
+    const reload = Duration(seconds: 1);
+
+    testWidgets('saving keeps the section open next to the list, with the saved values', (tester) async {
+      final h = await openHub(tester, device: TestDevice.tablet, reloadDelay: reload);
 
       await tester.enterText(textField('Displayname'), 'Voron 2.4');
       await tester.pumpAndSettle();
@@ -310,8 +314,37 @@ void main() {
 
       expect(h.machines.updated.single.name, 'Voron 2.4');
       expect(saveBar, findsNothing);
-      expect(find.text('Displayname'), findsOneWidget);
+      expect(textOf(tester, 'Displayname'), 'Voron 2.4');
       expect(h.popped, isEmpty);
+
+      // The next save keeps the first one.
+      await tester.enterText(textField('Client timeout'), '30');
+      await tester.pumpAndSettle();
+      await tapSave(tester);
+
+      expect(h.machines.updated.last.name, 'Voron 2.4');
+      expect(h.machines.updated.last.timeout, 30);
+      await tester.pump(reload);
+    });
+
+    testWidgets('a printer section shows its saved values, and the next save keeps them', (tester) async {
+      final h = await openHub(tester, device: TestDevice.tablet, reloadDelay: reload);
+      await tester.tap(find.text('Motion'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(textField('X/Y'), '250');
+      await tester.pumpAndSettle();
+      await tapSave(tester);
+      expect(textOf(tester, 'X/Y'), '250');
+
+      await tester.enterText(textField('Z'), '30');
+      await tester.pumpAndSettle();
+      await tapSave(tester);
+
+      final (_, saved) = h.machines.settingsUpdates.last;
+      expect(saved.speedXY, 250);
+      expect(saved.speedZ, 30);
+      await tester.pump(reload);
     });
   });
 }

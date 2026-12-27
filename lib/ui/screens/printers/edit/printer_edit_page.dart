@@ -64,6 +64,8 @@ class PrinterEditPage extends HookConsumerWidget {
     final selection = useValueNotifier(PrinterEditSection.connection);
     final detailDirty = useValueNotifier(false);
     final detailGeneration = useState(0);
+    // What the shown section saved last, so its restarted pane doesn't start from a provider that is still reloading.
+    final lastSaved = useRef<({PrinterEditSection section, Object value})?>(null);
 
     final value = machine.value;
     return RailScaffold(
@@ -95,6 +97,8 @@ class PrinterEditPage extends HookConsumerWidget {
                       builder: (context, selected, _) => PrinterEditScope(
                         dirty: detailDirty,
                         onSaved: () => detailGeneration.value++,
+                        rememberSaved: (value) => lastSaved.value = (section: selected, value: value),
+                        saved: lastSaved.value?.section == selected ? lastSaved.value?.value : null,
                         child: KeyedSubtree(
                           // A new selection, or a save, starts the section over from the stored values.
                           key: ValueKey((selected, detailGeneration.value)),
