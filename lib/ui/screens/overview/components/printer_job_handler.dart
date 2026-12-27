@@ -747,7 +747,7 @@ class _PrinterJobHandlerController extends _$PrinterJobHandlerController {
   }
 
   void openMachineSettings() {
-    _goRouter.pushNamed(AppRoute.printerEdit.name, extra: this.machine);
+    _goRouter.pushNamed(AppRoute.printerEdit.name, pathParameters: {'machineUUID': machine.uuid});
   }
 
   void openFileBrowser() async {

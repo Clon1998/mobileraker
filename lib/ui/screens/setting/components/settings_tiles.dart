@@ -23,10 +23,13 @@ class SettingsTileTheme extends StatelessWidget {
 }
 
 class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({super.key, this.title, this.note, required this.children});
+  const SettingsGroup({super.key, this.title, this.note, this.notice, required this.children});
 
   final String? title;
   final String? note;
+
+  /// Shown between the title and the card, e.g. why the group's settings are unavailable.
+  final Widget? notice;
   final List<Widget> children;
 
   @override
@@ -53,6 +56,7 @@ class SettingsGroup extends StatelessWidget {
                 style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
               ),
             ),
+          if (notice != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: notice),
           if (children.isNotEmpty)
             Card(
               margin: EdgeInsets.zero,

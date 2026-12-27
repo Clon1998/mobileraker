@@ -37,6 +37,7 @@ import 'package:smooth_sheets/smooth_sheets.dart';
 import 'package:common/ui/bottomsheet/color_picker_sheet.dart';
 import '../../ui/components/bottomsheet/dashboard_cards_sheet.dart';
 import '../../ui/components/bottomsheet/dashboard_layout_sheet.dart';
+import '../../ui/components/bottomsheet/macro_group/macro_settings_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/macro_group/manage_macro_group_macros_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/non_printing_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet.dart';
@@ -50,6 +51,7 @@ enum SheetType implements BottomSheetIdentifierMixin {
   manageMachineServices,
   addRemoteCon,
   manageMacroGroupMacros,
+  macroSettings,
   userManagement,
   dashboardCards,
   dashobardLayout,
@@ -195,6 +197,16 @@ class BottomSheetServiceImpl implements BottomSheetService {
           ),
         );
       },
+    ),
+    GoRoute(
+      name: SheetType.macroSettings.name,
+      path: '/sheet/macro-settings',
+      pageBuilder: (context, state) => PagedSheetPage(
+        scrollConfiguration: const SheetScrollConfiguration(),
+        key: state.pageKey,
+        name: state.name,
+        child: MacroSettingsBottomSheet(args: state.extra as MacroSettingsSheetArgs),
+      ),
     ),
     GoRoute(
       name: SheetType.userManagement.name,

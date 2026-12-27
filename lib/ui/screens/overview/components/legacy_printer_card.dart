@@ -316,7 +316,7 @@ class _PrinterCardController extends _$PrinterCardController {
 
   onLongPressTile() {
     _selectedMachineService.selectMachine(machine);
-    _goRouter.pushNamed(AppRoute.printerEdit.name, extra: machine);
+    _goRouter.pushNamed(AppRoute.printerEdit.name, pathParameters: {'machineUUID': machine.uuid});
   }
 
   onFullScreenTap() {

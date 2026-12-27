@@ -37,6 +37,8 @@ sealed class MachineSettings extends StampedEntity with _$MachineSettings {
     @Default([]) List<ReordableElement> fanOrdering,
     @Default([]) List<ReordableElement> miscOrdering,
     @Default([]) List<String> webcamOrdering,
+    // Power device names in the order of the power card. Devices not in it come last, in Moonraker's order.
+    @Default([]) List<String> powerOrdering,
 
     // Filament loading and unloading operations
     String? filamentUnloadGCode,

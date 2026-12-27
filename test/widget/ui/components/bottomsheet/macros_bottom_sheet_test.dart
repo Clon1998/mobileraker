@@ -15,6 +15,7 @@ import 'package:common/service/setting_service.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
+import 'package:common/ui/components/sheet_search_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -117,7 +118,7 @@ void main() {
       if (c.method == 'printer.gcode.script') c.params['script'] as String,
   ];
 
-  /// Types [term] and waits for the 400ms debounce.
+  /// Types [term] and waits for the search debounce.
   Future<void> search(WidgetTester tester, String term) async {
     await tester.enterText(find.byType(TextField), term);
     await tester.pump(); // rebuild starts the debounce timer
@@ -310,7 +311,7 @@ void main() {
     await tester.pump();
     expect(find.text('PURGE_LINE'), findsOneWidget, reason: 'not filtered while typing');
 
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(kSheetSearchDebounce);
     await tester.pumpAndSettle();
     expect(find.text('PURGE_LINE'), findsNothing);
   });

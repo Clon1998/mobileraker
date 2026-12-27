@@ -2,7 +2,6 @@
  * Copyright (c) 2026. Patrick Schmidt.
  * All rights reserved.
  */
-
 import 'package:flutter/widgets.dart';
 
 class MobilerakerIcons {
@@ -23,4 +22,10 @@ class MobilerakerIcons {
   static const IconData estop_ring = IconData(0xe809, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData estop_mono = IconData(0xe80a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData estop_cycle = IconData(0xe80b, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData delta_outline = IconData(0xe80c, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData cube_filled = IconData(0xe80d, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData delta_filled = IconData(0xe80e, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData bedslinger_filled = IconData(0xe80f, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData bedslinger_outline = IconData(0xe810, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData cube_outline = IconData(0xe811, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }

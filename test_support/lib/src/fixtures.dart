@@ -40,12 +40,14 @@ abstract final class Fixtures {
     KlipperState state = KlipperState.ready,
     List<String> components = const [],
     String? stateMessage,
+    String? softwareVersion,
   }) => KlipperInstance(
     klippyConnected: state != KlipperState.disconnected,
     klippyState: state,
     components: components,
     moonrakerVersion: MoonrakerVersion.fallback(),
     klippyStateMessage: stateMessage,
+    softwareVersion: softwareVersion,
   );
 
   /// A minimal printer (toolhead, gcode move, print stats, config) in [state], optionally printing [filename].

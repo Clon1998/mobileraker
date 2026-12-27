@@ -6,7 +6,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:common/data/model/hive/machine.dart';
 import 'package:common/exceptions/octo_everywhere_exception.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/selected_machine_service.dart';
@@ -161,7 +160,7 @@ void main() {
 
   testWidgets('error: "edit machine settings" opens the settings of this machine', (tester) async {
     rpc = FakeJsonRpcClient()..errorReason = TimeoutException('ws');
-    Object? pushedExtra;
+    String? pushedUUID;
     final router = GoRouter(
       routes: [
         GoRoute(
@@ -169,10 +168,10 @@ void main() {
           builder: (_, _) => Scaffold(body: guard()),
         ),
         GoRoute(
-          path: '/edit',
+          path: '/printer/:machineUUID/edit',
           name: AppRoute.printerEdit.name,
           builder: (_, state) {
-            pushedExtra = state.extra;
+            pushedUUID = state.pathParameters['machineUUID'];
             return const Text('edit page');
           },
         ),
@@ -192,6 +191,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('edit page'), findsOneWidget);
-    expect(pushedExtra, isA<Machine>().having((m) => m.uuid, 'uuid', machine.uuid));
+    expect(pushedUUID, machine.uuid);
   });
 }

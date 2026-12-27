@@ -4,7 +4,6 @@
  */
 
 import 'package:common/data/dto/server/klipper.dart';
-import 'package:common/data/model/hive/machine.dart';
 import 'package:common/exceptions/mobileraker_exception.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/ui/components/connection/klippy_provider_guard.dart';
@@ -148,7 +147,7 @@ void main() {
   testWidgets(
     'unauthorized: the printer settings button opens the settings of this machine',
     (tester) async {
-      Object? pushedExtra;
+      String? pushedUUID;
       final router = GoRouter(
         routes: [
           GoRoute(
@@ -156,10 +155,10 @@ void main() {
             builder: (_, _) => Scaffold(body: guard()),
           ),
           GoRoute(
-            path: '/edit',
+            path: '/printer/:machineUUID/edit',
             name: 'printerEdit',
             builder: (_, state) {
-              pushedExtra = state.extra;
+              pushedUUID = state.pathParameters['machineUUID'];
               return const Text('edit page');
             },
           ),
@@ -178,7 +177,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('edit page'), findsOneWidget);
-      expect(pushedExtra, isA<Machine>().having((m) => m.uuid, 'uuid', machine.uuid));
+      expect(pushedUUID, machine.uuid);
     },
   );
 }

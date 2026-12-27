@@ -61,6 +61,8 @@ final Set<String> _excludedRoutes = {
   AppRoute.talker_logscreen.name,
   AppRoute.printerAdd.name,
   AppRoute.printerEdit.name,
+  AppRoute.printerEdit_section.name,
+  AppRoute.printerEdit_item.name,
   AppRoute.qrScanner.name,
 };
 

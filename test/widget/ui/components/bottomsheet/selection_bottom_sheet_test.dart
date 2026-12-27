@@ -90,6 +90,16 @@ void main() {
     },
   );
 
+  testWidgets('the sheet keeps its height while a search shows fewer or no results', (tester) async {
+    await openSheet(tester, const SelectionBottomSheetArgs(options: filaments));
+    final fieldTop = tester.getTopLeft(find.byType(TextField)).dy;
+
+    await search(tester, 'pla');
+    expect(tester.getTopLeft(find.byType(TextField)).dy, fieldTop);
+    await search(tester, 'nylon carbon');
+    expect(tester.getTopLeft(find.byType(TextField)).dy, fieldTop, reason: 'the search field must not jump down');
+  });
+
   testWidgets('a search without results says so, clearing shows everything again', (tester) async {
     await openSheet(tester, const SelectionBottomSheetArgs(options: filaments));
 

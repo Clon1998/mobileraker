@@ -12,6 +12,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/ui/screens/printers/components/section_header.dart';
 
+import '../edit/components/printer_edit_empty_state.dart';
+import '../edit/printer_edit_section.dart';
 import 'orderding_form_field.dart';
 
 typedef ElementsFinder = List<ReordableElement> Function(Printer printerData);
@@ -24,7 +26,9 @@ class PrinterElementOrderingWidget extends HookConsumerWidget {
     required this.initialOrdering,
     required this.title,
     required this.helperText,
-    required this.emptyMessage,
+    required this.emptyTitle,
+    required this.emptyBody,
+    required this.emptyIcon,
     required this.formFieldName,
     required this.elementsFinder,
     required this.onOrderingChanged,
@@ -34,7 +38,9 @@ class PrinterElementOrderingWidget extends HookConsumerWidget {
   final List<ReordableElement> initialOrdering;
   final String title;
   final String helperText;
-  final String emptyMessage;
+  final String emptyTitle;
+  final String emptyBody;
+  final IconData emptyIcon;
   final String formFieldName;
   final ElementsFinder elementsFinder;
   final OnOrderingChanged onOrderingChanged;
@@ -67,9 +73,11 @@ class PrinterElementOrderingWidget extends HookConsumerWidget {
           ),
         ),
         switch (printerData) {
-          AsyncSnapshot(connectionState: ConnectionState.done) when elements.isEmpty => Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(emptyMessage),
+          AsyncSnapshot(connectionState: ConnectionState.done) when elements.isEmpty => PrinterEditEmptyState(
+            section: PrinterEditSection.order,
+            icon: emptyIcon,
+            title: emptyTitle,
+            body: emptyBody,
           ),
           AsyncSnapshot(connectionState: ConnectionState.done) => OrderdingFormField(
             name: formFieldName,

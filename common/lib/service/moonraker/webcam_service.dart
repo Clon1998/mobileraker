@@ -52,7 +52,7 @@ Stream<List<WebcamInfo>> allWebcamInfos(Ref ref, String machineUUID) async* {
   yield webcamInfos.sorted((a, b) {
     // Yes name is correct because element.uuid is the UUID of the ORDERING-ENTRY!
     var aIndex = ordering.indexWhere((element) => element == (a.uid ?? a.name));
-    var bIndex = ordering.indexWhere((element) => element == (b.uid ?? a.name));
+    var bIndex = ordering.indexWhere((element) => element == (b.uid ?? b.name));
 
     if (aIndex == -1) aIndex = webcamInfos.length;
     if (bIndex == -1) bIndex = webcamInfos.length;

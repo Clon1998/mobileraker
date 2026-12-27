@@ -12,8 +12,11 @@ import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/extensions/string_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
+import '../components/sheet_empty_state.dart';
+import '../components/sheet_keep_height.dart';
+import '../components/sheet_search_header.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
@@ -188,7 +191,7 @@ class _DataBottomSheet<T> extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textEditingValue = useValueListenable(textEditingController);
-    final debouncedTextEditingValue = useDebounced(textEditingValue, const Duration(milliseconds: 400));
+    final debouncedTextEditingValue = useDebounced(textEditingValue, kSheetSearchDebounce);
 
     final body = _FilteredResults(
       options: options,
@@ -197,7 +200,8 @@ class _DataBottomSheet<T> extends HookConsumerWidget {
       onConfirmed: arguments.onConfirmed,
     );
 
-    return body;
+    // Holds its height while searching, so the search field doesn't jump down when fewer options match.
+    return SheetKeepHeight(hold: (debouncedTextEditingValue?.text ?? '').isNotEmpty, child: body);
   }
 }
 
@@ -212,24 +216,16 @@ class _FilteredResults<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final result = _filterOptions(options, searchTerm);
-    final themeData = Theme.of(context);
 
     if (result.isEmpty) {
-      return Column(
+      return Align(
         key: const Key('no_results'),
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: FractionallySizedBox(
-              heightFactor: 0.3,
-              child: SvgPicture.asset('assets/vector/undraw_void_-3-ggu.svg'),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text('bottom_sheets.selections.no_selections.title', style: themeData.textTheme.titleMedium).tr(),
-          Text('bottom_sheets.selections.no_selections.subtitle', style: themeData.textTheme.bodySmall).tr(),
-        ],
+        alignment: Alignment.topCenter,
+        heightFactor: 1,
+        child: SheetEmptyState(
+          title: tr('bottom_sheets.selections.no_selections.title'),
+          body: tr('bottom_sheets.selections.no_selections.subtitle'),
+        ),
       );
     }
 

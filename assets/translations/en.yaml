@@ -11,6 +11,7 @@ general:
   create: Create
   rename: Rename
   remove: Remove
+  undo: Undo
   set: Set
   use: Use
   restart: Restart
@@ -768,11 +769,107 @@ pages:
     ump_dialog: Privacy & Consent Settings
     consent_hint: Manage how ads may use your data (GDPR)
   printer_edit:
+    item_gone_body: It was deleted, maybe on another device. Go back to the list.
     title: Edit {}
+    sections:
+      connection: Connection
+      remote: Remote access
+      theme: Printer theme
+      webcams: Webcams
+      motion: Motion
+      extruder: Extruder & filament
+      macros: Macro groups
+      presets: Temperature presets
+      order: Dashboard order
+    hub:
+      title: Edit printer
+      removed: This printer was removed.
+      on_phone: On this phone
+      on_phone_note: Only this phone uses these.
+      on_printer: On the printer
+      on_printer_note: Stored on the printer, so every device that connects to it uses these.
+      actions: Actions
+      scope_phone: Saved on this phone, only for {}.
+      scope_printer: Saved on {}, for every device.
+      saves_on_phone: Saves on this phone
+      saves_on_printer: Saves to the printer for every device
+      unsaved_changes: Unsaved changes
+      fix_fields: Fix the marked fields to save
+      waiting_for: Waiting for {}
+      waiting_for_klipper: Waiting for Klipper
+      saved: "{} saved for {}"
+      saved_on_printer: "{} saved on {}"
+      discard_title: Discard changes?
+      discard_body: Your changes to {} haven't been saved.
+      keep_editing: Keep editing
+      connection_lost_title: "{} is offline"
+      connection_lost_body: Your changes are kept. Save comes back once {} is reachable again.
+      klipper_not_ready_title: Klipper isn't ready
+      klipper_not_ready_body: This page needs Klipper. Your changes are kept, and Save comes back once Klipper is ready.
+      klipper_not_ready_hub: Macro groups, temperature presets and the dashboard order need Klipper. The other settings
+        can be changed.
+      offline_body: These settings are loaded from the printer. Connect to it to change them.
+      connecting: Connecting
+      offline: Offline
+      status_ready: Ready
+      status_unreachable: Not reachable
+      route:
+        local: Local
+        octo: OctoEverywhere
+        manual: Remote
+        obico: Obico
+      api_key_set: API key
+      no_remote: No remote connection
+      no_remote_hint: Link OctoEverywhere, Obico or your own address to reach the printer away from home.
+      remote_hint: Used when the printer can't be reached locally.
+      remote_connection: Remote connection
+      n_home_networks:
+        one: "{} home Wi-Fi"
+        other: "{} home Wi-Fis"
+      n_webcams:
+        zero: No webcams
+        one: "{} webcam"
+        other: "{} webcams"
+      n_macro_groups:
+        zero: No macro groups
+        one: "{} macro group"
+        other: "{} macro groups"
+      n_presets:
+        zero: No presets
+        one: "{} preset"
+        other: "{} presets"
+      speed_unit: mm/s
+      inverted: Inverted axes
+      order_summary: Sensors, fans, outputs and power
+      order_sensors: Sensors
+      order_fans: Fans
+      order_outputs: Outputs
+      order_power: Power
+      supporter_feature: Supporter feature
+      theme_supporter_title: A Supporter feature
+      theme_supporter_body: Give each printer its own theme, so you can tell them apart at a glance.
+      become_supporter: Learn more
+      app_theme_hint: The theme from the app settings
+      copy_settings: Copy settings from another printer
+      copy_settings_hint: Motion, extruder and temperature presets. Saved right away.
+      settings_copied: The settings were saved on {}.
+      reset_notifications_hint: Every device has to connect again to get notifications.
+      remove_hint: Removes the printer from this phone only.
+      scan_api_key: Scan QR code
+      test_connection: Test connection
+      testing: Testing…
+      test_passed: Reached {} in {} ms
+      test_moonraker: Moonraker {}
+      test_klipper: "Klipper: {}"
+      test_unauthorized: API key refused
+      test_unauthorized_body: Moonraker answered, but didn't accept the API key. Check the key, or the trusted clients in
+        moonraker.conf.
+      test_failed: No connection to {}
+      test_failed_body: "Check the address and that the printer is on. Details: {}"
+      test_timeout: No answer within {} s. Check the address and that the printer is on, or raise the timeout.
     import_settings: Import Settings
     remove_printer: Remove Printer
     reset_notifications: Reset Notifications DB
-    no_values_found: No values Found!
     fetching_additional_settings: "@:general.fetching additional settings from network…"
     could_not_fetch_additional: Could not fetch additional settings!
     fetch_error_hint: Ensure the machine is reachable, and Mobileraker is connected
@@ -796,6 +893,11 @@ pages:
       body: "You are about to remove the printer '{}' connected at '{}'. \n\nConfirm
         your action."
     general:
+      group_printer: Printer
+      group_access: Access
+      group_advanced: Advanced
+      advanced_title: SSL and HTTP headers
+      advanced_note: Only needed behind a proxy or with your own certificate.
       displayname: Displayname
       printer_addr: Printer - Address
       ws_addr: Websocket - Address
@@ -830,12 +932,21 @@ pages:
       steps_move_short: "@:pages.printer_edit.motion_system.steps_move"
       steps_baby: Z-Offset steps
       steps_baby_short: Z-Steps
+      invert_title: Invert axes
+      invert_note: Flips the jog buttons when an axis moves the wrong way.
+      speed_title: Jog speed
+      steps_move_title: Move steps · mm
+      steps_move_note: Buttons on the move card. Up to {}.
+      steps_baby_title: Z-offset steps · mm
+      steps_baby_note: Buttons for baby-stepping. Up to {}.
     extruders:
       title: Extruder(s)
       feedrate: Extruder feedrate
       feedrate_short: Feedrate
       steps_extrude: Extrude steps
       steps_extrude_short: "@:pages.printer_edit.extruders.steps_extrude"
+      extrusion_title: Extrusion
+      steps_extrude_title: Extrude steps · mm
       filament:
 
         loading_distance: Extruder Nozzle Distance
@@ -856,10 +967,44 @@ pages:
         load_gcode_helper: G-Code to load filament
         unload_gcode: Filament Unload G-Code
         unload_gcode_helper: G-Code to unload filament
+        title: Load and unload filament
+        mode_builtin: Built-in
+        mode_custom_gcode: Custom G-code
+        builtin_note: Moves the filament to the nozzle, then purges. Distances from the extruder gear.
+        custom_note: Runs your G-code instead of the built-in steps.
+        distance: Distance
+        speed: Speed
+        purge: Purge
+        purge_speed_short: Purge speed
+        load_gcode_short: Load
+        unload_gcode_short: Unload
     cams:
+      add: Add webcam
+      from_config: Set in moonraker.conf
+      read_only_body: It is set in moonraker.conf. Change it there.
+      service_unsupported: Can't be played in the app yet
+      service_mjpeg_adaptive: MJPEG streamer (adaptive)
+      service_note_webrtc: Low latency · Supporter feature
+      gone: This webcam no longer exists
+      stream_group: Stream
+      name_hint: e.g. Nozzle
+      snapshot_group: Snapshot
+      notification_pictures: Notifications use the snapshot as their picture.
+      no_notification_pictures: This service gives notifications no picture.
+      notification_pictures_short: Notifications get pictures
+      no_notification_pictures_short: No notification pictures
+      image_group: Picture
+      flip: Flip
+      flip_horizontal_short: Horizontal
+      flip_vertical_short: Vertical
+      invalid_url: Not a valid address. Use a path like /webcam/?action=stream or a full http(s) address.
+      delete: Delete webcam
+      delete_title: Delete webcam?
+      delete_body: '"{}" is removed from the printer for every device.'
       target_fps: Target FPS
       new_cam: New Webcam
-      no_webcams: No Webcams added!
+      empty_title: No webcams yet
+      empty_body: Add a camera stream to watch prints on the dashboard. Webcams also give notifications a picture.
       stream_url: Stream URL
       snapshot_url: Snapshot URL
       default_url: Default URL
@@ -871,11 +1016,38 @@ pages:
       cam_name_already_present: A webcam with this name already exists!
       error_fetching: Error fetching webcams
     macros:
+      list_note: Tabs on the macro card, in this order.
+      add_group: Add group
+      count:
+        zero: No macros
+        one: 1 macro
+        other: '{} macros'
+      hidden_count:
+        one: 1 hidden
+        other: '{} hidden'
+      gone_count:
+        one: 1 macro is gone from the printer config
+        other: '{} macros are gone from the printer config'
+      gone: This group no longer exists
+      default_note: Macros that are in no other group show up here. This group can't be renamed or deleted.
+      name_hint: e.g. Prep
+      group_note: Drag to change the order. Tap a macro for when it shows.
+      add_macros: Add macros
+      delete_group: Delete group
+      delete_group_title: Delete group?
+      delete_group_body: '"{}" is removed from the macro card on every device. Its macros move to the default group.'
+      macro_gone: Gone from the printer config
+      hidden: Hidden
+      no_states: Shown in no print state
+      only_while: 'Only while: {}'
+      hide: Hide
+      show: Show
       default_grp: Default
       new_macro_grp: New Macro - Group
       no_macros_available: No Macros available!
-      no_macros_found: No Macros found!
-      no_macros_in_grp: No macros in the group!
+      empty_title: No macros on {}
+      empty_body: Macros come from the printer's Klipper config. Once it has some, they show up here and you can sort them into tabs.
+      add_first_macro: Add your first macro
       deleted_grp: Deleted group {}
       macros: Macros
       default_name: New Macro Group
@@ -885,7 +1057,17 @@ pages:
         other: Moved {} macros to default group!
       macro_removed: The macro was not found and will be removed automatically shortly
     presets:
+      list_note: Buttons on the temperature card, in this order.
+      add: Add preset
+      gone: This preset no longer exists
+      temperatures: Temperatures
+      temperatures_note: Up to {} °C for the hotend and {} °C for the bed, from the printer config.
+      delete: Delete preset
+      delete_title: Delete preset?
+      delete_body: '"{}" is removed from the temperature card on every device.'
       no_presets: No Presets added!
+      empty_title: No presets yet
+      empty_body: 'A preset heats the hotend and bed in one tap, for example PLA at 210 °C / 60 °C.'
       hotend_temp: "@:pages.dashboard.general.temp_card.hotend Temperature"
       bed_temp: "@:pages.dashboard.general.temp_card.bed Temperature"
       new_preset: New Preset
@@ -930,6 +1112,11 @@ pages:
       subtitle: |-
         To determine if Mobileraker should use the remote connection, grant location access. This allows the app to fetch the name of the current WiFi Network.
     local_ssid:
+      add_current: Add current Wi-Fi
+      add_manually: Enter name
+      already_added: '"{}" is already in the list.'
+      too_long: Wi-Fi names have at most {} bytes.
+      group_note: On these networks the app connects to the printer directly, elsewhere through the remote connection.
       section_header: Smart Switching
       no_ssids: No WiFi name added!
       helper: Smart switching makes the app automatically switch between the local
@@ -948,15 +1135,22 @@ pages:
     temp_ordering:
       title: Temperature Sensor UI-Ordering
       helper: Change the order of the temperature sensors on the dashboard.
-      no_sensors: No temperature sensors found!
+      empty_title: No sensors to sort
+      empty_body: Heaters and temperature sensors come from the printer's Klipper config.
     fan_ordering:
       title: Fan UI-Ordering
       helper: Change the order of the fans on the dashboard.
-      no_fans: No fans found!
+      empty_title: No fans to sort
+      empty_body: Fans come from the printer's Klipper config.
     misc_ordering:
       title: Misc Element UI-Ordering
       helper: Change the order of the miscellaneous elements on the dashboard.
-      no_controls: No misc elements found!
+      empty_title: No outputs to sort
+      empty_body: LEDs, output pins and filament sensors come from the printer's Klipper config.
+    power_ordering:
+      title: Power devices
+      empty_title: No power devices
+      empty_body: Power devices come from the [power] sections in moonraker.conf.
     settings_imported:
       title: Settings imported!
       message: Applied selected settings. Remember to save the form.
@@ -1008,7 +1202,7 @@ pages:
       ws_helper: Optional, WebSocket endpoint of Moonraker
       section_security: Security
       section_headers: HTTP-Headers
-      empty_headers: No Headers added!
+      empty_headers: No extra headers. Most setups don't need any.
     test_connection:
       section_connection: Connection Data
       ws_url_label: Resulting WebSocket-URL
@@ -2122,8 +2316,15 @@ components:
       error_sensor: "{} SENSOR OPEN"
       error_detail: "bowden {} % · tap to recover ›"
       error_detail_short: "tap to recover ›"
+  http_headers:
+    invalid_name: Use letters, digits and - only, no spaces or colons.
+    duplicate: This header is already set.
+    empty_value: (empty)
   segment_form_field:
+    empty: None yet. Each value you add becomes a button.
     duplicate_error: Value already present.
+    new_value: New step
+    removed: Removed {}
 dialogs:
   sudo_password:
     title: Sudo password
@@ -2344,6 +2545,12 @@ dialogs:
       min: Enter a value of at least {}
       range: Enter a value between {} and {}
 bottom_sheets:
+  macro_settings:
+    visible: Show on the macro card
+    visible_hint: Hidden macros stay in the group.
+    states: Show while
+    no_states: Pick at least one state, or the macro never shows.
+    group: Group
   update_log:
     title:
       running:
@@ -2441,6 +2648,24 @@ bottom_sheets:
         url_label: Self-Hosted URL
         url_hint: The base URL of the self-hosted Obico instance
   manage_macros_in_grp:
+    add_to: Add to {}
+    search: Search {} macros
+    none_left: All macros are in this group already.
+    no_match: No macro matches "{}".
+    no_match_hint: Search finds display names and Klipper names, like LOAD_FILAMENT.
+    in_group: In {}
+    moves_from: Moves from {}
+    selected:
+      zero: None selected
+      one: 1 selected
+      other: '{} selected'
+    moving:
+      one: 1 moves
+      other: '{} move'
+    add_n:
+      zero: Add
+      one: Add 1
+      other: Add {}
     title: Add Macros
     hint: Select macros for group {}
   signIn:

@@ -25,11 +25,14 @@ class SslSettingsFormField extends StatelessWidget {
     required this.name,
     this.initialCertificateDER,
     this.initialTrustSelfSigned = false,
+    this.showHeader = true,
   });
 
   final String name;
   final String? initialCertificateDER;
   final bool initialTrustSelfSigned;
+
+  final bool showHeader;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +50,7 @@ class SslSettingsFormField extends StatelessWidget {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SectionHeader(title: tr('pages.printer_edit.ssl.title')),
+            if (showHeader) SectionHeader(title: tr('pages.printer_edit.ssl.title')),
             InputDecorator(
               decoration: const InputDecoration(border: InputBorder.none, contentPadding: EdgeInsets.all(0)),
               child: SwitchListTile(

@@ -19,7 +19,6 @@ import 'package:mobileraker/ui/components/dialog/dashboard_page_settings_dialog.
 import 'package:mobileraker/ui/components/dialog/edit_form/num_edit_form_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/exclude_object/exclude_object_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/filament_operation_dialog.dart';
-import 'package:mobileraker/ui/components/dialog/http_headers/http_header_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/import_settings/import_settings_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/info_dialog.dart';
 import 'package:mobileraker/ui/components/dialog/led_rgbw/led_rgbw_dialog.dart';
@@ -36,7 +35,6 @@ import 'package:mobileraker_pro/service/ui/pro_dialog_type.dart';
 import 'package:mobileraker_pro/spoolman/ui/adjust_spool_filament_dialog.dart';
 
 import '../../ui/components/dialog/dashboard_component_settings_dialog.dart';
-import '../../ui/components/dialog/macro_settings/macro_settings_dialog.dart';
 import '../../ui/components/dialog/supporter_only_dialog.dart';
 import '../../ui/components/dialog/text_input/text_input_dialog.dart';
 
@@ -54,9 +52,7 @@ enum DialogType implements DialogIdentifierMixin {
   manualOffset,
   bedScrewAdjust,
   tipping,
-  httpHeader,
   textInput,
-  macroSettings,
   screwsTiltAdjust,
   dashboardPageSettings,
   dashboardComponentSettings,
@@ -99,10 +95,8 @@ class DialogServiceImpl implements DialogService {
     DialogType.manualOffset: (r, c) => ManualOffsetDialog(request: r, completer: c),
     DialogType.bedScrewAdjust: (r, c) => BedScrewAdjustDialog(request: r, completer: c),
     DialogType.tipping: (r, c) => TippingDialog(request: r, completer: c),
-    DialogType.httpHeader: (r, c) => HttpHeaderDialog(request: r, completer: c),
     DialogType.textInput: (r, c) => TextInputDialog(request: r, completer: c),
     CommonDialogs.supporterOnlyFeature: (r, c) => SupporterOnlyDialog(request: r, completer: c),
-    DialogType.macroSettings: (r, c) => MacroSettingsDialog(request: r, completer: c),
     DialogType.screwsTiltAdjust: (r, c) => ScrewsTiltAdjustDialog(request: r, completer: c),
     DialogType.dashboardPageSettings: (r, c) => DashboardPageSettingsDialog(request: r, completer: c),
     DialogType.dashboardComponentSettings: (r, c) => DashboardComponentSettingsDialog(request: r, completer: c),

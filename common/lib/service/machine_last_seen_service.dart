@@ -7,6 +7,7 @@ import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:common/util/logger.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../network/json_rpc_client.dart';
@@ -16,12 +17,17 @@ part 'machine_last_seen_service.g.dart';
 @riverpod
 MachineLastSeenService machineLastSeenService(Ref ref, String machineUUID) {
   ref.keepAlive();
-  return MachineLastSeenService(ref, machineUUID);
+  return MachineLastSeenService(ref, machineUUID)..trackLastSeen();
 }
 
 @riverpod
-DateTime? machineLastSeen(Ref ref, String machineUUID) =>
-    ref.watch(machineLastSeenServiceProvider(machineUUID)).getLastSeen();
+DateTime? machineLastSeen(Ref ref, String machineUUID) {
+  final service = ref.watch(machineLastSeenServiceProvider(machineUUID));
+  // Re-read whenever a new time is stored, like the setting providers do.
+  final sub = Hive.box('settingsbox').watch(key: service.lastSeenKey.key).listen((_) => ref.invalidateSelf());
+  ref.onDispose(sub.cancel);
+  return service.getLastSeen();
+}
 
 class MachineLastSeenService {
   MachineLastSeenService(this.ref, this.machineUUID);
@@ -47,9 +53,10 @@ class MachineLastSeenService {
       try {
         talker.info(
             'machineLastSeenService($machineUUID): machine with UUID $machineUUID changed state: $previous ${next}');
-        if (next.value == ClientState.connected) {
+        // Connecting and losing the connection both mark the last time the machine was reachable.
+        if (next.value == ClientState.connected || previous?.value == ClientState.connected) {
           talker.info(
-              'machineLastSeenService($machineUUID): machine with UUID $machineUUID is connected, will update lastSeen');
+              'machineLastSeenService($machineUUID): machine with UUID $machineUUID was reachable, will update lastSeen');
           updateLastSeen(DateTime.now());
         }
       } catch (e, s) {

@@ -164,7 +164,7 @@ class _NavHeader extends HookConsumerWidget {
             InkWell(
               onTap: () {
                 if (selectedMachine.hasValue && selectedMachine.value != null) {
-                  controller.pushingTo('/printer/edit', arguments: selectedMachine.requireValue!);
+                  controller.pushingTo('/printer/${selectedMachine.requireValue!.uuid}/edit');
                 } else {
                   controller.pushingTo('/printer/add');
                 }
@@ -369,7 +369,7 @@ class _MachineTile extends ConsumerWidget {
               Navigator.pop(context);
               ref.read(selectedMachineServiceProvider).selectMachine(machine);
             },
-      onLongPress: () => ref.read(navWidgetControllerProvider.notifier).pushingTo('/printer/edit', arguments: machine),
+      onLongPress: () => ref.read(navWidgetControllerProvider.notifier).pushingTo('/printer/${machine.uuid}/edit'),
     );
   }
 }

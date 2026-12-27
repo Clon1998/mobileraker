@@ -37,7 +37,9 @@ sealed class KlipperInstance with _$KlipperInstance {
       @Default([]) List<String> registeredDirectories,
       @Default([]) List<String> warnings,
       @JsonKey(toJson: _moonrakerToVersion, fromJson: _moonrakerFromVersion) required MoonrakerVersion moonrakerVersion,
-      @JsonKey(name: 'state_message') String? klippyStateMessage}) = _KlipperInstance;
+      @JsonKey(name: 'state_message') String? klippyStateMessage,
+      // From printer.info, e.g. "v0.13.0-41-g1a2b3c4". Null until Klipper answered.
+      String? softwareVersion}) = _KlipperInstance;
 
   bool get hasTimelapseComponent => components.contains('timelapse');
 

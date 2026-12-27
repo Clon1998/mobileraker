@@ -232,7 +232,7 @@ class _Actions extends ConsumerWidget {
           ),
         ));
         buttons.add(ElevatedButton(
-          onPressed: () => ref.read(goRouterProvider).pushNamed(AppRoute.printerEdit.name, extra: machine),
+          onPressed: () => ref.read(goRouterProvider).pushNamed(AppRoute.printerEdit.name, pathParameters: {'machineUUID': machine.uuid}),
           style: ElevatedButton.styleFrom(
             iconSize: 18,
             backgroundColor: themeData.colorScheme.secondary,

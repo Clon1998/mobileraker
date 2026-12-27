@@ -368,7 +368,7 @@ class _ConnectionErrorWidget extends StatelessWidget {
                   actionButton,
                   if (showEditAction)
                     TextButton.icon(
-                      onPressed: () => context.pushNamed(AppRoute.printerEdit.name, extra: machine),
+                      onPressed: () => context.pushNamed(AppRoute.printerEdit.name, pathParameters: {'machineUUID': machine.uuid}),
                       icon: const Icon(Icons.edit),
                       label: const Text('components.connection_watcher.edit_machine_settings').tr(),
                     ),

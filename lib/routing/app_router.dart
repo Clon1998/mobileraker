@@ -46,6 +46,7 @@ import 'package:mobileraker/ui/screens/paywall/perks/supporter_benefits_page.dar
 import 'package:common/data/enums/supporter_perk.dart';
 import 'package:mobileraker/ui/screens/printers/add/printers_add_page.dart';
 import 'package:mobileraker/ui/screens/printers/edit/printer_edit_page.dart';
+import 'package:mobileraker/ui/screens/printers/edit/printer_edit_section.dart';
 import 'package:mobileraker/ui/screens/qr_scanner/qr_scanner_page.dart';
 import 'package:mobileraker/ui/screens/setting/imprint/imprint_view.dart';
 import 'package:mobileraker/ui/screens/setting/log/log_page.dart';
@@ -96,6 +97,8 @@ enum AppRoute implements RouteDefinitionMixin {
   dashBoard,
   overview,
   printerEdit,
+  printerEdit_section,
+  printerEdit_item,
   fullCam,
   printerAdd,
   printerGroups,
@@ -575,12 +578,30 @@ GoRouter goRouterImpl(Ref ref) {
         builder: (_, __) => const SizedBox(),
         routes: [
           GoRoute(
-            path: 'edit',
+            path: ':machineUUID/edit',
             name: AppRoute.printerEdit.name,
-            builder: (context, state) {
-              return PrinterEditPage(machine: state.extra as Machine);
-              // return PrinterEditPage(machine: state.extra! as Machine);
-            },
+            builder: (context, state) => PrinterEditPage(machineUUID: state.pathParameters['machineUUID']!),
+            routes: [
+              GoRoute(
+                path: ':section',
+                name: AppRoute.printerEdit_section.name,
+                builder: (context, state) => PrinterEditSectionPage(
+                  machineUUID: state.pathParameters['machineUUID']!,
+                  section: PrinterEditSection.values.byName(state.pathParameters['section']!),
+                ),
+                routes: [
+                  GoRoute(
+                    path: ':item',
+                    name: AppRoute.printerEdit_item.name,
+                    builder: (context, state) => PrinterEditItemPage(
+                      machineUUID: state.pathParameters['machineUUID']!,
+                      section: PrinterEditSection.values.byName(state.pathParameters['section']!),
+                      itemId: state.pathParameters['item']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           GoRoute(path: 'add', name: AppRoute.printerAdd.name, builder: (context, state) => const PrinterAddPage()),
         ],

@@ -67,6 +67,38 @@ class FakeWebcamService extends Fake implements WebcamService {
     deletedBulks.add(cams);
     return cams;
   }
+
+  /// Webcams stored one at a time; a new one gets a uid like Moonraker gives it.
+  final List<WebcamInfo> saved = [];
+  final List<WebcamInfo> deleted = [];
+
+  /// Fails the next single save or delete.
+  Object? fail;
+
+  /// Called after a single save or delete, like Moonraker announcing the change.
+  void Function()? onChanged;
+
+  @override
+  Future<WebcamInfo> addOrModifyWebcamInfo(WebcamInfo cam) async {
+    if (fail case final error?) {
+      fail = null;
+      throw error;
+    }
+    final stored = cam.uid == null ? cam.copyWith(uid: 'new-${saved.length + 1}') : cam;
+    saved.add(stored);
+    onChanged?.call();
+    return stored;
+  }
+
+  @override
+  Future<void> deleteWebcamInfo(WebcamInfo cam) async {
+    if (fail case final error?) {
+      fail = null;
+      throw error;
+    }
+    deleted.add(cam);
+    onChanged?.call();
+  }
 }
 
 /// Records theme selections instead of changing the app theme.

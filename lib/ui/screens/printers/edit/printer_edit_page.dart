@@ -3,271 +3,636 @@
  * All rights reserved.
  */
 
-import 'package:common/data/enums/supporter_perk.dart';
-import 'package:collection/collection.dart';
-import 'package:common/data/dto/octoeverywhere/app_portal_result.dart';
-import 'package:common/data/enums/machine_action_enum.dart';
+import 'dart:math' as math;
+
 import 'package:common/data/model/hive/machine.dart';
-import 'package:common/data/model/hive/octoeverywhere.dart';
-import 'package:common/data/model/hive/remote_interface.dart';
+import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
-import 'package:common/data/model/moonraker_db/webcam_info.dart';
-import 'package:common/data/model/sheet_action_mixin.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
-import 'package:common/service/app_router.dart';
+import 'package:common/service/date_format_service.dart';
 import 'package:common/service/device_fcm_settings_service.dart';
-import 'package:common/service/firebase/remote_config.dart';
+import 'package:common/service/machine_last_seen_service.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/misc_providers.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/webcam_service.dart';
 import 'package:common/service/payment_service.dart';
-import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/service/ui/dialog_service_interface.dart';
 import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/service/ui/theme_service.dart';
 import 'package:common/ui/components/nav/nav_rail_view.dart';
-import 'package:common/ui/components/responsive_limit.dart';
-import 'package:common/ui/components/simple_error_widget.dart';
 import 'package:common/ui/components/notice_card.dart';
-import 'package:common/util/extensions/async_ext.dart';
+import 'package:common/ui/components/responsive_limit.dart';
+import 'package:common/ui/theme/theme_pack.dart';
+import 'package:common/util/extensions/build_context_extension.dart';
 import 'package:common/util/extensions/klippy_extension.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/logger.dart';
-import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:flutter_svg_provider/flutter_svg_provider.dart';
-import 'package:flutter_vector_icons/flutter_vector_icons.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
-import 'package:gap/gap.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooks_riverpod/experimental/mutation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mobileraker/routing/app_router.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
 import 'package:mobileraker/service/ui/dialog_service_impl.dart';
-import 'package:common/ui/bottomsheet/action_bottom_sheet.dart';
-import 'package:mobileraker/ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
 import 'package:mobileraker/ui/components/dialog/import_settings/import_settings_dialog.dart';
-import 'package:mobileraker/ui/components/machine_state_indicator.dart';
-import 'package:mobileraker/ui/screens/printers/components/remote_machine_settings_form_field.dart';
-import 'package:mobileraker/ui/screens/printers/components/webcams_form_field.dart';
-import 'package:mobileraker/util/validator/custom_form_builder_validators.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:progress_indicators/progress_indicators.dart';
-import 'package:shimmer/shimmer.dart';
 
-import '../../../components/async_value_widget.dart';
-import '../components/home_network_list_form_field.dart';
-import '../components/http_headers_form_field.dart';
-import '../components/section_header.dart';
-import '../components/ssl_settings_form_field.dart';
+import '../../setting/components/settings_category_avatar.dart';
+import '../../setting/components/settings_tiles.dart';
+import 'components/printer_edit_scope.dart';
+import 'printer_edit_section.dart';
+import 'sections/remote_access_section.dart';
 
-final _formKey = GlobalKey<FormBuilderState>();
+/// Min. width for showing the selected section next to the list, like the settings page.
+const double _listDetailMinWidth = 720;
+const double _maxListWidth = 400;
 
-final _isSaving = Mutation();
+/// The printer settings hub: what is stored on this phone, what is stored on the printer, and actions.
+///
+/// Each row opens a page with its own form and save bar (on large screens next to the list).
+class PrinterEditPage extends HookConsumerWidget {
+  const PrinterEditPage({super.key, required this.machineUUID});
 
-enum _FormFields {
-  printerName,
-  printerAddress,
-  printerApiKey,
-  printerConnectionTimeout,
-  printerThemePack,
-  printerHttpHeaders,
-  printerSslSettings,
-  printerHomeSsids,
-  printerRemoteConnections,
-  printerWebcams,
-  printerRemoteSettings,
+  final String machineUUID;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final machine = ref.watch(machineProvider(machineUUID));
+    final selection = useValueNotifier(PrinterEditSection.connection);
+    final detailDirty = useValueNotifier(false);
+    final detailGeneration = useState(0);
+
+    final value = machine.value;
+    return RailScaffold(
+      appBar: AppBar(
+        title: Text(value?.name ?? tr('pages.printer_edit.hub.title'), maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      body: switch (machine) {
+        AsyncValue(value: final m?) => LayoutBuilder(
+          builder: (context, constraints) {
+            if (!context.isLargerThanCompact || constraints.maxWidth < _listDetailMinWidth) {
+              return Center(
+                child: ResponsiveLimit(child: _HubList(machine: m)),
+              );
+            }
+            return _HubSelection(
+              notifier: selection,
+              dirty: detailDirty,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: math.min(_maxListWidth, constraints.maxWidth * 0.4),
+                    child: _HubList(machine: m),
+                  ),
+                  const VerticalDivider(width: 1),
+                  Expanded(
+                    child: ValueListenableBuilder(
+                      valueListenable: selection,
+                      builder: (context, selected, _) => PrinterEditScope(
+                        dirty: detailDirty,
+                        onSaved: () => detailGeneration.value++,
+                        child: KeyedSubtree(
+                          // A new selection, or a save, starts the section over from the stored values.
+                          key: ValueKey((selected, detailGeneration.value)),
+                          child: selected.build(machineUUID),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        AsyncValue(hasError: true, :final error) => Center(child: Text(error.toString())),
+        AsyncValue(isLoading: false) => Center(child: const Text('pages.printer_edit.hub.removed').tr()),
+        _ => const Center(child: CircularProgressIndicator.adaptive()),
+      },
+    );
+  }
 }
 
-class PrinterEditPage extends HookConsumerWidget {
-  const PrinterEditPage({super.key, required this.machine});
+/// The section shown next to the list on large screens, and whether it has unsaved changes.
+class _HubSelection extends InheritedWidget {
+  const _HubSelection({required this.notifier, required this.dirty, required super.child});
+
+  final ValueNotifier<PrinterEditSection> notifier;
+  final ValueNotifier<bool> dirty;
+
+  static _HubSelection? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_HubSelection>();
+
+  @override
+  bool updateShouldNotify(_HubSelection oldWidget) => notifier != oldWidget.notifier || dirty != oldWidget.dirty;
+}
+
+class _HubList extends ConsumerWidget {
+  const _HubList({required this.machine});
 
   final Machine machine;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSaving = ref.watch(_isSaving).isPending;
-    return RailScaffold(
-      appBar: AppBar(
-        title: const Text(
-          'pages.printer_edit.title',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ).tr(args: [machine.name]),
-        actions: [
-          MachineStateIndicator(machine),
-          IconButton(
-            icon: const Icon(Icons.more_vert),
-            onPressed: () {
-              onMoreActionsTap(ref, machine);
-            },
+    final uuid = machine.uuid;
+    final clientState = ref.watch(jrpcClientStateProvider(uuid)).value;
+    final klipper = ref.watch(klipperProvider(uuid)).value;
+    final settings = ref.watch(machineSettingsProvider(uuid));
+    final webcams = ref.watch(allWebcamInfosProvider(uuid));
+    final permission = ref.watch(permissionStatusProvider(Permission.location)).value;
+    final themePacks = ref.watch(themePackProvider);
+    final isSupporter = ref.watch(isSupporterProvider);
+
+    final connected = clientState == ClientState.connected;
+    final klippyReady = connected && (klipper?.klippyCanReceiveCommands ?? false);
+    final connecting = clientState == null || clientState == ClientState.connecting;
+    final settingsValue = connected ? settings.value : null;
+    final remoteIssue = locationPermissionMissing(permission) && machine.localSsids.isNotEmpty;
+
+    bool enabled(PrinterEditSection s) {
+      if (!s.onPrinter) return true;
+      if (!connected || settingsValue == null) return false;
+      return !s.needsKlipper || klippyReady;
+    }
+
+    String? summary(PrinterEditSection s) => switch (s) {
+      PrinterEditSection.connection => _connectionSummary(machine),
+      PrinterEditSection.remote => [
+        remoteConnectionSummary((machine.octoEverywhere, machine.remoteInterface, machine.obicoTunnel)) ??
+            tr('pages.printer_edit.hub.no_remote'),
+        if (machine.localSsids.isNotEmpty) plural('pages.printer_edit.hub.n_home_networks', machine.localSsids.length),
+      ].join(' · '),
+      PrinterEditSection.theme =>
+        !isSupporter
+            ? tr('pages.printer_edit.hub.supporter_feature')
+            : (machine.printerThemePack >= 0 && machine.printerThemePack < themePacks.length)
+            ? themePacks[machine.printerThemePack].name
+            : tr('pages.printer_edit.general.app_theme'),
+      PrinterEditSection.webcams =>
+        connected && webcams.hasValue ? plural('pages.printer_edit.hub.n_webcams', webcams.value!.length) : null,
+      _ when settingsValue == null => null,
+      _ => _printerSummary(s, settingsValue),
+    };
+
+    Widget tile(PrinterEditSection s, {bool issue = false}) => _SectionTile(
+      key: ValueKey(s),
+      section: s,
+      machineUUID: uuid,
+      enabled: enabled(s),
+      summary: summary(s),
+      // Skeleton while the printer's data loads; disabled rows that won't load show why in the notice instead.
+      loading: s.onPrinter && summary(s) == null && (connecting || (connected && settings.isLoading)),
+      issue: issue,
+    );
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
+      children: [
+        _HubHeader(machine: machine),
+        const SizedBox(height: 12),
+        SettingsGroup(
+          title: tr('pages.printer_edit.hub.on_phone'),
+          note: tr('pages.printer_edit.hub.on_phone_note'),
+          children: [
+            tile(PrinterEditSection.connection),
+            tile(PrinterEditSection.remote, issue: remoteIssue),
+            tile(PrinterEditSection.theme),
+          ],
+        ),
+        SettingsGroup(
+          title: tr('pages.printer_edit.hub.on_printer'),
+          note: tr('pages.printer_edit.hub.on_printer_note'),
+          notice: switch (()) {
+            _ when !connecting && !connected => _OfflineNotice(machine: machine),
+            _ when connected && settings.hasError && !settings.isLoading => _SettingsErrorNotice(machineUUID: uuid),
+            _ when connected && klipper != null && !klippyReady => _KlipperNotice(message: klipper.statusMessage),
+            _ => null,
+          },
+          children: [for (final s in PrinterEditSection.values.where((s) => s.onPrinter)) tile(s)],
+        ),
+        SettingsGroup(
+          title: tr('pages.printer_edit.hub.actions'),
+          children: [_HubActions(machine: machine, connected: connected, settings: settingsValue)],
+        ),
+      ],
+    );
+  }
+}
+
+String _connectionSummary(Machine machine) {
+  final uri = machine.httpUri;
+  final address = uri.hasPort ? '${uri.host}:${uri.port}' : uri.host;
+  return [
+    address,
+    if (machine.apiKey?.isNotEmpty == true) tr('pages.printer_edit.hub.api_key_set'),
+    if (uri.scheme == 'https') 'HTTPS',
+  ].join(' · ');
+}
+
+String _printerSummary(PrinterEditSection s, MachineSettings settings) {
+  final unit = tr('pages.printer_edit.hub.speed_unit');
+  return switch (s) {
+    PrinterEditSection.motion => [
+      'X/Y ${settings.speedXY} $unit',
+      'Z ${settings.speedZ} $unit',
+      if (settings.inverts.any((e) => e)) tr('pages.printer_edit.hub.inverted'),
+    ].join(' · '),
+    PrinterEditSection.extruder => [
+      '${settings.extrudeFeedrate} $unit',
+      tr(
+        settings.useCustomFilamentGCode
+            ? 'pages.printer_edit.extruders.filament.mode_custom_gcode'
+            : 'pages.printer_edit.extruders.filament.mode_builtin',
+      ),
+    ].join(' · '),
+    PrinterEditSection.macros => plural('pages.printer_edit.hub.n_macro_groups', settings.macroGroups.length),
+    PrinterEditSection.presets => plural('pages.printer_edit.hub.n_presets', settings.temperaturePresets.length),
+    PrinterEditSection.order => tr('pages.printer_edit.hub.order_summary'),
+    _ => '',
+  };
+}
+
+class _SectionTile extends StatelessWidget {
+  const _SectionTile({
+    super.key,
+    required this.section,
+    required this.machineUUID,
+    required this.enabled,
+    required this.summary,
+    required this.loading,
+    this.issue = false,
+  });
+
+  final PrinterEditSection section;
+  final String machineUUID;
+  final bool enabled;
+  final String? summary;
+  final bool loading;
+  final bool issue;
+
+  @override
+  Widget build(BuildContext context) {
+    final themeData = Theme.of(context);
+    final hub = _HubSelection.maybeOf(context);
+    final selected = hub != null && hub.notifier.value == section;
+
+    return ListTile(
+      enabled: enabled,
+      leading: Opacity(
+        opacity: enabled ? 1 : 0.38,
+        child: SettingsCategoryAvatar(icon: section.icon, seedColor: section.seedColor),
+      ),
+      title: Text(section.title),
+      subtitle: AnimatedSwitcher(
+        duration: kThemeAnimationDuration,
+        // Start-aligned like a plain subtitle; the default centers it.
+        layoutBuilder: (current, previous) => Stack(
+          alignment: AlignmentDirectional.centerStart,
+          children: [...previous, ?current],
+        ),
+        child: loading
+            ? Align(
+                key: const ValueKey('loading'),
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: SizedBox(
+                    width: 120,
+                    height: 10,
+                    child: DecoratedBox(
+                      decoration: ShapeDecoration(
+                        shape: const StadiumBorder(),
+                        color: themeData.colorScheme.onSurfaceVariant.withValues(alpha: 0.16),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : Text(summary ?? '', key: ValueKey(summary), maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      trailing: issue
+          ? Badge(
+              backgroundColor: noticeTintColor(context, NoticeSeverity.error),
+              textColor: noticeOnTintColor(context, NoticeSeverity.error),
+              textStyle: themeData.textTheme.labelMedium,
+              largeSize: 20,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              label: Text(plural('pages.setting.issues', 1)),
+            )
+          : null,
+      selected: selected,
+      selectedTileColor: themeData.colorScheme.primary.withValues(alpha: 0.12),
+      onTap: () => _open(context, hub),
+    );
+  }
+
+  Future<void> _open(BuildContext context, _HubSelection? hub) async {
+    if (hub == null) {
+      context.pushNamed(
+        AppRoute.printerEdit_section.name,
+        pathParameters: {'machineUUID': machineUUID, 'section': section.name},
+      );
+      return;
+    }
+    if (hub.notifier.value == section) return;
+    if (hub.dirty.value) {
+      final container = ProviderScope.containerOf(context, listen: false);
+      final res = await container
+          .read(dialogServiceProvider)
+          .showDangerConfirm(
+            title: tr('pages.printer_edit.hub.discard_title'),
+            body: tr('pages.printer_edit.hub.discard_body', args: [hub.notifier.value.title]),
+            actionLabel: tr('general.discard'),
+            dismissLabel: tr('pages.printer_edit.hub.keep_editing'),
+          );
+      if (res?.confirmed != true) return;
+    }
+    hub.notifier.value = section;
+  }
+}
+
+/// Name, address and how the app reaches the printer, tinted in the printer's theme.
+class _HubHeader extends ConsumerWidget {
+  const _HubHeader({required this.machine});
+
+  final Machine machine;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = Theme.of(context);
+    final themePacks = ref.watch(themePackProvider);
+    final isSupporter = ref.watch(isSupporterProvider);
+    final clientState = ref.watch(jrpcClientStateProvider(machine.uuid)).value;
+    final clientType = ref.watch(jrpcClientTypeProvider(machine.uuid));
+    final klipper = ref.watch(klipperProvider(machine.uuid)).value;
+    final printerIcon = watchPrinterIcon(ref, machine.uuid);
+
+    // The printer's own theme if it has one, so the header shows which printer this is at a glance.
+    final pack = isSupporter && machine.printerThemePack >= 0 && machine.printerThemePack < themePacks.length
+        ? themePacks[machine.printerThemePack]
+        : null;
+    final packTheme = pack == null
+        ? themeData
+        : (themeData.brightness == Brightness.dark ? pack.darkTheme ?? pack.lightTheme : pack.lightTheme);
+    final scheme = packTheme.colorScheme;
+
+    final connected = clientState == ClientState.connected;
+    final version = klipper?.moonrakerVersion;
+    // Klipper reports e.g. "v0.13.0-41-g1a2b3c4"; the commit suffix is noise here.
+    final klipperVersion = klipper?.softwareVersion?.split('-').first;
+    final lastSeen = ref.watch(machineLastSeenProvider(machine.uuid))?.let(ref.watch(dateFormatServiceProvider).formatRelativeHm());
+    final textTheme = themeData.textTheme;
+
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(height: 6, color: scheme.primary),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                Row(
+                  spacing: 16,
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: scheme.primaryContainer,
+                      foregroundColor: scheme.onPrimaryContainer,
+                      child: Icon(printerIcon),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 2,
+                        children: [
+                          Text(machine.name, style: textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          Text(
+                            machine.httpUri.toString(),
+                            style: textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    _StatusPill(clientState: clientState, klippyState: klipper?.klippyState),
+                  ],
+                ),
+                if (!connected && clientState != ClientState.connecting && lastSeen != null)
+                  _HeaderChip(icon: Icons.history, label: '${tr('components.machine_card.last_seen')} $lastSeen'),
+                if (connected)
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      _HeaderChip(
+                        icon: Icons.cloud_done_outlined,
+                        label: tr('pages.printer_edit.hub.route.${clientType.name}'),
+                      ),
+                      if (klipperVersion != null) _HeaderChip(icon: Icons.memory, label: 'Klipper $klipperVersion'),
+                      if (version != null && version.major + version.minor + version.patch > 0)
+                        _HeaderChip(
+                          icon: Icons.dns_outlined,
+                          label: 'Moonraker v${version.major}.${version.minor}.${version.patch}',
+                        ),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ],
       ),
-      body: _Body(machine: machine),
-      floatingActionButton: FloatingActionButton(
-        onPressed: (() {
-          _isSaving.run(ref, (tsx) async {
-            final saved = await saveForm(
-              tsx.get(dialogServiceProvider),
-              tsx.get(snackBarServiceProvider),
-              tsx.get(machineServiceProvider),
-              tsx.get(webcamServiceProvider(machine.uuid)),
-            );
-            if (saved) tsx.get(goRouterProvider).pop(true);
-          });
-        }).unless(isSaving),
-        child: isSaving ? CircularProgressIndicator.adaptive() : const Icon(Icons.save_outlined),
-      ),
     );
   }
+}
 
-  Future<void> onMoreActionsTap(MutationTarget scope, Machine machine) async {
-    talker.info('More actions tapped, showing bottom sheet');
+/// The printer's overall state on the right of the header: connection first, then Klipper.
+class _StatusPill extends StatelessWidget {
+  const _StatusPill({required this.clientState, required this.klippyState});
 
-    final formName = _formKey.currentState?.fields[_FormFields.printerName.name]?.value as String?;
-    final machineName = formName?.isNotEmpty == true ? formName! : machine.name;
-    final formAdd = _formKey.currentState?.fields[_FormFields.printerAddress.name]?.value as String?;
-    final machineAdd = formAdd?.isNotEmpty == true ? formAdd! : machine.httpUri.toString();
+  final ClientState? clientState;
+  final KlipperState? klippyState;
 
-    await BottomSheetService.showSheetMutation.run(scope, (tsx) async {
-      final BottomSheetService sheetService = tsx.get(bottomSheetServiceProvider);
-      final SnackBarService snackBarService = tsx.get(snackBarServiceProvider);
-      final DialogService dialogService = tsx.get(dialogServiceProvider);
-      final MachineService machineService = tsx.get(machineServiceProvider);
-      final DeviceFcmSettingsService deviceFcmSettingsService = tsx.get(deviceFcmSettingsServiceProvider);
-      final GoRouter goRouter = tsx.get(goRouterProvider);
+  @override
+  Widget build(BuildContext context) {
+    final themeData = Theme.of(context);
+    final colors = themeData.extension<CustomColors>();
 
-      final remoteSettings = tsx.get(machineSettingsProvider(machine.uuid));
-
-      final jrpcState = tsx.get(jrpcClientStateProvider(machine.uuid));
-
-      final res = await sheetService.show(
-        BottomSheetConfig(
-          type: CommonSheetType.actions,
-          data: ActionBottomSheetArgs(
-            title: Text(machineName),
-            subtitle: Text(machineAdd, maxLines: 1, overflow: TextOverflow.ellipsis),
-            trailing: MachineStateIndicator(machine),
-            actions: [
-              if (remoteSettings.hasValue) MachineAction.import,
-              MachineAction.reset_token.let((it) => jrpcState.value == ClientState.connected ? it : it.disable),
-              DividerSheetAction.divider,
-              MachineAction.delete,
-            ],
-          ),
+    final (label, color) = switch (clientState) {
+      ClientState.connected => switch (klippyState) {
+        KlipperState.ready => (tr('pages.printer_edit.hub.status_ready'), colors?.success ?? Colors.green),
+        KlipperState.error => (tr(KlipperState.error.displayName), colors?.danger ?? Colors.red),
+        KlipperState.startup || null => (
+          tr(KlipperState.startup.displayName),
+          colors?.info ?? Colors.blueAccent,
         ),
-      );
+        final other => (tr(other.displayName), colors?.warning ?? Colors.orange),
+      },
+      ClientState.connecting => (tr('pages.printer_edit.hub.connecting'), colors?.info ?? Colors.blueAccent),
+      _ => (tr('pages.printer_edit.hub.status_unreachable'), colors?.danger ?? Colors.red),
+    };
 
-      // Wait for the bottom sheet to close
-      await Future.delayed(kThemeAnimationDuration);
-
-      if (res case BottomSheetResult(confirmed: true, data: MachineAction action)) {
-        talker.info('[PrinterEditPage] Bottom sheet confirmed with data: $action');
-
-        switch (action) {
-          case MachineAction.import:
-            final dRes = await dialogService.show(DialogRequest(type: DialogType.importSettings, data: machine));
-            onImportSettingsReturns(snackBarService, dRes, remoteSettings.value!);
-            break;
-          case MachineAction.reset_token:
-            final dRes = await dialogService.showDangerConfirm(
-              title: tr('pages.printer_edit.confirm_fcm_reset.title', args: [machineName]),
-              body: tr('pages.printer_edit.confirm_fcm_reset.body', args: [machineName, machineAdd]),
-              actionLabel: tr('general.clear'),
-            );
-            if (dRes?.confirmed != true) return;
-            await deviceFcmSettingsService.clearAllDeviceFcm(machine);
-            await deviceFcmSettingsService.syncDeviceFcmToMachine(machine);
-
-            break;
-          case MachineAction.delete:
-            final dRes = await dialogService.showDangerConfirm(
-              title: tr('pages.printer_edit.confirm_deletion.title', args: [machineName]),
-              body: tr('pages.printer_edit.confirm_deletion.body', args: [machineName, machineAdd]),
-              actionLabel: tr('general.delete'),
-            );
-
-            if (dRes?.confirmed != true) return;
-            talker.info('User confirmed deletion of  machine ${machine.uuid}, proceeding with delete');
-            await machineService.removeMachine(machine);
-            goRouter.pop();
-            break;
-        }
-      }
-    });
+    return AnimatedContainer(
+      duration: kThemeAnimationDuration,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: ShapeDecoration(shape: const StadiumBorder(), color: color.withValues(alpha: 0.16)),
+      child: Text(label, style: themeData.textTheme.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w600)),
+    );
   }
+}
 
-  void onImportSettingsReturns(
-    SnackBarService snackBarService,
-    DialogResponse? response,
-    MachineSettings remoteSettings,
-  ) {
-    // Note: We are sure/aware that the remot settings should be ready!
-    final formBuilderState = _formKey.currentState;
-    if (response?.confirmed != true || formBuilderState == null) return;
-    final Map<SettingReference, dynamic> toImport = response!.data;
-    if (toImport.isEmpty) return;
-    talker.info('Will import settings $toImport ${machine.name}.');
+class _HeaderChip extends StatelessWidget {
+  const _HeaderChip({required this.icon, required this.label});
 
-    final tmp = applyImportedSettings(remoteSettings, toImport);
+  final IconData icon;
+  final String label;
 
-    final current = formBuilderState.value;
-    final patched = {...current, _FormFields.printerRemoteSettings.name: tmp};
-    formBuilderState.patchValue(patched);
-    WidgetsBinding.instance.addPostFrameCallback((_) => RemoteMachineSettingsFormField.reset(formBuilderState));
-    snackBarService.show(
-      SnackBarConfig(
-        title: tr('pages.printer_edit.settings_imported.title'),
-        message: tr('pages.printer_edit.settings_imported.message'),
-        duration: const Duration(seconds: 5),
+  @override
+  Widget build(BuildContext context) {
+    final themeData = Theme.of(context);
+    return DecoratedBox(
+      decoration: ShapeDecoration(shape: const StadiumBorder(), color: themeData.colorScheme.surfaceContainerHighest),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
+          children: [
+            Icon(icon, size: 14, color: themeData.colorScheme.onSurfaceVariant),
+            Text(label, style: themeData.textTheme.labelSmall),
+          ],
+        ),
       ),
     );
   }
+}
 
-  Future<bool> saveForm(
-    DialogService dialogService,
-    SnackBarService snackBarService,
-    MachineService machineService,
-    WebcamService webcamService,
-  ) async {
-    final formBuilderState = _formKey.currentState;
-    if (formBuilderState?.saveAndValidate(autoScrollWhenFocusOnInvalid: true) != true) {
+class _OfflineNotice extends ConsumerWidget {
+  const _OfflineNotice({required this.machine});
+
+  final Machine machine;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return NoticeCard(
+      icon: const Icon(Icons.cloud_off_outlined),
+      title: const Text('pages.printer_edit.printer_not_reachable').tr(),
+      body: const Text('pages.printer_edit.hub.offline_body').tr(),
+      actionLabel: const Text('general.retry').tr(),
+      onTap: () {
+        ref.invalidate(klipperProvider(machine.uuid));
+        ref.read(jrpcClientProvider(machine.uuid)).openChannel();
+      },
+    );
+  }
+}
+
+class _SettingsErrorNotice extends ConsumerWidget {
+  const _SettingsErrorNotice({required this.machineUUID});
+
+  final String machineUUID;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return NoticeCard(
+      icon: const Icon(Icons.error_outline),
+      title: const Text('pages.printer_edit.could_not_fetch_additional').tr(),
+      body: const Text('pages.printer_edit.fetch_error_hint').tr(),
+      actionLabel: const Text('general.retry').tr(),
+      onTap: () => ref.invalidate(machineSettingsProvider(machineUUID)),
+    );
+  }
+}
+
+class _KlipperNotice extends StatelessWidget {
+  const _KlipperNotice({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return NoticeCard(
+      severity: NoticeSeverity.warning,
+      icon: const Icon(Icons.warning_amber_outlined),
+      title: const Text('pages.printer_edit.hub.klipper_not_ready_title').tr(),
+      body: Text(
+        [tr('pages.printer_edit.hub.klipper_not_ready_hub'), if (message.isNotEmpty) message.trim()].join('\n\n'),
+      ),
+    );
+  }
+}
+
+/// Copy settings, reset notifications and remove the printer.
+class _HubActions extends ConsumerWidget {
+  const _HubActions({required this.machine, required this.connected, required this.settings});
+
+  final Machine machine;
+  final bool connected;
+  final MachineSettings? settings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = Theme.of(context);
+    final danger = themeData.colorScheme.error;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          enabled: connected && settings != null,
+          leading: const Icon(Icons.file_copy_outlined),
+          title: const Text('pages.printer_edit.hub.copy_settings').tr(),
+          subtitle: const Text('pages.printer_edit.hub.copy_settings_hint').tr(),
+          onTap: () => _copySettings(ref),
+        ),
+        ListTile(
+          enabled: connected,
+          leading: const Icon(Icons.notifications_off_outlined),
+          title: const Text('pages.printer_edit.reset_notifications').tr(),
+          subtitle: const Text('pages.printer_edit.hub.reset_notifications_hint').tr(),
+          onTap: () => _resetNotifications(ref),
+        ),
+        ListTile(
+          iconColor: danger,
+          textColor: danger,
+          leading: const Icon(Icons.delete_outline),
+          title: const Text('pages.printer_edit.remove_printer').tr(),
+          subtitle: Text(
+            tr('pages.printer_edit.hub.remove_hint'),
+            style: TextStyle(color: themeData.colorScheme.onSurfaceVariant),
+          ),
+          onTap: () => _remove(context, ref),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _copySettings(WidgetRef ref) async {
+    final dialogService = ref.read(dialogServiceProvider);
+    final snackBarService = ref.read(snackBarServiceProvider);
+    final machineService = ref.read(machineServiceProvider);
+    final res = await dialogService.show(DialogRequest(type: DialogType.importSettings, data: machine));
+    if (res?.confirmed != true) return;
+    final toImport = res!.data as Map<SettingReference, dynamic>;
+    if (toImport.isEmpty || !ref.context.mounted) return;
+    final latest = ref.read(machineSettingsProvider(machine.uuid)).value ?? settings;
+    if (latest == null) return;
+    talker.info('[PrinterEditPage] Copying settings $toImport to ${machine.name}');
+    try {
+      await machineService.updateSettings(machine, applyImportedSettings(latest, toImport));
       snackBarService.show(
         SnackBarConfig(
-          type: SnackbarType.warning,
-          title: 'pages.printer_edit.store_error.title'.tr(),
-          message: 'pages.printer_edit.store_error.message'.tr(),
-          duration: const Duration(seconds: 10),
+          title: tr('pages.printer_edit.settings_imported.title'),
+          message: tr('pages.printer_edit.hub.settings_copied', args: [machine.name]),
         ),
       );
-      return false;
-    }
-    Map<String, dynamic> storedValues = Map.unmodifiable(formBuilderState!.value);
-    try {
-      final originalWebcams =
-          formBuilderState.fields[_FormFields.printerWebcams.name]?.initialValue as List<WebcamInfo>? ?? [];
-      final updatedWebcams = storedValues[_FormFields.printerWebcams.name] as List<WebcamInfo>? ?? [];
-
-      final webcams = await _saveWebcamInfos(originalWebcams, updatedWebcams, webcamService);
-      final remoteSettings = storedValues[_FormFields.printerRemoteSettings.name] as MachineSettings?;
-      if (remoteSettings != null) {
-        final camsOrdering = webcams.map((e) => e.uid ?? e.name).toList();
-
-        await machineService.updateSettings(machine, remoteSettings.copyWith(webcamOrdering: camsOrdering));
-      }
-
-      // This needs to be done last because it can trigger a rebuild of the relevant involved services
-      await _saveMachine(storedValues, machineService);
-      return true;
     } catch (e, s) {
-      talker.error('Error while trying to save printer data', e, s);
+      talker.error('[PrinterEditPage] Copying settings failed', e, s);
       snackBarService.show(
         SnackBarConfig.stacktraceDialog(
           dialogService: dialogService,
@@ -275,636 +640,35 @@ class PrinterEditPage extends HookConsumerWidget {
           stack: s,
           snackTitle: tr('pages.printer_edit.store_error.title'),
           snackMessage: tr('pages.printer_edit.store_error.unexpected_error'),
-          dialogTitle: tr('pages.printer_edit.store_error.title'),
-        ),
-      );
-      return false;
-    }
-  }
-
-  Future<void> _saveMachine(Map<String, dynamic> storedValues, MachineService machineService) {
-    final sslSettings = storedValues[_FormFields.printerSslSettings.name] as SslSettings;
-    final remoteCons = storedValues[_FormFields.printerRemoteConnections.name] as _RemoteCons;
-    final updatedMachine = machine.copyWith(
-      name: storedValues[_FormFields.printerName.name],
-      httpUri: buildMoonrakerHttpUri(storedValues[_FormFields.printerAddress.name]) ?? machine.httpUri,
-      apiKey: storedValues[_FormFields.printerApiKey.name],
-      timeout: storedValues[_FormFields.printerConnectionTimeout.name],
-      printerThemePack: storedValues[_FormFields.printerThemePack.name],
-      httpHeaders: storedValues[_FormFields.printerHttpHeaders.name],
-      localSsids: storedValues[_FormFields.printerHomeSsids.name],
-
-      trustUntrustedCertificate: sslSettings.trustSelfSigned,
-      pinnedCertificateDERBase64: sslSettings.certificateDER,
-
-      octoEverywhere: remoteCons.$1,
-      remoteInterface: remoteCons.$2,
-      obicoTunnel: remoteCons.$3,
-    );
-
-    talker.info('MAchien has theme: ${updatedMachine.printerThemePack}');
-
-    return machineService.updateMachine(updatedMachine);
-  }
-
-  Future<List<WebcamInfo>> _saveWebcamInfos(
-    List<WebcamInfo> original,
-    List<WebcamInfo> updated,
-    WebcamService webcamService,
-  ) async {
-    // Determine what webcams to addOrModify or delete
-    final toDelete = original.where((o) => updated.every((u) => u.uid != o.uid)).toList();
-
-    if (toDelete.isNotEmpty) await webcamService.deleteWebcamInfoInBulk(toDelete);
-    if (updated.isEmpty) return [];
-    return await webcamService.addOrModifyWebcamInfoInBulk(updated);
-  }
-}
-
-typedef _RemoteCons = (OctoEverywhere?, RemoteInterface?, Uri?);
-
-class _Body extends ConsumerWidget {
-  const _Body({super.key, required this.machine});
-
-  final Machine machine;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final obicoEnabled = ref.watch(remoteConfigBoolProvider('obico_remote_connection'));
-    final sheetService = ref.watch(bottomSheetServiceProvider);
-    final snackBarService = ref.watch(snackBarServiceProvider);
-
-    return FormBuilder(
-      enabled: !ref.watch(_isSaving).isPending,
-      key: _formKey,
-      child: Center(
-        child: ResponsiveLimit(
-          // We must use a SCSV because we NEED all widgets to be laid out! Otherwise the onese not yet scrolled to are missing!
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(6.0) + EdgeInsets.only(bottom: MediaQuery.viewPaddingOf(context).bottom),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SectionHeader(title: 'pages.setting.general.title'.tr(), padding: EdgeInsets.zero),
-                FormBuilderTextField(
-                  enableInteractiveSelection: true,
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(labelText: 'pages.printer_edit.general.displayname'.tr()),
-                  name: _FormFields.printerName.name,
-                  initialValue: machine.name,
-                  validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
-                ),
-                _ThemeSelector(machine: machine),
-                FormBuilderTextField(
-                  keyboardType: TextInputType.url,
-                  decoration: InputDecoration(
-                    labelText: 'pages.printer_edit.general.printer_addr'.tr(),
-                    hintText: 'pages.printer_edit.general.full_url'.tr(),
-                  ),
-                  name: _FormFields.printerAddress.name,
-                  initialValue: machine.httpUri.toString(),
-                  validator: FormBuilderValidators.compose([
-                    FormBuilderValidators.required(),
-                    MobilerakerFormBuilderValidator.url(),
-                  ]),
-                ),
-                FormBuilderTextField(
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(
-                    labelText: 'pages.printer_edit.general.moonraker_api_key'.tr(),
-                    suffix: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      child: InkWell(
-                        child: const Icon(Icons.qr_code_sharp, size: 18),
-                        onTap: () {
-                          ref.read(goRouterProvider).pushNamed(AppRoute.qrScanner.name).then((res) {
-                            if (res case Barcode(:final rawValue?)) {
-                              _formKey.currentState?.fields[_FormFields.printerApiKey.name]?.didChange(rawValue);
-                            }
-                          });
-                        },
-                      ),
-                    ),
-                    helperText: 'pages.printer_edit.general.moonraker_api_desc'.tr(),
-                    helperMaxLines: 5,
-                  ),
-                  name: _FormFields.printerApiKey.name,
-                  initialValue: machine.apiKey,
-                ),
-                FormBuilderTextField(
-                  keyboardType: const TextInputType.numberWithOptions(),
-                  decoration: InputDecoration(
-                    labelText: 'pages.printer_edit.general.timeout_label'.tr(),
-                    helperText: 'pages.printer_edit.general.timeout_helper'.tr(),
-                    helperMaxLines: 5,
-                    suffixText: 's',
-                  ),
-                  name: _FormFields.printerConnectionTimeout.name,
-                  initialValue: machine.timeout.toString(),
-
-                  valueTransformer: (String? text) => text?.let(int.tryParse) ?? 5,
-                  validator: FormBuilderValidators.compose([
-                    FormBuilderValidators.required(),
-                    FormBuilderValidators.min(0),
-                    FormBuilderValidators.max(600),
-                    FormBuilderValidators.integer(),
-                  ]),
-                ),
-                SslSettingsFormField(
-                  name: _FormFields.printerSslSettings.name,
-                  initialCertificateDER: machine.pinnedCertificateDERBase64,
-                  initialTrustSelfSigned: machine.trustUntrustedCertificate,
-                ),
-                HttpHeadersFormField(name: _FormFields.printerHttpHeaders.name, initialValue: machine.httpHeaders),
-                const Divider(),
-                HomeNetworkListFormField(name: _FormFields.printerHomeSsids.name, initialValue: machine.localSsids),
-                Gap(8),
-                Consumer(
-                  builder: (context, ref, _) {
-                    final status = ref.watch(permissionStatusProvider(Permission.location)).value;
-                    return NoticeCard(
-                      severity: NoticeSeverity.warning,
-                      margin: const EdgeInsets.only(top: 16),
-                      show: status?.isGranted == false,
-                      // We use false here because if true or loading (null) we don't want to show the warning
-                      title: const Text('pages.printer_edit.wifi_access_warning.title').tr(),
-                      body: const Text('pages.printer_edit.wifi_access_warning.subtitle').tr(),
-                      icon: const Icon(Icons.wifi_off_outlined),
-                      actionLabel: const Text('general.grant_permission').tr(),
-                      onTap: () async {
-                        var lastStatus = status;
-                        if (lastStatus?.isGranted == true) return;
-                        talker.info('Location permission is not granted ($lastStatus), requesting it now');
-                        if (lastStatus == PermissionStatus.denied) {
-                          lastStatus = await Permission.location.request();
-                        }
-
-                        if (lastStatus?.isGranted != true) {
-                          await openAppSettings();
-                        }
-
-                        ref.invalidate(permissionStatusProvider(Permission.location));
-                      },
-                    );
-                  },
-                ),
-                FormBuilderField(
-                  name: _FormFields.printerRemoteConnections.name,
-                  initialValue: (machine.octoEverywhere, machine.remoteInterface, machine.obicoTunnel),
-                  builder: (field) {
-                    final enabled = field.widget.enabled && (_formKey.currentState?.enabled ?? true);
-                    return OutlinedButton(
-                      onPressed: (() {
-                        onConfigureRemoteConnections(field, sheetService, snackBarService, obicoEnabled);
-                      }).only(enabled),
-                      child: const Text('pages.printer_edit.configure_remote_connection').tr(),
-                    );
-                  },
-                ),
-                const Divider(),
-                _ConnectionGuard(machine: machine),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void onConfigureRemoteConnections(
-    FormFieldState<_RemoteCons> field,
-    BottomSheetService sheetService,
-    SnackBarService snackBarService,
-    bool obicoEnabled,
-  ) async {
-    final currentValue = field.value ?? (null, null, null);
-
-    talker.info('Configure remote connections button pressed, current value: $currentValue');
-
-    BottomSheetResult sheetResult = await sheetService.show(
-      BottomSheetConfig(
-        type: SheetType.addRemoteCon,
-        data: AddRemoteConnectionSheetArgs(
-          machine: machine,
-          octoEverywhere: currentValue.$1,
-          remoteInterface: currentValue.$2,
-          obicoTunnel: currentValue.$3,
-        ),
-      ),
-    );
-
-    talker.info('Received from Bottom sheet $sheetResult');
-    if (!sheetResult.confirmed) return;
-    // delay a bit to let the bottom sheet animation finish
-    await Future.delayed(kThemeAnimationDuration);
-
-    if (sheetResult.data == null) {
-      talker.info('BottomSheet result indicates the removal of all remote connecions!');
-      field.didChange((null, null, null));
-      snackBarService.show(
-        SnackBarConfig(
-          duration: const Duration(seconds: 10),
-          title: tr('pages.printer_edit.remote_interface_removed.title'),
-          message: tr('pages.printer_edit.remote_interface_removed.body'),
-        ),
-      );
-    } else if (canAddRemoteConnection(currentValue, sheetResult.data, obicoEnabled)) {
-      talker.info('BottomSheet result indicates the addition of a remote connection! ${sheetResult.data}');
-      String? gender;
-      switch (sheetResult.data) {
-        case AppPortalResult():
-          gender = 'oe';
-          field.didChange((OctoEverywhere.fromDto(sheetResult.data), null, null));
-          break;
-        case Uri():
-          gender = 'obico';
-          field.didChange((null, null, sheetResult.data));
-          break;
-        case RemoteInterface():
-          gender = 'other';
-          field.didChange((null, sheetResult.data, null));
-          break;
-        default:
-        // This should never happen, but just in case...
-      }
-      if (gender == null) return;
-      snackBarService.show(
-        SnackBarConfig(
-          type: SnackbarType.info,
-          duration: const Duration(seconds: 5),
-          title: tr('pages.printer_edit.remote_interface_added.title', gender: gender),
-          message: tr('pages.printer_edit.remote_interface_added.body'),
-        ),
-      );
-    } else {
-      String gender = switch (currentValue) {
-        (final _?, _, _) => 'oe',
-        (_, _, final _?) => 'obico',
-        _ => 'other',
-      };
-
-      snackBarService.show(
-        SnackBarConfig(
-          type: SnackbarType.error,
-          duration: const Duration(seconds: 10),
-          title: tr('pages.printer_edit.remote_interface_exists.title'),
-          message: tr('pages.printer_edit.remote_interface_exists.body', gender: gender),
         ),
       );
     }
   }
 
-  bool canAddRemoteConnection(_RemoteCons current, dynamic sheetResult, bool obicoEnabled) {
-    // Remember we return RemoteInterface or the AppPortalResult
-    bool tryingToAddOe = sheetResult is AppPortalResult;
-    bool tryingToAddRi = sheetResult is RemoteInterface;
-    bool tryingToAddObico = sheetResult is Uri;
-
-    final (octoEverywhere, remoteInterface, obicoTunnel) = current;
-
-    talker.info('tryingToAddOe: $tryingToAddOe, current OE value: $octoEverywhere');
-    talker.info('tryingToAddRi: $tryingToAddRi, current RI value: $remoteInterface');
-    talker.info('tryingToAddObico: $tryingToAddObico, current OBI value: $obicoTunnel, obicoEnabled:$obicoEnabled');
-
-    return tryingToAddOe && remoteInterface == null && (obicoTunnel == null || !obicoEnabled) ||
-        tryingToAddRi && octoEverywhere == null && (obicoTunnel == null || !obicoEnabled) ||
-        tryingToAddObico && remoteInterface == null && octoEverywhere == null;
+  Future<void> _resetNotifications(WidgetRef ref) async {
+    final dialogService = ref.read(dialogServiceProvider);
+    final fcmService = ref.read(deviceFcmSettingsServiceProvider);
+    final res = await dialogService.showDangerConfirm(
+      title: tr('pages.printer_edit.confirm_fcm_reset.title', args: [machine.name]),
+      body: tr('pages.printer_edit.confirm_fcm_reset.body', args: [machine.name, machine.httpUri.toString()]),
+      actionLabel: tr('general.clear'),
+    );
+    if (res?.confirmed != true) return;
+    await fcmService.clearAllDeviceFcm(machine);
+    await fcmService.syncDeviceFcmToMachine(machine);
   }
-}
 
-class _ThemeSelector extends HookConsumerWidget {
-  const _ThemeSelector({super.key, required this.machine});
-
-  final Machine machine;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeService = ref.watch(themeServiceProvider);
-    final dialogService = ref.watch(dialogServiceProvider);
-    final themeList = ref.watch(themePackProvider);
-    final isSupporter = ref.watch(isSupporterProvider);
-
-    final themeData = Theme.of(context);
-    return PopScope(
-      // Reset to the original theme when popping back without saving, otherwise the user might end up in a theme they can't see properly and get stuck
-      onPopInvokedWithResult: (didPop, result) {
-        talker.info('Pop invoked on ThemeSelector, didPop: $didPop, result: $result');
-        if (didPop && result != true) {
-          if (machine.printerThemePack >= 0 && machine.printerThemePack < themeList.length) {
-            themeService.selectThemeIndex(machine.printerThemePack);
-          }
-          themeService.selectSystemThemePack();
-        }
-      },
-      child: FormBuilderDropdown<int>(
-        initialValue: machine.printerThemePack,
-        name: _FormFields.printerThemePack.name,
-        items: [
-          DropdownMenuItem(value: -1, child: const Text('pages.printer_edit.general.app_theme').tr()),
-          ...themeList.mapIndexed((idx, theme) {
-            final brandingIcon = (themeData.brightness == Brightness.light)
-                ? theme.brandingIcon
-                : theme.brandingIconDark;
-            return DropdownMenuItem(
-              value: idx,
-              child: Row(
-                spacing: 8,
-                children: [
-                  Image(height: 32, width: 32, image: brandingIcon ?? Svg('assets/vector/mr_logo.svg')),
-                  Flexible(child: Text(theme.name)),
-                ],
-              ),
-            );
-          }),
-        ],
-        decoration: InputDecoration(
-          labelStyle: themeData.textTheme.labelLarge,
-          labelText: tr('pages.printer_edit.general.theme'),
-          helperText: isSupporter ? tr('pages.printer_edit.general.theme_helper') : null,
-          suffix: IconButton(
-            constraints: const BoxConstraints(minWidth: 10, minHeight: 10),
-            icon: const Icon(FontAwesome5Solid.hand_holding_heart),
-            onPressed: () => dialogService.show(
-              DialogRequest(
-                type: CommonDialogs.supporterOnlyFeature, data: SupporterPerk.printerTheme,
-                body: tr('components.supporter_only_feature.printer_theme'),
-              ),
-            ),
-          ).unless(isSupporter),
-        ),
-        enabled: isSupporter,
-        onChanged: (int? index) {
-          if (index == null || index < 0 || index >= themeList.length) {
-            themeService.selectSystemThemePack();
-          } else {
-            themeService.selectThemePack(themeList[index], false);
-          }
-        },
-      ),
+  Future<void> _remove(BuildContext context, WidgetRef ref) async {
+    final dialogService = ref.read(dialogServiceProvider);
+    final machineService = ref.read(machineServiceProvider);
+    final res = await dialogService.showDangerConfirm(
+      title: tr('pages.printer_edit.confirm_deletion.title', args: [machine.name]),
+      body: tr('pages.printer_edit.confirm_deletion.body', args: [machine.name, machine.httpUri.toString()]),
+      actionLabel: tr('general.delete'),
     );
-  }
-}
-
-class _ConnectionGuard extends ConsumerWidget {
-  const _ConnectionGuard({super.key, required this.machine});
-
-  final Machine machine;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final model = ref.watch(
-      klipperProvider(machine.uuid).selectAs((d) => (d.klippyCanReceiveCommands, d.klippyState, d.statusMessage)),
-    );
-    final jrpcState = ref.watch(jrpcClientStateProvider(machine.uuid)).value;
-    final themeData = Theme.of(context);
-    return AsyncValueWidget(
-      value: model,
-      loading: (_) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SectionHeader(title: 'pages.printer_edit.webcams_and_remote_settings'.tr()),
-          Shimmer.fromColors(
-            baseColor: Colors.grey,
-            highlightColor: themeData.colorScheme.background,
-            child: Column(
-              spacing: 4,
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Divider(color: themeData.disabledColor),
-                SectionHeader(title: 'pages.dashboard.general.cam_card.webcam'.tr(), padding: EdgeInsets.zero),
-                _TextShimmer(widthFactor: 0.7),
-                _TextShimmer(widthFactor: 0.42),
-                SectionHeader(title: 'pages.printer_edit.remote_settings'.tr()),
-                _TextShimmer(widthFactor: 0.6),
-                _TextShimmer(widthFactor: 0.42),
-                _TextShimmer(widthFactor: 0.72),
-                Divider(color: themeData.disabledColor),
-              ],
-            ),
-          ),
-        ],
-      ),
-      data: (data) {
-        final (canReceiveCommands, klippyState, statusMessage) = data;
-
-        if (!canReceiveCommands) {
-          final isNetworkIssue = jrpcState == ClientState.error || jrpcState == ClientState.disconnected;
-
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SectionHeader(title: 'pages.printer_edit.webcams_and_remote_settings'.tr()),
-              Gap(8),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                    child: Icon(
-                      Icons.warning_amber_outlined,
-                      color: isNetworkIssue ? Colors.orange : klippyState.color,
-                    ),
-                  ),
-
-                  Flexible(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isNetworkIssue
-                              ? 'pages.printer_edit.printer_not_reachable'
-                              : 'pages.printer_edit.klipper_not_ready',
-                          style: themeData.textTheme.titleMedium,
-                        ).tr(),
-                        if (isNetworkIssue)
-                          Text(
-                            'pages.printer_edit.printer_not_reachable_message',
-                            style: themeData.textTheme.bodySmall,
-                          ).tr()
-                        else
-                          Text(statusMessage, style: themeData.textTheme.bodySmall),
-                        Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Chip(
-                              visualDensity: VisualDensity.compact,
-                              backgroundColor: themeData.colorScheme.errorContainer.withAlpha(180),
-                              label: Text(
-                                'components.machine_card.klippy_state.${klippyState.name}',
-                                style: TextStyle(color: themeData.colorScheme.onErrorContainer),
-                              ).tr(),
-                            ),
-                            TextButton.icon(
-                              onPressed: () {
-                                ref.invalidate(klipperProvider(machine.uuid));
-                                ref.read(jrpcClientProvider(machine.uuid)).openChannel();
-                              },
-                              label: Text('general.retry').tr(),
-                              icon: const Icon(Icons.restart_alt_outlined),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          );
-        }
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _WebcamsFormField(machine: machine),
-            const Divider(),
-            _RemoteSettingsFormField(machineUUID: machine.uuid),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _WebcamsFormField extends ConsumerWidget {
-  const _WebcamsFormField({super.key, required this.machine});
-
-  final Machine machine;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    SectionHeader headerBuilder(BuildContext context, VoidCallback? onAddWebcam) => SectionHeader(
-      title: 'pages.dashboard.general.cam_card.webcam'.tr(),
-      trailing: TextButton.icon(
-        onPressed: onAddWebcam,
-        label: const Text('general.add').tr(),
-        icon: const Icon(MaterialCommunityIcons.webcam),
-      ),
-    );
-
-    return AsyncValueWidget(
-      value: ref.watch(allWebcamInfosProvider(machine.uuid)),
-      data: (webcams) => WebcamsFormField(
-        name: _FormFields.printerWebcams.name,
-        initialValue: webcams,
-        machine: machine,
-        headerBuilder: headerBuilder,
-      ),
-      loading: (_) => Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 8,
-        children: [
-          headerBuilder(context, null),
-          const CircularProgressIndicator.adaptive(),
-          Text('@:general.fetching @:pages.dashboard.general.cam_card.webcam').tr(),
-        ],
-      ),
-      error: (e, s) {
-        var themeData = Theme.of(context);
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            headerBuilder(context, null),
-            SimpleErrorWidget(
-              title: const Text('pages.printer_edit.cams.error_fetching').tr(),
-              body: Text.rich(
-                TextSpan(
-                  text: '\nError Details:\n',
-                  style: themeData.textTheme.bodySmall,
-                  children: [
-                    TextSpan(
-                      text: e.toString(),
-                      style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.error),
-                    ),
-                  ],
-                ),
-                style: themeData.textTheme.bodySmall,
-                textAlign: TextAlign.justify,
-              ),
-              action: TextButton.icon(
-                onPressed: () => ref.refresh(allWebcamInfosProvider(machine.uuid)),
-                icon: const Icon(Icons.restart_alt_outlined),
-                label: const Text('general.retry').tr(),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _RemoteSettingsFormField extends ConsumerWidget {
-  const _RemoteSettingsFormField({super.key, required this.machineUUID});
-
-  final String machineUUID;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final remoteSettings = ref.watch(machineSettingsProvider(machineUUID));
-    final themeData = Theme.of(context);
-    return switch (remoteSettings) {
-      AsyncValue(hasError: true, :final error) => SimpleErrorWidget(
-        title: const Text('pages.printer_edit.could_not_fetch_additional').tr(),
-        body: Text.rich(
-          TextSpan(
-            text: '\nError Details:\n',
-            style: themeData.textTheme.bodySmall,
-            children: [
-              TextSpan(
-                text: error?.toString(),
-                style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.error),
-              ),
-            ],
-          ),
-          style: themeData.textTheme.bodySmall,
-          textAlign: TextAlign.justify,
-        ),
-        action: TextButton.icon(
-          onPressed: () => ref.invalidate(machineSettingsProvider(machineUUID)),
-          icon: const Icon(Icons.restart_alt_outlined),
-          label: const Text('general.retry').tr(),
-        ),
-      ),
-
-      AsyncValue(:final value?) => RemoteMachineSettingsFormField(
-        name: _FormFields.printerRemoteSettings.name,
-        machineUUID: machineUUID,
-        initialValue: value,
-      ),
-      _ => Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 16,
-        children: [
-          CircularProgressIndicator.adaptive(),
-          FadingText('pages.printer_edit.fetching_additional_settings'.tr()),
-        ],
-      ),
-    };
-  }
-}
-
-class _TextShimmer extends StatelessWidget {
-  const _TextShimmer({super.key, this.widthFactor = 0.7});
-
-  final double widthFactor;
-
-  @override
-  Widget build(BuildContext context) {
-    return FractionallySizedBox(
-      widthFactor: widthFactor,
-      child: SizedBox(
-        height: 14,
-        child: DecoratedBox(
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6)),
-        ),
-      ),
-    );
+    if (res?.confirmed != true) return;
+    talker.info('[PrinterEditPage] Removing machine ${machine.uuid}');
+    await machineService.removeMachine(machine);
+    if (context.mounted) context.pop();
   }
 }

@@ -8,6 +8,7 @@ import 'package:common/data/dto/machine/print_state_enum.dart';
 import 'package:common/data/dto/power/power_device.dart';
 import 'package:common/data/enums/power_state_enum.dart';
 import 'package:common/exceptions/mobileraker_exception.dart';
+import 'package:common/service/machine_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/power_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
@@ -28,6 +29,7 @@ import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mobileraker/ui/components/adaptive_horizontal_scroll.dart';
+import 'package:mobileraker/ui/components/bottomsheet/power_devices_bottom_sheet.dart';
 import 'package:mobileraker/ui/components/card_with_switch.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shimmer/shimmer.dart';
@@ -241,6 +243,9 @@ class _PowerApiCardController extends _$PowerApiCardController {
 
     talker.info('Rebuilding PowerApiCardController for $machineUUID');
 
+    // Not waited for: the card works without the printer's settings, just in Moonraker's order.
+    final ordering =
+        ref.watch(machineSettingsProvider(machineUUID).select((s) => s.value?.powerOrdering)) ?? const <String>[];
     var hasPowerAPI = await ref.watch(klipperProvider(machineUUID).selectAsync((data) => data.hasPowerComponent));
 
     List<PowerDevice> devices = [];
@@ -251,7 +256,7 @@ class _PowerApiCardController extends _$PowerApiCardController {
           ref.watch(printerProvider(machineUUID).select((d) => d.value?.print.state == PrintState.printing));
       devices = await ref
           .watch(powerDevicesProvider(machineUUID).future)
-          .then((value) => value.where((element) => !element.name.startsWith('_')).toList());
+          .then((value) => visiblePowerDevices(value, ordering));
     }
 
     // await Future.delayed(const Duration(milliseconds: 2000));

@@ -14,6 +14,7 @@ import 'package:common/service/machine_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
 import 'package:common/service/setting_service.dart';
+import 'package:common/ui/components/sheet_empty_state.dart';
 import 'package:common/ui/components/sheet_row.dart';
 import 'package:common/ui/components/sheet_search_header.dart';
 import 'package:common/util/extensions/async_ext.dart';
@@ -60,7 +61,7 @@ class MacrosBottomSheet extends HookConsumerWidget {
 
     final search = useTextEditingController();
     // Same debounce as SelectionBottomSheet
-    final query = useDebounced(useValueListenable(search).text.trim(), const Duration(milliseconds: 400)) ?? '';
+    final query = useDebounced(useValueListenable(search).text.trim(), kSheetSearchDebounce) ?? '';
     final selectedGroup = useState<String?>(args.groupUUID);
     final expanded = useState<String?>(null);
 
@@ -108,16 +109,12 @@ class MacrosBottomSheet extends HookConsumerWidget {
       body: macros.isEmpty
           ? Align(
               alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  query.isEmpty
-                      ? tr('pages.dashboard.control.macro_card.no_macros')
-                      : tr('bottom_sheets.macros.no_results'),
-                  textAlign: TextAlign.center,
-                  style: themeData.textTheme.bodyMedium?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
-                ),
-              ),
+              child: query.isEmpty
+                  ? SheetEmptyState(icon: Icons.code_off, title: tr('pages.dashboard.control.macro_card.no_macros'))
+                  : SheetEmptyState(
+                      title: tr('bottom_sheets.macros.no_results'),
+                      body: tr('bottom_sheets.selections.no_selections.subtitle'),
+                    ),
             )
           : ListView.separated(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,

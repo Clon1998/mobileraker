@@ -4,6 +4,8 @@
  */
 
 import 'package:common/data/dto/machine/print_state_enum.dart';
+import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
+import 'package:common/service/machine_service.dart';
 import 'package:common/service/setting_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +31,7 @@ void main() {
     bool powerComponent = true,
     PrintState state = PrintState.standby,
     bool failFetch = false,
+    List<String> ordering = const [],
   }) async {
     rpc = FakeJsonRpcClient(
       responses: {
@@ -50,6 +53,9 @@ void main() {
           klipper: Fixtures.klipper(components: [if (powerComponent) 'power']),
           printer: Fixtures.printer(state: state),
         ),
+        machineSettingsProvider(
+          machine.uuid,
+        ).overrideWith((ref) => Stream.value(MachineSettings(powerOrdering: ordering))),
       ],
     );
     await tester.pumpAndSettle();
@@ -73,6 +79,15 @@ void main() {
     expect(find.text('Off'), findsOneWidget);
     expect(find.text('On'), findsOneWidget);
     expect(find.text('Error'), findsOneWidget);
+    await tester.unmountApp();
+  });
+
+  testWidgets('shows the devices in the order set on Dashboard order', (tester) async {
+    await pumpCard(tester, ordering: ['broken_plug', 'chamber_light']);
+
+    final names = ['Broken Plug', 'Chamber Light', 'Printer'];
+    final xs = [for (final n in names) tester.getTopLeft(find.text(n)).dx];
+    expect(xs, orderedEquals([...xs]..sort()));
     await tester.unmountApp();
   });
 

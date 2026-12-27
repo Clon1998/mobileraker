@@ -6,63 +6,179 @@
 import 'package:collection/collection.dart';
 import 'package:common/data/model/moonraker_db/settings/gcode_macro.dart';
 import 'package:common/data/model/moonraker_db/settings/macro_group.dart';
-import 'package:common/service/app_router.dart';
 import 'package:common/service/ui/bottom_sheet_service_interface.dart';
 import 'package:common/ui/components/sheet_back_button.dart';
-import 'package:common/util/logger.dart';
+import 'package:common/ui/components/sheet_empty_state.dart';
+import 'package:common/ui/components/sheet_keep_height.dart';
+import 'package:common/ui/components/sheet_search_header.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/ui/screens/printers/components/section_header.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
-import 'package:stringr/stringr.dart';
 
-part 'manage_macro_group_macros_bottom_sheet.freezed.dart';
-part 'manage_macro_group_macros_bottom_sheet.g.dart';
+import '../../title_with_animated_subtitle.dart';
 
-class ManageMacroGroupMacrosBottomSheet extends ConsumerWidget {
-  const ManageMacroGroupMacrosBottomSheet({
-    super.key,
-    required this.arguments,
-  });
+/// Picks macros from the other groups to add to [ManageMacroGroupMacrosBottomSheetArguments.targetMacroGroup]. A macro
+/// is in one group only, so a picked macro moves. Returns the target group's macros with the picked ones at the end.
+class ManageMacroGroupMacrosBottomSheet extends HookWidget {
+  const ManageMacroGroupMacrosBottomSheet({super.key, required this.arguments});
 
   final ManageMacroGroupMacrosBottomSheetArguments arguments;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final controllerProvider = _manageMacroGroupMacrosControllerProvider(arguments);
-    final controller = ref.watch(controllerProvider.notifier);
-    final targetGrp = ref.watch(controllerProvider.select((value) => value.targetMacroGroup));
-    final otherGrps = ref.watch(controllerProvider.select((value) => value.otherMacroGroups));
+  Widget build(BuildContext context) {
+    final themeData = Theme.of(context);
+    final target = arguments.targetMacroGroup;
+    final query = useState('');
+    final picked = useState<List<GCodeMacro>>(const []);
+    final searchController = useTextEditingController();
 
-    final body = ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      shrinkWrap: true,
-      children: [
-        ...List.generate(otherGrps.length, (index) {
-          var grp = otherGrps.elementAtOrNull(index)!;
-          return _MacroGroup(
-            macroGroup: grp,
-            controllerProvider: controllerProvider,
-          );
-        }),
-      ],
-    );
+    // Other groups with their macros by name; macros already gone from the printer can't be added.
+    final groups = [
+      for (final grp in arguments.allMacroGroups)
+        if (grp.uuid != target.uuid)
+          (
+            grp,
+            grp.macros
+                .where((m) => m.forRemoval == null)
+                .sorted((a, b) => a.beautifiedName.toLowerCase().compareTo(b.beautifiedName.toLowerCase())),
+          ),
+    ];
+    final total = groups.fold(0, (n, g) => n + g.$2.length);
+    // The list follows the search after a short pause; the field itself shows every key at once.
+    final searched = (useDebounced(query.value, kSheetSearchDebounce) ?? '').trim();
+    final q = searched.toLowerCase();
+    final visible = [
+      for (final (grp, macros) in groups)
+        (
+          grp,
+          // The shown name or the Klipper name people know from their config (with underscores).
+          macros
+              .where((m) => q.isEmpty || m.beautifiedName.toLowerCase().contains(q) || m.name.toLowerCase().contains(q))
+              .toList(),
+        ),
+    ].where((g) => g.$2.isNotEmpty).toList();
+    // Macros from a group other than the default one leave a group someone set up.
+    final moves = picked.value.where((m) => groups.any((g) => !g.$1.isDefaultGroup && g.$2.contains(m))).length;
 
-    // const EdgeInsets.only(top: 10, bottom: 10),
+    void toggle(GCodeMacro macro, bool on) {
+      picked.value = on ? [...picked.value, macro] : picked.value.whereNot((m) => m == macro).toList();
+    }
+
     return SheetContentScaffold(
-      topBar: _Title(targetGrp: targetGrp.name),
-      body: body,
-      bottomBarVisibility: BottomBarVisibility.always(),
+      topBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            leading: SheetBackButton.maybe(context),
+            title: Text(
+              // A new group may not have a name yet.
+              target.name.trim().isEmpty
+                  ? tr('pages.printer_edit.macros.add_macros')
+                  : tr('bottom_sheets.manage_macros_in_grp.add_to', args: [target.name.trim()]),
+              style: themeData.textTheme.titleLarge,
+            ),
+          ),
+          if (total > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: SearchBar(
+                controller: searchController,
+                elevation: const WidgetStatePropertyAll(0),
+                leading: const Icon(Icons.search),
+                hintText: tr('bottom_sheets.manage_macros_in_grp.search', args: ['$total']),
+                onChanged: (v) => query.value = v,
+                trailing: [
+                  if (query.value.isNotEmpty)
+                    IconButton(
+                      tooltip: tr('general.clear'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        searchController.clear();
+                        query.value = '';
+                      },
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+      // Holds its height while searching, so the search field doesn't jump down when fewer macros match.
+      body: SheetKeepHeight(
+        hold: searched.isNotEmpty,
+        child: total == 0
+            ? SheetEmptyState(icon: Icons.done_all, title: tr('bottom_sheets.manage_macros_in_grp.none_left'))
+            : visible.isEmpty
+            ? SheetEmptyState(
+                title: tr('bottom_sheets.manage_macros_in_grp.no_match', args: [searched]),
+                body: tr('bottom_sheets.manage_macros_in_grp.no_match_hint'),
+              )
+            : ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final (grp, macros) in visible) ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              grp.isDefaultGroup
+                                  ? grp.name
+                                  : tr('bottom_sheets.manage_macros_in_grp.in_group', args: [grp.name]),
+                              style: themeData.textTheme.titleSmall?.copyWith(color: themeData.colorScheme.primary),
+                            ),
+                          ),
+                          Text('${macros.length}', style: themeData.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    for (final macro in macros)
+                      CheckboxListTile(
+                        controlAffinity: ListTileControlAffinity.leading,
+                        value: picked.value.contains(macro),
+                        // The "moves from" line comes and goes with the checkbox: animate it instead of jumping.
+                        title: TitleWithAnimatedSubtitle(
+                          title: Text(macro.beautifiedName),
+                          subtitle: grp.isDefaultGroup || !picked.value.contains(macro)
+                              ? null
+                              : tr('bottom_sheets.manage_macros_in_grp.moves_from', args: [grp.name]),
+                          subtitleColor: themeData.colorScheme.tertiary,
+                        ),
+                        onChanged: (v) => toggle(macro, v ?? false),
+                      ),
+                  ],
+                ],
+              ),
+      ),
+      bottomBarVisibility: const BottomBarVisibility.always(),
       bottomBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: ElevatedButton(
-            onPressed: controller.applyMacros,
-            child: const Text('general.apply').tr(),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: Text(
+                  [
+                    plural('bottom_sheets.manage_macros_in_grp.selected', picked.value.length),
+                    if (moves > 0) plural('bottom_sheets.manage_macros_in_grp.moving', moves),
+                  ].join(' · '),
+                  style: themeData.textTheme.bodySmall,
+                ),
+              ),
+              TextButton(onPressed: () => context.pop(), child: const Text('general.cancel').tr()),
+              FilledButton(
+                onPressed: picked.value.isEmpty
+                    ? null
+                    : () => context.pop(
+                        BottomSheetResult.confirmed(List<GCodeMacro>.unmodifiable([...target.macros, ...picked.value])),
+                      ),
+                child: Text(plural('bottom_sheets.manage_macros_in_grp.add_n', picked.value.length)),
+              ),
+            ],
           ),
         ),
       ),
@@ -70,137 +186,8 @@ class ManageMacroGroupMacrosBottomSheet extends ConsumerWidget {
   }
 }
 
-class _Title extends StatelessWidget implements PreferredSizeWidget {
-  const _Title({super.key, required this.targetGrp});
-
-  final String targetGrp;
-
-  @override
-  Widget build(BuildContext context) {
-    final themeData = Theme.of(context);
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ListTile(
-          leading: SheetBackButton.maybe(context),
-          visualDensity: VisualDensity.compact,
-          titleAlignment: ListTileTitleAlignment.center,
-          title: Text(
-            'bottom_sheets.manage_macros_in_grp.title',
-            style: themeData.textTheme.headlineSmall,
-          ).tr(),
-          subtitle: Text(
-            'bottom_sheets.manage_macros_in_grp.hint',
-            style: themeData.textTheme.bodySmall,
-          ).tr(args: [targetGrp]),
-        ),
-        const Divider(height: 0),
-      ],
-    );
-  }
-
-  @override
-  Size get preferredSize {
-    return const Size.fromHeight(kToolbarHeight + 10);
-  }
-}
-
-class _MacroGroup extends StatelessWidget {
-  const _MacroGroup({super.key, required this.macroGroup, required this.controllerProvider});
-
-  final MacroGroup macroGroup;
-  final _ManageMacroGroupMacrosControllerProvider controllerProvider;
-
-  @override
-  Widget build(BuildContext context) {
-    talker.info('Rebuilding macro group ${macroGroup.name}');
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SectionHeader(title: macroGroup.name.capitalize()),
-        Wrap(
-          spacing: 4,
-          alignment: WrapAlignment.center,
-          children: [
-            for (var macro in macroGroup.macros) _MacroChip(controllerProvider: controllerProvider, macro: macro),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _MacroChip extends ConsumerWidget {
-  const _MacroChip({super.key, required this.controllerProvider, required this.macro});
-
-  final GCodeMacro macro;
-  final _ManageMacroGroupMacrosControllerProvider controllerProvider;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    var controller = ref.watch(controllerProvider.notifier);
-
-    var isSelected = ref.watch(controllerProvider.select((value) => value.macroSelection.contains(macro)));
-    talker.info('Rebuilding macro chip for ${macro.name} with isSelected: $isSelected');
-    return FilterChip(
-      visualDensity: VisualDensity.compact,
-      selected: isSelected,
-      label: Text(macro.beautifiedName),
-      onSelected: (v) => controller.onMacroSelectionChanged(macro, v),
-    );
-  }
-}
-
-// This dialog should be network independent. Therfore data is passed to it!
-@riverpod
-class _ManageMacroGroupMacrosController extends _$ManageMacroGroupMacrosController {
-  @override
-  _Model build(ManageMacroGroupMacrosBottomSheetArguments dialogArguments) {
-    return _Model(
-      targetMacroGroup: dialogArguments.targetMacroGroup,
-      otherMacroGroups: List.unmodifiable(
-        dialogArguments.allMacroGroups
-            .where((element) => element.macros.isNotEmpty && element.uuid != dialogArguments.targetMacroGroup.uuid)
-            .map((e) => e.copyWith(
-                macros: e.macros
-                    .sorted((a, b) => a.beautifiedName.toLowerCase().compareTo(b.beautifiedName.toLowerCase()))))
-            .toList(),
-      ),
-      macroSelection: List.unmodifiable(dialogArguments.targetMacroGroup.macros),
-    );
-  }
-
-  onMacroSelectionChanged(GCodeMacro macro, bool value) {
-    var list = state.macroSelection.toList();
-
-    if (value) {
-      state = state.copyWith(macroSelection: List.unmodifiable(list..add(macro)));
-    } else {
-      state = state.copyWith(macroSelection: List.unmodifiable(list..remove(macro)));
-    }
-  }
-
-  applyMacros() {
-    ref.read(goRouterProvider).pop(BottomSheetResult.confirmed(List.unmodifiable(state.macroSelection)));
-  }
-}
-
-@freezed
-sealed class _Model with _$Model {
-  const factory _Model({
-    required MacroGroup targetMacroGroup,
-    required List<MacroGroup> otherMacroGroups,
-    required List<GCodeMacro> macroSelection,
-  }) = __Model;
-}
-
 class ManageMacroGroupMacrosBottomSheetArguments {
-  const ManageMacroGroupMacrosBottomSheetArguments({
-    required this.targetMacroGroup,
-    required this.allMacroGroups,
-  });
+  const ManageMacroGroupMacrosBottomSheetArguments({required this.targetMacroGroup, required this.allMacroGroups});
 
   final MacroGroup targetMacroGroup;
   final List<MacroGroup> allMacroGroups;

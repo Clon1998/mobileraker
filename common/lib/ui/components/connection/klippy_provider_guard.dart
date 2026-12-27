@@ -164,7 +164,7 @@ class _StateUnauthorized extends ConsumerWidget {
             onPressed: () async {
               final machine = await ref.read(machineProvider(machineUUID).future);
               if (machine == null) return;
-              ref.read(goRouterProvider).pushNamed('printerEdit', extra: machine);
+              ref.read(goRouterProvider).pushNamed('printerEdit', pathParameters: {'machineUUID': machine.uuid});
             },
             child: Text('components.nav_drawer.printer_settings'.tr()),
           ),

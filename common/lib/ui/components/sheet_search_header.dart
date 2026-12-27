@@ -8,6 +8,10 @@ import 'package:flutter/material.dart';
 
 import 'sheet_back_button.dart';
 
+/// How long a sheet's search waits after the last key before it filters. Short enough to feel instant, long enough
+/// that the list doesn't jump on every key of a word that isn't finished yet.
+const kSheetSearchDebounce = Duration(milliseconds: 150);
+
 /// Header of the list sheets (macros, spools, services, …): compact title tile with an optional subtitle (e.g. a count),
 /// an optional outlined search field, an optional row of filter chips and a divider. Same structure as
 /// [SelectionBottomSheet]'s header.
