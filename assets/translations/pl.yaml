@@ -419,7 +419,6 @@ pages:
     title: Edytuj {}
     import_settings: Importuj ustawienia
     remove_printer: Usuń drukarkę
-    no_values_found: Nie znaleziono wartości!
     fetching_additional_settings: "@:general.fetching dodatkowych ustawień z sieci…"
     could_not_fetch_additional: Nie można pobrać dodatkowych ustawień!
     fetch_error_hint: Upewnij się, że drukarka jest osiągalna, a Mobileraker jest z nią połączony.
@@ -472,7 +471,6 @@ pages:
     cams:
       target_fps: Decelowa ilość FPS
       new_cam: Nowa kamera
-      no_webcams: Nie dodano kamer!
       stream_url: Adres URL strumienia
       snapshot_url: Adres URL migawki
       default_url: Domyślny URL
@@ -482,8 +480,6 @@ pages:
       default_grp: Domyślny
       new_macro_grp: Nowy makro - Grupa
       no_macros_available: Brak dostępnych makr!
-      no_macros_found: Nie znaleziono makr!
-      no_macros_in_grp: Brak makr w grupie!
       deleted_grp: Usunięto grupę {}
       macros: Makra
       default_name: Nowa grupa makr
@@ -531,11 +527,9 @@ pages:
     temp_ordering:
       title: Kolejność czujników temperatury
       helper: Zmień kolejność czujników temperatury w panelu.
-      no_sensors: Nie znaleziono czujników temperatury!
     fan_ordering:
       title: Kolejność wentylatorów
       helper: Zmień kolejność wentylatorów w panelu.
-      no_fans: Brak wentylatorów!
   printer_add:
     steps:
       mode: Tryb
@@ -560,7 +554,6 @@ pages:
       ws_helper: Opcjonalnie, punkt końcowy WebSocket Moonrakera
       section_security: Bezpieczeństwo
       section_headers: Nagłówki HTTP
-      empty_headers: Brak dodanych nagłówków!
     test_connection:
       section_connection: Dane połączenia
       ws_url_label: Wynikowy adres URL WebSocket
@@ -656,14 +649,6 @@ pages:
     tipping:
       title: Kup mi kawę
       subtitle: "Chcesz okazać dodatkowe uznanie? Wesprzyj przyszły rozwój szybkim prezentem:"
-    sup_lifetime_warning:
-      subtitle: |-
-        Zauważyliśmy, że masz zarówno dożywotni dostęp, jak i aktywną subskrypcję.
-        Chociaż dożywotni dostęp obejmuje wszystkie funkcje, możesz utrzymać subskrypcję, aby wspierać dalszy rozwój.
-
-        Pamiętaj, że dożywotni dostęp nie anuluje automatycznie istniejących subskrypcji - musisz to zrobić ręcznie, jeśli się na to zdecydujesz.
-
-        W każdym przypadku doceniamy Twoje wsparcie!
     sup_origin_warning:
       subtitle: Jesteś wspierającym, ale Twój status wspierającego został zakupiony na innej platformie! Nadal możesz korzystać ze wszystkich funkcji premium, ale nie możesz zarządzać swoją subskrypcją tutaj!
     header:
