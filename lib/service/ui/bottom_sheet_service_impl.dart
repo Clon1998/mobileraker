@@ -75,6 +75,14 @@ class BottomSheetServiceImpl implements BottomSheetService {
   // Nothing -> No safe area, content will go under the SystemUI
   // ListView -> Automatically adds safe area padding to its content. This ensures that the content can be scrolled behind the SystemUI but if bottom reached no systemUI will cover the list
 
+  /// The modal route of the sheet shown last. The sheet shell route reports it through [trackSheetRoute].
+  static ModalRoute<dynamic>? _lastSheetRoute;
+
+  /// Called by the sheet shell route with the modal route that hosts the sheets.
+  static void trackSheetRoute(ModalRoute<dynamic>? route) {
+    if (route != null) _lastSheetRoute = route;
+  }
+
   static List<RouteBase> get routes => [
     GoRoute(
       name: SheetType.nonPrintingMenu.name,
@@ -463,6 +471,15 @@ class BottomSheetServiceImpl implements BottomSheetService {
   @override
   Future<BottomSheetResult> show(BottomSheetConfig config) async {
     final goRouter = ref.read(goRouterProvider);
+
+    // All sheets share the shell route's navigator, whose GlobalKey go_router creates once. Pushing a sheet while the
+    // previous one still plays its close animation moves that navigator into the new sheet, which breaks it for every
+    // later sheet. So wait until the closing sheet's route is disposed. A sheet that is still open (a sheet opened
+    // from a sheet) is left alone.
+    final previous = _lastSheetRoute;
+    if (previous != null && !previous.isActive) {
+      await previous.completed;
+    }
 
     // talker.info('Showing bottom sheet: ${config.type} with scrollControlled: ${config.isScrollControlled}');
 

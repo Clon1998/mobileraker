@@ -607,7 +607,13 @@ GoRouter goRouterImpl(Ref ref) {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 clipBehavior: Clip.antiAlias,
               ),
-              navigator: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 500), child: child),
+              navigator: Builder(
+                builder: (context) {
+                  // Lets the bottom sheet service wait for a closing sheet before it pushes the next one.
+                  BottomSheetServiceImpl.trackSheetRoute(ModalRoute.of(context));
+                  return ConstrainedBox(constraints: const BoxConstraints(maxWidth: 500), child: child);
+                },
+              ),
             ),
           );
         },
