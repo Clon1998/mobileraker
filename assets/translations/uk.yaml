@@ -146,7 +146,6 @@ pages:
     title: Редагувати {}
     import_settings: Імпорт налаштувань
     remove_printer: Видалити принтер
-    no_values_found: Значення не знайдено!
     fetching_additional_settings: "@:general.fetching additional settings from network..."
     could_not_fetch_additional: Не вдалося отримати додаткові налаштування!
     fetch_error_hint: Переконайтеся, що машина доступна та до неї підключений Mobileraker.
@@ -176,14 +175,12 @@ pages:
     cams:
       target_fps: Встановлений FPS
       new_cam: Нова веб-камера
-      no_webcams: Не додано веб-камер!
       flip_vertical: Відобразити вертикально
       flip_horizontal: Відобразити горизонтально
       cam_mode: Режим камери
     macros:
       new_macro_grp: Нова макро - Група
       no_macros_available: Макросів немає!
-      no_macros_found: Макроси не знайдено!
       macros_to_default:
         one: Переміщено один макрос до групи за замовчуванням!
         two: Переміщено два макроси до групи за замовчуванням!
