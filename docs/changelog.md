@@ -40,6 +40,8 @@
 - **Bottom Sheets**: Stacked sheets show a back button, and the first sheet no longer has a close button that only
   took up room.
 - **Files on Tablets**: The file manager's side-by-side layout now follows the Tablet UI setting.
+- **Printer Themes**: A printer's theme is now applied again when you switch back to that printer. Before, a theme
+  you had just changed only came back after restarting the app.
 
 ## [2.9.17] - 2026-12-13
 
