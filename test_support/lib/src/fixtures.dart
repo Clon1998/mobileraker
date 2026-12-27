@@ -36,16 +36,18 @@ abstract final class Fixtures {
       Machine(name: name, httpUri: Uri.parse('http://${name.toLowerCase().replaceAll(' ', '-')}.local'), uuid: uuid);
 
   /// Klipper connected and ready, with the given Moonraker [components] (e.g. `spoolman`, `timelapse`).
+  /// Without [moonrakerVersion] Moonraker reports no version (0.0.0).
   static KlipperInstance klipper({
     KlipperState state = KlipperState.ready,
     List<String> components = const [],
     String? stateMessage,
     String? softwareVersion,
+    MoonrakerVersion? moonrakerVersion,
   }) => KlipperInstance(
     klippyConnected: state != KlipperState.disconnected,
     klippyState: state,
     components: components,
-    moonrakerVersion: MoonrakerVersion.fallback(),
+    moonrakerVersion: moonrakerVersion ?? MoonrakerVersion.fallback(),
     klippyStateMessage: stateMessage,
     softwareVersion: softwareVersion,
   );

@@ -5,6 +5,7 @@
 
 import 'package:common/data/dto/machine/printer.dart';
 import 'package:common/data/dto/server/klipper.dart';
+import 'package:common/data/dto/server/moonraker_version.dart';
 import 'package:common/data/dto/server/klipper_system_info.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
@@ -29,7 +30,6 @@ import 'package:hooks_riverpod/misc.dart';
 import 'package:mobileraker/routing/app_router.dart';
 import 'package:mobileraker/ui/screens/printers/edit/components/connection_tester.dart';
 import 'package:mobileraker/ui/screens/printers/edit/components/printer_edit_form.dart';
-import 'package:mobileraker/ui/screens/printers/edit/printer_edit_page.dart';
 import 'package:mobileraker/ui/screens/printers/edit/printer_edit_section.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:test_support/test_support.dart';
@@ -80,6 +80,7 @@ class PrinterEditHarness {
     List<WebcamInfo> webcams = const [],
     ClientState clientState = ClientState.connected,
     this.klippy = KlipperState.ready,
+    this.moonrakerVersion,
     this.powerDevices,
     this.printer,
     this.supporter = true,
@@ -121,6 +122,9 @@ class PrinterEditHarness {
   final ValueNotifier<List<WebcamInfo>> webcamList;
   final KlipperState klippy;
 
+  /// Null: Moonraker reports no version.
+  final MoonrakerVersion? moonrakerVersion;
+
   /// Moonraker's power devices, as `machine.device_power.devices` lists them. Null: no power component.
   final List<Map<String, Object?>>? powerDevices;
 
@@ -158,6 +162,7 @@ class PrinterEditHarness {
         Fixtures.klipper(
           state: klippy,
           softwareVersion: 'v0.13.0-41-g1a2b3c4',
+          moonrakerVersion: moonrakerVersion,
           components: [if (powerDevices != null) 'power'],
         ),
       ),
@@ -222,33 +227,9 @@ class PrinterEditHarness {
               child: const Text('open'),
             ),
           ),
+          // The app's own printer edit routes, below /printer like in the app.
           routes: [
-            GoRoute(
-              path: 'printer/:machineUUID/edit',
-              name: AppRoute.printerEdit.name,
-              builder: (_, state) => PrinterEditPage(machineUUID: state.pathParameters['machineUUID']!),
-              routes: [
-                GoRoute(
-                  path: ':section',
-                  name: AppRoute.printerEdit_section.name,
-                  builder: (_, state) => PrinterEditSectionPage(
-                    machineUUID: state.pathParameters['machineUUID']!,
-                    section: PrinterEditSection.values.byName(state.pathParameters['section']!),
-                  ),
-                  routes: [
-                    GoRoute(
-                      path: ':item',
-                      name: AppRoute.printerEdit_item.name,
-                      builder: (_, state) => PrinterEditItemPage(
-                        machineUUID: state.pathParameters['machineUUID']!,
-                        section: PrinterEditSection.values.byName(state.pathParameters['section']!),
-                        itemId: state.pathParameters['item']!,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+            GoRoute(path: 'printer', builder: (_, _) => const SizedBox(), routes: [printerEditRoute()]),
           ],
         ),
       ],

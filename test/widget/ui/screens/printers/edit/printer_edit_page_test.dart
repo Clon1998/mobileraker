@@ -4,6 +4,7 @@
  */
 
 import 'package:common/data/dto/server/klipper.dart';
+import 'package:common/data/dto/server/moonraker_version.dart';
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
 import 'package:common/data/model/moonraker_db/settings/macro_group.dart';
@@ -55,12 +56,14 @@ void main() {
     _FakeFcmService? fcm,
     TestDevice device = TestDevice.phone,
     DateTime? lastSeen,
+    MoonrakerVersion? moonrakerVersion,
   }) async {
     final h = PrinterEditHarness(
       machine: machine,
       settings: settings,
       clientState: clientState,
       klippy: klippy,
+      moonrakerVersion: moonrakerVersion,
       supporter: supporter,
       permission: permission,
     );
@@ -78,7 +81,6 @@ void main() {
   testWidgets('groups the sections by where they are stored, with their current values', (tester) async {
     await openHub(tester);
 
-    expect(find.text('ON THIS PHONE'.toLowerCase()), findsNothing);
     expect(find.text('On this phone'), findsOneWidget);
     expect(find.text('On the printer'), findsOneWidget);
     expect(find.text('voron.local · API key'), findsOneWidget);
@@ -93,12 +95,18 @@ void main() {
   });
 
   testWidgets('header shows the state as a pill and the versions as chips', (tester) async {
-    await openHub(tester);
+    await openHub(tester, moonrakerVersion: MoonrakerVersion.fromString('v0.9.3-12-gabcdef0'));
 
     expect(find.text('Ready'), findsOneWidget);
     expect(find.text('Klipper v0.13.0'), findsOneWidget);
-    // The fixture has no real Moonraker version, so it is left out instead of showing 0.0.0.
-    expect(find.text('Moonraker v0.0.0'), findsNothing);
+    expect(find.text('Moonraker v0.9.3'), findsOneWidget);
+  });
+
+  testWidgets('header leaves out a Moonraker that reports no version', (tester) async {
+    await openHub(tester);
+
+    expect(find.text('Klipper v0.13.0'), findsOneWidget);
+    expect(find.textContaining('Moonraker v'), findsNothing);
   });
 
   testWidgets('header shows a Klipper problem in the pill', (tester) async {

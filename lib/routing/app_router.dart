@@ -577,32 +577,7 @@ GoRouter goRouterImpl(Ref ref) {
         path: '/printer',
         builder: (_, __) => const SizedBox(),
         routes: [
-          GoRoute(
-            path: ':machineUUID/edit',
-            name: AppRoute.printerEdit.name,
-            builder: (context, state) => PrinterEditPage(machineUUID: state.pathParameters['machineUUID']!),
-            routes: [
-              GoRoute(
-                path: ':section',
-                name: AppRoute.printerEdit_section.name,
-                builder: (context, state) => PrinterEditSectionPage(
-                  machineUUID: state.pathParameters['machineUUID']!,
-                  section: PrinterEditSection.values.byName(state.pathParameters['section']!),
-                ),
-                routes: [
-                  GoRoute(
-                    path: ':item',
-                    name: AppRoute.printerEdit_item.name,
-                    builder: (context, state) => PrinterEditItemPage(
-                      machineUUID: state.pathParameters['machineUUID']!,
-                      section: PrinterEditSection.values.byName(state.pathParameters['section']!),
-                      itemId: state.pathParameters['item']!,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+          printerEditRoute(),
           GoRoute(path: 'add', name: AppRoute.printerAdd.name, builder: (context, state) => const PrinterAddPage()),
         ],
       ),
@@ -645,6 +620,35 @@ GoRouter goRouterImpl(Ref ref) {
 
 /// A settings category page next to the rail. The route's extra may name an entry to scroll to, e.g. from a search
 /// result.
+/// The printer settings: the hub, one page per section and one per item (webcam, preset, macro group), below
+/// `/printer`. Its own function so the widget tests use the same routes.
+GoRoute printerEditRoute() => GoRoute(
+  path: ':machineUUID/edit',
+  name: AppRoute.printerEdit.name,
+  builder: (context, state) => PrinterEditPage(machineUUID: state.pathParameters['machineUUID']!),
+  routes: [
+    GoRoute(
+      path: ':section',
+      name: AppRoute.printerEdit_section.name,
+      builder: (context, state) => PrinterEditSectionPage(
+        machineUUID: state.pathParameters['machineUUID']!,
+        section: PrinterEditSection.values.byName(state.pathParameters['section']!),
+      ),
+      routes: [
+        GoRoute(
+          path: ':item',
+          name: AppRoute.printerEdit_item.name,
+          builder: (context, state) => PrinterEditItemPage(
+            machineUUID: state.pathParameters['machineUUID']!,
+            section: PrinterEditSection.values.byName(state.pathParameters['section']!),
+            itemId: state.pathParameters['item']!,
+          ),
+        ),
+      ],
+    ),
+  ],
+);
+
 GoRoute _settingsCategoryRoute(String categoryId, AppRoute route, {String? path, List<RouteBase> routes = const []}) {
   return GoRoute(
     path: path ?? categoryId,
