@@ -20,6 +20,7 @@ import 'package:common/exceptions/mobileraker_exception.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
 import 'package:common/service/firebase/analytics.dart';
+import 'package:common/service/machine_last_seen_service.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/moonraker/klippy_service.dart';
 import 'package:common/service/moonraker/printer_service.dart';
@@ -187,6 +188,19 @@ void main() {
         isNotEmpty,
         reason: 'the FCM settings of the device are removed from the printer',
       );
+    });
+
+    test('removeMachine deletes the time the machine was last seen, and only that one', () async {
+      final c = makeContainer();
+      await store([machine('a'), machine('b')]);
+      clientFor('b');
+      await testSettingsBox.put(machineLastSeenKey('a').key, DateTime(2026));
+      await testSettingsBox.put(machineLastSeenKey('b').key, DateTime(2026));
+
+      await serviceOf(c).removeMachine(machine('b'));
+
+      expect(testSettingsBox.containsKey(machineLastSeenKey('b').key), isFalse);
+      expect(testSettingsBox.containsKey(machineLastSeenKey('a').key), isTrue);
     });
 
     test('removing the selected machine selects another one first', () async {

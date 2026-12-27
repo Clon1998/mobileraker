@@ -27,6 +27,7 @@ import 'package:common/service/firebase/admobs.dart';
 import 'package:common/service/firebase/analytics.dart';
 import 'package:common/service/firebase/auth.dart';
 import 'package:common/service/firebase/remote_config.dart';
+import 'package:common/service/machine_last_seen_service.dart';
 import 'package:common/service/machine_service.dart';
 import 'package:common/service/misc_providers.dart';
 import 'package:common/service/notification_service.dart';
@@ -400,6 +401,7 @@ class Warmup extends _$Warmup {
 
     yield StartUpStep.initMachineSync;
     ref.read(deviceFcmSettingsSyncServiceProvider).initialize();
+    ref.read(machineLastSeenTrackerProvider).initialize();
 
     yield StartUpStep.printerGroups;
     ref.read(printerGroupServiceProvider).initialize();

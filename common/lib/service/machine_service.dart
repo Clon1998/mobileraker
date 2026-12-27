@@ -106,11 +106,6 @@ class AllMachines extends _$AllMachines {
       return aOrder.compareTo(bOrder);
     });
 
-    // This makes sure that we have the last seen time for all machines and that if a machine is removed, the respective service is also destoryed!
-    for (var machine in machines) {
-      ref.watch(machineLastSeenServiceProvider(machine.uuid));
-    }
-
     talker.info('Received isSupporter $isSupporter');
     var maxNonSupporterMachines = ref.watch(remoteConfigIntProvider('non_suporters_max_printers'));
     talker.info('Max allowed machines for non Supporters is $maxNonSupporterMachines');
@@ -318,6 +313,8 @@ class MachineService {
     }
 
     await _machineRepo.remove(machine.uuid);
+    // The time it was last reachable belongs to the machine.
+    await _settingService.delete(machineLastSeenKey(machine.uuid));
     var firebaseAnalytics = ref.read(analyticsProvider);
     firebaseAnalytics.logEvent(name: 'remove_machine');
     _machineRepo.count().then((value) => firebaseAnalytics.updateMachineCount(value));
