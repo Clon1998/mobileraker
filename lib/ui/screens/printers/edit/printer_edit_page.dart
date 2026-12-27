@@ -45,6 +45,7 @@ import '../../setting/components/settings_tiles.dart';
 import 'components/printer_edit_scope.dart';
 import 'printer_edit_section.dart';
 import 'sections/remote_access_section.dart';
+import 'sections/remote_connection_page.dart';
 
 /// Min. width for showing the selected section next to the list, like the settings page.
 const double _listDetailMinWidth = 720;
@@ -172,7 +173,7 @@ class _HubList extends ConsumerWidget {
     String? summary(PrinterEditSection s) => switch (s) {
       PrinterEditSection.connection => _connectionSummary(machine),
       PrinterEditSection.remote => [
-        remoteConnectionSummary((machine.octoEverywhere, machine.remoteInterface, machine.obicoTunnel)) ??
+        remoteConnectionSummary(machine) ??
             tr('pages.printer_edit.hub.no_remote'),
         if (machine.localSsids.isNotEmpty) plural('pages.printer_edit.hub.n_home_networks', machine.localSsids.length),
       ].join(' · '),

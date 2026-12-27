@@ -3,38 +3,30 @@
  * All rights reserved.
  */
 
-import 'package:common/data/dto/octoeverywhere/app_portal_result.dart';
-import 'package:common/data/model/hive/machine.dart';
-import 'package:common/data/model/hive/octoeverywhere.dart';
-import 'package:common/data/model/hive/remote_interface.dart';
+import 'dart:math';
+
 import 'package:common/service/firebase/remote_config.dart';
+import 'package:common/service/machine_service.dart';
 import 'package:common/service/misc_providers.dart';
-import 'package:common/service/ui/bottom_sheet_service_interface.dart';
-import 'package:common/service/ui/snackbar_service_interface.dart';
 import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/logger.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobileraker/service/ui/bottom_sheet_service_impl.dart';
-import 'package:mobileraker/ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../components/home_network_list_form_field.dart';
 import '../../../setting/components/settings_tiles.dart';
 import '../printer_edit_section.dart';
 import 'phone_settings_section_form.dart';
+import 'remote_connection_page.dart';
 
-/// OctoEverywhere, a custom remote interface or an Obico tunnel. At most one of them is set.
-typedef RemoteConnections = (OctoEverywhere?, RemoteInterface?, Uri?);
-
-/// Form field names of the remote access page.
+/// Form field names of the remote access page. The remote connection isn't one: its pages save it right away.
 abstract final class RemoteAccessFields {
-  static const remote = 'remote';
   static const homeSsids = 'homeSsids';
 
-  static const all = [remote, homeSsids];
+  static const all = [homeSsids];
 }
 
 /// Whether the app can't read the Wi-Fi name, which home Wi-Fi switching needs. False while unknown.
@@ -65,20 +57,10 @@ class RemoteAccessSection extends ConsumerWidget {
             onTap: () => _requestPermission(ref, permission),
           ),
       ],
-      apply: (latest, values) {
-        final (oe, ri, obico) = values[RemoteAccessFields.remote] as RemoteConnections;
-        return latest.copyWith(
-          octoEverywhere: oe,
-          remoteInterface: ri,
-          obicoTunnel: obico,
-          localSsids: values[RemoteAccessFields.homeSsids] as List<String>? ?? latest.localSsids,
-        );
-      },
+      apply: (latest, values) =>
+          latest.copyWith(localSsids: values[RemoteAccessFields.homeSsids] as List<String>? ?? latest.localSsids),
       childrenBuilder: (context, initial) => [
-        SettingsGroup(
-          title: tr('pages.printer_edit.hub.remote_connection'),
-          children: [_RemoteConnectionField(machine: initial)],
-        ),
+        _RemoteConnectionGroups(machineUUID: initial.uuid),
         SettingsGroup(
           title: tr('pages.printer_edit.local_ssid.section_header'),
           note: tr('pages.printer_edit.local_ssid.group_note'),
@@ -97,114 +79,112 @@ class RemoteAccessSection extends ConsumerWidget {
   }
 }
 
-/// Shows the linked remote connection and opens the sheet to link or remove one.
-class _RemoteConnectionField extends ConsumerWidget {
-  const _RemoteConnectionField({required this.machine});
+/// The linked remote connection, or the ways to add one. Each opens its own page, which saves right away.
+class _RemoteConnectionGroups extends HookConsumerWidget {
+  const _RemoteConnectionGroups({required this.machineUUID});
 
-  final Machine machine;
+  final String machineUUID;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final machine = ref.watch(machineProvider(machineUUID)).value;
+    final obicoEnabled = ref.watch(remoteConfigBoolProvider('obico_remote_connection'));
+    final fairness = ref.watch(remoteConfigBoolProvider('third_party_fairness'));
+    // Rolled once per visit, so the list doesn't reorder while the page is open.
+    final obicoFirst = useMemoized(() => Random().nextBool());
+
+    if (machine == null) return const SizedBox.shrink();
     final themeData = Theme.of(context);
-    return FormBuilderField<RemoteConnections>(
-      name: RemoteAccessFields.remote,
-      initialValue: (machine.octoEverywhere, machine.remoteInterface, machine.obicoTunnel),
-      builder: (field) {
-        final enabled = field.widget.enabled && (FormBuilder.of(context)?.enabled ?? true);
-        final summary = remoteConnectionSummary(field.value);
-        return Material(
-          type: MaterialType.transparency,
-          child: ListTile(
-            enabled: enabled,
-            leading: Icon(summary == null ? Icons.cloud_off_outlined : Icons.cloud_done_outlined),
-            title: Text(summary ?? tr('pages.printer_edit.hub.no_remote')),
-            subtitle: Text(
-              tr(summary == null ? 'pages.printer_edit.hub.no_remote_hint' : 'pages.printer_edit.hub.remote_hint'),
-              style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _configure(ref, field),
+    final linked = RemoteProvider.linkedOf(machine);
+    final providers = RemoteProvider.listed(obicoEnabled: obicoEnabled, obicoFirst: fairness && obicoFirst);
+
+    Widget footer(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Text(text, style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant)),
+    );
+
+    if (linked == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SettingsGroup(
+            title: tr('pages.printer_edit.hub.remote_connection'),
+            note: tr('pages.printer_edit.remote.note'),
+            children: [
+              for (final p in providers) ...[
+                if (p == RemoteProvider.manual && providers.length > 1)
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                _ProviderTile(machineUUID: machineUUID, provider: p, subtitle: p.subtitle),
+              ],
+            ],
           ),
-        );
-      },
-    );
-  }
-
-  Future<void> _configure(WidgetRef ref, FormFieldState<RemoteConnections> field) async {
-    final sheetService = ref.read(bottomSheetServiceProvider);
-    final snackBarService = ref.read(snackBarServiceProvider);
-    final obicoEnabled = ref.read(remoteConfigBoolProvider('obico_remote_connection'));
-    final current = field.value ?? (null, null, null);
-
-    final res = await sheetService.show(
-      BottomSheetConfig(
-        type: SheetType.addRemoteCon,
-        data: AddRemoteConnectionSheetArgs(
-          machine: machine,
-          octoEverywhere: current.$1,
-          remoteInterface: current.$2,
-          obicoTunnel: current.$3,
-        ),
-      ),
-    );
-    if (!res.confirmed) return;
-
-    if (res.data == null) {
-      field.didChange((null, null, null));
-      snackBarService.show(SnackBarConfig(title: tr('pages.printer_edit.remote_interface_removed.title')));
-      return;
-    }
-
-    if (!canAddRemoteConnection(current, res.data, obicoEnabled)) {
-      final gender = switch (current) {
-        (final _?, _, _) => 'oe',
-        (_, _, final _?) => 'obico',
-        _ => 'other',
-      };
-      snackBarService.show(
-        SnackBarConfig(
-          type: SnackbarType.error,
-          duration: const Duration(seconds: 10),
-          title: tr('pages.printer_edit.remote_interface_exists.title'),
-          message: tr('pages.printer_edit.remote_interface_exists.body', gender: gender),
-        ),
+          footer(
+            [
+              if (fairness && obicoEnabled) tr('pages.printer_edit.remote.random_order'),
+              tr('pages.printer_edit.remote.not_affiliated'),
+            ].join(' '),
+          ),
+        ],
       );
-      return;
     }
 
-    final (RemoteConnections? next, String? gender) = switch (res.data) {
-      AppPortalResult() => ((OctoEverywhere.fromDto(res.data), null, null), 'oe'),
-      Uri() => ((null, null, res.data as Uri), 'obico'),
-      RemoteInterface() => ((null, res.data as RemoteInterface, null), 'other'),
-      _ => (null, null),
-    };
-    if (next == null) return;
-    field.didChange(next);
-    snackBarService.show(
-      SnackBarConfig(
-        type: SnackbarType.info,
-        title: tr('pages.printer_edit.remote_interface_added.title', gender: gender),
-      ),
+    final others = providers.where((p) => p != linked).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SettingsGroup(
+          title: tr('pages.printer_edit.hub.remote_connection'),
+          children: [
+            _ProviderTile(
+              machineUUID: machineUUID,
+              provider: linked,
+              subtitle: tr('pages.printer_edit.remote.in_use', args: [remoteConnectionHost(machine) ?? linked.title]),
+            ),
+          ],
+        ),
+        footer(tr('pages.printer_edit.remote.open_to_unlink')),
+        if (others.isNotEmpty)
+          SettingsGroup(
+            title: tr('pages.printer_edit.remote.other_options'),
+            children: [
+              for (final p in others)
+                _ProviderTile(
+                  machineUUID: machineUUID,
+                  provider: p,
+                  subtitle: tr(
+                    'pages.printer_edit.remote.unlink_first',
+                    args: [linked.title],
+                    gender: linked.removalGender,
+                  ),
+                  enabled: false,
+                ),
+            ],
+          ),
+      ],
     );
   }
 }
 
-/// Short text for the linked remote connection, null if none.
-String? remoteConnectionSummary(RemoteConnections? value) => switch (value) {
-  (final OctoEverywhere oe, _, _) =>
-    'OctoEverywhere${oe.url.isNotEmpty ? ' · ${Uri.tryParse(oe.url)?.host ?? oe.url}' : ''}',
-  (_, final RemoteInterface ri, _) => ri.remoteUri.host,
-  (_, _, final Uri obico) => 'Obico · ${obico.host}',
-  _ => null,
-};
+class _ProviderTile extends StatelessWidget {
+  const _ProviderTile({required this.machineUUID, required this.provider, required this.subtitle, this.enabled = true});
 
-/// Only one remote service at a time. Obico only counts if it is enabled in the remote config.
-bool canAddRemoteConnection(RemoteConnections current, dynamic sheetResult, bool obicoEnabled) {
-  final (oe, ri, obico) = current;
-  return switch (sheetResult) {
-    AppPortalResult() => ri == null && (obico == null || !obicoEnabled),
-    RemoteInterface() => oe == null && (obico == null || !obicoEnabled),
-    Uri() => ri == null && oe == null,
-    _ => false,
-  };
+  final String machineUUID;
+  final RemoteProvider provider;
+  final String subtitle;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      enabled: enabled,
+      leading: Opacity(
+        opacity: enabled ? 1 : 0.38,
+        child: RemoteProviderAvatar(provider: provider),
+      ),
+      title: Text(provider.title),
+      subtitle: Text(subtitle),
+      trailing: enabled ? const Icon(Icons.chevron_right) : null,
+      onTap: () => openPrinterEditItem(context, machineUUID, PrinterEditSection.remote, provider.name),
+    );
+  }
 }

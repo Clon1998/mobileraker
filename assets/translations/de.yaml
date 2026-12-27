@@ -822,6 +822,40 @@ pages:
       test_failed: Keine Verbindung zu {}
       test_failed_body: "Prüfe die Adresse und ob der Drucker an ist. Details: {}"
       test_timeout: Keine Antwort innerhalb von {} s. Prüfe die Adresse und ob der Drucker an ist, oder erhöhe den Timeout.
+    remote:
+      note: Erreiche den Drucker, wenn du nicht zu Hause bist. Wähle eine Verbindungsart.
+      random_order: Die Dienste stehen in zufälliger Reihenfolge.
+      not_affiliated: Mobileraker ist mit diesen Diensten nicht verbunden.
+      octo_subtitle: Gehosteter Dienst, in wenigen Sekunden eingerichtet
+      obico_subtitle: Open Source, offizieller oder eigener Server
+      manual_title: Eigene Adresse
+      manual_subtitle: Reverse Proxy, VPN oder eine zweite Adresse
+      in_use: Aktiv · {}
+      open_to_unlink: Öffne sie, um sie zu ändern oder zu entfernen. Es gibt immer nur einen Fernzugriff.
+      other_options: Weitere Möglichkeiten
+      unlink_first:
+        service: Erst {} trennen
+        other: Erst {} entfernen
+      other_in_use_title: "{} ist aktiv"
+      other_in_use_body:
+        service: Es gibt immer nur einen Fernzugriff. Trenne zuerst {}, um diesen zu nutzen.
+        other: Es gibt immer nur einen Fernzugriff. Entferne zuerst {}, um diesen zu nutzen.
+      linked_title: Mit {} verknüpft
+      linked_body: Die App verbindet sich über {}, wenn der Drucker nicht direkt erreichbar ist.
+      how_it_works: So funktioniert's
+      step_sign_in: Tippe auf Link und melde dich im Browser bei {} an.
+      step_pick: Wähle diesen Drucker. Die App kommt danach von selbst hierher zurück.
+      step_saved: Die Verbindung wird sofort gespeichert.
+      server: Server
+      server_note: Mobileraker nutzt den offiziellen Obico-Server. Du betreibst deinen eigenen? Gib seine Adresse ein.
+      server_label: Eigene Server-URL (optional)
+      server_helper: Leer lassen für den offiziellen Server.
+      manual_note: Die App nutzt diese Adresse, wenn die Druckeradresse nicht erreichbar ist, zum Beispiel ein Reverse
+        Proxy oder eine zweite IP.
+      address: Adresse
+      remove_manual: Adresse entfernen
+      link_failed: Verknüpfung mit {} fehlgeschlagen
+      saved_title: Fernzugriff gespeichert
     import_settings: Importeinstellungen
     remove_printer: Drucker entfernen
     reset_notifications: Benachrichtigungs-DB zurücksetzen
@@ -1027,12 +1061,15 @@ pages:
     confirm_remote_interface_removal:
       title:
         oe: Unlink {}?
+        obico: Unlink {}?
         other: Verbindung entfernen?
       body:
         oe: Bitte bestätigen Sie das Unlinken des Druckers {} von OctoEverywhere.
+        obico: Bitte bestätigen Sie das Unlinken des Druckers {} von Obico.
         other: Bitte bestätigen Sie das Entfernen des Fernzugriffs vom Drucker {}.
       button:
         oe: "@:general.unlink"
+        obico: "@:general.unlink"
         other: "@:general.remove"
     remote_interface_exists:
       title: Fernzugriff gefunden

@@ -867,6 +867,40 @@ pages:
       test_failed: No connection to {}
       test_failed_body: "Check the address and that the printer is on. Details: {}"
       test_timeout: No answer within {} s. Check the address and that the printer is on, or raise the timeout.
+    remote:
+      note: Reach the printer when you're away from home. Pick one way to connect.
+      random_order: The services are listed in random order.
+      not_affiliated: Mobileraker isn't affiliated with these services.
+      octo_subtitle: Hosted service, set up in a few seconds
+      obico_subtitle: Open source, official or self-hosted server
+      manual_title: Own address
+      manual_subtitle: Reverse proxy, VPN or a second address
+      in_use: In use · {}
+      open_to_unlink: Open it to change or remove it. One remote connection at a time.
+      other_options: Other options
+      unlink_first:
+        service: Unlink {} first
+        other: Remove {} first
+      other_in_use_title: "{} is in use"
+      other_in_use_body:
+        service: Only one remote connection at a time. Unlink {} first to use this one.
+        other: Only one remote connection at a time. Remove {} first to use this one.
+      linked_title: Linked with {}
+      linked_body: The app connects through {} when the printer can't be reached directly.
+      how_it_works: How it works
+      step_sign_in: Tap Link and sign in to {} in the browser.
+      step_pick: Pick this printer. The app comes back here on its own.
+      step_saved: The connection is saved right away.
+      server: Server
+      server_note: Mobileraker uses the official Obico server. Running your own? Enter its address.
+      server_label: Self-hosted URL (optional)
+      server_helper: Leave empty for the official server.
+      manual_note: The app uses this address when the printer address can't be reached, for example a reverse proxy
+        or a second IP.
+      address: Address
+      remove_manual: Remove address
+      link_failed: Linking with {} failed
+      saved_title: Remote connection saved
     import_settings: Import Settings
     remove_printer: Remove Printer
     reset_notifications: Reset Notifications DB
@@ -1082,12 +1116,15 @@ pages:
     confirm_remote_interface_removal:
       title:
         oe: Unlink {}?
+        obico: Unlink {}?
         other: Remove Connection?
       body:
         oe: Please confirm the unlinking of the printer {} from OctoEverywhere.
+        obico: Please confirm the unlinking of the printer {} from Obico.
         other: Please confirm the removal of the remote connection from printer {}.
       button:
         oe: "@:general.unlink"
+        obico: "@:general.unlink"
         other: "@:general.remove"
     remote_interface_exists:
       title: Remote Connection Found

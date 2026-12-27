@@ -4,6 +4,7 @@
  */
 
 import 'package:common/data/dto/machine/printer.dart';
+import 'package:common/data/dto/octoeverywhere/app_portal_result.dart';
 import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/data/dto/server/moonraker_version.dart';
 import 'package:common/data/dto/server/klipper_system_info.dart';
@@ -69,6 +70,30 @@ class FlakyMachineService extends FakeMachineService {
   /// How long removing takes after the printer is gone from storage, like the rest of the real removal.
   Duration removeDelay = Duration.zero;
 
+  /// What linking OctoEverywhere returns; thrown if it isn't an [AppPortalResult].
+  Object? octoLink;
+
+  /// What linking Obico returns; thrown if it isn't a [Uri].
+  Object? obicoLink;
+
+  /// The Obico server each link asked for, null for the official one.
+  final List<Uri?> obicoServers = [];
+
+  @override
+  Future<AppPortalResult> linkOctoEverywhere(Machine machineToLink) async => switch (octoLink) {
+    final AppPortalResult result => result,
+    final error => throw error!,
+  };
+
+  @override
+  Future<Uri> linkObico(Machine machineToLink, Uri? baseUrl) async {
+    obicoServers.add(baseUrl);
+    return switch (obicoLink) {
+      final Uri tunnel => tunnel,
+      final error => throw error!,
+    };
+  }
+
   @override
   Future<void> updateSettings(Machine machine, MachineSettings machineSettings) async {
     if (failSettings != null) throw failSettings!;
@@ -111,6 +136,7 @@ class PrinterEditHarness {
     this.dialogResponse,
     this.typingDelays = noTypingDelays,
     this.reloadDelay = Duration.zero,
+    this.remoteFlags = const {},
   }) : machine = machine ?? testMachine,
        storedMachine = ValueNotifier(machine ?? testMachine),
        settings = ValueNotifier(settings ?? MachineSettings()),
@@ -139,6 +165,9 @@ class PrinterEditHarness {
   }
 
   final Machine machine;
+
+  /// Boolean remote config values, e.g. feature flags. Missing ones are false.
+  final Map<String, bool> remoteFlags;
 
   /// The printer as stored on the phone: updated by saves, null once removed.
   final ValueNotifier<Machine?> storedMachine;
@@ -214,7 +243,7 @@ class PrinterEditHarness {
     }),
     jrpcClientProvider(machine.uuid).overrideWithValue(rpc),
     jrpcClientTypeProvider(machine.uuid).overrideWithValue(rpc.clientType),
-    ...remoteConfigOverrides(),
+    ...remoteConfigOverrides(bools: remoteFlags),
     jrpcClientStateProvider(machine.uuid).overrideWith((ref) {
       void changed() => ref.invalidateSelf();
       clientState.addListener(changed);

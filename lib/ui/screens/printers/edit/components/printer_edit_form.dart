@@ -85,7 +85,6 @@ class PrinterEditForm extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final scopeIcon = section.onPrinter ? watchPrinterIcon(ref, machineUUID) : Icons.smartphone;
     final scope = PrinterEditScope.maybeOf(context);
     final embedded = scope != null;
 
@@ -287,21 +286,7 @@ class PrinterEditForm extends HookConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
-            child: Row(
-              spacing: 8,
-              children: [
-                Icon(scopeIcon, size: 16, color: themeData.colorScheme.onSurfaceVariant),
-                Flexible(
-                  child: Text(
-                    tr(section.scopeKey, args: [machineName]),
-                    style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          PrinterEditScopeHint(section: section, machineUUID: machineUUID, machineName: machineName),
           for (final notice in notices) Padding(padding: const EdgeInsets.only(bottom: 12), child: notice),
           ...children,
         ],
@@ -350,6 +335,36 @@ class PrinterEditForm extends HookConsumerWidget {
           onDiscard: discard,
           onSave: save,
         ),
+      ),
+    );
+  }
+}
+
+/// The line on top of a printer edit page that says where its settings are stored.
+class PrinterEditScopeHint extends ConsumerWidget {
+  const PrinterEditScopeHint({super.key, required this.section, required this.machineUUID, required this.machineName});
+
+  final PrinterEditSection section;
+  final String machineUUID;
+  final String machineName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeData = Theme.of(context);
+    final scopeIcon = section.onPrinter ? watchPrinterIcon(ref, machineUUID) : Icons.smartphone;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+      child: Row(
+        spacing: 8,
+        children: [
+          Icon(scopeIcon, size: 16, color: themeData.colorScheme.onSurfaceVariant),
+          Flexible(
+            child: Text(
+              tr(section.scopeKey, args: [machineName]),
+              style: themeData.textTheme.bodySmall?.copyWith(color: themeData.colorScheme.onSurfaceVariant),
+            ),
+          ),
+        ],
       ),
     );
   }

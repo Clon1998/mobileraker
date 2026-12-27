@@ -20,6 +20,7 @@ import 'sections/macro_groups_section.dart';
 import 'sections/motion_section.dart';
 import 'sections/printer_theme_section.dart';
 import 'sections/remote_access_section.dart';
+import 'sections/remote_connection_page.dart';
 import 'sections/temperature_preset_page.dart';
 import 'sections/temperature_presets_section.dart';
 import 'sections/webcam_page.dart';
@@ -94,6 +95,10 @@ class PrinterEditItemPage extends StatelessWidget {
       PrinterEditSection.webcams => WebcamPage(machineUUID: machineUUID, webcamId: id),
       PrinterEditSection.presets => TemperaturePresetPage(machineUUID: machineUUID, presetId: id),
       PrinterEditSection.macros => MacroGroupPage(machineUUID: machineUUID, groupId: id),
+      PrinterEditSection.remote when id != null => RemoteConnectionPage(
+        machineUUID: machineUUID,
+        provider: RemoteProvider.values.byName(id),
+      ),
       _ => section.build(machineUUID),
     };
   }

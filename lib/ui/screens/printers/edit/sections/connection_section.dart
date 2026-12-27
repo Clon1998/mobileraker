@@ -5,7 +5,6 @@
 
 import 'package:common/data/model/hive/machine.dart';
 import 'package:common/service/app_router.dart';
-import 'package:common/ui/components/notice_card.dart';
 import 'package:common/util/extensions/object_extension.dart';
 import 'package:common/util/misc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -22,6 +21,7 @@ import '../../components/http_headers_form_field.dart';
 import '../../../setting/components/settings_tiles.dart';
 import '../components/printer_edit_fields.dart';
 import '../../components/ssl_settings_form_field.dart';
+import '../components/connection_test_view.dart';
 import '../components/connection_tester.dart';
 import '../printer_edit_section.dart';
 import 'phone_settings_section_form.dart';
@@ -180,63 +180,7 @@ class _TestConnection extends HookConsumerWidget {
       result.value = res;
     }
 
-    return Padding(
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              onPressed: running.value ? null : run,
-              icon: running.value
-                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.network_check),
-              label: Text(
-                tr(running.value ? 'pages.printer_edit.hub.testing' : 'pages.printer_edit.hub.test_connection'),
-              ),
-            ),
-          ),
-          AnimatedSize(
-            duration: kThemeAnimationDuration,
-            alignment: Alignment.topCenter,
-            child: switch (result.value) {
-              null => const SizedBox(width: double.infinity),
-              ConnectionTestPassed(:final uri, :final latency, :final moonrakerVersion, :final klippyState) =>
-                NoticeCard(
-                  severity: NoticeSeverity.info,
-                  icon: const Icon(Icons.check_circle_outline),
-                  title: Text(
-                    tr('pages.printer_edit.hub.test_passed', args: [uri.toString(), '${latency.inMilliseconds}']),
-                  ),
-                  body: Text(
-                    [
-                      if (moonrakerVersion != null)
-                        tr('pages.printer_edit.hub.test_moonraker', args: [moonrakerVersion]),
-                      if (klippyState != null) tr('pages.printer_edit.hub.test_klipper', args: [klippyState]),
-                    ].join('\n'),
-                  ),
-                ),
-              ConnectionTestUnauthorized() => NoticeCard(
-                icon: const Icon(Icons.key_off_outlined),
-                title: const Text('pages.printer_edit.hub.test_unauthorized').tr(),
-                body: const Text('pages.printer_edit.hub.test_unauthorized_body').tr(),
-              ),
-              ConnectionTestFailed(:final uri, :final reason, :final timedOut, :final timeout) => NoticeCard(
-                icon: const Icon(Icons.portable_wifi_off),
-                title: Text(tr('pages.printer_edit.hub.test_failed', args: [uri.toString()])),
-                body: Text(
-                  timedOut
-                      ? tr('pages.printer_edit.hub.test_timeout', args: ['${timeout.inSeconds}'])
-                      : tr('pages.printer_edit.hub.test_failed_body', args: [reason]),
-                ),
-              ),
-            },
-          ),
-        ],
-      ),
-    );
+    return ConnectionTestView(running: running.value, result: result.value, onTest: run);
   }
 }
 

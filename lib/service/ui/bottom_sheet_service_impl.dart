@@ -40,8 +40,6 @@ import '../../ui/components/bottomsheet/dashboard_layout_sheet.dart';
 import '../../ui/components/bottomsheet/macro_group/macro_settings_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/macro_group/manage_macro_group_macros_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/non_printing_bottom_sheet.dart';
-import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet.dart';
-import '../../ui/components/bottomsheet/remote_connection/add_remote_connection_bottom_sheet_controller.dart';
 import 'package:common/ui/bottomsheet/selection_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/supporter_perk_bottom_sheet.dart';
 import '../../ui/components/bottomsheet/user_bottom_sheet.dart';
@@ -49,7 +47,6 @@ import '../../ui/components/bottomsheet/user_bottom_sheet.dart';
 enum SheetType implements BottomSheetIdentifierMixin {
   nonPrintingMenu,
   manageMachineServices,
-  addRemoteCon,
   manageMacroGroupMacros,
   macroSettings,
   userManagement,
@@ -176,20 +173,6 @@ class BottomSheetServiceImpl implements BottomSheetService {
       path: '/sheet/about-coddy-ad',
       pageBuilder: (context, state) =>
           PagedSheetPage(key: state.pageKey, name: state.name, child: const AboutCoddyAdSheet()),
-    ),
-    GoRoute(
-      name: SheetType.addRemoteCon.name,
-      path: '/sheet/add-remote-connection',
-      pageBuilder: (context, state) {
-        assert(state.extra is AddRemoteConnectionSheetArgs, 'Invalid extra data for AddRemoteConnectionSheetArgs');
-        // SheetContentScaffold
-        return PagedSheetPage(
-          scrollConfiguration: const SheetScrollConfiguration(),
-          key: state.pageKey,
-          name: state.name,
-          child: AddRemoteConnectionBottomSheet(args: state.extra as AddRemoteConnectionSheetArgs),
-        );
-      },
     ),
     GoRoute(
       name: SheetType.manageMacroGroupMacros.name,
