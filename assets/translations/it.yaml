@@ -176,7 +176,6 @@ pages:
     title: Modifica {}
     import_settings: Importa Impostazioni
     remove_printer: Rimuovi Stampante
-    no_values_found: Nessun valore Trovato!
     fetching_additional_settings: "@:general.fetching impostazioni aggiuntive dalla rete..."
     could_not_fetch_additional: Impossibile recuperare impostazioni aggiuntive!
     fetch_error_hint: Assicurati che la stampante sia raggiungibile e che Mobileraker sia connesso.
@@ -213,7 +212,6 @@ pages:
     cams:
       target_fps: Obbiettivo FPS
       new_cam: Nuova Webcam
-      no_webcams: Nessuna Webcam aggiunta!
       stream_url: Indirizzo di Streaming
       snapshot_url: Indirizzo di Snapshot
       default_url: Indirizzo Predefinito
@@ -224,7 +222,6 @@ pages:
     macros:
       new_macro_grp: Nuova Macro - Gruppo
       no_macros_available: Nessuna Macro disponibile!
-      no_macros_found: Nessuna Macro trovata!
       macros_to_default:
         one: Una macro spostata nel gruppo predefinito!
         two: Due macro spostate nel gruppo predefinito!
@@ -257,7 +254,6 @@ pages:
       ws_helper: Facoltativo, endpoint WebSocket di Moonraker
       section_security: Sicurezza
       section_headers: HTTP-Intestazioni
-      empty_headers: Nessuna intestazione aggiunta!
     test_connection:
       section_connection: Dati di connessione
       ws_url_label: Risultato WebSocket-URL
