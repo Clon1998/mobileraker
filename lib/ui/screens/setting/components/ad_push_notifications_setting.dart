@@ -21,7 +21,8 @@ class AdPushNotificationsSetting extends ConsumerWidget {
 
     var consentState = ref.watch(consentEntryProvider(ConsentEntryType.marketingNotifications));
 
-    final value = consentState.hasValue && consentState.value!.status == ConsentStatus.GRANTED;
+    // A consent without this entry (it is nullable) counts as not granted; switching it on creates the entry.
+    final value = consentState.value?.status == ConsentStatus.GRANTED;
 
     final enabled = consentState.hasValue && !consentState.hasError;
     // logger.wtf('ConsentState: $consentState, Value: $value, Enabled: $enabled');

@@ -72,18 +72,22 @@ class ConsentService {
 
   Future<Consent> updateConsentEntry(ConsentEntryType type, ConsentStatus newStatus) async {
     talker.info('[ConsentService] Updating consent entry: $type to $newStatus');
-    final entry = currentConsent.entries[type]!;
+    final entry = currentConsent.entries[type];
+    final now = DateTime.now();
     final newConsent = currentConsent.copyWith(
       entries: {
         ...currentConsent.entries,
-        type: entry.copyWith(
-          status: newStatus,
-          lastUpdate: DateTime.now(),
-          history: [
-            ConsentEntryHistory.fromEntry(entry),
-            ...entry.history,
-          ],
-        ),
+        // A consent stored without this entry gets it now, like a new consent (Consent.empty) has it.
+        type: entry == null
+            ? ConsentEntry(type: type, version: 1, status: newStatus, lastUpdate: now)
+            : entry.copyWith(
+                status: newStatus,
+                lastUpdate: now,
+                history: [
+                  ConsentEntryHistory.fromEntry(entry),
+                  ...entry.history,
+                ],
+              ),
       },
       lastUpdate: DateTime.now(),
     );
