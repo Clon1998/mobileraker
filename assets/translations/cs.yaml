@@ -466,7 +466,6 @@ pages:
     title: Upravit {}
     import_settings: Importovat nastavení
     remove_printer: Odstranit tiskárnu
-    no_values_found: Nebyly nalezeny žádné hodnoty!
     fetching_additional_settings: "@:general.načítání dalších nastavení ze sítě…"
     could_not_fetch_additional: Nelze načíst další nastavení!
     fetch_error_hint: Ujistěte se, že je stroj dostupný a Mobileraker je připojen.
@@ -538,7 +537,6 @@ pages:
     cams:
       target_fps: Cílové FPS
       new_cam: Nová Webkamera
-      no_webcams: Nebyly přidány žádné webkamery!
       stream_url: URL Streamu
       snapshot_url: Snapshot URL
       default_url: Výchozí URL
@@ -551,8 +549,6 @@ pages:
       default_grp: Výchozí
       new_macro_grp: Nová makro skupina
       no_macros_available: Nejsou k dispozici žádná makra!
-      no_macros_found: Nebyla nalezena žádná makra!
-      no_macros_in_grp: Ve skupině nejsou žádná makra!
       deleted_grp: Smazaná skupina {}
       macros: Makra
       default_name: Nová makro skupina
@@ -613,15 +609,12 @@ pages:
     temp_ordering:
       title: UI Řazení čidla teploty
       helper: Změnit pořadí snímačů teploty na přehledovém panelu.
-      no_sensors: Nebyly nalezeny žádné snímače teploty!
     fan_ordering:
       title: UI Řazení ventilátorů
       helper: Změnit pořadí ventilátorů na přehledu.
-      no_fans: Nenalezeny žádné ventilátory!
     misc_ordering:
       title: UI Řazení různých prvků
       helper: Změnit pořadí různých prvků na přehledu.
-      no_controls: Nenalezeny žádné ostatní prvky!
   printer_add:
     steps:
       mode: Režim
@@ -648,7 +641,6 @@ pages:
       ws_helper: Volitelné, koncový bod WebSocket Moonrakeru
       section_security: Zabezpečení
       section_headers: HTTP - Hlavičky
-      empty_headers: Nebyly přidány žádné hlavičky!
     test_connection:
       section_connection: Data připojení
       ws_url_label: Výsledná WebSocket-URL
@@ -752,15 +744,6 @@ pages:
       disclaimer: Balíky Tip jsou nevratné a neposkytují žádné další funkce.
       other_btn: Jiná částka
       divider: Nebo ukažte své uznání
-    sup_lifetime_warning:
-      title: Oznámení o předplatném
-      subtitle: |-
-        Všimli jsme si, že máte celoživotní přístup i aktivní předplatné.
-        Zatímco celoživotní přístup zahrnuje všechny funkce, můžete si ponechat předplatné pro podporu pokračujícího vývoje.
-
-        Vezměte prosím na vědomí, že celoživotní přístup automaticky nezruší stávající předplatné - pokud se tak rozhodnete, budete to muset udělat ručně.
-
-        Každopádně si vážíme Vaší podpory!
     sup_origin_warning:
       title: Předplatné externí platformy
       subtitle: Jste podporovatel, ale váš status podporovatele byl zakoupen na jiné platformě! Stále můžete používat všechny prémiové funkce, ale nemůžete spravovat zde své předplatné!
