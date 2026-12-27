@@ -180,7 +180,6 @@ pages:
     title: Redigeer {}
     import_settings: Invoerstellings
     remove_printer: Verwyder Drukker
-    no_values_found: Geen waardes is gevind!
     fetching_additional_settings: "@:general.fetching addisionele instellings vanaf die netwerk..."
     could_not_fetch_additional: Kon nie addisionele instellings gaan haal nie!
     fetch_error_hint: Maak seker dat die masjien bereikbaar is, en dat Mobileraker daaraan gekoppel is.
@@ -216,7 +215,6 @@ pages:
     cams:
       target_fps: Teiken FPS
       new_cam: Nuwe Webcam
-      no_webcams: Geen Webcams bygevoeg!
       stream_url: Stroom URL
       snapshot_url: Foto URL
       default_url: Verstel URL
@@ -227,7 +225,6 @@ pages:
     macros:
       new_macro_grp: Nuwe Makro-groep
       no_macros_available: Geen Makro's beskikbaar!
-      no_macros_found: Geen Makro's gevind!
       macros_to_default:
         one: Een makro na verstekgroep geskuif!
         two: Twee makro's na verstekgroep geskuif!
