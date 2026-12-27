@@ -483,7 +483,6 @@ pages:
     import_settings: 匯入設定
     remove_printer: 移除印表機
     reset_notifications: 重置通知資料庫
-    no_values_found: 未找到任何值！
     fetching_additional_settings: "正在取得附加設定..."
     could_not_fetch_additional: 無法獲取附加設置！
     fetch_error_hint: 請確保機器是可連接的，並且Mobileraker已成功連接到它。
@@ -562,7 +561,6 @@ pages:
     cams:
       target_fps: 目標幀率
       new_cam: 新增網路攝影機
-      no_webcams: 未加入網路攝影機！
       stream_url: 串流 URL
       snapshot_url: 快照 URL
       default_url: 預設URL
@@ -577,8 +575,6 @@ pages:
       default_grp: 預設
       new_macro_grp: 新增巨集－群組
       no_macros_available: 沒有可用的巨集！
-      no_macros_found: 未找到巨集！
-      no_macros_in_grp: 此群組中沒有巨集！
       deleted_grp: 刪除群組 {}
       macros: 巨集
       default_name: 新增巨集群組
@@ -639,15 +635,12 @@ pages:
     temp_ordering:
       title: 溫度感測器介面順序
       helper: 更改儀表板上溫度感測器的順序。
-      no_sensors: 未找到溫度感測器！
     fan_ordering:
       title: 風扇介面順序
       helper: 變更儀表板上風扇的排列順序
-      no_fans: 未找到風扇！
     misc_ordering:
       title: 雜項元素界面順序
       helper: 更改儀表板上雜項元素的順序。
-      no_controls: 未找到雜項元素！
     settings_imported:
       title: 設定已匯入！
       message: 已套用所選設定。請記得儲存變更。
@@ -677,7 +670,6 @@ pages:
       ws_helper: 可選的，Moonraker 的 WebSocket 端點
       section_security: 安全性
       section_headers: HTTP－標頭
-      empty_headers: 未加入標頭！
     test_connection:
       section_connection: 連線資料
       ws_url_label: 生成的 WebSocket URL
@@ -781,14 +773,6 @@ pages:
       disclaimer: 贊助包無法退款，且不會提供任何額外功能。
       other_btn: 其他金額
       divider: 或表達您的心意
-    sup_lifetime_warning:
-      title: 訂閱提醒
-      subtitle: |-
-        我們注意到您同時擁有終身存取權限與有效訂閱。終身存取已包含所有功能，但您可以繼續訂閱以支持持續開發。
-
-        請注意，終身權限不會自動取消現有的訂閱 — 如果您願意，需要手動進行取消。
-
-        無論如何，我們都非常感謝您的支持！
     sup_origin_warning:
       title: 跨平台訂閱
       subtitle: 您目前是贊助者，但您的贊助資格是在其他平台購買的！您仍可使用所有進階功能，但無法在此管理您的訂閱！
