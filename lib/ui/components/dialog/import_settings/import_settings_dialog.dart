@@ -39,9 +39,10 @@ enum ImportableSettingType {
 }
 
 Map<ImportableSettingType, Function> _settingExtractor = {
-  ImportableSettingType.invertX: (MachineSettings s) => s.inverts[0],
-  ImportableSettingType.invertY: (MachineSettings s) => s.inverts[1],
-  ImportableSettingType.invertZ: (MachineSettings s) => s.inverts[2],
+  // Older settings can store fewer than three inverts; a missing one is not inverted.
+  ImportableSettingType.invertX: (MachineSettings s) => s.inverts.elementAtOrNull(0) ?? false,
+  ImportableSettingType.invertY: (MachineSettings s) => s.inverts.elementAtOrNull(1) ?? false,
+  ImportableSettingType.invertZ: (MachineSettings s) => s.inverts.elementAtOrNull(2) ?? false,
   ImportableSettingType.speedXY: (MachineSettings s) => s.speedXY,
   ImportableSettingType.speedZ: (MachineSettings s) => s.speedZ,
   ImportableSettingType.moveSteps: (MachineSettings s) => s.moveSteps,
@@ -58,9 +59,9 @@ Map<ImportableSettingType, Function> _settingExtractor = {
 
 
 Map<ImportableSettingType, MachineSettings Function(MachineSettings, SettingReference, dynamic)> _settingApplier = {
-  ImportableSettingType.invertX: (s, _, v) => s.copyWith(inverts: List.unmodifiable([v, ...s.inverts.skip(1)])),
-  ImportableSettingType.invertY: (s, _, v) => s.copyWith(inverts: List.unmodifiable([s.inverts[0], v, s.inverts[2]])),
-  ImportableSettingType.invertZ: (s, _, v) => s.copyWith(inverts: List.unmodifiable([s.inverts[0], s.inverts[1], v])),
+  ImportableSettingType.invertX: (s, _, v) => _withInvert(s, 0, v),
+  ImportableSettingType.invertY: (s, _, v) => _withInvert(s, 1, v),
+  ImportableSettingType.invertZ: (s, _, v) => _withInvert(s, 2, v),
   ImportableSettingType.speedXY: (s, _, v) => s.copyWith(speedXY: v),
   ImportableSettingType.speedZ: (s, _, v) => s.copyWith(speedZ: v),
   ImportableSettingType.moveSteps: (s, _, v) => s.copyWith(moveSteps: v),
@@ -80,6 +81,14 @@ Map<ImportableSettingType, MachineSettings Function(MachineSettings, SettingRefe
   }
 };
 
+
+/// [s] with the invert of [axis] (0 = X, 1 = Y, 2 = Z) set to [value]. Older settings can store fewer than three
+/// inverts, those are filled up with false.
+MachineSettings _withInvert(MachineSettings s, int axis, bool value) {
+  final inverts = [for (var i = 0; i < 3; i++) s.inverts.elementAtOrNull(i) ?? false];
+  inverts[axis] = value;
+  return s.copyWith(inverts: List.unmodifiable(inverts));
+}
 
 MachineSettings applyImportedSettings(MachineSettings target, Map<SettingReference, dynamic> imported) {
   var result = target;
