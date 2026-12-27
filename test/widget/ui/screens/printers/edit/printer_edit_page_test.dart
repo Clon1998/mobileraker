@@ -279,6 +279,17 @@ void main() {
       expect(find.text('Jog speed'), findsOneWidget);
     });
 
+    testWidgets('the selected section is highlighted in the list', (tester) async {
+      await openHub(tester, device: TestDevice.tablet);
+      expect(row(tester, 'Connection').selected, isTrue);
+
+      await tester.tap(find.text('Motion'));
+      await tester.pumpAndSettle();
+
+      expect(row(tester, 'Motion').selected, isTrue);
+      expect(row(tester, 'Connection').selected, isFalse);
+    });
+
     testWidgets('saving keeps the section open next to the list', (tester) async {
       final h = await openHub(tester, device: TestDevice.tablet);
 

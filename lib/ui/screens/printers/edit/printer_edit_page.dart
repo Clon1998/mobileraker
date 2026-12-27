@@ -116,16 +116,24 @@ class PrinterEditPage extends HookConsumerWidget {
 }
 
 /// The section shown next to the list on large screens, and whether it has unsaved changes.
-class _HubSelection extends InheritedWidget {
-  const _HubSelection({required this.notifier, required this.dirty, required super.child});
+/// The section shown next to the list. An [InheritedNotifier], so the list's highlight follows a new selection.
+class _HubSelection extends InheritedNotifier<ValueNotifier<PrinterEditSection>> {
+  const _HubSelection({
+    required ValueNotifier<PrinterEditSection> super.notifier,
+    required this.dirty,
+    required super.child,
+  });
 
-  final ValueNotifier<PrinterEditSection> notifier;
   final ValueNotifier<bool> dirty;
+
+  PrinterEditSection get selected => notifier!.value;
+
+  set selected(PrinterEditSection section) => notifier!.value = section;
 
   static _HubSelection? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_HubSelection>();
 
   @override
-  bool updateShouldNotify(_HubSelection oldWidget) => notifier != oldWidget.notifier || dirty != oldWidget.dirty;
+  bool updateShouldNotify(_HubSelection oldWidget) => super.updateShouldNotify(oldWidget) || dirty != oldWidget.dirty;
 }
 
 class _HubList extends ConsumerWidget {
@@ -275,7 +283,7 @@ class _SectionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
     final hub = _HubSelection.maybeOf(context);
-    final selected = hub != null && hub.notifier.value == section;
+    final selected = hub != null && hub.selected == section;
 
     return ListTile(
       enabled: enabled,
@@ -335,20 +343,20 @@ class _SectionTile extends StatelessWidget {
       );
       return;
     }
-    if (hub.notifier.value == section) return;
+    if (hub.selected == section) return;
     if (hub.dirty.value) {
       final container = ProviderScope.containerOf(context, listen: false);
       final res = await container
           .read(dialogServiceProvider)
           .showDangerConfirm(
             title: tr('pages.printer_edit.hub.discard_title'),
-            body: tr('pages.printer_edit.hub.discard_body', args: [hub.notifier.value.title]),
+            body: tr('pages.printer_edit.hub.discard_body', args: [hub.selected.title]),
             actionLabel: tr('general.discard'),
             dismissLabel: tr('pages.printer_edit.hub.keep_editing'),
           );
       if (res?.confirmed != true) return;
     }
-    hub.notifier.value = section;
+    hub.selected = section;
   }
 }
 
