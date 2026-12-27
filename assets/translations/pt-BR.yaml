@@ -450,7 +450,6 @@ pages:
     title: Editar {}
     import_settings: Importar Configurações
     remove_printer: Remover Impressora
-    no_values_found: Nenhum Valor Encontrado!
     fetching_additional_settings: "@:general.fetching Configurações Adicionais da Rede ..."
     could_not_fetch_additional: Não foi possível buscar configurações adicionais!
     fetch_error_hint: Certifique-se de que a máquina está acessível e conectada ao Mobileraker.
@@ -514,7 +513,6 @@ pages:
     cams:
       target_fps: FPS Alvo
       new_cam: Nova Câmera
-      no_webcams: Nenhuma Câmera Adicionada!
       stream_url: URL de Transmissão
       snapshot_url: URL de Captura
       default_url: URL Padrão
@@ -527,8 +525,6 @@ pages:
       default_grp: Padrão
       new_macro_grp: Novo Grupo de Macros
       no_macros_available: Nenhuma Macro Disponível!
-      no_macros_found: Nenhuma Macro Encontrada!
-      no_macros_in_grp: Nenhuma macro no grupo!
       deleted_grp: Grupo {} excluído
       macros: Macros
       default_name: Novo Grupo de Macro
@@ -589,15 +585,12 @@ pages:
     temp_ordering:
       title: Ordenação da Interface de Sensores de Temperatura
       helper: Alterar a ordem dos sensores de temperatura no painel.
-      no_sensors: Nenhum sensor de temperatura encontrado!
     fan_ordering:
       title: Ordenação da Interface de Ventoinhas
       helper: Alterar a ordem das ventoinhas no painel.
-      no_fans: Nenhuma ventoinha encontrada!
     misc_ordering:
       title: Ordenação da Interface de Elementos Diversos
       helper: Alterar a ordem dos elementos diversos no painel.
-      no_controls: Nenhum elemento diverso encontrado!
   printer_add:
     steps:
       mode: Modo
@@ -624,7 +617,6 @@ pages:
       ws_helper: Opcional, endpoint WebSocket do Moonraker
       section_security: Segurança
       section_headers: Cabeçalhos HTTP
-      empty_headers: Nenhum cabeçalho adicionado!
     test_connection:
       section_connection: Dados de Conexão
       ws_url_label: URL WebSocket Resultante
@@ -728,15 +720,6 @@ pages:
       disclaimer: Pacotes de gorjetas não são reembolsáveis e não concedem recursos adicionais.
       other_btn: Outro Valor
       divider: Ou mostre seu agradecimento
-    sup_lifetime_warning:
-      title: Aviso de Assinatura
-      subtitle: |-
-        Notamos que você possui acesso vitalício e uma assinatura ativa.
-        Embora o acesso vitalício inclua todos os recursos, você pode manter sua assinatura para apoiar o desenvolvimento contínuo.
-
-        Observe que o acesso vitalício não cancela automaticamente assinaturas existentes - você precisará fazer isso manualmente se optar por isso.
-
-        Agradecemos seu apoio de qualquer forma!
     sup_origin_warning:
       title: Assinatura de Plataforma Externa
       subtitle: Você é um apoiador, mas seu status de apoiador foi comprado em uma plataforma diferente! Você ainda pode usar todos os recursos premium, mas não pode gerenciar sua assinatura aqui!
