@@ -144,7 +144,6 @@ pages:
     title: Editează {}
     import_settings: Importă Setări
     remove_printer: Șterge Imprimantă
-    no_values_found: Nu s-au găsit valori!
     fetching_additional_settings: "@:general.fetching setări adiționale din rețea..."
     could_not_fetch_additional: Nu am putut descărca setările adiționale!
     fetch_error_hint: Asigură-te că imprimanta este accesibilă și Mobileraker este conectat la ea.
@@ -176,7 +175,6 @@ pages:
     cams:
       target_fps: Țintă FPS
       new_cam: Webcam nou
-      no_webcams: Nu s-a adăugat un webcam!
       flip_vertical: Răstoarnă vertical
       flip_horizontal: Răstoarnă orizontal
       cam_mode: Mod cameră
@@ -184,7 +182,6 @@ pages:
     macros:
       new_macro_grp: Grup macro nou
       no_macros_available: Nu există macro-uri!
-      no_macros_found: Nu s-au găsit mcro-uri!
       macros_to_default:
         one: S-a mutat un macro în grupul implicit!
         two: S-au mutat două macro în grupul implicit!
