@@ -10,6 +10,7 @@ import 'package:common/data/dto/server/klipper.dart';
 import 'package:common/data/model/moonraker_db/settings/machine_settings.dart';
 import 'package:common/network/jrpc_client_provider.dart';
 import 'package:common/network/json_rpc_client.dart';
+import 'package:common/service/app_router.dart';
 import 'package:common/service/date_format_service.dart';
 import 'package:common/service/device_fcm_settings_service.dart';
 import 'package:common/service/machine_last_seen_service.dart';
@@ -614,7 +615,7 @@ class _HubActions extends ConsumerWidget {
             tr('pages.printer_edit.hub.remove_hint'),
             style: TextStyle(color: themeData.colorScheme.onSurfaceVariant),
           ),
-          onTap: () => _remove(context, ref),
+          onTap: () => _remove(ref),
         ),
       ],
     );
@@ -666,9 +667,11 @@ class _HubActions extends ConsumerWidget {
     await fcmService.syncDeviceFcmToMachine(machine);
   }
 
-  Future<void> _remove(BuildContext context, WidgetRef ref) async {
+  Future<void> _remove(WidgetRef ref) async {
     final dialogService = ref.read(dialogServiceProvider);
     final machineService = ref.read(machineServiceProvider);
+    // Read before the awaits: once the machine is gone the hub shows "removed" instead, and this widget with it.
+    final router = ref.read(goRouterProvider);
     final res = await dialogService.showDangerConfirm(
       title: tr('pages.printer_edit.confirm_deletion.title', args: [machine.name]),
       body: tr('pages.printer_edit.confirm_deletion.body', args: [machine.name, machine.httpUri.toString()]),
@@ -677,6 +680,6 @@ class _HubActions extends ConsumerWidget {
     if (res?.confirmed != true) return;
     talker.info('[PrinterEditPage] Removing machine ${machine.uuid}');
     await machineService.removeMachine(machine);
-    if (context.mounted) context.pop();
+    router.pop();
   }
 }

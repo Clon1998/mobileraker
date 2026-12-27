@@ -57,16 +57,38 @@ class FakeConnectionTester extends Fake implements ConnectionTester {
 }
 
 /// [FakeMachineService] whose settings writes fail while [failSettings] is set.
-/// Saved settings are handed to [onSettingsSaved], like the real service refreshes the settings provider.
+/// Saved settings and printers are handed to [onSettingsSaved] and [onMachineChanged], like the real service refreshes
+/// the providers.
 class FlakyMachineService extends FakeMachineService {
   Object? failSettings;
   void Function(MachineSettings settings)? onSettingsSaved;
+
+  /// The stored printer after an update, null after it was removed.
+  void Function(Machine? machine)? onMachineChanged;
+
+  /// How long removing takes after the printer is gone from storage, like the rest of the real removal.
+  Duration removeDelay = Duration.zero;
 
   @override
   Future<void> updateSettings(Machine machine, MachineSettings machineSettings) async {
     if (failSettings != null) throw failSettings!;
     await super.updateSettings(machine, machineSettings);
     onSettingsSaved?.call(machineSettings);
+  }
+
+  @override
+  Future<void> updateMachine(Machine machine) async {
+    await super.updateMachine(machine);
+    known[machine.uuid] = machine;
+    onMachineChanged?.call(machine);
+  }
+
+  @override
+  Future<void> removeMachine(Machine machine) async {
+    await super.removeMachine(machine);
+    known.remove(machine.uuid);
+    onMachineChanged?.call(null);
+    if (removeDelay > Duration.zero) await Future<void>.delayed(removeDelay);
   }
 }
 
@@ -88,7 +110,9 @@ class PrinterEditHarness {
     ConnectionTestResult? testResult,
     this.dialogResponse,
     this.typingDelays = noTypingDelays,
+    this.reloadDelay = Duration.zero,
   }) : machine = machine ?? testMachine,
+       storedMachine = ValueNotifier(machine ?? testMachine),
        settings = ValueNotifier(settings ?? MachineSettings()),
        clientState = ValueNotifier(clientState),
        webcamList = ValueNotifier(webcams),
@@ -96,6 +120,8 @@ class PrinterEditHarness {
          testResult ?? ConnectionTestPassed(uri: Uri.parse('http://voron.local'), latency: Duration.zero),
        ) {
     machines.onSettingsSaved = (saved) => this.settings.value = saved;
+    machines.onMachineChanged = (stored) => storedMachine.value = stored;
+    machines.known[this.machine.uuid] = this.machine;
     // Like Moonraker: stored webcams show up in the list.
     this.webcams.onChanged = () {
       final list = [...webcamList.value];
@@ -113,6 +139,13 @@ class PrinterEditHarness {
   }
 
   final Machine machine;
+
+  /// The printer as stored on the phone: updated by saves, null once removed.
+  final ValueNotifier<Machine?> storedMachine;
+
+  /// Zero: a save shows up in the providers at once. Otherwise they keep the old value this long while they reload,
+  /// like the app's providers after a write (a Moonraker roundtrip, a Hive event).
+  final Duration reloadDelay;
 
   /// The printer's stored settings; set a new value to act like another device saved.
   final ValueNotifier<MachineSettings> settings;
@@ -172,7 +205,13 @@ class PrinterEditHarness {
     ),
     printerProvider(machine.uuid).overrideWith(() => FakePrinter(printer ?? Fixtures.printer())),
     selectedMachineProvider.overrideWithValue(AsyncData(machine)),
-    machineProvider(machine.uuid).overrideWithValue(AsyncData(machine)),
+    machineProvider(machine.uuid).overrideWith((ref) {
+      void changed() => ref.invalidateSelf();
+      storedMachine.addListener(changed);
+      ref.onDispose(() => storedMachine.removeListener(changed));
+      final stored = storedMachine.value;
+      return reloadDelay == Duration.zero ? Future.value(stored) : Future.delayed(reloadDelay, () => stored);
+    }),
     jrpcClientProvider(machine.uuid).overrideWithValue(rpc),
     jrpcClientTypeProvider(machine.uuid).overrideWithValue(rpc.clientType),
     ...remoteConfigOverrides(),
@@ -187,7 +226,10 @@ class PrinterEditHarness {
       settings.addListener(changed);
       ref.onDispose(() => settings.removeListener(changed));
       if (settingsError case final error?) return Stream.error(error);
-      return Stream.value(settings.value);
+      final stored = settings.value;
+      return reloadDelay == Duration.zero
+          ? Stream.value(stored)
+          : Stream.fromFuture(Future.delayed(reloadDelay, () => stored));
     }),
     machineServiceProvider.overrideWithValue(machines),
     webcamServiceProvider(machine.uuid).overrideWithValue(webcams),

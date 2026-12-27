@@ -57,8 +57,10 @@ void main() {
     TestDevice device = TestDevice.phone,
     DateTime? lastSeen,
     MoonrakerVersion? moonrakerVersion,
+    Duration reloadDelay = Duration.zero,
   }) async {
     final h = PrinterEditHarness(
+      reloadDelay: reloadDelay,
       machine: machine,
       settings: settings,
       clientState: clientState,
@@ -75,6 +77,11 @@ void main() {
         machineLastSeenProvider(h.machine.uuid).overrideWithValue(lastSeen),
       ],
     );
+    // The first load takes as long as a reload.
+    if (reloadDelay > Duration.zero) {
+      await tester.pump(reloadDelay);
+      await tester.pumpAndSettle();
+    }
     return h;
   }
 
@@ -224,11 +231,15 @@ void main() {
     });
 
     testWidgets('removing asks, removes and goes back', (tester) async {
-      final h = await openHub(tester);
+      final h = await openHub(tester, reloadDelay: const Duration(milliseconds: 50));
+      // As in the app, the printer is gone from storage (and the hub shows "removed") before the removal is done.
+      h.machines.removeDelay = const Duration(seconds: 1);
       h.dialogs.response = DialogResponse.confirmed();
 
       await reveal(tester, find.text('Remove Printer'));
       await tester.tap(find.text('Remove Printer'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
 
       expect(h.dialogs.confirms.single, 'Delete Voron?');
