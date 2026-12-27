@@ -555,7 +555,6 @@ pages:
     title: 编辑 {}
     import_settings: 导入设置
     remove_printer: 删除打印机
-    no_values_found: 找不到值！
     fetching_additional_settings: "@:general.fetching从网络..."
     could_not_fetch_additional: 无法获取其他设置！
     fetch_error_hint: 确保机器可以触及，并连接到它。
@@ -618,7 +617,6 @@ pages:
     cams:
       target_fps: 当前FPS
       new_cam: 新网络摄像头
-      no_webcams: 没有添加网络摄像头！
       stream_url: 直播网址
       snapshot_url: 快照地址
       default_url: 默认地址
@@ -631,8 +629,6 @@ pages:
       default_grp: 预设
       new_macro_grp: 新建宏命令组
       no_macros_available: 没有宏！
-      no_macros_found: 找不到宏！
-      no_macros_in_grp: 分类中没有宏命令!
       deleted_grp: 删除分类 {}
       macros: 宏命令
       default_name: 新增宏命令分类
@@ -691,15 +687,12 @@ pages:
     temp_ordering:
       title: 温度传感器界面排序
       helper: 更改控制面板上温度传感器的排序。
-      no_sensors: 未发现温度传感器！
     fan_ordering:
       title: 风扇界面排序
       helper: 更改控制面板上风扇的排序。
-      no_fans: 未发现风扇！
     misc_ordering:
       title: 其它元素界面排序
       helper: 更改控制面板上其它元素的排序。
-      no_controls: 未找到其它元素！
   printer_add:
     steps:
       mode: 模式
@@ -726,7 +719,6 @@ pages:
       ws_helper: 可选的，Moonraker的WebSocket端口
       section_security: 安全性
       section_headers: HTTP标题
-      empty_headers: 未添加标题！
     test_connection:
       section_connection: 连接数据
       ws_url_label: 生成 WebSocket URL
