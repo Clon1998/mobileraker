@@ -198,7 +198,6 @@ pages:
     title: Düzenlemek {}
     import_settings: Ayarları İçe Aktarma
     remove_printer: Yazıcıyı Kaldır
-    no_values_found: Değer Bulunamadı!
     fetching_additional_settings: "@:general.ağdan ek ayarlar getiriliyor..."
     could_not_fetch_additional: Ek ayarlar getirilemedi!
     fetch_error_hint: Makinenin erişilebilir olduğundan ve Mobileraker'ın makineye bağlı olduğundan emin olun.
@@ -250,7 +249,6 @@ pages:
     cams:
       target_fps: Hedef FPS
       new_cam: Yeni Web Kamerası
-      no_webcams: Web kamerası eklenmedi!
       stream_url: Akış URL'si
       snapshot_url: Anlık görüntü URL'si
       default_url: Varsayılan URL
@@ -262,8 +260,6 @@ pages:
     macros:
       new_macro_grp: Yeni Makro - Grup
       no_macros_available: Kullanılabilir Makro yok!
-      no_macros_found: Makro bulunamadı!
-      no_macros_in_grp: Grupta makro yok!
       deleted_grp: '{} grubu silindi'
       macros: Makrolar
       default_name: Yeni Makro
@@ -343,7 +339,6 @@ pages:
       ws_helper: Moonraker'ın isteğe bağlı WebSocket uç noktası
       section_security: Güvenlik
       section_headers: HTTP Başlıkları
-      empty_headers: Başlık eklenmedi!
     test_connection:
       section_connection: Bağlantı Verileri
       ws_url_label: Ortaya çıkan WebSocket-URL'si
