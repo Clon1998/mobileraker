@@ -471,6 +471,8 @@ pages:
       printer_theme_warning: Sie verwenden derzeit ein druckerspezifisches Design. Um dies zu ändern, gehen Sie zu den Druckereinstellungen.
       filament_sensor_dialog: Filamentsensor Dialog
       filament_sensor_dialog_hint: Zeige einen Dialog, wenn ein Filamentsensor ausgelöst wird
+      macro_prompt_dialog: Makro-Prompts anzeigen
+      macro_prompt_dialog_hint: Zeige die Prompts von Klipper-Makros (action:prompt) als Dialog
       confirm_gcode: Bestätige Makro-Ausführung
       confirm_gcode_hint: Zeige immer einen Bestätigungsdialog, bevor ein Makro auf dem Dashboard ausgeführt wird
       eta_sources: ETA Quellen
