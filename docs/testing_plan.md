@@ -122,6 +122,14 @@ Open:
   (no "Remove Page" button). Test skipped: `dashboard_medium_layout_test.dart` "editing: pages can be removed on
   tablets too".
 
+Fixed (2026-12-27, found by the printer edit and settings tests, each test unskipped):
+
+- Copy settings from another printer (`applyImportedSettings`): inverts are filled up to three axes on both sides,
+  so a printer with fewer stored inverts no longer throws a `RangeError`.
+- Settings, Notifications: a consent without a marketing entry counts as not granted (`AdPushNotificationsSetting`
+  threw on `value!`); switching it creates the entry (`ConsentService.updateConsentEntry` threw on `entries[type]!`).
+- `de.yaml`: added `pages.setting.general.macro_prompt_dialog` and `_hint` ("Show Macro Prompts" was English).
+
 Fixed (2026-11-20, found by the new service tests, each test unskipped or added):
 
 - Macro sync (`fetchSettingsAndAdjustDefaultMacros`): a macro marked for removal that is back on the printer is
