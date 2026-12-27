@@ -166,7 +166,6 @@ pages:
   printer_edit:
     import_settings: Instellingen Importeren
     remove_printer: Printer Verwijderen
-    no_values_found: Geen waardes gevonden!
     fetching_additional_settings: "@:general.fetching additional settings from network..."
     could_not_fetch_additional: Het ophalen van aanvullende instellingen is mislukt!
     fetch_error_hint: Zorg ervoor dat de machine bereikbaar is en dat mobileraker ermee is verbonden.
@@ -187,7 +186,6 @@ pages:
     cams:
       target_fps: FPS Doel
       new_cam: Nieuwe Camera
-      no_webcams: Geen Camera's toegevoegd!
       default_url: Standaard URL
       flip_vertical: Verticaal omdraaien
       flip_horizontal: Horizontaal omdraaien
@@ -196,7 +194,6 @@ pages:
     macros:
       new_macro_grp: Nieuwe Macro - Groep
       no_macros_available: Geen Macro's beschikbaar!
-      no_macros_found: Geen Macro's gevonden!
       macros_to_default:
         one: Een macro naar de standaardgroep verplaatst!
         two: Twee Macro's naar de standaardgroep verplaatst!
