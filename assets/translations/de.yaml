@@ -11,6 +11,7 @@ general:
   create: Erstellen
   rename: Umbenennen
   remove: Entfernen
+  undo: Rückgängig
   set: Einstellen
   use: Verwenden
   restart: Neu starten
@@ -19,6 +20,7 @@ general:
   fetching: Hole
   loading: Lädt
   unknown: Unbekannt
+  grant_permission: Berechtigung erteilen
   disabled: Deaktiviert
   confirm: Bestätigen
   cancel: Abbrechen
@@ -719,11 +721,105 @@ pages:
     ump_dialog: Datenschutz & Einwilligung
     consent_hint: Verwalten Sie, wie Werbung Ihre Daten nutzen darf (DSGVO)
   printer_edit:
+    item_gone_body: Es wurde gelöscht, vielleicht auf einem anderen Gerät. Geh zurück zur Liste.
     title: Bearbeiten {}
+    sections:
+      connection: Verbindung
+      remote: Fernzugriff
+      theme: Drucker-Theme
+      webcams: Webcams
+      motion: Bewegung
+      extruder: Extruder & Filament
+      macros: Makrogruppen
+      presets: Temperatur-Presets
+      order: Dashboard-Reihenfolge
+    hub:
+      title: Drucker bearbeiten
+      removed: Dieser Drucker wurde entfernt.
+      on_phone: Auf diesem Gerät
+      on_phone_note: Nur dieses Gerät nutzt diese Einstellungen.
+      on_printer: Auf dem Drucker
+      on_printer_note: Auf dem Drucker gespeichert, alle verbundenen Geräte nutzen sie.
+      actions: Aktionen
+      scope_phone: Auf diesem Gerät gespeichert, nur für {}.
+      scope_printer: Auf {} gespeichert, für alle Geräte.
+      saves_on_phone: Speichert auf diesem Gerät
+      saves_on_printer: Speichert auf dem Drucker für alle Geräte
+      unsaved_changes: Ungespeicherte Änderungen
+      fix_fields: Markierte Felder korrigieren, um zu speichern
+      waiting_for: Warte auf {}
+      waiting_for_klipper: Warte auf Klipper
+      saved: "{} für {} gespeichert"
+      saved_on_printer: "{} auf {} gespeichert"
+      discard_title: Änderungen verwerfen?
+      discard_body: Deine Änderungen an {} wurden nicht gespeichert.
+      keep_editing: Weiter bearbeiten
+      connection_lost_title: "{} ist offline"
+      connection_lost_body: Deine Änderungen bleiben erhalten. Speichern ist wieder möglich, sobald {} erreichbar ist.
+      klipper_not_ready_title: Klipper ist nicht bereit
+      klipper_not_ready_body: Diese Seite braucht Klipper. Deine Änderungen bleiben erhalten, Speichern ist wieder möglich, sobald Klipper bereit ist.
+      klipper_not_ready_hub: Makrogruppen, Temperatur-Presets und die Dashboard-Reihenfolge brauchen Klipper. Die anderen Einstellungen können geändert werden.
+      offline_body: Diese Einstellungen werden vom Drucker geladen. Verbinde dich mit ihm, um sie zu ändern.
+      connecting: Verbinde
+      offline: Offline
+      status_ready: Bereit
+      status_unreachable: Nicht erreichbar
+      route:
+        local: Lokal
+        octo: OctoEverywhere
+        manual: Fernzugriff
+        obico: Obico
+      api_key_set: API-Key
+      no_remote: Keine Fernverbindung
+      no_remote_hint: Verknüpfe OctoEverywhere, Obico oder eine eigene Adresse, um den Drucker unterwegs zu erreichen.
+      remote_hint: Wird genutzt, wenn der Drucker lokal nicht erreichbar ist.
+      remote_connection: Fernverbindung
+      n_home_networks:
+        one: "{} Heim-WLAN"
+        other: "{} Heim-WLANs"
+      n_webcams:
+        zero: Keine Webcams
+        one: "{} Webcam"
+        other: "{} Webcams"
+      n_macro_groups:
+        zero: Keine Makrogruppen
+        one: "{} Makrogruppe"
+        other: "{} Makrogruppen"
+      n_presets:
+        zero: Keine Presets
+        one: "{} Preset"
+        other: "{} Presets"
+      speed_unit: mm/s
+      inverted: Achsen invertiert
+      order_summary: Sensoren, Lüfter, Ausgänge und Strom
+      order_sensors: Sensoren
+      order_fans: Lüfter
+      order_outputs: Ausgänge
+      order_power: Strom
+      supporter_feature: Supporter-Funktion
+      theme_supporter_title: Eine Supporter-Funktion
+      theme_supporter_body: Gib jedem Drucker sein eigenes Theme, um sie auf einen Blick zu unterscheiden.
+      become_supporter: Mehr erfahren
+      app_theme_hint: Das Theme aus den App-Einstellungen
+      copy_settings: Einstellungen von anderem Drucker kopieren
+      copy_settings_hint: Bewegung, Extruder und Temperatur-Presets. Wird sofort gespeichert.
+      settings_copied: Die Einstellungen wurden auf {} gespeichert.
+      reset_notifications_hint: Alle Geräte müssen sich erneut verbinden, um Benachrichtigungen zu erhalten.
+      remove_hint: Entfernt den Drucker nur von diesem Gerät.
+      scan_api_key: QR-Code scannen
+      test_connection: Verbindung testen
+      testing: Teste…
+      test_passed: '{} in {} ms erreicht'
+      test_moonraker: Moonraker {}
+      test_klipper: "Klipper: {}"
+      test_unauthorized: API-Key abgelehnt
+      test_unauthorized_body: Moonraker hat geantwortet, den API-Key aber nicht akzeptiert. Prüfe den Key oder die trusted clients in der moonraker.conf.
+      test_failed: Keine Verbindung zu {}
+      test_failed_body: "Prüfe die Adresse und ob der Drucker an ist. Details: {}"
+      test_timeout: Keine Antwort innerhalb von {} s. Prüfe die Adresse und ob der Drucker an ist, oder erhöhe den Timeout.
     import_settings: Importeinstellungen
     remove_printer: Drucker entfernen
     reset_notifications: Benachrichtigungs-DB zurücksetzen
-    no_values_found: Keine Werte gefunden!
     fetching_additional_settings: "@:general.fetching zusätzliche Einstellungen aus dem Netzwerk…"
     could_not_fetch_additional: Konnte keine zusätzlichen Einstellungen holen!
     fetch_error_hint: Stellen Sie sicher, dass die Maschine erreichbar ist und Mobileraker damit verbunden ist.
@@ -744,6 +840,11 @@ pages:
       title: Lösche {}?
       body: "Sie sind dabei, den Drucker '{}' ('{}') zu entfernen. \n\nBestätigen Sie Ihre Aktion."
     general:
+      group_printer: Drucker
+      group_access: Zugang
+      group_advanced: Erweitert
+      advanced_title: SSL und HTTP-Header
+      advanced_note: Nur nötig hinter einem Proxy oder mit eigenem Zertifikat.
       displayname: Anzeigename
       printer_addr: Drucker - Adresse
       ws_addr: Websocket - Adresse
@@ -777,12 +878,21 @@ pages:
       steps_move_short: "@:pages.printer_edit.motion_system.steps_move"
       steps_baby: Z-Offset Stufen
       steps_baby_short: Z-Schritte
+      invert_title: Achsen umkehren
+      invert_note: Dreht die Richtung der Fahr-Buttons um, wenn eine Achse falsch herum fährt.
+      speed_title: Fahrgeschwindigkeit
+      steps_move_title: Fahrschritte · mm
+      steps_move_note: Buttons auf der Bewegungs-Karte. Bis zu {}.
+      steps_baby_title: Z-Offset-Schritte · mm
+      steps_baby_note: Buttons für Babystepping. Bis zu {}.
     extruders:
       title: Extruder
       feedrate: Extruder Vorschubgeschwindigkeit
       feedrate_short: Vorschubgeschwindigkeit
       steps_extrude: Extrudier-Schritte
       steps_extrude_short: "@:pages.printer_edit.extruders.steps_extrude"
+      extrusion_title: Extrusion
+      steps_extrude_title: Extrudier-Schritte · mm
       filament:
         loading_distance: Extruder-Düsen Abstand
         loading_distance_helper: Abstand von der Düse zum Extruder. Wird zum Laden und Entladen des Filaments verwendet
@@ -800,10 +910,44 @@ pages:
         load_gcode_helper: G-Code zum Laden des Filaments
         unload_gcode: Filament Entlade G-Code
         unload_gcode_helper: G-Code zum Entladen des Filaments
+        title: Filament laden und entladen
+        mode_builtin: Integriert
+        mode_custom_gcode: Eigener G-Code
+        builtin_note: Fährt das Filament bis zur Düse und purged danach. Abstände ab dem Extruder-Zahnrad.
+        custom_note: Führt deinen G-Code statt der integrierten Schritte aus.
+        distance: Abstand
+        speed: Geschwindigkeit
+        purge: Purge
+        purge_speed_short: Purge-Geschwindigkeit
+        load_gcode_short: Laden
+        unload_gcode_short: Entladen
     cams:
+      add: Webcam hinzufügen
+      from_config: In moonraker.conf festgelegt
+      read_only_body: Sie ist in moonraker.conf festgelegt. Ändere sie dort.
+      service_unsupported: Kann in der App noch nicht abgespielt werden
+      service_mjpeg_adaptive: MJPEG-Streamer (adaptiv)
+      service_note_webrtc: Geringe Latenz · Supporter-Funktion
+      gone: Diese Webcam gibt es nicht mehr
+      stream_group: Stream
+      name_hint: z. B. Düse
+      snapshot_group: Schnappschuss
+      notification_pictures: Benachrichtigungen nutzen den Schnappschuss als Bild.
+      no_notification_pictures: Mit diesem Dienst haben Benachrichtigungen kein Bild.
+      notification_pictures_short: Benachrichtigungen mit Bild
+      no_notification_pictures_short: Benachrichtigungen ohne Bild
+      image_group: Bild
+      flip: Spiegeln
+      flip_horizontal_short: Horizontal
+      flip_vertical_short: Vertikal
+      invalid_url: Keine gültige Adresse. Nutze einen Pfad wie /webcam/?action=stream oder eine volle http(s)-Adresse.
+      delete: Webcam löschen
+      delete_title: Webcam löschen?
+      delete_body: '"{}" wird für alle Geräte vom Drucker entfernt.'
       target_fps: Ziel FPS
       new_cam: Neue Webcam
-      no_webcams: Keine Webcams hinzugefügt!
+      empty_title: Noch keine Webcams
+      empty_body: Mit einem Kamera-Stream lassen sich Drucke auf dem Dashboard verfolgen. Webcams liefern auch das Bild für Benachrichtigungen.
       stream_url: Stream URL
       snapshot_url: Snapshot URL
       default_url: Standard URL
@@ -815,11 +959,38 @@ pages:
       cam_name_already_present: Eine Webcam mit diesem Namen existiert bereits!
       error_fetching: Fehler beim Laden der Webcams
     macros:
+      list_note: Tabs auf der Makro-Karte, in dieser Reihenfolge.
+      add_group: Gruppe hinzufügen
+      count:
+        zero: Keine Makros
+        one: 1 Makro
+        other: '{} Makros'
+      hidden_count:
+        one: 1 ausgeblendet
+        other: '{} ausgeblendet'
+      gone_count:
+        one: 1 Makro fehlt in der Drucker-Konfiguration
+        other: '{} Makros fehlen in der Drucker-Konfiguration'
+      gone: Diese Gruppe gibt es nicht mehr
+      default_note: Makros, die in keiner anderen Gruppe sind, landen hier. Diese Gruppe kann nicht umbenannt oder gelöscht werden.
+      name_hint: z. B. Vorbereitung
+      group_note: Ziehen ändert die Reihenfolge. Tippe auf ein Makro, um festzulegen, wann es erscheint.
+      add_macros: Makros hinzufügen
+      delete_group: Gruppe löschen
+      delete_group_title: Gruppe löschen?
+      delete_group_body: '"{}" wird auf allen Geräten von der Makro-Karte entfernt. Ihre Makros kommen in die Standardgruppe.'
+      macro_gone: Fehlt in der Drucker-Konfiguration
+      hidden: Ausgeblendet
+      no_states: In keinem Druckstatus sichtbar
+      only_while: 'Nur bei: {}'
+      hide: Ausblenden
+      show: Einblenden
       default_grp: Standard
       new_macro_grp: Neue Makro - Gruppe
       no_macros_available: Keine Makros verfügbar!
-      no_macros_found: Keine Makros gefunden!
-      no_macros_in_grp: Keine Makros in der Gruppe!
+      empty_title: Keine Makros auf {}
+      empty_body: Makros kommen aus der Klipper-Konfiguration des Druckers. Sobald es welche gibt, erscheinen sie hier und lassen sich in Tabs sortieren.
+      add_first_macro: Erstes Makro hinzufügen
       deleted_grp: Gruppe {} gelöscht
       macros: Makros
       default_name: Neue Makro Gruppe
@@ -829,7 +1000,17 @@ pages:
         other: '{} Makros in die Standardgruppe verschoben!'
       macro_removed: Das Makro wurde nicht gefunden und wird in Kürze automatisch entfernt.
     presets:
+      list_note: Buttons auf der Temperatur-Karte, in dieser Reihenfolge.
+      add: Preset hinzufügen
+      gone: Dieses Preset gibt es nicht mehr
+      temperatures: Temperaturen
+      temperatures_note: Bis zu {} °C für das Hotend und {} °C für das Bett, laut Drucker-Konfiguration.
+      delete: Preset löschen
+      delete_title: Preset löschen?
+      delete_body: '"{}" wird auf allen Geräten von der Temperatur-Karte entfernt.'
       no_presets: Keine Voreinstellungen hinzugefügt!
+      empty_title: Noch keine Voreinstellungen
+      empty_body: 'Eine Voreinstellung heizt Hotend und Bett mit einem Tipp, zum Beispiel PLA auf 210 °C / 60 °C.'
       hotend_temp: "@:pages.dashboard.general.temp_card.hotend Temperatur"
       bed_temp: "@:pages.dashboard.general.temp_card.bed Temperatur"
       new_preset: Neue Voreinstellung
@@ -870,6 +1051,11 @@ pages:
 
         Tippen Sie, um die Erlaubnis zu erteilen.
     local_ssid:
+      add_current: Aktuelles WLAN hinzufügen
+      add_manually: Name eingeben
+      already_added: '"{}" ist bereits in der Liste.'
+      too_long: WLAN-Namen haben höchstens {} Bytes.
+      group_note: In diesen Netzen verbindet sich die App direkt mit dem Drucker, sonst über die Fernverbindung.
       section_header: Smart Switching
       no_ssids: Kein WiFi-Name hinzugefügt!
       helper: Mit der Smart Switching Funktion wechselt die App, basierend auf dem aktuellen Wifi-Netz, automatisch zwischen der lokalen und der Fernzugriffs Verbindung. Zum aktivieren dieser Funktion, fügen sie den Namen ihres Lokalen Wifi-Netzes hinzu.
@@ -884,15 +1070,22 @@ pages:
     temp_ordering:
       title: Temperatursensor Reihenfolge
       helper: Ändern Sie die Reihenfolge der Temperatursensoren, die auf dem Dashboard angezeigt werden.
-      no_sensors: Keine Sensoren gefunden!
+      empty_title: Keine Sensoren zum Sortieren
+      empty_body: Heizungen und Temperatursensoren kommen aus der Klipper-Konfiguration des Druckers.
     fan_ordering:
       title: Lüfter Reihenfolge
       helper: Ändern Sie die Reihenfolge der Lüfter, die auf dem Dashboard angezeigt werden.
-      no_fans: Keine Lüfter gefunden!
+      empty_title: Keine Lüfter zum Sortieren
+      empty_body: Lüfter kommen aus der Klipper-Konfiguration des Druckers.
     misc_ordering:
       title: Verschiedenes Reihenfolge
       helper: Ändern Sie die Reihenfolge der verschiedenen Elemente, die auf dem Dashboard angezeigt werden.
-      no_controls: Keine Elemente gefunden!
+      empty_title: Keine Ausgänge zum Sortieren
+      empty_body: LEDs, Ausgangspins und Filamentsensoren kommen aus der Klipper-Konfiguration des Druckers.
+    power_ordering:
+      title: Stromgeräte
+      empty_title: Keine Stromgeräte
+      empty_body: Stromgeräte kommen aus den [power]-Abschnitten der moonraker.conf.
     settings_imported:
       title: Einstellungen importiert!
       message: Ausgewählte Einstellungen übernommen. Denken Sie daran, zu speichern.
@@ -922,7 +1115,7 @@ pages:
       ws_helper: Optional, WebSocket-Endpunkt von Moonraker
       section_security: Sicherheit
       section_headers: HTTP-Headers
-      empty_headers: Keine Header hinzugefügt!
+      empty_headers: Keine zusätzlichen Header. Die meisten Setups brauchen keine.
     test_connection:
       section_connection: Verbindungsdaten
       ws_url_label: Resultierende WebSocket-URL
@@ -1050,15 +1243,6 @@ pages:
       disclaimer: Spenden-Pakete sind nicht erstattungsfähig und bieten keine zusätzlichen Funktionen.
       other_btn: Andere Menge
       divider: Oder zeigen Sie Ihre Wertschätzung
-    sup_lifetime_warning:
-      title: Abonnement-Hinweis
-      subtitle: |-
-        Wir haben festgestellt, dass Sie sowohl einen lebenslangen Zugang als auch ein aktives Abonnement haben.
-        Der lebenslange Zugang umfasst bereits alle Features. Sie können aber auch Ihr Abonnement behalten, um die laufende Entwicklung zu fördern.
-
-        Bitte beachten Sie, dass der Lifetime-Zugang bestehende Abonnements nicht automatisch kündigt - Sie müssen dies manuell tun, falls Sie es wünschen.
-
-        In jedem Fall sind wir Ihnen für Ihre Unterstützung dankbar!
     sup_origin_warning:
       title: Externes Plattform-Abonnement
       subtitle: "Sie sind Unterstützer, aber Ihr Unterstützerstatus wurde auf einer anderen Plattform erworben! \n\nSie können weiterhin alle Premium-Funktionen nutzen, aber Sie können Ihr Abonnement hier nicht verwalten!"
@@ -1096,6 +1280,20 @@ pages:
       billing_issue:
         title: Zahlung fehlgeschlagen
         body: Der Store konnte deine letzte Verlängerung nicht abbuchen. Aktualisiere deine Zahlungsmethode, um deine Unterstützer-Funktionen zu behalten.
+      extra_subscription:
+        plan:
+          monthly: Monatliches Abo läuft noch
+          yearly: Jährliches Abo läuft noch
+          subscription: Abo läuft noch
+        body: Du hast alle Unterstützer-Funktionen schon für immer, dieses Abo bringt also nichts Neues dazu. Behalte es, wenn du die Entwicklung unterstützen willst, oder kündige es jederzeit.
+        other_store: Gekauft über {}. Verwalte es auf einem Gerät, das diesen Store nutzt.
+        billing_issue: Zahlung fehlgeschlagen. Aktualisiere deine Zahlungsmethode oder kündige das Abo.
+      store:
+        app_store: App Store
+        mac_app_store: Mac App Store
+        play_store: Google Play
+        amazon: Amazon Appstore
+        web: Web
       sale:
         title: Lebenslang ist im Angebot
         body: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten. Dein Abo endet nicht von selbst, kündige es also danach.
@@ -1159,6 +1357,9 @@ pages:
       switch_title: Zu Lebenslang wechseln
       switch_subtitle: Einmal zahlen und alle Unterstützer-Funktionen für immer behalten
       all_plans: Alle Pläne
+      subscription_title: Monatlich oder jährlich unterstützen
+      subscription_subtitle: Schaltet nichts Neues frei, du hast schon alle Funktionen
+      subscription_hint: Du hast schon alle Unterstützer-Funktionen für immer. Ein Abo obendrauf ist nur eine zusätzliche Unterstützung der Weiterentwicklung und jederzeit kündbar.
     feature_view:
       eyebrow: Unterstützer-Funktion
       title: '{} freischalten'
@@ -1799,8 +2000,15 @@ components:
       error_sensor: "SENSOR {} OFFEN"
       error_detail: "Bowden {} % · zum Beheben tippen ›"
       error_detail_short: "zum Beheben tippen ›"
+  http_headers:
+    invalid_name: Nur Buchstaben, Ziffern und -, keine Leerzeichen oder Doppelpunkte.
+    duplicate: Dieser Header ist bereits gesetzt.
+    empty_value: (leer)
   segment_form_field:
+    empty: Noch keine. Jeder Wert wird zu einer Schaltfläche.
     duplicate_error: Wert bereits vorhanden.
+    new_value: Neuer Schritt
+    removed: '{} entfernt'
 dialogs:
   rate_my_app:
     title: Mobileraker bewerten?
@@ -1900,6 +2108,10 @@ dialogs:
     title: Extruder-Geschwindigkeit [mm/s]
   fan_speed:
     title: Bearbeite {} %
+  macro_prompt:
+    fallback_title: Drucker-Abfrage
+    snackbar_title: '{} wartet auf eine Eingabe'
+    snackbar_action: Wechseln
   filament_sensor_triggered:
     title: Filament Sensor Ausgelöst
     body: |-
@@ -1982,6 +2194,12 @@ dialogs:
       min: Gib einen Wert größer als {} ein
       range: Gib einen Wert zwischen {} und {} ein
 bottom_sheets:
+  macro_settings:
+    visible: Auf der Makro-Karte zeigen
+    visible_hint: Ausgeblendete Makros bleiben in der Gruppe.
+    states: Zeigen bei
+    no_states: Wähle mindestens einen Status, sonst erscheint das Makro nie.
+    group: Gruppe
   macros:
     title: Makros
     available:
@@ -2034,6 +2252,24 @@ bottom_sheets:
         url_label: URL
         url_hint: Die Basis-URL der selbst gehosteten Obico-Instanz
   manage_macros_in_grp:
+    add_to: Zu {} hinzufügen
+    search: '{} Makros durchsuchen'
+    none_left: Alle Makros sind schon in dieser Gruppe.
+    no_match: Kein Makro passt zu "{}".
+    no_match_hint: Die Suche findet Anzeigenamen und Klipper-Namen, etwa LOAD_FILAMENT.
+    in_group: In {}
+    moves_from: Wechselt aus {}
+    selected:
+      zero: Nichts ausgewählt
+      one: 1 ausgewählt
+      other: '{} ausgewählt'
+    moving:
+      one: 1 wechselt
+      other: '{} wechseln'
+    add_n:
+      zero: Hinzufügen
+      one: 1 hinzufügen
+      other: '{} hinzufügen'
     title: Makro hinzufügen
     hint: Makros für die Gruppe {} auswählen
   signIn:
