@@ -31,7 +31,7 @@ class WebcamsSection extends HookConsumerWidget {
     final machine = ref.watch(machineProvider(machineUUID)).value;
     final webcams = ref.watch(allWebcamInfosProvider(machineUUID));
     // Kept loaded: saving writes the webcam order into them.
-    ref.watch(machineSettingsProvider(machineUUID));
+    final settings = ref.watch(machineSettingsProvider(machineUUID));
     final clientState = ref.watch(jrpcClientStateProvider(machineUUID)).value;
     final connected = clientState == ClientState.connected;
     final offline = clientState != null && !connected && clientState != ClientState.connecting;
@@ -49,6 +49,15 @@ class WebcamsSection extends HookConsumerWidget {
         onRetry: () => ref.invalidate(allWebcamInfosProvider(machineUUID)),
       );
     }
+    // The order is stored in the settings: without them there is nothing this page could save.
+    if (!settings.hasValue && settings.hasError) {
+      return PrinterEditLoadingPage(
+        section: PrinterEditSection.webcams,
+        error: settings.error,
+        offline: offline,
+        onRetry: () => ref.invalidate(machineSettingsProvider(machineUUID)),
+      );
+    }
 
     void addCam() => openPrinterEditItem(context, machineUUID, PrinterEditSection.webcams, newPrinterEditItem);
 
@@ -60,10 +69,11 @@ class WebcamsSection extends HookConsumerWidget {
       saveBlockedReason: block?.reason,
       notices: [if (block != null) block.notice],
       onSave: (values) async {
-        final settings = ref.read(machineSettingsProvider(machineUUID)).value;
-        if (settings == null) return;
+        final stored = ref.read(machineSettingsProvider(machineUUID)).value;
+        // Throwing keeps the page and the edit, and says that saving failed.
+        if (stored == null) throw StateError('The printer settings of ${machine.name} are not loaded');
         final order = mergeItemOrder(values[printerEditValueField] as List<String>?, [for (final c in cams) webcamKey(c)]);
-        await ref.read(machineServiceProvider).updateSettings(machine, settings.copyWith(webcamOrdering: order));
+        await ref.read(machineServiceProvider).updateSettings(machine, stored.copyWith(webcamOrdering: order));
       },
       children: [
         PrinterEditItemList(

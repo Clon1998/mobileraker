@@ -92,6 +92,16 @@ void main() {
       expect(saveButton(tester).onPressed, isNull);
     });
 
+    testWidgets('settings that failed to load say so instead of a list whose order can\'t be saved', (tester) async {
+      final h = PrinterEditHarness(settings: ordered, webcams: [front, nozzle])..settingsError = StateError('boom');
+      await h.open(tester, section: PrinterEditSection.webcams);
+
+      expect(find.text('Could not fetch additional settings!'), findsOneWidget);
+      expect(find.text('Front'), findsNothing);
+      expect(saveBar, findsNothing);
+      expect(h.machines.settingsUpdates, isEmpty);
+    });
+
     testWidgets('opened while offline shows why instead of an empty list', (tester) async {
       final h = PrinterEditHarness(webcams: [front], clientState: ClientState.error);
       await h.open(tester, section: PrinterEditSection.webcams);

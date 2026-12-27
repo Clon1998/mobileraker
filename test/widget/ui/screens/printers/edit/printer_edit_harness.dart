@@ -117,6 +117,9 @@ class PrinterEditHarness {
   /// The printer's stored settings; set a new value to act like another device saved.
   final ValueNotifier<MachineSettings> settings;
 
+  /// Set before [open]: loading the printer's settings fails with it, like a Moonraker error.
+  Object? settingsError;
+
   /// The connection; set a new value to drop or restore it.
   final ValueNotifier<ClientState> clientState;
   final ValueNotifier<List<WebcamInfo>> webcamList;
@@ -183,6 +186,7 @@ class PrinterEditHarness {
       void changed() => ref.invalidateSelf();
       settings.addListener(changed);
       ref.onDispose(() => settings.removeListener(changed));
+      if (settingsError case final error?) return Stream.error(error);
       return Stream.value(settings.value);
     }),
     machineServiceProvider.overrideWithValue(machines),
