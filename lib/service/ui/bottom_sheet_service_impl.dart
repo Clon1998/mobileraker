@@ -83,6 +83,10 @@ class BottomSheetServiceImpl implements BottomSheetService {
     if (route != null) _lastSheetRoute = route;
   }
 
+  /// Set from a [show] call until the end of the frame that pushes its sheet, before the sheet's barrier is on
+  /// screen. A second tap in that time would push a second sheet into the same modal.
+  static bool _showPending = false;
+
   static List<RouteBase> get routes => [
     GoRoute(
       name: SheetType.nonPrintingMenu.name,
@@ -472,6 +476,9 @@ class BottomSheetServiceImpl implements BottomSheetService {
   Future<BottomSheetResult> show(BottomSheetConfig config) async {
     final goRouter = ref.read(goRouterProvider);
 
+    if (_showPending) return BottomSheetResult.dismissed();
+    _showPending = true;
+
     // All sheets share the shell route's navigator, whose GlobalKey go_router creates once. Pushing a sheet while the
     // previous one still plays its close animation moves that navigator into the new sheet, which breaks it for every
     // later sheet. So wait until the closing sheet's route is disposed. A sheet that is still open (a sheet opened
@@ -483,7 +490,9 @@ class BottomSheetServiceImpl implements BottomSheetService {
 
     // talker.info('Showing bottom sheet: ${config.type} with scrollControlled: ${config.isScrollControlled}');
 
-    final result = await goRouter.pushNamed<BottomSheetResult>(config.type.name, extra: config.data);
+    final pushed = goRouter.pushNamed<BottomSheetResult>(config.type.name, extra: config.data);
+    WidgetsBinding.instance.endOfFrame.whenComplete(() => _showPending = false);
+    final result = await pushed;
 
     return result ?? BottomSheetResult.dismissed();
   }
