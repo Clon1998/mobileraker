@@ -248,7 +248,6 @@ pages:
     title: Editer {}
     import_settings: Importer réglages
     remove_printer: Supprimer l'imprimante
-    no_values_found: Aucune valeur trouvée!
     fetching_additional_settings: "@:general.fetching paramètres additionnels depuis le réseau..."
     could_not_fetch_additional: Impossible de récupérer des paramètres additionnels !
     fetch_error_hint: Assurez-vous que la machine soit joignable, et que Mobileraker y est connecté.
@@ -303,7 +302,6 @@ pages:
     cams:
       target_fps: Nombre d'image par seconde
       new_cam: Nouvelle caméra
-      no_webcams: Aucune caméra ajoutée!
       stream_url: URL du stream
       snapshot_url: URL de la copie d'écran
       default_url: URL par défaut
@@ -315,8 +313,6 @@ pages:
     macros:
       new_macro_grp: Nouveau groupe de macro
       no_macros_available: Aucune macro disponible!
-      no_macros_found: Aucune macro trouvée!
-      no_macros_in_grp: Aucune macro dans le groupe!
       deleted_grp: Effacer le groupe {}
       macros: Macros
       default_name: Nouvelle Macro
@@ -397,7 +393,6 @@ pages:
       ws_helper: Facultatif, point d'arrivée WebSocket de Moonraker
       section_security: Sécurité
       section_headers: En-têtes HTTP
-      empty_headers: Pas d'en-tête ajouté !
     test_connection:
       section_connection: Données de connexion
       ws_url_label: WebSocket-URL résultant
