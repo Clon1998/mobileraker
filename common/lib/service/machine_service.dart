@@ -86,6 +86,9 @@ class AllMachines extends _$AllMachines {
     });
 
     talker.info('Received fetchAll');
+    // Rebuild when a machine is added, saved or removed. Otherwise the list keeps the machines of its first build,
+    // and selecting one from it (printer switcher, drawer) brings back old values, such as the theme before a save.
+    ref.watch(hiveBoxEventsProvider(Hive.box<Machine>('printers')));
     var isSupporter = ref.watch(isSupporterProvider);
     var settingService = ref.watch(settingServiceProvider);
     var machines = await ref.watch(machineRepositoryProvider).fetchAll();

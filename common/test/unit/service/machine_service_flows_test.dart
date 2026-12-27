@@ -248,6 +248,19 @@ void main() {
       expect(machines.map((m) => m.uuid), ['c', 'a', 'b', 'd']);
     });
 
+    test('shows a machine as saved by updateMachine', () async {
+      await store([machine('a'), machine('b')]);
+      final c = makeContainer();
+      c.listen(allMachinesProvider, (_, _) {});
+      await c.read(allMachinesProvider.future);
+
+      await serviceOf(c).updateMachine(machine('a').copyWith(printerThemePack: 2));
+      await pumpEventQueue();
+
+      final machines = await c.read(allMachinesProvider.future);
+      expect(machines.firstWhere((m) => m.uuid == 'a').printerThemePack, 2);
+    });
+
     test('reordered moves the machine and stores the order of all machines', () async {
       await store([machine('a'), machine('b'), machine('c')]);
       final c = makeContainer();
