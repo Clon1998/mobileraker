@@ -128,6 +128,7 @@ To edit an existing language file manually:
 - 🇩🇪 German, [@Clon1998](https://github.com/Clon1998)
 - 🇭🇺 Hungarian, [@AntoszHUN](https://github.com/AntoszHUN)
 - 🇮🇹 Italian, [@Livex97](https://github.com/Livex97)
+- 🇯🇵 Japanese,  [@willbill0527](https://github.com/willbill0527)
 - 🇵🇱 Polish, solargrim
 - 🇧🇷 Portuguese Brasil, [@opastorello](https://github.com/opastorello)
 - 🇷🇴 Romanian, [@vaxxi](https://github.com/vaxxi)

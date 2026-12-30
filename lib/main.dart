@@ -137,6 +137,7 @@ class MyApp extends ConsumerWidget {
         Locale('fr'),
         Locale('hu'),
         Locale('it'),
+        Locale('ja'),
         Locale('nl'),
         Locale('pl'),
         Locale('pt', 'BR'),
