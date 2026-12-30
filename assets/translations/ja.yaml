@@ -1,0 +1,2856 @@
+---
+general:
+  pause: 一時停止
+  resume: 再開
+  connect: 接続
+  connected: 接続済み
+  'off': 'オフ'
+  'on': 'オン'
+  none: なし
+  add: 追加
+  create: 作成
+  rename: 名前変更
+  remove: 除去
+  undo: 元に戻す
+  set: 設定
+  use: 使用
+  restart: 再起動
+  shutdown: シャットダウン
+  firmware: ファームウェア
+  fetching: 取得中
+  loading: 読み込み中
+  unknown: 不明
+  grant_permission: 権限を許可
+  disabled: 無効
+  confirm: 確認
+  cancel: キャンセル
+  close: 閉じる
+  edit: 編集
+  preview: プレビュー
+  retry: 再試行
+  supported: 対応
+  unsupported: 非対応
+  details: 詳細
+  google_play: Google Play
+  ios_store: AppStore
+  google_play_services: Google Play Services
+  apple_services: Apple Services
+  active: アクティブ
+  canceled: キャンセル済み
+  monthly: 月額
+  restore: 復元
+  accept: 承諾
+  abort: 中止
+  offset: オフセット
+  valid: 有効
+  invalid: 無効
+  free: 無料
+  one_time: 買い切り
+  delete: 削除
+  clear: クリア
+  deselect_all: すべて選択解除
+  unlink: 連携解除
+  save: 保存
+  apply: 適用
+  completed: 完了
+  activate: 有効化
+  stop: 停止
+  start: 開始
+  repeat: 繰り返し
+  load_more: さらに読み込む
+  archived: アーカイブ済み
+  leave: 退出
+  export: エクスポート
+  import: インポート
+  current: 現在
+  load: ロード
+  unload: アンロード
+  discard: 破棄
+  hide: 非表示
+  finish: 終了
+  select: 選択
+  folder: フォルダー
+  print: 印刷
+  allow: 許可
+  deny: 拒否
+  settings: 設定
+  run: 実行
+  enable: 有効化
+pages:
+  dashboard:
+    title: ダッシュボード
+    ems_btn: 緊急停止
+    ems_confirmation:
+      title: 緊急停止の確認
+      body: プリンターに緊急停止コマンドを送信しようとしています。すべてのモーターとヒーターが直ちに停止します。
+      confirm: 停止！
+    server_status:
+      unavailable: 利用可能なサーバーがありません
+      available: サーバーの状態は {} で、Klippy は {} です
+    fetching_printer: "プリンターを@:general.fetching…"
+    general:
+      print_card:
+        reset: リセット
+        reprint: 再印刷
+        printing_for: '印刷中: {}'
+        speed: 速度
+        layer: レイヤー
+        eta: ETA
+        current_object: 現在のオブジェクト
+        elapsed: 経過時間
+        flow: フロー
+        filament: フィラメント
+        filament_tooltip: フィラメントの {} % を使用しました。予測 {} m 中 {} m です。
+        eta_tooltip: |-
+          残り時間: 平均: {avg} スライサー: {slicer} ファイル: {file} フィラメント: {filament}
+        remaining: 残り時間
+        print_time: 印刷時間
+        print_again: もう一度印刷
+        history: 履歴
+        show_live_activity: ライブアクティビティを表示
+        show_live_activity_failed: ライブアクティビティを表示できませんでした
+        live_activity_stale: 最新ではありません
+      cam_card:
+        webcam: ウェブカメラ
+        fullscreen: 全画面
+        timelapse_frame: 最新のタイムラプスフレーム
+        error_connecting: |-
+          {} に接続できませんでした。 接続設定を確認し、ウェブカメラがオンラインであることを確認してください。
+        error_title: ウェブカメラを利用できません
+        error_hint: ウェブカメラの設定を確認し、オンラインであることを確認してください
+        reason_http: ウェブカメラサーバーが HTTP {} を返しました
+        reason_timeout: ウェブカメラが時間内に応答しませんでした
+        reason_unreachable: ウェブカメラに到達できませんでした
+        hide: ウェブカメラを非表示
+        show: ウェブカメラを表示
+        hidden: 非表示 – アイコンをタップして表示
+      temp_card:
+        title: 温度コントロール
+        presets_btn: プリセット
+        hotend: ホットエンド
+        bed: ベッド
+        temp_presets: 温度プリセット
+        sensors: センサー
+        heater_on: "目標 {} °C"
+        btn_thermistor: センサー
+        still_hot: "{} はまだ高温です！"
+      temp_preset_card:
+        cooloff: 冷却
+        h_temp: "@:pages.dashboard.general.temp_card.hotend {}°C"
+        b_temp: "@:pages.dashboard.general.temp_card.bed {}°C"
+      move_card:
+        title: 軸移動
+        home_xy_tooltip: X軸とY軸を原点復帰
+        home_z_tooltip: Z軸を原点復帰
+        home_all_tooltip: すべての軸を原点復帰
+        home_all_btn: すべて
+        qgl_tooltip: クワッドガントリーレベリングを実行
+        qgl_btn: QGL
+        mesh_tooltip: ベッドメッシュキャリブレーションを実行
+        mesh_btn: メッシュ
+        m84_tooltip: モーターを無効化
+        m84_btn: M84
+        step_size: ステップサイズ
+        stc_tooltip: スクリューチルト計算を実行
+        stc_btn: STC
+        ztilt_tooltip: Zチルトキャリブレーションを実行
+        ztilt_btn: zTilt
+        poff_tooltip: プローブオフセットキャリブレーションを実行
+        poff_btn: プローブキャリブレーション
+        zoff_tooltip: Zエンドストップオフセットキャリブレーションを実行
+        zoff_btn: Zエンドストップキャリブレーション
+        bsa_tooltip: ベッドスクリュー調整キャリブレーションを実行
+        bsa_btn: ベッドスクリュー調整
+        save_tooltip: キャリブレーション結果を保存
+        save_btn: 設定を保存
+        more_btn: その他
+        homed: 原点復帰済みの軸
+        beacon_models: Beaconモデル
+        beacon_btn: Beacon
+        beacon_tooltip: Beaconモデルを選択
+        force_move_btn: 強制移動
+        force_move_tooltip: "「強制移動」モードを切り替え"
+        force_move_dialog:
+          title: 強制移動を有効化しますか？
+          body: |-
+            「強制移動」モードを有効化しようとしています。 これにより、すべての安全チェックとキネマティクスの制約がバイパスされ、プリンターの位置状態を更新せずに個々のステッパーを移動します。 これは低レベルの診断ツールです。誤った使用は機械的な損傷を引き起こす可能性があります。使用後は G28 を実行して原点復帰し、適切なキネマティクスを復元する必要があります。
+      baby_step_card:
+        title: Z軸マイクロステップ
+        z_offset: Zオフセット
+      restart_klipper: Klipperを再起動
+      restart_mcu: "@:general.firmwareを@:general.restart"
+    control:
+      fan_card:
+        title:
+          zero: ファン
+          one: ファン
+          other: ファン
+        part_fan: パーツファン
+        static_fan_btn: ファン
+      extrude_card:
+        title: エクストルーダー
+        extrude: 押し出し
+        retract: 引き戻し
+        extrude_len: "@:pages.dashboard.control.extrude_card.extrude量"
+        cold_extrude_error: エクストルーダーがまだ min_extrude_temp の {}°C に達していません！
+      macro_card:
+        title: マクロ
+        no_macros: このグループに現在表示されているマクロはありません
+        all: すべて
+        more: 他に +{} 件
+        classic_title: Gcode - マクロ
+        add_grp_hint: マクロを整理するための異なるグループを作成できます。プリンター設定に移動して新しいグループを追加してください。
+        show_all_tooltip: すべてのマクロを表示
+      pin_card:
+        title_misc: その他
+        pin_btn: ピン
+        filament_sensor:
+          detected: 検出済み
+          not_detected: 空
+      power_card:
+        title: 電源パネル
+        pin_btn: ピン
+        provider_error_title: Power API デバイスの取得エラー
+      multipl_card:
+        title: マルチプライヤー
+        flow: フロー
+        press_adv: Pressure Advance
+        smooth_time: スムーズタイム
+      limit_card:
+        title: リミット
+        velocity: 速度
+        accel: 加速度
+        sq_corn_vel: スクエアコーナー速度
+        accel_to_decel: Accel to Decel
+      fw_retraction_card:
+        title: ファームウェアリトラクション
+        retract_length: リトラクション長さ
+        retract_speed: リトラクション速度
+        extra_unretract_length: 追加アンリトラクション長さ
+        unretract_speed: アンリトラクション速度
+      bed_mesh_card:
+        title: ベッドメッシュ
+        profiles: プロファイル
+        range_tooltip: 最高点と最低点の差
+        showing_matrix:
+          probed: プローブ測定マトリクスを表示中
+          mesh: メッシュマトリクスを表示中
+      spoolman_card:
+        title: Spoolman
+        no_spool: |-
+          スプールが選択されていません。 フィラメント使用量は追跡されません。
+        select_spool: スプールを選択
+        used: '使用済み: {}'
+        provider_error_title: Spoolman データの取得エラー
+      gcode_preview_card:
+        title: GCode プレビュー
+        follow: 進行状況に追従
+        kinematic_not_supported: 現在、アプリはこのプリンターのキネマティクスシステムの GCode レンダリングに対応していません。
+        start_preview:
+          btn: プレビューを開始
+          hint: アプリはアクティブな印刷ファイルをダウンロードしてレンダリングを試みます。
+  customizing_dashboard:
+    title: ダッシュボードをカスタマイズ
+    cancel_confirm:
+      title: 変更を破棄しますか？
+      body: |-
+        レイアウト編集モードを終了してもよろしいですか？ すべての変更が失われます。変更を保存するには、保存ボタンを押してください。
+    add_card: カードを追加
+    remove_page: ページを削除
+    saved_snack:
+      title: レイアウトを保存しました
+      body: 変更が保存されました。
+    cant_remove_snack:
+      title: ページを削除できません
+      body: ページを削除するには、最低2ページ必要です。
+    confirm_removal:
+      title: ページを削除しますか？
+      body: このページを削除してもよろしいですか？
+    editing_card:
+      title: 編集モード
+      body: カードやページの並べ替え、追加、削除ができます。すべてのカードにはプレビューデータが表示されます。
+    rename_layout:
+      title: レイアウト名を変更
+      label: レイアウト名
+    layout_rename_snack:
+      title: レイアウト名を変更しました
+      body: レイアウト名が正常に変更されました。
+    layout_reset_snack:
+      title: レイアウトをリセットしました
+      body: レイアウトがデフォルト設定にリセットされました。
+    error_save_snack:
+      title: レイアウトの保存エラー
+      body: レイアウトの保存中にエラーが発生しました。
+    error_no_components:
+      title: 空のレイアウトです
+      body: ウィジェットが追加されていません。レイアウトを保存するには、少なくとも1つのウィジェットを追加してください。
+  full_cam:
+    shown_sensors: 表示する温度
+  files:
+    title: ファイル
+    detail_pane_hint: 詳細を表示するファイルを選択
+    empty_folder:
+      title: このフォルダは空です
+      subtitle: ファイルが見つかりません
+    sort_by:
+      sort_by: 並び替え
+      name: 名前
+      last_modified: 最終更新日時
+      last_printed: 最終印刷日時
+      file_size: サイズ
+      estimated_time: 推定印刷時間
+    file_actions:
+      download: ダウンロード
+      delete: 削除
+      copy: コピー
+      move: 移動
+      rename: 名前を変更
+      create_file: ファイルを作成
+      create_folder: フォルダを作成
+      upload: ファイルをアップロード
+      upload_bulk: ファイルをアップロード
+      zip_file: アーカイブを作成
+    gcode_file_actions:
+      submit: 印刷ジョブを開始
+      preheat: 予熱
+      enqueue: 印刷キューに追加
+      preview: プレビュー
+      fleet_print: 一斉印刷
+    fleet_print:
+      title: 一斉印刷
+      select_hint: このファイルを送信して印刷を開始する対象プリンターを選択してください。
+      start_btn: 一斉印刷を開始
+      downloading: '{name} からダウンロード中'
+      uploading: アップロード中
+      print_started: 印刷を開始しました
+      failed: 失敗
+      summary_success: "一斉印刷完了 — {total} 台中 {success} 台で印刷を開始しました。"
+      summary_partial: "一斉印刷完了 — {total} 台中 {success} 台で印刷を開始しました。{failed} 台が失敗しました。"
+      done: 完了
+      no_machines: ファイルの送信先にできる他のプリンターがありません。
+      source_printer: このプリンター
+      checking: 確認中…
+      pick_source_printer: 送信元プリンターを選択
+    file_operation:
+      download_canceled:
+        title: ダウンロードをキャンセルしました
+        body: ダウンロードがキャンセルされました。
+      download_failed:
+        title: ダウンロードに失敗しました
+        body: ファイルのダウンロード中にエラーが発生しました。しばらくしてから再試行してください。
+      upload_canceled:
+        title: アップロードをキャンセルしました
+        body: アップロードがキャンセルされました。
+      upload_success:
+        title: アップロード完了
+        body: ファイルが正常にアップロードされました。
+      upload_failed:
+        title: アップロードに失敗しました
+        body: ファイルのアップロード中にエラーが発生しました。しばらくしてから再試行してください。
+        reasons:
+          type_mismatch:
+            title: ファイル形式が一致しません
+            body: '''{}'' ファイルのみ許可されています。'
+      zipping_success:
+        title: アーカイブ作成完了
+        body: アーカイブが正常に作成されました。
+      zipping_failed:
+        title: アーカイブ作成に失敗しました
+        body: アーカイブの作成中にエラーが発生しました。しばらくしてから再試行してください。
+      copy_created:
+        title: コピーを作成しました
+        body: コピーが '{}' に正常に作成されました。
+      move_success:
+        title: 移動完了
+        body: ファイルが '{}' に正常に移動されました。
+      move_failed:
+        title: 移動に失敗しました
+        body: ファイルの移動中にエラーが発生しました。しばらくしてから再試行してください。
+    search_files: フォルダ内を検索
+    search:
+      clear_search: 検索をクリア
+      waiting: 検索待ちです
+      no_results:
+        title: ファイルが見つかりません
+        subtitle: 別の検索語をお試しください
+    cancel_fab:
+      upload: アップロードをキャンセル
+      download: ダウンロードをキャンセル
+    move_here: ここに移動
+    copy_here: ここにコピー
+    no_matches_file_pattern: 使用できるのは英字、数字、アンダースコア、ハイフン、ドットのみです！
+    gcode_tab: Gコード
+    config_tab: 設定ファイル
+    timelapse_tab: タイムラプス
+    timelapse_last_frame: 最新のタイムラプスフレーム
+    element:
+      one: 項目
+      other: 項目
+    details:
+      general_card:
+        path: パス
+        last_mod: 最終更新日時
+        last_printed: 最終印刷日時
+        no_data: データなし
+      header:
+        nozzle_chip: "{} ノズル"
+      summary:
+        est_time: 推定時間
+        done_around: '{} ごろ完了予定'
+      history_card:
+        not_printed_title: まだ印刷されていません
+        not_printed_body: '{} でのこのファイルの実行履歴がここに表示されます。'
+        runs:
+          one: "{} 回"
+          other: "{} 回"
+        run_status:
+          completed: 印刷完了
+          cancelled: 印刷キャンセル
+          failed: 印刷失敗
+          inProgress: 印刷中
+        longer_than_estimate: "スライサーの推定時間より {} 長くかかりました"
+        shorter_than_estimate: "スライサーの推定時間より {} 短く終わりました"
+        open_history: 印刷履歴で開く
+      meta_card:
+        title: Gコードメタデータ
+        fields:
+          one: "{} 項目"
+          other: "{} 項目"
+        slicing: スライシング
+        file: ファイル
+        filament_changes: フィラメント交換
+        layer_count: レイヤー数
+        object_height: オブジェクト高さ
+        chamber: チャンバー
+        filament: フィラメント
+        filament_type: 種類
+        filament_name: 名前
+        filament_weight: 重量
+        filament_length: 長さ
+        est_print_time: 推定印刷時間
+        slicer: 使用スライサー
+        nozzle_diameter: ノズル径
+        layer_higher: レイヤー高さ
+        first_layer: ファーストレイヤー
+        others: その他
+        first_layer_temps: "@:pages.files.details.meta_card.first_layer - 温度"
+        first_layer_temps_value: |-
+          @:pages.dashboard.general.temp_card.hotend: {}°C @:pages.dashboard.general.temp_card.bed: {}°C
+      stat_card:
+        title: 統計
+      preheat_dialog:
+        title: "@:pages.files.gcode_file_actions.preheatしますか？"
+        body: |-
+          目標温度 エクストルーダー: {}°C ベッド: {}°C
+      preheat_snackbar:
+        title: 予熱を開始しました
+        body: |-
+          エクストルーダー: {}°C ベッド: {}°C
+      print_queue_snackbar:
+        title: 印刷キューに追加しました
+        body:
+          1: ファイルが正常に印刷キューに追加されました。
+          other: ファイルが正常に印刷キューに追加されました。
+      spoolman_warnings:
+        change_spool: スプールを変更
+        insufficient_filament_title: フィラメント不足
+        insufficient_filament_body: |-
+          使用中のスプールの残量は {} のみで、このファイルには不足しています。
+        material_mismatch_title: 素材が一致しません
+        material_mismatch_body: |-
+          ファイルの素材 {} が、使用中のスプールの素材 {} と一致しません。
+  setting:
+    title: アプリ - 設定
+    supporter:
+      active: すべてのサポーター機能がアンロックされています
+      become: サポーターになる
+      become_subtitle: カスタムダッシュボード、テーマ、プリンター台数無制限など
+    general:
+      title: 一般
+      ems_confirm: 緊急停止の確認
+      ems_confirm_hint: 緊急停止コマンドを送信する前に確認ダイアログを表示する
+      always_baby: Zオフセットカード表示モード
+      always_baby_hint: ダッシュボードにZオフセットカードを常に表示する
+      num_edit: 数値入力モード
+      num_edit_hint: スライダーの代わりに数値キーボードで数値を入力する
+      num_edit_slider: スライダー
+      num_edit_slider_hint: スライダーをドラッグして温度、ファン速度などの値を設定
+      num_edit_keyboard: キーボード
+      num_edit_keyboard_hint: テンキーで正確な値を入力
+      use_offset_pos: 位置オフセット
+      use_offset_pos_hint: 表示座標にオフセットを加える
+      lcFullCam: 全画面カメラの向き
+      lcFullCam_hint: 全画面モードでカメラを横向きに切り替える
+      language: 言語
+      sliders_grouping: スライダーカードをグループ化
+      sliders_grouping_hint: すべてのスライダーを1枚のカードにまとめる
+      time_format: 時刻形式
+      system_theme: UIテーマ
+      system_theme_mode: テーマの明るさ
+      printer_theme_warning: 現在、プリンター固有のテーマを使用しています。変更するには、プリンターの設定を開いてください。
+      filament_sensor_dialog: フィラメントセンサーの警告を表示
+      filament_sensor_dialog_hint: フィラメントセンサーが反応したときにダイアログを表示する
+      macro_prompt_dialog: マクロのプロンプトを表示
+      macro_prompt_dialog_hint: Klipperマクロのプロンプト（action:prompt）をダイアログで表示する
+      confirm_gcode: マクロ実行の確認
+      confirm_gcode_hint: ダッシュボードでGCodeマクロを実行する前に、常に確認ダイアログを表示する
+      eta_sources: ETA（完了予定時刻）の計算
+      eta_sources_hint: ETAの計算に使用するソースを選択する
+      medium_ui: タブレットUI
+      medium_ui_hint: 大画面または横向きモードでタブレットUIを使用するかどうかを切り替える
+      keep_screen_on: 画面を常時オン
+      keep_screen_on_hint: アプリ使用中に画面が消えないようにする
+      start_page: スタートページ
+      start_page_dashboard: プリンターのダッシュボード
+      start_page_hint: アプリ起動時に開くページ
+      start_page_dashboard_hint: 選択したプリンターの状態とコントロール
+      start_page_overview_hint: すべてのプリンターを一目で確認
+    ui:
+      appearance:
+        title: 外観
+        custom_themes_hint: 独自のテーマを作成、インポート、編集
+        theme_section: テーマ
+        custom_themes: カスタムテーマ
+        custom_themes_empty: カスタムテーマはまだありません。「新規テーマ」をタップして作成してください。
+        new_theme: 新規テーマ
+        edit_theme: テーマを編集
+        delete_theme_title: テーマを削除
+        delete_theme_body: テーマ「{}」を削除しますか？この操作は取り消せません。
+        theme_identity: 基本情報
+        theme_name: テーマ名
+        theme_name_required: テーマ名を入力してください。
+        logo_light: ライト用ロゴ（SVG/PNG）
+        logo_dark: ダーク用ロゴ（任意）
+        light_theme: ライトテーマの色
+        dark_theme: ダークテーマの色
+        separate_dark_theme: ダークテーマを個別設定
+        separate_dark_theme_hint: ダークモード用に異なる色を設定する
+        primary_color: プライマリカラー
+        secondary_color: セカンダリカラー（任意）
+        tertiary_color: ターシャリカラー（任意）
+        surface_color: サーフェスカラー（任意）
+        primary_color_hint: ボタン、ヘッダー、主要な操作
+        secondary_color_hint: チップ、選択状態、副次的な操作
+        tertiary_color_hint: 対照的なアクセントと強調表示
+        surface_color_hint: カード、ダイアログ、背景エリア
+        surface_background: 背景
+        surface_foreground: テキスト
+        app_bar_color: アプリバーの色（任意）
+        app_bar_color_hint: ヘッダーと上部ナビゲーションの背景
+        logo_hint: "推奨：正方形のSVG、または512×512pxのPNG"
+        use_material3: Material 3を使用
+        use_material3_hint: "有効にすると、セカンダリカラーとターシャリカラーはプライマリカラーから生成されます。すべて手動で設定するには無効にしてください。"
+        font_family: フォント
+        font_family_system: システムデフォルト
+        theme_preview: プレビュー
+        set_active: 有効にする
+        export_theme: テーマをエクスポート
+        import_theme: テーマをインポート
+        clone_theme: 複製
+        theme_imported: "テーマ「{}」をインポートしました"
+        theme_import_failed: テーマをインポートできませんでした — ファイルが無効です
+        m3_options: Material 3 カラーミキシング
+        blend_level: サーフェスのブレンド
+        blend_level_hint: "プライマリカラーがサーフェスにどれだけ色づくか（0 = なし、40 = 強い）"
+        surface_mode: サーフェスモード
+        surface_mode_hint: ブレンドの強さが各サーフェスにどう配分されるかを制御します
+        surface_mode_0: "均一（レベル）"
+        surface_mode_1: "スキャフォールドのブレンド弱め"
+        surface_mode_2: "スキャフォールドのブレンド強め"
+        surface_mode_3: "サーフェス強め、スキャフォールド弱め"
+        surface_mode_4: "スキャフォールド強め、サーフェス弱め"
+        app_bar_style: アプリバーのスタイル
+        app_bar_style_hint: "アプリバーの背景色を決めます（カスタムカラーが設定されている場合は無視されます）"
+        app_bar_style_overridden: "カスタムカラーを使用中 — 有効にするには上記をクリアしてください"
+        app_bar_style_0: サーフェス
+        app_bar_style_1: プライマリ
+        app_bar_style_2: Materialデフォルト
+        app_bar_style_3: 背景
+        app_bar_style_4: "スキャフォールド背景（デフォルト）"
+        used_colors: カラースプレッド
+        used_colors_hint: "パレットを生成するシードカラーの数（1 = プライマリのみ、7 = 3色すべてを均等に使用）"
+        light_is_white: 純白サーフェス
+        light_is_white_hint: ライトサーフェスをすべて純白に固定します — 色づきをなくし、すっきりしたミニマルな見た目になります
+        dark_is_true_black: トゥルーブラック（OLED）
+        dark_is_true_black_hint: ダークサーフェスをすべて純黒に固定します — OLEDディスプレイでバッテリーを節約できます
+      machine_card_style:
+        title: 概要 - マシンカードのスタイル
+        default: デフォルト
+        classic: コンパクト
+        hint: スマホの概要ページに表示されるプリンターカードの見た目
+      show_recent_prints: 最近の印刷を表示
+      show_recent_prints_hint: プリンターが待機中のとき、ステータスカードに最近印刷したファイルを表示する
+    notification:
+      progress_label: 印刷進捗の通知
+      progress_helper: 印刷進捗通知の更新間隔。
+      state_label: 印刷状態の通知
+      state_helper: 印刷ジョブ中に通知を送る状態を選択してください。
+      no_permission_title: 通知の権限がありません！
+      no_permission_desc: 通知を表示できません。 タップして権限をリクエストしてください！
+      no_firebase_title: 通知を表示できません
+      no_firebase_desc: |-
+        Mobileraker はこのデバイスに通知を配信できません。 お使いのデバイスに Google Play 開発者サービスがないか、Firebase への接続がブロックされているようです！
+      ios_notifications_title: iOSの通知配信
+      ios_notifications_desc: |-
+        通知を受け取るには、Mobileraker を少なくとも一度開き、バックグラウンドで実行している必要があります。 それでも一部の通知はOSによってブロックされる場合があります！
+      missing_companion_title: Companion が見つかりません！
+      missing_companion_body: 'Companion がインストールされていないため、次のマシンは通知を送信できないようです: {} タップして詳細を確認してください！'
+      enable_live_activity: ライブアクティビティを有効化
+      enable_live_activity_helper: 通常の進捗通知に加えて、ライブアクティビティの使用を有効にします。
+      live_activity_style: ライブアクティビティのスタイル
+      live_activity_style_helper: ロック画面、Dynamic Island、Apple Watch でのライブアクティビティの見た目。
+      live_activity_styles:
+        toolpath: ツールパス
+        spool: スプール
+        classic: クラシック
+      opt_out_marketing: マーケティング通知
+      opt_out_marketing_helper: セールやプロモーションの情報を受信する
+      opt_out_marketing_error: マーケティング設定の読み込み中にエラーが発生しました。しばらくしてからもう一度お試しください。
+      use_progressbar_notification: プログレスバー通知を有効化
+      use_progressbar_notification_helper: 通常のテキスト形式の進捗通知に加えて、プログレスバー通知の使用を有効にします。
+      snapshot_webcam_label: スナップショット用ウェブカメラ
+      snapshot_webcam_helper: 通知スナップショット用のウェブカメラを選択してください。
+      snapshot_webcam_type_unsupported: 対応していないウェブカメラの種類です！
+      snapshot_webcam_disabled: ウェブカメラのスナップショットを含めない
+      ignore_filament_sensors_empty: センサーが見つかりません
+      error_loading_printers_title: プリンターの読み込みエラー
+      error_loading_printers_body: プリンターの読み込み中に予期しないエラーが発生しました。しばらくしてからもう一度お試しください。
+      no_devices_found: デバイスが見つかりません
+      not_connected_btn: 未接続
+      companion_setup: コンパニオンをセットアップ
+      printer:
+        title: "{} · 通知"
+        own: 独自設定を使う
+        own_hint: オフの場合、このプリンターは通知ページの設定に従います
+        section_general: 通知
+        section_printer: このプリンターのみ
+        section_printer_note: これらは、独自設定の有無にかかわらず常に適用されます。
+        sensors: フィラメントセンサー
+        sensors_hint: トリガーされたときに通知を送るセンサー。たとえばMMUのセンサーなどはオフにしてください。
+        status_follows: 上の設定に従う
+        status_own: 独自設定
+        status_no_companion: コンパニオンなし
+        missing_companion_body: このプリンターにはコンパニオンがインストールされていないため、通知を送信できません。ここで変更した設定は、インストール後に適用されます。
+      companion_setup_hint: リモート通知には、各プリンターにMobilerakerのコンパニオンが必要です
+    data:
+      export:
+        title: アプリデータをエクスポート
+        helper: すべてのマシン、レイアウト、設定をファイルに保存して、バックアップまたは移行に使用します
+      import:
+        title: アプリデータをインポート
+        helper: ファイルからマシン、レイアウト、設定を読み込みます
+      snack_imported:
+        title: データをインポートしました！
+        message: マシン{}件とレイアウト{}件をインポートしました。
+    developer:
+      crashlytics: Crashlytics レポートを有効化
+      reset_fcm_token:
+        title: 通知トークンをリセット
+        subtitle: 売却したマシンからの古い通知を解消します。
+        confirm_title: 通知トークンをリセットしますか？
+        confirm_body: "このデバイスのプッシュ通知トークンを削除し、Firebase から新しいトークンを取得します。すべてのプリンターは自動的に更新されます。 売却または譲渡したマシンから通知が届いている場合や、完全に消去し忘れた場合に使用してください。"
+        confirm_action: リセット
+        success_title: トークンをリセットしました
+        success: 通知トークンをリセットしました。
+        cooldown: あと{}時間で再度利用できます。
+      debug_logs: デバッグログ
+      debug_logs_hint: アプリのログを表示・共有
+    search_hint: 設定を検索
+    search_empty: '「{}」に一致する設定はありません'
+    search_empty_hint: '「テーマ」や「コンソール」など、別の言葉で試してください。'
+    issues:
+      one: "{} 件の問題"
+      other: "{} 件の問題"
+    categories:
+      general:
+        title: 一般
+        subtitle: 言語、時刻形式、スタートページ
+      appearance:
+        subtitle: テーマ、明るさ、レイアウト
+      printer:
+        title: プリンターとダッシュボード
+        subtitle: 安全確認、入力、カード、ポップアップ
+      notifications:
+        title: 通知
+        subtitle: 進捗、印刷状態、プリンターごと
+      tools:
+        title: ツール設定
+        subtitle: コンソール、ファイル、Gコードプレビュー
+        note: 各ツールの歯車アイコンと同じオプションです。ここで変更すると、ツール側にも反映されます。
+      data:
+        title: バックアップと転送
+        subtitle: プリンター、レイアウト、テーマのエクスポート／インポート
+      privacy:
+        title: プライバシーと診断
+        subtitle: クラッシュレポート、同意、ログ
+      about:
+        title: このアプリについて
+        subtitle: バージョン、ライセンス、法的情報
+    sections:
+      region: 地域
+      app: アプリ
+      layout: レイアウト
+      safety: 安全
+      controls: コントロール
+      dashboard: ダッシュボード
+      popups: ポップアップ
+      this_device: このデバイス
+      per_printer: プリンターごと
+      per_printer_note: 各プリンターは、個別の設定を持たせない限り、上の設定を使います。
+      more: その他
+      console: コンソール
+      group_console: グループコンソール
+      files: ファイル
+      gcode_preview: Gコードプレビュー
+      backup: バックアップ
+      privacy: プライバシー
+      diagnostics: 診断
+      legal: 法的情報
+    about:
+      source: GitHubのソースコード
+      licenses: オープンソースライセンス
+    keywords:
+      language: ロケール 言語 翻訳
+      time_format: 時計 12時間 24時間 午前 午後
+      start_page: 起動 ホーム 概要
+      keep_screen_on: スリープ 画面 ロック タイムアウト
+      theme: 色 カラー UI
+      theme_mode: ダークモード ライトモード 夜間
+      medium_ui: タブレット 横向き 折りたたみ 大画面
+      ems_confirm: 緊急停止 非常停止
+      num_edit: キーボード スライダー 数値入力
+      always_baby: Zオフセット ベビーステップ カード
+      eta_sources: 残り時間 見積もり ETA
+      filament_sensor_dialog: フィラメント切れ フィラメントセンサー
+      lcFullCam: ウェブカメラ 回転 横向き 全画面
+      per_printer: プリンター マシン 個別設定
+      companion: プッシュ リモート GitHub
+      reset_fcm_token: FCMトークン 古い 譲渡 マシン 通知
+      console: コンソール ターミナル Gコード
+      group_console: コンソール 概要 グループ 複数プリンター
+      files: ファイルマネージャー
+      gcode_preview: Gコード ビューア プレビュー 3D
+      backup: エクスポート インポート バックアップ 復元 JSON
+      crashlytics: クラッシュレポート 開発者 Firebase
+      debug_logs: ログ 開発者
+      source: GitHub オープンソース
+      licenses: ライセンス オープンソース
+      consent: 同意 GDPR プライバシー 広告 データ保護
+    imprint: プライバシー / 運営者情報
+    ump_dialog: プライバシーと同意の設定
+    consent_hint: 広告があなたのデータをどのように使えるかを管理（GDPR）
+  printer_edit:
+    item_gone_body: 削除されています（別のデバイスで削除された可能性があります）。一覧に戻ってください。
+    title: '{}を編集'
+    sections:
+      connection: 接続
+      remote: リモートアクセス
+      theme: プリンターのテーマ
+      webcams: ウェブカメラ
+      motion: モーション
+      extruder: エクストルーダーとフィラメント
+      macros: マクログループ
+      presets: 温度プリセット
+      order: ダッシュボードの並び順
+    hub:
+      title: プリンターを編集
+      removed: このプリンターは削除されました。
+      on_phone: このスマホ内
+      on_phone_note: これらを使うのはこのスマホだけです。
+      on_printer: プリンター側
+      on_printer_note: プリンターに保存されるため、接続するすべてのデバイスがこれらを使います。
+      actions: 操作
+      scope_phone: このスマホに保存され、{} にのみ適用されます。
+      scope_printer: '{} に保存され、すべてのデバイスに適用されます。'
+      saves_on_phone: このスマホに保存
+      saves_on_printer: すべてのデバイス向けにプリンターへ保存
+      unsaved_changes: 未保存の変更
+      fix_fields: 保存するには、マークされた項目を修正してください
+      waiting_for: '{} を待機中'
+      waiting_for_klipper: Klipperを待機中
+      saved: "{} を {} に保存しました"
+      saved_on_printer: "{} を {} に保存しました"
+      discard_title: 変更を破棄しますか？
+      discard_body: '{} への変更はまだ保存されていません。'
+      keep_editing: 編集を続ける
+      connection_lost_title: "{} はオフラインです"
+      connection_lost_body: 変更は保持されています。{} に再び接続できれば、保存できるようになります。
+      klipper_not_ready_title: Klipperの準備ができていません
+      klipper_not_ready_body: このページにはKlipperが必要です。変更は保持され、Klipperの準備ができれば保存できるようになります。
+      klipper_not_ready_hub: マクログループ、温度プリセット、ダッシュボードの並び順にはKlipperが必要です。その他の設定は変更できます。
+      offline_body: これらの設定はプリンターから読み込まれます。変更するにはプリンターに接続してください。
+      connecting: 接続中
+      offline: オフライン
+      status_ready: 準備完了
+      status_unreachable: 到達できません
+      route:
+        local: ローカル
+        octo: OctoEverywhere
+        manual: リモート
+        obico: Obico
+      api_key_set: APIキー
+      no_remote: リモート接続なし
+      no_remote_hint: OctoEverywhere、Obico、または独自のアドレスを連携すると、外出先からプリンターに接続できます。
+      remote_hint: プリンターにローカルで到達できないときに使われます。
+      remote_connection: リモート接続
+      n_home_networks:
+        one: "{} 件の自宅Wi-Fi"
+        other: "{} 件の自宅Wi-Fi"
+      n_webcams:
+        zero: ウェブカメラなし
+        one: "{} 台のウェブカメラ"
+        other: "{} 台のウェブカメラ"
+      n_macro_groups:
+        zero: マクログループなし
+        one: "{} 個のマクログループ"
+        other: "{} 個のマクログループ"
+      n_presets:
+        zero: プリセットなし
+        one: "{} 個のプリセット"
+        other: "{} 個のプリセット"
+      speed_unit: mm/s
+      inverted: 軸反転
+      order_summary: センサー、ファン、出力、電源
+      order_sensors: センサー
+      order_fans: ファン
+      order_outputs: 出力
+      order_power: 電源
+      supporter_feature: サポーター機能
+      theme_supporter_title: サポーター機能です
+      theme_supporter_body: プリンターごとに独自のテーマを設定でき、一目で見分けられます。
+      become_supporter: 詳しく見る
+      app_theme_hint: アプリ設定のテーマ
+      copy_settings: 別のプリンターから設定をコピー
+      copy_settings_hint: モーション、エクストルーダー、温度プリセット。そのまま保存されます。
+      settings_copied: 設定は {} に保存されました。
+      reset_notifications_hint: 通知を受け取るには、すべてのデバイスが再接続する必要があります。
+      remove_hint: このスマホからのみプリンターを削除します。
+      scan_api_key: QRコードをスキャン
+      test_connection: 接続テスト
+      testing: テスト中…
+      test_passed: '{} に {} ms で到達しました'
+      test_moonraker: Moonraker {}
+      test_klipper: "Klipper: {}"
+      test_unauthorized: APIキーが拒否されました
+      test_unauthorized_body: Moonrakerは応答しましたが、APIキーを受け付けませんでした。キー、またはmoonraker.confのtrusted clientsを確認してください。
+      test_failed: '{} に接続できません'
+      test_failed_body: "アドレスと、プリンターの電源が入っているかを確認してください。詳細: {}"
+      test_timeout: '{} 秒以内に応答がありません。アドレスとプリンターの電源を確認するか、タイムアウトを長くしてください。'
+    remote:
+      note: 外出先からプリンターに接続します。接続方法を1つ選んでください。
+      random_order: サービスはランダムな順序で表示されています。
+      not_affiliated: Mobilerakerはこれらのサービスと提携していません。
+      octo_subtitle: ホスト型サービス、数秒でセットアップ
+      obico_subtitle: オープンソース、公式サーバーまたはセルフホスト
+      manual_title: 独自のアドレス
+      manual_subtitle: リバースプロキシ、VPN、または第2のアドレス
+      in_use: 使用中 · {}
+      open_to_unlink: 開くと変更や削除ができます。リモート接続は一度に1つだけです。
+      other_options: その他のオプション
+      unlink_first:
+        service: 先に {} の連携を解除してください
+        other: 先に {} を削除してください
+      other_in_use_title: "{} が使用中です"
+      other_in_use_body:
+        service: リモート接続は一度に1つだけです。こちらを使うには、先に {} の連携を解除してください。
+        other: リモート接続は一度に1つだけです。こちらを使うには、先に {} を削除してください。
+      linked_title: '{} と連携済み'
+      linked_body: プリンターに直接到達できないとき、アプリは {} 経由で接続します。
+      how_it_works: 仕組み
+      step_sign_in: '「連携」をタップし、ブラウザで {} にサインインします。'
+      step_pick: このプリンターを選びます。アプリは自動的にここに戻ります。
+      step_saved: 接続はそのまま保存されます。
+      server: サーバー
+      server_note: Mobilerakerは公式のObicoサーバーを使います。自分で運用している場合は、そのアドレスを入力してください。
+      server_label: セルフホストURL（任意）
+      server_helper: 公式サーバーの場合は空欄のままにしてください。
+      manual_note: プリンターのアドレスに到達できないとき（リバースプロキシや第2のIPなど）に、アプリはこのアドレスを使います。
+      address: アドレス
+      remove_manual: アドレスを削除
+      link_failed: '{} との連携に失敗しました'
+      saved_title: リモート接続を保存しました
+    import_settings: 設定をインポート
+    remove_printer: プリンターを削除
+    reset_notifications: 通知DBをリセット
+    fetching_additional_settings: "@:general.fetching ネットワークから追加設定…"
+    could_not_fetch_additional: 追加設定を取得できませんでした！
+    fetch_error_hint: マシンに到達でき、Mobilerakerが接続されていることを確認してください。
+    reset_notification_registry: 通知デバイスレジストリを消去
+    configure_remote_connection: リモート接続を設定
+    webcams_and_remote_settings: Webカメラとリモート設定
+    printer_not_reachable: プリンターに到達できません
+    printer_not_reachable_message: Webカメラ一覧とプリンター設定を読み込めませんでした。これらのセクションを設定するにはプリンターを接続してください。
+    klipper_not_ready: Klipperの準備ができていません
+    remote_settings: リモート設定
+    store_error:
+      title: 保存に失敗しました！
+      message: |-
+        一部のフィールドに無効な値が含まれています！ すべてのフィールドが有効であることを確認してください。
+      unexpected_error: マシンデータの保存中に予期しないエラーが発生しました！
+    confirm_deletion:
+      title: '{}を削除しますか？'
+      body: "プリンター'{}'（接続先：'{}'）を削除しようとしています。 \n\n操作を確認してください。"
+    general:
+      group_printer: プリンター
+      group_access: アクセス
+      group_advanced: 詳細
+      advanced_title: SSLとHTTPヘッダー
+      advanced_note: プロキシ経由、または独自の証明書を使う場合にのみ必要です。
+      displayname: 表示名
+      printer_addr: プリンター - アドレス
+      ws_addr: WebSocket - アドレス
+      moonraker_api_key: Moonraker - APIキー
+      moonraker_api_desc: 信頼済みクライアントを使用している場合のみ必要です。FluiddPIでは必須です！
+      full_url: 完全なURL
+      timeout_label: クライアントタイムアウト
+      timeout_helper: クライアント接続のタイムアウト（秒）
+      theme: UIテーマ
+      theme_helper: プリンターのUIテーマ
+      theme_unavailable: プリンターのUIテーマ（サポーターのみ利用可能）
+      app_theme: アプリテーマ
+    ssl:
+      title: SSL - 設定
+      pin_certificate_label: 証明書フィンガープリントのピンニング
+      pin_certificate_helper: SSLピンニング用のPEM形式の証明書ファイルを選択
+      self_signed: 自己署名証明書を信頼
+    motion_system:
+      title: モーションシステム
+      invert_x: X軸を反転
+      invert_x_short: Xを反転
+      invert_y: Y軸を反転
+      invert_y_short: Yを反転
+      invert_z: Z軸を反転
+      invert_z_short: Zを反転
+      speed_xy: X/Y軸の速度
+      speed_xy_short: X/Y速度
+      speed_z: Z軸の速度
+      speed_z_short: Z速度
+      steps_move: 移動ステップ
+      steps_move_short: "@:pages.printer_edit.motion_system.steps_move"
+      steps_baby: Zオフセットステップ
+      steps_baby_short: Zステップ
+      invert_title: 軸を反転
+      invert_note: 軸が逆方向に動くときに、ジョグボタンを反転させます。
+      speed_title: ジョグ速度
+      steps_move_title: 移動ステップ · mm
+      steps_move_note: 移動カードのボタン。最大 {} まで。
+      steps_baby_title: Zオフセットステップ · mm
+      steps_baby_note: ベビーステップ用ボタン。最大 {} まで。
+    extruders:
+      title: エクストルーダー
+      feedrate: エクストルーダーの送り速度
+      feedrate_short: 送り速度
+      steps_extrude: 押し出しステップ
+      steps_extrude_short: "@:pages.printer_edit.extruders.steps_extrude"
+      extrusion_title: 押し出し
+      steps_extrude_title: 押し出しステップ · mm
+      filament:
+        loading_distance: エクストルーダーとノズルの距離
+        loading_distance_helper: ノズルからエクストルーダーまでの距離。フィラメントのロード／アンロードに使用します
+        loading_speed: "ロード／アンロード速度"
+        loading_speed_helper: ノズルとエクストルーダー間でフィラメントをロード／アンロードする速度
+        purge_amount: パージ長
+        purge_amount_helper: パージするフィラメントの長さ
+        purge_speed: パージ速度
+        purge_speed_helper: フィラメントをパージする速度
+        mode:
+          title: フィラメント交換モード
+          default: デフォルト
+          custom: カスタム
+        load_gcode: フィラメントロード用Gコード
+        load_gcode_helper: フィラメントをロードするGコード
+        unload_gcode: フィラメントアンロード用Gコード
+        unload_gcode_helper: フィラメントをアンロードするGコード
+        title: フィラメントのロード／アンロード
+        mode_builtin: 内蔵
+        mode_custom_gcode: カスタムGコード
+        builtin_note: フィラメントをノズルまで送り、パージします。距離はエクストルーダーのギアからの長さです。
+        custom_note: 内蔵の手順の代わりに、あなたのGコードを実行します。
+        distance: 距離
+        speed: 速度
+        purge: パージ
+        purge_speed_short: パージ速度
+        load_gcode_short: ロード
+        unload_gcode_short: アンロード
+    cams:
+      add: ウェブカメラを追加
+      from_config: moonraker.confで設定済み
+      read_only_body: moonraker.confで設定されています。変更はそちらで行ってください。
+      service_unsupported: アプリではまだ再生できません
+      service_mjpeg_adaptive: MJPEGストリーマー（アダプティブ）
+      service_note_webrtc: 低遅延 · サポーター機能
+      gone: このウェブカメラはもう存在しません
+      stream_group: ストリーム
+      name_hint: 例：ノズル
+      snapshot_group: スナップショット
+      notification_pictures: 通知にはスナップショットが画像として使われます。
+      no_notification_pictures: このサービスでは通知に画像が付きません。
+      notification_pictures_short: 通知に画像あり
+      no_notification_pictures_short: 通知に画像なし
+      image_group: 画像
+      flip: 反転
+      flip_horizontal_short: 水平
+      flip_vertical_short: 垂直
+      invalid_url: 有効なアドレスではありません。/webcam/?action=stream のようなパスか、完全なhttp(s)アドレスを使ってください。
+      delete: ウェブカメラを削除
+      delete_title: ウェブカメラを削除しますか？
+      delete_body: '「{}」は、すべてのデバイスでプリンターから削除されます。'
+      target_fps: 目標FPS
+      new_cam: 新規Webカメラ
+      empty_title: ウェブカメラはまだありません
+      empty_body: カメラストリームを追加すると、ダッシュボードで印刷を見守れます。ウェブカメラは通知にも画像を付けます。
+      stream_url: ストリームURL
+      snapshot_url: スナップショットURL
+      default_url: デフォルトURL
+      flip_vertical: 上下反転
+      flip_horizontal: 左右反転
+      cam_mode: カメラモード
+      cam_rotate: 回転
+      read_only: Webカメラは読み取り専用です
+      cam_name_already_present: この名前のWebカメラはすでに存在します！
+      error_fetching: Webカメラの取得エラー
+    macros:
+      list_note: マクロカードのタブ。この順序で表示されます。
+      add_group: グループを追加
+      count:
+        zero: マクロなし
+        one: マクロ 1 個
+        other: 'マクロ {} 個'
+      hidden_count:
+        one: 非表示 1 件
+        other: '非表示 {} 件'
+      gone_count:
+        one: 1 個のマクロがプリンター設定から無くなっています
+        other: '{} 個のマクロがプリンター設定から無くなっています'
+      gone: このグループはもう存在しません
+      default_note: 他のどのグループにも属していないマクロはここに表示されます。このグループは名前変更も削除もできません。
+      name_hint: 例：準備
+      group_note: ドラッグで順序を変更。マクロをタップすると表示条件を設定できます。
+      add_macros: マクロを追加
+      delete_group: グループを削除
+      delete_group_title: グループを削除しますか？
+      delete_group_body: '「{}」は、すべてのデバイスのマクロカードから削除されます。そのマクロはデフォルトグループへ移動します。'
+      macro_gone: プリンター設定から無くなっています
+      hidden: 非表示
+      no_states: どの印刷状態でも表示されません
+      only_while: '次の状態のときのみ: {}'
+      hide: 非表示にする
+      show: 表示する
+      default_grp: デフォルト
+      new_macro_grp: 新規マクログループ
+      no_macros_available: 利用可能なマクロがありません！
+      empty_title: '{} にマクロがありません'
+      empty_body: マクロはプリンターのKlipper設定から取得されます。マクロがあればここに表示され、タブに整理できます。
+      add_first_macro: 最初のマクロを追加
+      deleted_grp: グループ{}を削除しました
+      macros: マクロ
+      default_name: 新規マクログループ
+      macros_to_default:
+        one: マクロ1件をデフォルトグループへ移動しました！
+        two: マクロ2件をデフォルトグループへ移動しました！
+        other: マクロ{}件をデフォルトグループへ移動しました！
+      macro_removed: マクロが見つからなかったため、まもなく自動的に削除されます
+    presets:
+      list_note: 温度カードのボタン。この順序で表示されます。
+      add: プリセットを追加
+      gone: このプリセットはもう存在しません
+      temperatures: 温度
+      temperatures_note: プリンター設定に基づき、ホットエンドは最大 {} °C、ベッドは最大 {} °Cまで。
+      delete: プリセットを削除
+      delete_title: プリセットを削除しますか？
+      delete_body: '「{}」は、すべてのデバイスの温度カードから削除されます。'
+      no_presets: プリセットが追加されていません！
+      empty_title: プリセットはまだありません
+      empty_body: 'プリセットを使えば、ホットエンドとベッドをワンタップで加熱できます。例：PLA 210 °C / 60 °C。'
+      hotend_temp: "@:pages.dashboard.general.temp_card.hotend 温度"
+      bed_temp: "@:pages.dashboard.general.temp_card.bed 温度"
+      new_preset: 新規プリセット
+      custom_gcode: カスタムGコード
+      custom_gcode_helper: 温度設定後に実行する任意のGコード
+    confirm_fcm_reset:
+      title: 通知デバイスレジストリを消去しますか？
+      body: "コンパニオンが通知を送信するデバイスを特定するために使用されるデバイスレジストリをリセットしようとしています。\nプッシュ通知を再確立するには、すべてのデバイスでアプリを再起動し、マシンに再度接続する必要があります。 \n\n操作を確認してください。"
+    confirm_remote_interface_removal:
+      title:
+        oe: '{}のリンクを解除しますか？'
+        obico: '{} の連携を解除しますか？'
+        other: 接続を削除しますか？
+      body:
+        oe: プリンター{}とOctoEverywhereのリンク解除を確認してください。
+        obico: プリンター {} とObicoの連携解除を確認してください。
+        other: プリンター{}からのリモート接続の削除を確認してください。
+      button:
+        oe: "@:general.unlink"
+        obico: "@:general.unlink"
+        other: "@:general.remove"
+    remote_interface_exists:
+      title: リモート接続が見つかりました
+      body:
+        oe: このプリンターはすでにリモートアクセス用にOctoEverywhereとリンクされています。続行する前にリンクを解除してください。
+        obico: このプリンターはすでにリモートアクセス用にObicoとリンクされています。続行する前にリンクを解除してください。
+        other: このプリンターにはすでにリモート接続が確立されています。続行する前に削除してください。
+    remote_interface_removed:
+      title: リモート接続を削除しました！
+      body: 変更を適用するにはプリンターを保存してください。
+    remote_interface_added:
+      title:
+        oe: OctoEverywhereにリンクしました。
+        obico: Obicoにリンクしました。
+        other: リモート接続を追加しました。
+      body: 変更を適用するにはプリンターを保存してください。
+    wifi_access_warning:
+      title: WiFi情報を利用できません
+      subtitle: |-
+        Mobilerakerがリモート接続を使用すべきかどうかを判断するため、位置情報へのアクセスを許可してください。これによりアプリが現在のWiFiネットワーク名を取得できるようになります。
+    local_ssid:
+      add_current: 現在のWi-Fiを追加
+      add_manually: 名前を入力
+      already_added: '「{}」はすでに一覧にあります。'
+      too_long: Wi-Fi名は最大 {} バイトまでです。
+      group_note: これらのネットワーク上ではアプリはプリンターに直接接続し、それ以外ではリモート接続経由で接続します。
+      section_header: スマート切り替え
+      no_ssids: WiFi名が追加されていません！
+      helper: スマート切り替えにより、アプリは現在のWiFiネットワークに基づいてローカル接続とリモート接続を自動的に切り替えます。この機能を有効にするには、自宅のWiFi名をリストに追加してください。
+      dialog:
+        title_add: WiFi名をリストに追加
+        title_edit: WiFi名を編集
+        label: WiFi名 (SSID)
+        quick_add_hint: 'ヒント：現在のWiFi名をすばやく追加するには、このダイアログを開いたボタンを長押ししてください。'
+      error_fetching_snackbar:
+        title: WiFi名の取得中にエラーが発生しました！
+        body: アプリにデバイスのWiFi状態へアクセスするための必要な権限があることを確認してください。
+    temp_ordering:
+      title: 温度センサーのUI順序
+      helper: ダッシュボード上の温度センサーの順序を変更します。
+      empty_title: 並べ替えるセンサーがありません
+      empty_body: ヒーターと温度センサーは、プリンターのKlipper設定から取得されます。
+    fan_ordering:
+      title: ファンのUI順序
+      helper: ダッシュボード上のファンの順序を変更します。
+      empty_title: 並べ替えるファンがありません
+      empty_body: ファンは、プリンターのKlipper設定から取得されます。
+    misc_ordering:
+      title: その他要素のUI順序
+      helper: ダッシュボード上のその他の要素の順序を変更します。
+      empty_title: 並べ替える出力がありません
+      empty_body: LED、出力ピン、フィラメントセンサーは、プリンターのKlipper設定から取得されます。
+    power_ordering:
+      title: 電源デバイス
+      empty_title: 電源デバイスがありません
+      empty_body: 電源デバイスは、moonraker.confの [power] セクションから取得されます。
+    settings_imported:
+      title: 設定をインポートしました！
+      message: 選択した設定を適用しました。フォームを保存することをお忘れなく。
+  printer_groups:
+    title: プリンターグループ
+    create_title: 新規プリンターグループ
+    edit_title: プリンターグループを編集
+    empty_hint: プリンターグループはまだありません。+をタップして作成し、一斉印刷でワンタップで適用できます。
+    no_printers: プリンターなし
+    name_field_label: グループ名
+    presets_title: プリセット
+    select_machines_hint: このグループに属するプリンターを選択してください。
+    delete_dialog:
+      title: プリンターグループを削除
+      body: |-
+        プリンターグループ{}を削除してもよろしいですか？
+  printer_add:
+    steps:
+      mode: モード
+      input: 入力
+      test: テスト
+      done: 完了
+    title: 新規プリンターを追加
+    initial_name: マイプリンター
+    select_mode:
+      title: '入力モードを選択：'
+      body: 初めての場合は、シンプルモードの使用をおすすめします。ただし、経験がありカスタムヘッダーや証明書などを使用する必要がある場合は、エキスパートモードが適しています。選択したモードはアプリ自体には影響しませんが、入力の検証と表示方法、およびマシン追加時に利用できるオプションが決まります。
+      simple: シンプル
+      advanced: 詳細
+      add_via_oe: OctoEverywhereワンクリックセットアップ
+      add_via_obico: Obicoワンクリックセットアップ
+    simple_form:
+      hint_title: ヒント - シンプルモード
+      hint_body: シンプルモードではホストとポートを入力できます。ただし、パス、ヘッダー、証明書、その他の設定をカスタマイズする必要がある場合は、詳細モードに切り替えてください。
+      url_hint: プリンターのIPまたはホスト名
+    advanced_form:
+      hint_title: ヒント - 詳細モード
+      hint_body: 詳細モードでは検証のほとんどが無効になることにご注意ください。入力するURLが有効であることをご自身の責任で確認することが重要です。
+      http_helper: MoonrakerのHTTPエンドポイントを入力してください
+      ws_helper: 任意、MoonrakerのWebSocketエンドポイント
+      section_security: セキュリティ
+      section_headers: HTTPヘッダー
+      empty_headers: ヘッダーが追加されていません！
+    test_connection:
+      section_connection: 接続データ
+      ws_url_label: 生成されるWebSocket URL
+      http_url_label: 生成されるHTTP URL
+      section_test: 接続テスト
+      http_label: HTTPエンドポイント - テスト
+      ws_label: WebSocketエンドポイント - テスト
+      awaiting: 結果を待っています…
+      continue: 続行
+      continue_anyway: それでも続行
+      proceed_warning: アプリがマシンへの接続に問題を抱えているようです。これは、マシンと同じネットワーク上にいないか、アクセスに必要な権限がないためである可能性があります。問題があってもマシンを追加することはできますが、正しく接続できる保証はないことにご注意ください。慎重に進めてください。
+      button: 接続をテスト
+    confirmed:
+      title: プリンター{}を追加しました！
+      to_dashboard: ダッシュボードへ
+  console:
+    title: コンソール
+    card_title: Gコードコンソール
+    no_entries: キャッシュされたコマンドが見つかりません
+    fetching_console: "@:general.fetching コンソール項目…"
+    macro_suggestions: Gコード候補
+    no_suggestions: 候補が見つかりません！
+    command_input:
+      hint: コンソールコマンドを入力
+    provider_error:
+      title: コンソールデータの取得エラー
+      body: コンソールデータの取得中にエラーが発生しました。後でもう一度お試しください！
+  history:
+    title: 印刷履歴
+    search_hint: 印刷を検索
+    stats:
+      prints: 印刷数
+      print_time: 印刷時間
+      filament: フィラメント
+      longest_print: 最長
+    filter:
+      all: すべて
+      completed: 完了
+      unfinished: 未完了
+    sort_by:
+      date: 日付
+      print_duration: 印刷時間
+      filament_used: フィラメント使用量
+    day_prints:
+      one: "{} 件の印刷"
+      other: "{} 件の印刷"
+    earlier_attempts:
+      one: "他に {} 回の試行"
+      other: "他に {} 回の試行"
+    status:
+      completed: 完了
+      cancelled: キャンセル済み
+      in_progress: 印刷中
+      error: 失敗
+      klippy_shutdown: Klipper がシャットダウン
+      klippy_disconnect: Klipper が切断
+      server_exit: Moonraker が再起動
+      interrupted: 中断
+    actions:
+      print_again: 再印刷
+      open_file: ファイル詳細を表示
+      remove: 履歴から削除
+    file_deleted: ファイルは削除されました
+    remove_dialog:
+      title: 履歴から削除しますか？
+      body: '"{}" の履歴を削除します。ファイル自体は削除されません。'
+    remove_failed: 履歴から削除できませんでした。
+    empty: まだ印刷がありません。印刷を開始するとここに表示されます。
+    empty_filter: 該当する印刷がありません。
+    loading_more: 古い印刷を読み込み中…
+    load_more_failed: 古い印刷を読み込めませんでした。
+    end_reached: これより古い印刷はありません
+    detail_pane_hint: 印刷を選択すると詳細が表示されます
+    details:
+      title: 印刷の詳細
+      started: 開始
+      ended: 終了
+      total_time: 合計時間
+      file_prints: このファイルの印刷回数
+      file_prints_completed: "{} / {} 件が完了"
+    provider_error:
+      title: 印刷履歴の取得エラー
+      body: 印刷履歴の取得中にエラーが発生しました。Moonraker で history コンポーネントが有効になっているか確認してください。
+  updates:
+    title: アップデートマネージャー
+    system_packages: システムパッケージ
+    check_for_updates: アップデートを確認
+    check_failed: アップデートを確認できませんでした
+    update: アップデート
+    update_all: すべてアップデート
+    update_all_one_tap: ワンタップですべてアップデート
+    update_all_hint: サポーター機能です。下の各項目は無料で個別にアップデートできます。
+    recover: 復旧…
+    packages:
+      one: "{} 個のシステムパッケージ"
+      other: "{} 個のシステムパッケージ"
+    packages_short:
+      one: "{} 個のパッケージ"
+      other: "{} 個のパッケージ"
+    no_packages: アップデートするパッケージはありません
+    show_packages: パッケージを表示
+    commits_behind:
+      one: "{} コミット遅れ"
+      other: "{} コミット遅れ"
+    more_commits:
+      one: "他に {} コミット"
+      other: "他に {} コミット"
+    more_packages:
+      one: "他に {} 件"
+      other: "他に {} 件"
+    github_rate: "GitHub API: 今時間の確認は残り {} / {} 回"
+    summary:
+      available:
+        one: "{} 件のアップデートがあります"
+        other: "{} 件のアップデートがあります"
+      up_to_date: すべて最新です
+      up_to_date_body: すべてのソフトウェアが最新バージョンです。
+    sections:
+      attention: 要対応
+      available: アップデートあり
+      up_to_date: 最新
+    printing:
+      title: 印刷中は一時停止
+      body: Moonraker は印刷が終わるまでアップデートと確認をブロックします。ここではすべて閲覧できます。
+    busy:
+      title: アップデート中
+      body: 終了してから次を開始してください。
+      show_log: ログを表示
+    issue:
+      corrupt:
+        title: リポジトリが破損しています
+        body: ローカルリポジトリが壊れており、アップデートできません。ハード復旧で削除して再クローンします。
+      dirty:
+        title: ローカルの変更を検出
+        body: リポジトリのファイルが変更されているため、Moonraker はアップデートしません。ソフト復旧でリセットします。
+      invalid:
+        title: アップデートが無効です
+        body: Moonraker がこのソフトウェアに問題を検出したため、アップデートしません。
+      error:
+        title: 前回のアップデートに失敗
+        body: Moonraker がこのソフトウェアのエラーを報告しました。
+    sudo:
+      title: sudo パスワードが必要です
+      body: 続行するには Moonraker に sudo パスワードが必要です。
+      enter: 入力
+    actions:
+      update: アップデート
+      refresh: アップデートを確認
+      rollback: ロールバック
+      recover: 復旧…
+      open_repo: GitHub で開く
+    rollback_dialog:
+      title: "{} をロールバックしますか？"
+      body: "{} を前回のアップデート前のバージョン {} に戻します。"
+    not_configured:
+      title: アップデートマネージャーが設定されていません
+      body: ここからアップデートを管理するには、moonraker.conf に [update_manager] セクションを追加してください。
+    detail_pane_hint: 表示するものがありません
+    details:
+      installed: インストール済み
+      available: 利用可能
+      rollback_version: ロールバックバージョン
+      source: ソース
+      changelog: 変更履歴
+    provider_error:
+      title: アップデートの取得エラー
+      body: アップデートマネージャーの読み取り中にエラーが発生しました。後でもう一度お試しください！
+  overview:
+    title: 概要
+    fetching_machines: "マシンを @:general.fetching…"
+    no_entries: マシンが見つかりません
+    add_machine: マシンを追加
+    group_actions:
+      title: グループアクション
+      preheat: グループを予熱
+      console: グループコンソール
+      pick_group: グループを選択
+    group_preheat:
+      pick_preset: プリセットを選択
+      confirm_title: グループを予熱
+      confirm_body: "プリセット \"{}\"（エクストルーダー {}°C、ベッド {}°C）を \"{}\" のすべてのプリンターに適用しますか？"
+      summary: "予熱を {}/{} 台のプリンターに送信しました。"
+    group_console:
+      empty: まだコンソール出力がありません。
+      command_hint: このグループのすべてのプリンターにコマンドを送信…
+      settings:
+        title: グループコンソール設定
+        indicator_title: プリンターラベル
+        indicator_subtitle: 各プリンターの出力の横に表示されます。
+        indicator_name: マシン名
+        indicator_name_desc: Mobileraker で設定したプリンター名。
+        indicator_ip_full: IP / ホスト名（全体）
+        indicator_ip_full_desc: プリンターの完全なアドレス（例：192.168.1.42）。
+        indicator_ip_short: IP の最後のセグメント
+        indicator_ip_short_desc: 最後の数字のみ（例：42）。
+  markdown:
+    loading: "{} を @:general.loading…"
+    error: '{} の取得中にエラーが発生しました。'
+    open_in_browser: ブラウザで @:pages.faq.title を開く
+  faq:
+    title: FAQ
+  changelog:
+    title: 変更履歴
+  paywall:
+    benefits:
+      title: サポーター機能
+      subtitle: Mobilerakerサポーターになって、限定機能を解放しましょう！
+      become_supporter: サポーターになる
+      discover_all: サポーター機能をすべて見る
+      theme_perk:
+        title: サポーターテーマ
+        subtitle: Material 3を使った限定テーマ
+        detail: Material 3でデザインされたテーマで、ダイナミックカラーへの適応と洗練されたビジュアルによるプレミアムな見た目を体験できます。
+      theme_editor_perk:
+        title: テーマエディター
+        subtitle: 自分だけのカスタムテーマを作成
+        detail: テーマエディターで創造力を発揮し、自分のスタイルや好みを反映したテーマをデザインして適用できます。
+      contact_perk:
+        title: 開発者への連絡
+        subtitle: 開発者に簡単に連絡できます！
+        detail: 優先サポートや機能リクエストへの直接アクセスで、あなたのフィードバックがMobilerakerの未来づくりに役立ちます。
+      notification_perk:
+        title: スナップショット通知
+        subtitle: Webカメラのスナップショット付きステータス通知
+        detail: ライブWebカメラのスナップショット付き印刷ステータス通知で、どこからでも印刷状況を確認できます。
+      webrtc_perk:
+        title: WebRTC対応
+        subtitle: WebRTC Webカメラが使えます！
+        detail: WebRTC対応で高画質・低遅延の印刷映像ストリーミングを体験し、プリンターを最も鮮明に確認できます。
+      job_queue_perk:
+        title: ジョブキュー
+        subtitle: Mobileraker内でMoonrakerのジョブキューを管理！
+        detail: Mobilerakerで直接印刷キューを管理・整理してワークフローを効率化。バッチ印刷や生産計画に最適です。
+      unlimited_printers_perk:
+        title: プリンター無制限
+        subtitle: Mobilerakerで好きなだけプリンターを操作！
+        detail: 制限なく印刷環境を拡張できます。自宅ラボやプリントファームで複数台のプリンターを管理するのに最適です。
+        short: 運用を拡張
+      printer_theme_perk:
+        title: プリンター別テーマ
+        subtitle: プリンターごとに異なるテーマを選択！
+        detail: プリンターごとに固有のテーマを割り当ててカスタマイズ。一目でマシンを区別しやすくなります。
+      custom_dashboard_perk:
+        title: カスタムダッシュボード
+        subtitle: ダッシュボードを好みにカスタマイズ！
+        detail: ウィジェットやコントロールを思いどおりに配置して理想のワークフローを作成し、最も重要な情報を指先に置けます。
+        short: 理想のワークフロー
+      full_file_management_perk:
+        title: フルファイル管理
+        subtitle: Mobilerakerのファイル管理機能をすべて解放！
+        detail: 整理、アップロード、印刷ライブラリの維持など、高度な管理機能で印刷ファイルを完全にコントロールできます。
+      ad_free_perk:
+        title: 広告なし
+        subtitle: 広告なしでMobilerakerを楽しめます！
+        detail: すっきりした邪魔のないインターフェースで、コンテンツを前面に置いて印刷に集中できます。
+        short: 集中できる
+      spoolman_perk:
+        title: Spoolman-UI
+        subtitle: Spoolmanでフィラメントスプールを管理
+        detail: 統合されたSpoolman対応でフィラメント在庫を正確に把握。印刷中に各スプールの使用量、コスト、残量を監視でき、材料管理が簡単になります。
+      fleet_print_perk:
+        title: 一斉印刷
+        subtitle: 印刷ジョブを複数台のプリンターへ一斉送信！
+        detail: ワンタップで印刷ジョブをプリンター群全体に配布。プリントファームや複数台構成に最適です。
+      printer_groups_perk:
+        title: プリンターグループ
+        subtitle: 再利用できるプリンターのグループを保存！
+        detail: プリンターを名前付きグループに整理し、一斉印刷でワンタップで適用できます。同じファイルを繰り返し送るプリントファームに最適です。
+      gcode_preview_perk:
+        title: GCode プレビュー
+        subtitle: 印刷前も印刷中も、すべてのレイヤーを確認！
+        detail: ファイルの各レイヤーを2Dと3Dで確認し、現在の印刷をライブで追えるため、フィラメントを無駄にする前に問題に気付けます。
+      graph_perk:
+        title: 温度履歴
+        subtitle: すべてのヒーターとセンサーのグラフ！
+        detail: すべてのヒーター、ファン、センサーの温度推移を追って、PID値の調整や故障しそうな部品の早期発見に役立てられます。
+      update_manager_perk:
+        title: アップデートマネージャー Plus
+        subtitle: ワンタップで全部更新、必要ならロールバックも！
+        detail: Klipper、Moonraker、すべての拡張機能をワンタップで最新に保ち、更新で問題が起きたら前のバージョンに戻せます。
+      mmu_perk:
+        title: MMUコントロール
+        subtitle: マルチマテリアルユニットをアプリから操作！
+        detail: ツールの選択、フィラメントのロード／アンロード、Happy Hare MMUのゲート管理をスマホから行えます。
+      advanced_perk:
+        title: 高度なコントロール
+        short: 全機能
+    tipping:
+      title: コーヒーをおごる
+      subtitle: "さらに感謝を伝えたいですか？ちょっとしたギフトで今後の開発を支援してください："
+      subtitle_supporter: "継続的な開発を支援したいですか？サブスクリプションにチップを追加することをご検討ください。"
+      disclaimer: チップパッケージは返金不可で、追加機能は付与されません。
+      other_btn: その他の金額
+      divider: または感謝を伝える
+    sup_origin_warning:
+      title: 外部プラットフォームのサブスクリプション
+      subtitle: あなたはサポーターですが、サポーター資格は別のプラットフォームで購入されています！プレミアム機能はすべて使えますが、ここでサブスクリプションを管理することはできません！
+    header:
+      rating: "{}（{}）"
+      open_core: オープンコア
+      amnt_users: "{}人のユーザー"
+      active_dev: 活発に開発中
+    manage_view:
+      title: ご支援ありがとうございます！
+      subtitle: プレミアム機能と広告なしの体験を楽しみながら、みんなのためにMobilerakerをより良くすることに貢献していただいています。メーカーコミュニティの一員でいてくださり、ありがとうございます！
+      offering_title: サポーターティアを変更
+      cancel_btn: サブスクリプションを解約
+    status:
+      plan:
+        lifetime: 生涯サポーター
+        monthly: 月間サポーター
+        yearly: 年間サポーター
+        subscription: サポーター
+        promotional: サポーター
+        unknown: サポーター
+      since: '{} からサポーター'
+      no_expiry: 有効期限なし
+      renews_on: '{} に更新'
+      ends_on: '{} に終了'
+      trial_until: '{} まで無料トライアル'
+      thanks: ありがとうございます！あなたの支援がMobilerakerの独立を支え、すべてのサポーター機能がアンロックされています。
+      new_perks:
+        one: '新規 {} 件'
+        other: '新規 {} 件'
+      perks_active:
+        one: 'サポーター機能が {} 件アンロック済み'
+        other: 'サポーター機能が {} 件アンロック済み'
+      manage: サブスクリプションを管理
+      billing_issue:
+        title: 支払いに失敗しました
+        body: ストアが前回の更新料金を請求できませんでした。サポーター機能を維持するには、支払い方法を更新してください。
+      extra_subscription:
+        plan:
+          monthly: 月額サブスクリプションはまだ有効です
+          yearly: 年額サブスクリプションはまだ有効です
+          subscription: サブスクリプションはまだ有効です
+        body: すでにすべてのサポーター機能を永久に利用できるため、このサブスクリプションで新しく得られるものはありません。開発を支援したい場合はそのまま継続でき、いつでも解約できます。
+        other_store: '{} で購入されました。このストアを使うデバイスで管理してください。'
+        billing_issue: 支払いに失敗しました。支払い方法を更新するか、サブスクリプションを解約してください。
+      store:
+        app_store: App Store
+        mac_app_store: Mac App Store
+        play_store: Google Play
+        amazon: Amazon Appstore
+        web: Web
+      sale:
+        title: 生涯プランがセール中
+        body: 一度支払えば、すべてのサポーター機能を永久に使えます。サブスクリプションは自動では終わらないため、購入後に解約してください。
+        button: '{} で生涯プランを購入'
+    perk_groups:
+      new: あなたへの新機能
+      new_badge: NEW
+      monitoring: モニタリング
+      printing: 印刷とファイル
+      printers: 複数プリンター
+      look: 見た目
+      extras: その他
+    perk_where:
+      title: どこにあるか
+      custom_dashboard:
+        path: "ダッシュボード › 空いている場所を長押し"
+        note: "カードの追加、移動、サイズ変更をして、レイアウトを保存します。"
+      unlimited_printers:
+        path: "メニュー › プリンター管理 › プリンターを追加"
+      ad_free:
+        path: "アプリのあらゆる場所"
+      notification:
+        path: "設定 › 通知"
+        note: "プリンターにMobilerakerコンパニオンが必要です。"
+      theme:
+        path: "設定 › 外観 › UIテーマ"
+      theme_editor:
+        path: "設定 › 外観 › カスタムテーマ"
+      printer_theme:
+        path: "メニュー › プリンター名の横の歯車アイコン › テーマ"
+      webrtc:
+        path: "メニュー › プリンター名の横の歯車アイコン › ウェブカメラ"
+        note: "ウェブカメラのサービスにWebRTCを選んでください。"
+      job_queue:
+        path: "ファイル › Gコードファイルの ⋯ › 印刷キューに追加"
+        note: "キュー自体はダッシュボードのメニューボタンから開きます。"
+      spoolman:
+        path: "メニュー › Spoolman"
+        note: "プリンターにSpoolmanが必要です。"
+      full_file_management:
+        path: "ファイル › ファイルやフォルダの横の ⋯"
+      fleet_print:
+        path: "ファイル › Gコードファイルの ⋯ › 一斉印刷"
+        note: "プリンターが少なくとも2台必要です。"
+      printer_groups:
+        path: "メニュー › プリンター管理 › プリンターグループ"
+      gcode_preview:
+        path: "ファイル › Gコードファイルの ⋯ › プレビュー"
+        note: "ダッシュボード用のカードとしても利用できます。"
+      graph:
+        path: "ダッシュボード › 温度タイルのグラフをタップ"
+      update_manager:
+        path: "メニュー › アップデートマネージャー"
+      mmu:
+        path: "ダッシュボード › MMUカード"
+        note: "Happy Hareを実行しているプリンターで表示されます。"
+    perk_sheet:
+      open: 見せて
+    support_more:
+      title: もっと支援する
+      switch_title: 生涯プランに切り替え
+      switch_subtitle: 一度支払えば、すべてのサポーター機能を永久に使えます
+      all_plans: すべてのプラン
+      subscription_title: 月額または年額で支援
+      subscription_subtitle: 新しくアンロックされるものはありません。すべての機能はすでに使えます
+      subscription_hint: すでにすべてのサポーター機能を永久に利用できます。サブスクリプションの追加は継続的な開発への支援のみが目的で、いつでも解約できます。
+    feature_view:
+      eyebrow: サポーター機能
+      title: '{} をアンロック'
+      also_included: こちらも含まれます
+      see_all: すべて見る
+      see_plans: プランを見る
+    subscribe_view:
+      title: Mobilerakerサポーターになろう！
+      subtitle: Mobilerakerは、メーカーコミュニティにインスパイアされた、Klipper向けの高速で信頼性の高いモバイルUIを提供します。必須機能は無料のままですが、サポーターはプレミアム機能と広告なしの体験を利用できます。
+      offering_title: サポーターティアを選択
+    supporter_tier_list:
+      error_title: サポーターティアの読み込みエラー！
+      error_body: 申し訳ありません。予期しないエラーが発生しました。サポーターティアを読み込めませんでした。後でもう一度お試しください！
+    contact_dialog:
+      title: 開発者への連絡
+      body: |-
+        メール：{} Discord：{}
+    title: 開発者を支援！
+    calling_store: リクエストを処理中…
+    promo_title: 特別オファー
+    free_phase: 初回{}無料
+    intro_phase: "{}（{}お得）"
+    iap_offer: "定価から{}オフ"
+    trial_disclaimer: 今すぐ無料トライアルを開始しましょう。終了するまで請求されず、いつでも義務なく解約できます。
+    subscription_disclaimer: サブスクリプションは自動的に更新されます。いつでも解約できます。
+    restore_sign_in: 復元 / サインイン
+    terms_of_use: 利用規約
+    privacy_policy: プライバシーポリシー
+    loading:
+      title: サポーターティアを読み込み中
+    services_unavailable:
+      title: "{}アカウントでサインインできません"
+      description: "{}がこのデバイスにインストールされていないか、設定されていません。プレミアムアカウントをお持ちの場合は、手動サインインでアクセスできます。"
+      solutions_title: 考えられる解決策
+      install_services: "アプリストアから{}をインストール"
+      update_services: "すでにインストール済みの場合は{}を更新"
+      manual_signin: 別の場所でサポーター資格を取得した場合は手動でサインイン
+      signin_btn: サインイン
+      retry_btn: 接続を再試行
+      github_btn: GitHubでサポート
+    fetch_error:
+      title: サポーターティアを読み込めません
+      description: サポーターティアの読み込み中に問題が発生しました。ネットワーク接続やサーバーの問題が原因かもしれません。
+      what_to_try: 試せること
+      check_connection: インターネット接続を確認
+      wait_retry: 少し待ってからもう一度試す
+      try_later: 問題が続く場合は後でもう一度試す
+      try_again_btn: もう一度試す
+  video_player:
+    downloading_for_sharing: 共有用に動画をダウンロード中…（{}）
+  tool:
+    title: ツール
+  beltTuner:
+    title: ベルトチューナー
+    description: 適切なベルト張力を保つことは、3Dプリンターの最適な性能に不可欠です。張力が強すぎても弱すぎても、機械的な問題、早期摩耗、印刷品質の低下につながることがあります。提示される張力値は参考値です。お使いのプリンターモデルに合わせた具体的な指針については、メーカーの推奨事項を確認することをおすすめします。調整は、その推奨事項と個々のプリンターの要件や状態の両方に基づいて行ってください。
+    beltType: 'ベルトの種類を選択：'
+    target: '目標：{} Hz（{} mm）'
+    permissionWarning:
+      title: マイクの許可が必要です
+      subtitle: |-
+        ベルトチューナーは、スマートフォンのマイクを使ってベルトの周波数を分析します。
+  spoolman:
+    detail_pane_hint: エントリを選択すると詳細が表示されます
+    title: Spoolman
+    not_available: "このプリンターでは Spoolman を利用できません。 \nSpoolman がプリンターにインストールされ、有効になっているか確認してください。"
+    learn_more: Spoolman の詳細やインストール方法については、プロジェクトの
+    learn_more_link: GitHub ページをご覧ください。
+    no_spools: スプールが見つかりません！
+    no_filaments: フィラメントが見つかりません！
+    no_vendors: メーカーが見つかりません！
+    error_loading_spools: スプールの読み込みエラー
+    error_loading_filaments: フィラメントの読み込みエラー
+    spoolman_actions:
+      activate: "@:general.activate"
+      deactivate: 無効化
+      clone: 複製
+      edit: "@:general.edit"
+      archive: アーカイブ
+      unarchive: アーカイブ解除
+      adjust: スプールのフィラメント量を調整
+      share_qr: QRコードを共有
+      delete: "@:general.delete"
+      add_spool: スプールを追加
+      add_filament: フィラメントを追加
+    create:
+      success:
+        title: "{} を作成しました！"
+        message:
+          one: '{} を正常に作成しました。'
+          other: '{} を正常に作成しました。'
+      error:
+        title: '{} の作成エラー！'
+        message: 予期しないエラーが発生しました。後でもう一度お試しください。
+    update:
+      success:
+        title: "{} を更新しました！"
+        message: '{} を正常に更新しました。'
+      error:
+        title: '{} の更新エラー！'
+        message: 予期しないエラーが発生しました。後でもう一度お試しください。
+      no_changes:
+        title: 変更はありません！
+        message: '{} に変更は加えられていません。'
+    delete:
+      confirm:
+        title: '{} を削除しますか？'
+        body: |-
+          {} を削除しようとしています。 この操作は取り消せません。 操作を確認してください。
+      success:
+        title: "{} を削除しました！"
+        message:
+          one: '{} を正常に削除しました。'
+          other: '{} を正常に削除しました。'
+      error:
+        title: '{} の削除エラー！'
+        message: 予期しないエラーが発生しました。後でもう一度お試しください。
+    spool:
+      one: スプール
+      other: スプール
+    filament:
+      one: フィラメント
+      other: フィラメント
+    vendor:
+      one: メーカー
+      other: メーカー
+    properties:
+      id: ID
+      name: 名前
+      registered: 登録日
+      comment: コメント
+      material: 素材
+      price: 価格
+      density: 密度
+      diameter: 直径
+      weight: 重量
+      spool_weight: スプール重量
+      article_number: 品番
+      first_used: 初回使用日
+      last_used: 最終使用日
+      remaining_weight: 残量（重量）
+      used_weight: 使用済み重量
+      remaining_length: 残量（長さ）
+      used_length: 使用済み長さ
+      location: 保管場所
+      lot_number: ロット番号
+      color: 色
+      initial_weight: 初期重量
+    property_sections:
+      basic: 基本情報
+      usage: 使用状況
+      additional: 追加情報
+      physical: 物理的特性
+      print_settings: 印刷設定
+      extra_fields: 追加フィールド
+    vendor_details:
+      page_title: メーカー {}
+      info_card: メーカー情報
+    filament_details:
+      info_card: フィラメント情報
+    tags:
+      title: NFCタグ
+      link: タグをリンク
+      unlink: リンク解除
+      empty: まだタグがリンクされていません。シールやスプール自体のタグをリンクすると、スマホをかざして見つけられます。
+      added: '{} をリンクしました'
+      scan:
+        title: タグをスキャン
+        hint: タグをスマホの背面にかざしてください。
+        ios_hint: iPhoneをタグに近づけてください。
+        disabled: NFCがオフになっています。タグをスキャンするにはシステム設定でオンにしてください。
+      linked: タグをリンクしました
+      unlinked: タグのリンクを解除しました
+      error: 'タグを更新できませんでした: {}'
+      move:
+        title: タグはすでに使用中です
+        spool: 'このタグはスプール #{} ({}) にリンクされています。ここへ移動しますか？'
+        filament: 'このタグはフィラメント {} にリンクされています。ここへ移動しますか？'
+        unknown: このタグは別のスプールまたはフィラメントにリンクされています。ここへ移動しますか？
+        action: 移動
+      unlink_confirm:
+        title: タグのリンクを解除しますか？
+        body: '{} をスキャンしても、この {} は見つからなくなります。'
+    filters:
+      title: フィルター
+      show_archived: アーカイブ済みを表示
+      hide_archived: アーカイブ済みを非表示
+      clear: フィルターをクリア
+    sort_by:
+      spool_count: スプール数
+    groups:
+      group_by: グループ化
+      by:
+        filament: フィラメント
+        location: 保管場所
+        vendor: メーカー
+        material: 素材
+        none: なし
+      no_location: 保管場所未設定
+      no_vendor: メーカー未設定
+      no_material: 素材未設定
+      spools:
+        one: '{} スプール'
+        other: '{} スプール'
+      in_use: '{} 使用中'
+      last_used: '最終使用: {}'
+      never_used: 未使用
+      no_spools: スプールなし
+      unused_identical:
+        one: '{} 未使用 · 各 {}'
+        other: '{} 未使用 · 各 {}'
+      load_more: 'もっと表示（残り {}）'
+    spool_details:
+      page_title: スプール {}
+      info_card: スプール情報
+      set_active: アクティブなスプールに設定
+      archived_warning:
+        title: スプールはアーカイブ済みです
+        body: このスプールはアーカイブ済みのため、新しい印刷には使用できません。
+      alternative_spool:
+        title: 代替スプール
+        same_filament: 同じフィラメント
+        same_material: 同じ素材
+    spool_form:
+      create_page_title: スプールを作成
+      update_page_title: スプールを編集
+      helper:
+        price: "@:pages.spoolman.filament_form.helper.price 未設定の場合はフィラメントの価格が使われます"
+        initial_weight: "@:pages.spoolman.filament_form.helper.initial_weight 未設定の場合はフィラメントの重量が使われます"
+        empty_weight: "@:pages.spoolman.filament_form.helper.empty_weight 未設定の場合はフィラメントまたはメーカーのスプール重量が使われます"
+        used_weight: 使用済みフィラメントの重量です。0グラムの場合はスプールが未使用であることを意味します
+        location: スプールの保管場所です
+        lot_number: メーカーのロット番号です。複数のスプールを使う印刷で色を揃えるために利用できます。
+    filament_form:
+      create_page_title: フィラメントを作成
+      update_page_title: フィラメントを編集
+      helper:
+        price: スプール1本分のフィラメント価格です。
+        initial_weight: スプールを含まない、満杯のスプール内のフィラメントの正味重量です。通常はパッケージに記載されています。
+        empty_weight: 空のスプールの重量です。
+    vendor_form:
+      create_page_title: メーカーを作成
+      update_page_title: メーカーを編集
+      helper:
+        empty_weight: このメーカーの空スプールの重量です。
+  temp_chart:
+    title: 温度チャート
+    chart_y_axis: 温度 [°C]
+    load_error:
+      title: 温度を読み込めませんでした
+      body: このプリンターの温度履歴を読み込めませんでした。
+components:
+  machine_status:
+    connection_error: 接続失敗
+    klipper_disconnected: Klipper切断
+    klipper_error: Klipperエラー
+    klipper_shutdown: Klipperシャットダウン
+  app_version_display:
+    version: 'バージョン:'
+    installed_version: 'インストール済みバージョン:'
+  pull_to_refresh:
+    pull_up_idle: 上に引いて更新
+    pull_down_idle: 下に引いて更新
+  nav_drawer:
+    printer_settings: プリンター設定
+    manage_printers: プリンター管理
+    fetching_printers: "@:general.fetching プリンター…"
+    footer: |-
+      Patrick Schmidt が ❤️ を込めて作成 プロジェクトの
+  connection_watcher:
+    reconnect: 再接続
+    trying_connect: 接続中…
+    trying_connect_remote: リモートクライアントで接続中…
+    server_starting: サーバー起動中…
+    more_details: 詳細
+    add_printer: |-
+      こんにちは、 Mobilerakerへようこそ！ まずはMobilerakerにプリンターを追加してください。追加が完了すると、Mobilerakerから直接プリンターを操作できるようになります。
+    error_selecting_machine: アクティブなマシンの選択エラー
+    lost_connection: '{} ({}) への接続が切れました。'
+    machine_not_reachable: マシンに到達できません！
+    could_not_connect: |-
+      {} ({}) に接続できませんでした。 プリンターの電源が入っていて、ネットワークから到達できるか確認してください。
+    edit_machine_settings: マシン設定を編集
+    connection_error_details: 接続エラーの詳細
+    timeout_error: マシンへの接続がタイムアウトしました！現在のネットワークからマシンに到達できるか確認してください...
+    octoeverywhere_returned: 'OctoEverywhereの応答: {}'
+    general_connection_error: 接続中にエラーが発生しました。後でもう一度お試しください。
+    connection_timeout: 接続タイムアウト
+    octoeverywhere_error: 'OctoEverywhereエラー: {}'
+    unknown_error: 不明な接続エラー
+  octo_indicator:
+    tooltip: OctoEveryWhereを使用中！
+  supporter_add:
+    title: Mobilerakerが気に入りましたか？
+    subtitle: タップして開発の支援方法を確認！
+  demo_printer:
+    name: デモプリンター
+    try_hint: 手元にプリンターがありませんか？シミュレーションでMobilerakerを試せます。
+    try_button: デモプリンターを試す
+    banner_title: デモプリンターを使用中です
+    banner_body: このプリンターはアプリ内でシミュレーションされており、ここでの操作が実機に届くことはありません。Pro機能が解放されているので試せます。PROバッジを探してください。
+    add_own: 自分のプリンターを追加
+    remove: デモを削除
+    pro_badge: PRO
+    pro_tooltip: サポーター機能（デモプリンターでは解放済み）
+    webcam: デモカメラ
+  supporter_only_feature:
+    dialog_title: サポーター限定機能
+    button: Mobilerakerサポーターになる
+    webcam: すみません、{}タイプのWebカメラはサポーター限定です。代わりにMjpeg Webカメラは全ユーザーが利用できます。
+    printer_add: マシン数の上限に達しました。{}台を超えるマシンを追加できるのはMobilerakerサポーターのみです。
+    job_queue: すみません、ジョブキューはサポーター限定です。
+    timelaps_share: すみません、タイムラプスの共有はサポーター限定です。
+    printer_theme: すみません、プリンターごとのテーマはサポーター限定です。
+    spoolman_page: すみません、Spoolmanページはサポーター限定です。
+    custom_dashboard: すみません、ダッシュボードのカスタマイズはサポーター限定です。
+    full_file_management: すみません、完全なファイル管理（ダウンロード、アップロード…）はサポーター限定です。
+    fleet_print: すみません、一斉印刷はサポーター限定です。
+    printer_groups: すみません、プリンターグループはサポーター限定です。
+    gcode_preview: すみません、GCodeプレビューはサポーター限定です。
+    graph_page: すみません、温度履歴ページはサポーター限定です。
+    snapshot_webcam: すみません、通知スナップショットはサポーター限定です。
+    custom_themes: 独自の色とロゴで完全カスタムテーマを作成できます。
+    update_all: ワンタップで全て更新できるのはサポーター限定です。各ソフトウェアを個別に更新することは無料でできます。
+    update_rollback: すみません、前バージョンへのロールバックはサポーター限定です。
+    mmu: MMUをアプリから操作できるのはサポーターのみです。状態の確認は誰でもできます。
+  machine_deletion_warning:
+    title: マシン削除
+    subtitle: サポーターではないようです。{}台を超えるマシンを保持できるのはサポーターのみです。超過分のマシンが削除されるまで{}日あります。
+  remote_connection_indicator:
+    title: リモート接続を使用中！
+  web_rtc:
+    renderer_missing: WebRTC映像を利用できません！
+    oe_warning: OctoEverywhere経由のWebRTCはまだ対応していません！
+  ri_indicator:
+    tooltip: リモート接続を使用中！
+  obico_indicator:
+    tooltip: Obico Tunnelを使用中！
+  gcode_preview:
+    layer:
+      one: レイヤー
+      other: レイヤー
+    move:
+      one: 移動
+      other: 移動
+    downloading:
+      starting: ダウンロード開始待ち…
+      progress: GCodeファイルをダウンロード中 ({})…
+    loading:
+      cache: キャッシュ済みプレビューを読み込み中…
+    parsing:
+      setting_up: GCodeパーサーを準備中…
+      progress: GCodeを解析中 ({})…
+      canceled: GCodeの解析がキャンセルされました！
+      error:
+        title: GCode解析エラー！
+        body: GCodeの解析中にエラーが発生しました。もう一度お試しください。問題が続く場合は、GitHubでIssueを作成し、GCodeファイルを添付してください。
+    error:
+      config:
+        title: プリンター設定の取得エラー！
+        body: プリンター設定の取得中にエラーが発生しました。マシンに到達でき、Mobilerakerが接続されているか確認してください。
+  gcode_preview_settings_sheet:
+    title: ビジュアライザー設定
+    show_grid:
+      title: グリッドを表示
+      subtitle: 参照グリッドを表示
+    show_axes:
+      title: 軸を表示
+      subtitle: X軸とY軸を表示
+    show_next_layer:
+      title: 次のレイヤーを表示
+      subtitle: プレビューに次のレイヤーを表示
+    show_previous_layer:
+      title: 前のレイヤーを表示
+      subtitle: 印刷済みの前のレイヤーを表示
+    extrusion_width_multiplier:
+      prefix: ライン幅の倍率
+    show_extrusion:
+      title: 押し出しを表示
+      subtitle: 材料を堆積させる移動を強調
+    show_retraction:
+      title: リトラクションを表示
+      subtitle: フィラメントのリトラクション移動を強調
+    show_travel:
+      title: 移動動作を表示
+      subtitle: 印刷しない移動を表示
+  select_color_sheet:
+    title: 色を選択
+  ad_banner:
+    failed:
+      title: 広告を利用できません
+      subtitle: 広告が継続的な開発を支えています
+  coddy_ad:
+    label: 広告 - Coddy
+    cta: スタート
+    headlines:
+      klipper_python: KlipperはPythonで動きます。学ぼう。
+      bugsy_hints: Bugsyは答えではなくヒントをくれる
+      printer_naps: プリンターが休む間にコーディング
+      beat_slink: ベッドが温まる前にSlinkに勝とう
+      while_printing: 印刷中にコーディングを学ぼう
+      print_done: 印刷完了。次はコードの番。
+      own_macros: 自分のマクロを書こう
+      first_line: "最初のレイヤー完了。最初のコードは？"
+      like_a_game: "ゲーム感覚でコーディングを学ぼう"
+      for_doers: "実践派のために。あなたみたいな人のために。"
+      you_said: "始めるって言ったよね。さあ、始めよう。"
+      slink_challenge: "Slinkからの挑戦状"
+      code_makes_perfect: "コードが完璧を作る"
+      bugsy_stuck: "コードで詰まったらBugsyに聞こう"
+      warm_up: "ベッドが温まる。頭も温めよう？"
+      long_print: "長い印刷？短いレッスンを。"
+      stop_watching: "見るのをやめて、書き始めよう。"
+      bugsy_smug: "Bugsyは準備完了。印刷はまだ。"
+      next_level: "印刷完了。次のレベルはコード。"
+    about:
+      title: この広告が表示される理由
+      revenue: Coddyは短いレッスンでコーディングを教えます。広告をタップして登録すると、Coddyは収益の一部をMobilerakerと分け合います。それが開発費になります。
+      privacy: タップするとブラウザでCoddyが開きます。Mobilerakerが個人情報やプリンターのデータを送信することはありません。
+      ad_free: サポーターになって広告なしに
+      hide: 明日まで非表示
+      report: この広告を報告
+  machine_card:
+    last_activity:
+      zero: "最終アクティビティ: 今日"
+      one: "最終アクティビティ: 昨日"
+      other: "最終アクティビティ: {}日前"
+    waiting_for_job: 次のジョブを待機中
+    last_job: "最終ジョブ: {}"
+    last_seen: 最終確認
+    new_print: 新規ジョブ
+    client_state:
+      disconnected: マシンが切断されています
+    job_error_detected: 印刷中にエラーを検出
+    klippy_state:
+      initializing: Klipper初期化中…
+      startup: Klipper起動中…
+      disconnected: Klipper切断中
+      shutdown: Klipperシャットダウン
+      error: Klipperエラー
+      unauthorized: アクセス拒否
+  tool_channel_selector:
+    active_toolhead: アクティブなツールヘッド
+    active_mmu_tool: 有効なMMUツール
+    no_tool:
+      subtitle: ツールヘッド未選択
+      action: タップしてツールヘッドを選択
+    operating:
+      picking_toolhead: ツールヘッドを取得中…
+      parking_toolhead: ツールヘッドを退避中…
+    sheet:
+      select_toolhead: ツールヘッドを選択
+      park_toolhead: ツールヘッドをパーク
+      park_toolhead_desc: 選択したツールヘッドをパーク
+  mmu:
+    title: MMU
+    teaser: サポーターはここからロード、アンロード、ツール交換ができます
+    too_old:
+      title: Happy Hare {} はサポートされていません
+      body: Happy Hareを {} 以降に更新すると、ここにMMUが表示されます。
+    gate: ゲート {}
+    show_unit: '{} を表示'
+    bypass: バイパス
+    tool_on_gate: "{tool} · ゲート {gate}"
+    subtitle:
+      loaded: "{} ロード済み"
+      in_path: "{} 一部ロード済み"
+      loading: "{} をロード中"
+      unloading: "{} をアンロード中"
+      unloaded: アンロード済み
+      unknown: フィラメント位置不明
+      bypass: バイパス
+      units: "{} ユニット"
+    state:
+      idle: 待機中
+      printing: 印刷中
+      paused: 一時停止中
+      disabled: 無効
+    action:
+      idle: 待機中
+      loading: ロード中
+      unloading: アンロード中
+      selecting: 選択中
+      homing: 原点復帰中
+      checking: ゲート確認中
+      ejecting: 排出中
+      recovering: 復旧中
+      formingTip: 先端成形中
+      cutting: 切断中
+      heating: 加熱中
+      purging: パージ中
+      preloading: プリロード中
+      other: 処理中
+    unlock: アンロック
+    select_tool: ツールを選択
+    actions:
+      check_gates: すべてのゲートを確認
+      check_gates_hint: どのゲートにフィラメントが入っているかを調べます
+      eject: ゲート {} からフィラメントを排出
+      select_bypass: バイパスを選択
+      home: セレクターを原点復帰
+      recover: 状態を復旧
+      recover_hint: フィラメントの位置を再検出します
+      endless_spool: エンドレススプール
+      endless_spool_hint: スプールが無くなったら、同じグループのゲートに切り替えます
+      endless_spool_on: オン · {} グループ
+      endless_spool_on_single: オン · 1 グループ
+      endless_spool_on_none: オン · グループ未設定
+      enabled: MMU有効
+      enabled_hint: 有効化するとMMUの状態がリセットされます
+      tool_map: ツール → ゲート マップ
+      tool_map_hint: 各ツールがどのゲートからロードするかを選択
+    confirm:
+      eject_title: "ゲート {} からフィラメントを排出しますか？"
+      eject_body: MMUは必要に応じてアンロードし、ゲートから押し出します。その後、スプールを外せます。
+      eject_action: 排出
+      unload_title: 一時停止中の印刷でアンロードしますか？
+      unload_body: 印刷を再開するには、このフィラメントを再びロードする必要があります。
+      unload_action: アンロード
+      mark_empty_title: "ゲート {} を空としてマークしますか？"
+      mark_empty_body: Happy Hareは、名前、素材、色、スプールを含むゲートのフィラメント情報をクリアします。
+      mark_empty_action: 空としてマーク
+      disable_title: MMUを無効化しますか？
+      disable_body: 再び有効化するまで、Happy Hareはツール交換を処理しなくなります。有効化するとMMUの状態がリセットされます。
+      disable_action: 無効化
+    status:
+      title: MMUステータス
+      nothing_loaded: 何もロードされていません
+      position: フィラメント位置
+      position_hint: このMMUが持つセンサーのみ表示されます。
+      node:
+        gate: ゲート
+        encoder: エンコーダー
+        buffer: バッファー
+        bowden: ボーデン
+        extruder: エクストルーダー
+        gear: ギア
+        toolhead: ツールヘッド
+        nozzle: ノズル
+      sensor:
+        detected: フィラメント
+        none: 空
+        unknown: 不明
+        failed: ここで失敗
+      gear_engaged: かみ合い中
+      gear_free: フリー
+      selector: セレクター
+      servo_up: サーボ：上
+      servo_down: サーボ：下
+      encoder: エンコーダー
+      sync: 同期フィードバック
+      flow: フローガード
+      flow_ok: OK
+      flow_check: 要確認
+      tool_changes: この印刷でのツール交換回数
+    tool_map:
+      title: ツール → ゲート マップ
+      hint: 各ツールがどのゲートからロードするか
+      hint_slicer: "左：印刷のスライサー色。右：ゲートに入っているもの。"
+      pick_gate: T{} のゲート
+      empty: 空
+      differs: 不一致
+      reset: 1:1にリセット
+    endless_spool:
+      title: エンドレススプール
+      hint: 同じグループのゲート同士がバックアップし合います。印刷中に1つが無くなると、MMUは同じグループの別のゲートで続行します。
+      enabled: エンドレススプール
+      auto_groups: Happy Hareが素材と色からグループを構築する（endless_spool_auto_groups）ため、ここでは設定できません。
+      no_groups: まだ互いにバックアップするゲートがありません。少なくとも2つのゲートを同じグループに入れてください。
+      group: グループ {}
+      alone: 単独
+      gates: ゲート {}
+      section_groups: グループ
+      section_gates: ゲートとペアにする
+      pick_group: ゲート {} のグループ
+      by_filament: フィラメントでグループ化
+    recovery:
+      title_load: '{} のロードに失敗'
+      title_unload: '{} のアンロードに失敗'
+      title_paused: MMUが一時停止しました
+      title_ok: MMU
+      no_error: 現在、MMUにエラーはありません。
+      retry: '{} を再試行'
+      manual: 手動で直しましたか？
+      manual_hint: フィラメントが今どこにあるかをMMUに伝えます。
+      location:
+        unloaded: アンロード済み
+        inBowden: ボーデン内
+        loaded: ロード済み
+      confirm_title: "フィラメント位置を {} に設定しますか？"
+      confirm_body: MMUはあなたの申告をそのまま受け取ります。フィラメントが別の場所にあると、次の動作で削れたり詰まったりする可能性があります。
+      auto: MMUに検出させる
+    gate_action:
+      load: このゲートをロード
+      load_hint: "先に {} をアンロードします"
+      select: セレクターをここへ移動
+      spool: スプールを変更
+      spool_title: スプールを選択
+      eject: フィラメントを排出
+      mark_available: 充填済みとしてマーク
+      edit: ゲートを編集
+    gate_sheet:
+      no_spool: スプールが割り当てられていません
+      spool_info: "スプール #{id}"
+      spool_left: "残り {}"
+      change: 変更
+      availability: 空き状態
+      availability_state:
+        empty: 空
+        available: 充填済み
+        buffered: バッファー内
+        unknown: 不明
+      material: 素材
+      name: 名前
+      color: 色
+      temperature: 温度
+      from_spoolman: このゲートのフィラメントはSpoolmanが提供します
+      speed: ロード速度
+      tools: ツール
+      endless_spool_group: エンドレススプールグループ
+      endless_spool_group_value: "{} · ゲート {}"
+      endless_spool_group_none: 単独
+    unit_header: "{name} · ゲート {first}〜{last}"
+    unit_header_single: "{name} · ゲート {first}"
+    drawing:
+      selector: SEL
+      hub: HUB
+      prep: P
+      load: L
+      bypass: BYP
+      dryer: "DRY {temp}°C {humidity}%RH"
+      espooler:
+        idle: 待機中
+        assist: '↻ アシスト'
+        rewind: '↺ 巻き戻し'
+        empty: 空
+    path:
+      gate: GATE
+      encoder: ENC
+      buffer: BUFFER
+      extruder: EXT
+      gear: GEAR
+      toolhead: TH
+      nozzle: NZ
+      bowden_progress: "ボーデン {} %"
+      bowden_progress_short: "{} %"
+      unknown: 位置不明
+    readout:
+      servo: SERVO
+      encoder: "ENC {}"
+      sync: "SYNC {}"
+      buffer: "BUF {} mm"
+      espooler: "ESP {}"
+      flow_ok: FLOW OK
+      flow_check: FLOW CHECK
+      error_load: "ERR LOAD {}"
+      error_unload: "ERR UNLOAD {}"
+      error_paused: MMU PAUSED
+      error_sensor: "{} SENSOR OPEN"
+      error_detail: "ボーデン {} % · タップして復旧 ›"
+      error_detail_short: "タップして復旧 ›"
+  http_headers:
+    invalid_name: 使用できるのは英字、数字、- のみです。スペースやコロンは使えません。
+    duplicate: このヘッダーはすでに設定されています。
+    empty_value: (空)
+  segment_form_field:
+    empty: まだありません。追加した値がボタンになります。
+    duplicate_error: 既に存在する値です。
+    new_value: 新しいステップ
+    removed: '{} を削除しました'
+dialogs:
+  sudo_password:
+    title: Sudoパスワード
+    label: ホストユーザーのパスワード
+    label_user: '"{}" のパスワード'
+    helper: Moonrakerにのみ送信され、Moonrakerの再起動まで保持されます。アプリには保存されません。
+    action: 送信
+    accepted: Sudoパスワードを受け付けました
+    failed: Sudoリクエストに失敗しました
+  rate_my_app:
+    title: Mobilerakerを評価しますか？
+    message: Mobilerakerが気に入ったら、開発支援のため評価をご検討ください！
+  import_setting:
+    fetching: 取得元を取得中…
+    fetching_error_title: 設定を取得できません！
+    fetching_error_sub: 他のマシンが接続されているか確認してください。
+    select_source: 取得元を選択
+    select_source_hint: 取得元
+  create_folder:
+    title: フォルダを作成
+    label: フォルダ名
+  delete_folder:
+    title: 本当に削除しますか？
+    description: |-
+      フォルダ内のファイルもすべて削除されます！ フォルダ '/{}' を削除しますか？
+  rename_folder:
+    title: フォルダ名を変更
+    label: フォルダ名
+  copy_folder:
+    title: フォルダをコピー
+    label: フォルダ名
+  delete_file:
+    description: ファイル '{}' を削除しますか？
+  rename_file:
+    title: ファイル名を変更
+    label: ファイル名
+  copy_file:
+    title: ファイルをコピー
+    label: ファイル名
+  create_file:
+    title: ファイルを作成
+    label: ファイル名
+  create_archive:
+    title: アーカイブを作成
+    label: アーカイブ名
+  delete_files:
+    description: '{} 個のファイルを削除しますか？'
+  exclude_object:
+    title: 印刷からオブジェクトを除外
+    label: 除外するオブジェクト
+    confirm_tile_title: 本当に除外しますか？
+    confirm_tile_subtitle: この操作は取り消せません！
+    exclude: 除外
+    no_visualization: 可視化データがありません！
+  ws_input_help:
+    title: URL入力ヘルプ
+    body: |-
+      Webインターフェース、またはMoonrakerのWebSocketインスタンスへのIP、URL、完全なURIのいずれかを入力できます。 有効な例:
+  gcode_params:
+    hint: 'ヒント: 長押しすると、デフォルト値でマクロを実行できます！'
+    confirm_title: '{} を実行しますか？'
+    confirm_body: |-
+      マクロ '{}' を実行しようとしています。 操作を確認してください。
+  rgbw:
+    recent_colors: 最近使った色
+  select_machine:
+    title: マシンを選択
+    active_machine: '使用中のマシン: {}'
+    hint: マシンをタップすると使用中のマシンに設定されます。
+  bed_screw_adjust:
+    title: ベッドネジ調整
+    xy_plane: 'プリンターのX/Y平面:'
+    active_screw_title: '調整中のネジ:'
+    accept_screw_title: '承認済みのネジ:'
+    accept_screw_value: "{} / {}"
+    hint: 現在のネジに大きな調整が必要な場合は「調整済み」をタップしてください。それ以外の場合は「承認」をタップして続行してください。
+    adjusted_btn: 調整済み
+  manual_offset:
+    title: "@:general.offset キャリブレーション"
+    hint_tooltip: Klipperのペーパーテストのドキュメント
+    snackbar_title: キャリブレーション完了
+    snackbar_message: '「設定を保存」アクションでオフセットを保存してください。'
+  tipping:
+    title: 開発者にチップを送る！
+    body: このチップは開発者の努力への感謝のみを目的としており、追加機能へのアクセスは付与されません。
+    amount_label: チップ金額
+    tip: チップを送る
+  http_header:
+    title: HTTPヘッダー
+    header: ヘッダー
+    header_hint: HTTPヘッダー名
+    value: ヘッダー値
+    value_hint: ヘッダーの値
+  macro_settings:
+    show_for_states: 印刷状態
+    show_for_states_hint: マクロを表示する状態を選択
+    visible: 表示
+  extruder_feedrate:
+    title: エクストルーダー速度 [mm/s]
+  fan_speed:
+    title: '{} % を編集'
+  macro_prompt:
+    fallback_title: プリンターからの確認
+    snackbar_title: '{} が入力を待っています'
+    snackbar_action: 切り替え
+  filament_sensor_triggered:
+    title: フィラメントセンサーが作動しました
+    body: |-
+      センサー '{}' が作動しました。 プリンターとセンサーを確認してフィラメントがあることを確かめるか、センサーを無効にしてください。
+  screws_tilt_adjust:
+    title: ベッドネジ傾き調整
+    base: 基準
+    hint: このダイアログでベッドのネジを調整できます。各ネジに必要な調整量が時計のHH:MM形式で表示されます。たとえば01:15は、アイコンが示す方向に1回転と4分の1回転を意味します。
+  dashboard_page_settings:
+    title: ダッシュボードページ設定
+    icon_label: 'ページのアイコンを選択:'
+  filament_switch:
+    title:
+      load: フィラメントロードウィザード
+      unload: フィラメントアンロードウィザード
+    controls:
+      heat_up: 加熱
+      change_temp: 温度を変更
+      purge: パージ
+      repeat_load: ロードを繰り返す
+      repeat_unload: アンロードを繰り返す
+      repeat_purge: パージを繰り返す
+    steps:
+      set_temps:
+        title: フィラメント温度
+        subtitle: 目標温度を選択
+      heat_up:
+        title: ツールヘッド加熱
+        subtitle: 目標温度まで加熱中
+      move:
+        title:
+          load: フィラメントをロード
+          unload: フィラメントをアンロード
+          gcode: カスタムG-Codeを実行
+        subtitle:
+          load:
+            idle: フィラメントをエクストルーダーに挿入してください
+            processing: フィラメントをロード中...
+            processed: ノズルのフィラメントを確認してください。必要に応じて調整して再試行してください
+          load_gcode:
+            idle: カスタムロードシーケンスの準備ができているか確認してください
+            processing: ロードシーケンスを実行中...
+            processed: フィラメントがロードされたか確認してください。失敗した場合は再実行してください
+          unload:
+            idle: エクストルーダーからフィラメントを取り外す準備をしてください
+            processing: フィラメントをアンロード中...
+            processed: フィラメントが取り外されたか確認してください。必要に応じて再試行してください
+          unload_gcode:
+            idle: カスタムアンロードシーケンスの準備ができているか確認してください
+            processing: アンロードシーケンスを実行中...
+            processed: フィラメントがアンロードされたか確認してください。失敗した場合は再実行してください
+      purge:
+        title: フィラメントをパージ
+        subtitle:
+          idle: フィラメントをノズルにロードしてください
+          processing: フィラメントをパージ中...
+          processed: パージされた素材がきれいか確認してください。必要に応じて繰り返してください
+      tip_form:
+        title: 先端成形
+        subtitle: フィラメント先端を成形中
+  heater_temperature:
+    title: "{} 温度 [°C]"
+  confirm_print_cancelation:
+    title: 印刷をキャンセルしますか？
+    body: |-
+      印刷ジョブをキャンセルしようとしています。 操作を確認してください。
+  confirm_print_pause:
+    title: 印刷を一時停止しますか？
+    body: |-
+      印刷ジョブを一時停止しようとしています。 操作を確認してください。
+  adjust_spool_filament:
+    title: スプールのフィラメントを調整
+    subtitle: スプールのフィラメントを増減します。正の値はフィラメントを消費し、負の値は追加します。
+    input_label: 調整量
+    submit_label: 調整
+    mode:
+      weight: 重量
+      length: 長さ
+      measured: 実測
+    measured:
+      subtitle: フィラメント付きのスプールをはかりに載せ、表示された重量を入力してください。Spoolmanが空スプールの重量を差し引き、差分を使用済みフィラメントとして記録します。
+      input_label: 総重量
+      positive: 0より大きい重量を入力してください
+      tare: '空スプール: {} g ({})'
+      remaining: '≈ {} g のフィラメントが残っています'
+      tare_source:
+        spool: スプールから
+        filament: フィラメントから
+        vendor: メーカーから
+      no_tare: このスプールにもフィラメントにも空スプールの重量が設定されていないため、Spoolmanは残りのフィラメントを計算できません。先にスプールまたはフィラメントに設定してください。
+      no_initial_weight: スプールにもフィラメントにもフィラメント重量がないため、Spoolmanは残りのフィラメントを計算できません。先にスプールまたはフィラメントに設定してください。
+  num_range_dialog:
+    helper:
+      min: '{} 以上の値を入力してください'
+      range: '{} から {} の間の値を入力してください'
+bottom_sheets:
+  macro_settings:
+    visible: マクロカードに表示
+    visible_hint: 非表示のマクロはグループ内に残ります。
+    states: 表示する状態
+    no_states: 少なくとも1つの状態を選んでください。選ばないとマクロは表示されません。
+    group: グループ
+  update_log:
+    title:
+      running:
+        upgrade: "{}を更新中"
+        recover: "{}を復旧中"
+        rollback: "{}をロールバック中"
+      finished:
+        upgrade: 更新完了
+        recover: 復旧完了
+        rollback: ロールバック完了
+      failed:
+        upgrade: 更新失敗
+        recover: 復旧失敗
+        rollback: ロールバック失敗
+    step: "{} / {}"
+    hint: 閉じても大丈夫です。更新はプリンター側で続行されます。
+    waiting: Moonrakerを待機中…
+    copy: ログをコピー
+    copied: ログをクリップボードにコピーしました。
+  update_recover:
+    title: "{}を修復"
+    subtitle: どこまで戻すか選んでください。
+    recommended: 推奨
+    soft:
+      title: ソフト復旧
+      body: git resetを実行します。ローカルの変更を破棄し、リポジトリは保持します。
+    hard:
+      title: ハード復旧
+      body: リポジトリを削除して再クローンします。破損したリポジトリ向けです。時間がかかります。
+    supporter: ワンタップでの復旧・ロールバック・更新はサポーター向けです。あなたの支援がMobilerakerを支えています。
+  macros:
+    title: マクロ
+    available:
+      one: '{}件のマクロ'
+      other: '{}件のマクロ'
+    all: すべて
+    run: '{}を実行'
+    no_results: 検索に一致するマクロがありません
+    recent: 最近
+    sent: 送信済み
+  job_queue_sheet:
+    jobs:
+      one: '{}件のジョブ'
+      other: '{}件のジョブ'
+    state:
+      running: 実行中
+      paused: 一時停止中
+    next: 次の印刷ジョブ
+    empty: ジョブキューは空です。ファイルブラウザからジョブを追加できます。
+    start_queue: キューを開始
+    pause_queue: キューを一時停止
+    remove_all: キューをクリア
+    remove_all_confirm: キュー内のすべてのジョブを削除します。
+  add_remote_con:
+    disclosure: "{service}はMobilerakerとは提携していません。追加のサブスクリプションが必要な場合があります。詳しくは{service}のウェブサイトをご確認ください。"
+    active_service_info:
+      title: 既存の設定が見つかりました！
+      body: 現在、リモート接続サービスとして{}を使用しています。新しいものを追加する前に削除してください。
+    octoeverywehre:
+      service_name: OctoEverywhere
+      tab_name: "@:bottom_sheets.add_remote_con.octoeverywehre.service_name"
+      link: OctoEverywhereを連携
+      unlink: OctoEverywhereの連携を解除
+      description: OctoEverywhere.comは、どこからでもプリンターに安全に接続できるコミュニティプロジェクトです。OctoEverywhereは、無料のAI印刷失敗検知、通知、ライブ配信なども提供しています。セットアップは20秒で完了します！
+    manual:
+      service_name: 手動リモート接続
+      tab_name: 手動
+      description: 上級者向けに、代替接続を手動で追加できます。代替接続は、プライマリアドレスへの接続に失敗した場合に使われます。リバースプロキシ経由でプリンターに接続している場合や、セカンダリIPアドレスで接続できる場合に便利です。
+      address_label: 代替アドレス
+      address_hint: 使用するリモート接続のベースアドレス
+    obico:
+      service_name: Obico
+      tab_name: "@:bottom_sheets.add_remote_con.obico.service_name"
+      link: Obicoを連携
+      unlink: Obicoの連携を解除
+      description: Obicoはコミュニティ主導の完全オープンソース3Dプリントソフトウェアです。Klipperプリンターをどこからでも無料で操作・監視できます。プリンターのウェブカメラだけを使うAIベースの失敗検知の先駆けの一つです。
+      self_hosted:
+        title: セルフホスト
+        description: デフォルトではMobilerakerは公式Obicoインスタンスを使用します。独自のインスタンスを運用している場合は、そのURLをここで指定できます。
+        url_label: セルフホストURL
+        url_hint: セルフホストObicoインスタンスのベースURL
+  manage_macros_in_grp:
+    add_to: '{} に追加'
+    search: '{} のマクロを検索'
+    none_left: すべてのマクロはすでにこのグループにあります。
+    no_match: '「{}」に一致するマクロはありません。'
+    no_match_hint: 検索は表示名とKlipper名が対象です（例：LOAD_FILAMENT）。
+    in_group: '{} 内'
+    moves_from: '{} から移動'
+    selected:
+      zero: 未選択
+      one: 1 件選択中
+      other: '{} 件選択中'
+    moving:
+      one: 1 件移動
+      other: '{} 件移動'
+    add_n:
+      zero: 追加
+      one: 1 件追加
+      other: '{} 件追加'
+    title: マクロを追加
+    hint: グループ{}のマクロを選択
+  signIn:
+    subtitle: アカウント作成は任意ですが、別のデバイスやプラットフォームで購入したものを復元するには必要です。
+    forgot_password: パスワードをお忘れですか？
+    forgot_password_success: パスワード再設定メールを送信しました！
+    hint:
+      sign_in: まだアカウントをお持ちでないですか？
+      sign_up: すでにアカウントをお持ちですか？
+      reset_password: パスワード再設定リンクを受け取るメールアドレスを入力してください。
+    action:
+      sign_in: サインイン
+      sign_up: サインアップ
+      reset_password: パスワードを再設定
+    email:
+      label: メール
+      hint: メールアドレス
+    password:
+      label: パスワード
+      hint: パスワード
+    confirm_password:
+      label: パスワード確認
+      hint: パスワードを再入力
+      error: パスワードが一致しません！
+  profile:
+    title: サインインしています。
+    description: おかえりなさい！ユーザーアカウントは、どのモバイルデバイスでもより良い体験への鍵です。サポーターステータスをシームレスに共有し、スマホやタブレットなどどこでも特典をお楽しみください。
+    restore_purchases: 購入を復元
+    restore_success: 購入を復元しました！
+    sign_out: サインアウト
+    delete_account: アカウントを削除
+    email_verification:
+      title:
+        pending: 確認メールを送信しました
+        not_verified: メールが未確認です
+      description: アカウントにいつでもアクセスできるよう、メールアドレスを確認してください。
+      send: 確認メールを送信
+    delete_account_dialog:
+      title: アカウントを削除しますか？
+      body: アカウントを削除しようとしています。この操作は取り消せません。
+  bedMesh:
+    no_mesh_loaded: ベッドメッシュがまだ読み込まれていません。
+    load_bed_mesh_profile: ベッドメッシュプロファイルを読み込む
+    no_mesh: メッシュなし
+    clear_loaded_profile: 読み込み済みプロファイルをクリア
+    cant_render: このプリンターのキネマティクスではベッドメッシュのレンダリングはまだサポートされていません。
+  select_spool:
+    title: スプールを選択
+    available:
+      one: 'スプール{}件'
+      other: 'スプール{}件'
+    all: すべて
+    no_results: 検索に一致するスプールがありません
+    active: 使用中のスプール
+    remaining: '残り{}'
+    of_total: '全{}'
+    set_active_error: 使用中スプールを設定できませんでした
+    header:
+      spools: スプール
+      qr: QRコード
+      nfc: NFCタグ
+    no_spools: スプールが見つかりません。Spoolmanにスプールを追加してください
+    error: 'スプールの読み込み中にエラーが発生しました: {}'
+    qr_loading: QRスキャナーを読み込み中…
+    qr_error: 'QRスキャナーの読み込み中にエラーが発生しました: {}'
+    scan_again: 再スキャン
+    set_active: 使用中に設定
+    spool_id_not_found: '申し訳ありません。指定されたID #{}のスプールは見つかりませんでした。'
+    nfc:
+      no_match: 'タグ{}に紐付いたスプールやフィラメントがありません。'
+      filament_spools: 'タグはフィラメント{}に属しています。そのスプールから1つ選んでください:'
+      filament_no_spools: 'タグはフィラメント{}に属していますが、スプールがありません。'
+  non_printing:
+    title: プリンター操作
+    long_press_hint: 操作を長押しすると確認をスキップできます。
+    job_queue:
+      description: 印刷をキューに入れて順に実行
+    fw_restart:
+      description: KlipperとそのMCUを再起動
+    host_restart:
+      title: ホストを再起動
+      description: ホスト（Raspberry Piなど）を再起動
+    host_shutdown:
+      title: ホストをシャットダウン
+      description: ホスト（Raspberry Piなど）の電源をオフ
+    manage_service:
+      description: Klipper、Moonrakerなどの開始・停止・再起動
+      available:
+        one: 'サービス{}件'
+        other: 'サービス{}件'
+      state:
+        active: 実行中
+        inactive: 停止中
+        deactivating: 停止処理中…
+        failed: 失敗
+      title: サービスを管理
+      no_services: サービスが見つかりません！
+      provider_error: サービスの取得中にエラーが発生しました
+    confirm_action:
+      title: よろしいですか？
+      hint:
+        long_press: 'ヒント: これをスキップするには、この確認を開いたボタンを長押ししてください。'
+      body:
+        pi_restart: Raspberry Piを再起動しようとしています。続行しますか？
+        pi_shutdown: Raspberry Piをシャットダウンしようとしています。すべての接続が切断され、実行中のプロセスが停止します。続行しますか？
+        fw_restart: ファームウェアを再起動しようとしています。続行しますか？
+        service_start: サービス「{}」を開始しようとしています。続行しますか？
+        service_restart: サービス「{}」を再起動しようとしています。続行しますか？
+        service_stop: サービス「{}」を停止しようとしています。続行しますか？
+  dashboard_cards:
+    title: カードを追加
+    subtitle: ダッシュボードに追加するカードを選択
+  dashboard_layout:
+    title: ダッシュボードレイアウト
+    subtitle: '現在のレイアウト:'
+    available_layouts:
+      label: '利用可能なレイアウト:'
+      empty: 利用可能なレイアウトがありません
+      add_empty: 新しいレイアウトを追加
+    layout_preview:
+      not_saved: 未保存
+    delete_layout:
+      title: レイアウトを削除
+      body: |-
+        レイアウト{}を削除しますか？ このレイアウトを使用しているすべてのマシンはデフォルトレイアウトに戻ります。
+    import_snackbar:
+      title: レイアウトをインポートしました！
+      body: 変更を適用するには保存ボタンを押してください。
+    falsy_import_snackbar:
+      title: レイアウトのインポート中にエラーが発生しました！
+      body: レイアウトをインポートできませんでした。クリップボードに有効なレイアウトが含まれているか確認してください。
+    load_layout_warning:
+      title: レイアウトを読み込みますか？
+      body: |-
+        レイアウトを読み込むと、現在のダッシュボードレイアウトが上書きされます。 未保存の変更はすべて失われます。
+  selections:
+    no_selections:
+      title: 結果が見つかりません
+      subtitle: 別の検索語を試してください
+  temp_chart_settings:
+    title: 温度グラフ設定
+  select_file:
+    title: 印刷ジョブを選択
+  file_manager_settings:
+    title: ファイルマネージャー設定
+    show_hidden_files:
+      title: 隠しファイルを表示
+      subtitle: ドット（.）で始まるファイルとフォルダを表示
+    hide_backup_files:
+      title: バックアップファイルを隠す
+      subtitle: バックアップファイルとして検出されたすべてのファイルを隠す
+  console_settings:
+    title: コンソール設定
+    reverse:
+      title: 順序を逆転
+      subtitle: 最新のメッセージを最後ではなく最初に表示
+    filter_temp_responses:
+      title: 温度応答をフィルタ
+      subtitle: 温度関連の診断メッセージを隠す
+    show_timestamps:
+      title: タイムスタンプを表示
+      subtitle: 各メッセージが記録された時刻を表示
+    custom_filters:
+      title: カスタムフィルタ
+      subtitle: 正規表現（大文字・小文字を区別しない）に一致する応答を隠します。コマンドは決して隠されません。
+      add: フィルタを追加
+      invalid: 有効な正規表現ではありません
+klipper_state:
+  ready: 準備完了
+  shutdown: シャットダウン
+  starting: 起動中
+  disconnected: 切断
+  error: エラー
+  unauthorized: 未承認
+  initializing: 初期化中
+  not_connected: MoonrakerがKlipperに接続できません。Klipperがシステムで実行されているか確認してください。
+client_state:
+  connected: 接続済み
+  disconnected: 切断
+  connecting: 接続中
+  error: エラー
+print_state:
+  standby: スタンバイ
+  printing: 印刷中
+  paused: 一時停止中
+  complete: 完了
+  cancelled: キャンセル
+  error: エラー
+theme_mode:
+  light: ライト
+  dark: ダーク
+  system: システム
+eta_data_source:
+  file: GCode
+  slicer: スライサー
+  filament: フィラメント
+notifications:
+  channel_printer_grp: プリンター{}
+  channels:
+    status:
+      name: 印刷ステータス更新 - {}
+      desc: 印刷ステータスに関する通知。
+      title: '{}の印刷状態が変わりました！'
+      body_printing: 'ファイルの印刷を開始しました: "{}"'
+      body_paused: 'ファイルの印刷を一時停止しました: "{}"'
+      body_complete: '印刷が完了しました: "{}"'
+      body_error: 'ファイルの印刷中にエラーが発生しました: "{}"'
+    progress:
+      name: 印刷進捗更新 - {}
+      desc: 印刷進捗に関する通知。
+      title: '{}の印刷進捗'
+deep_links:
+  printer_not_found:
+    title: プリンターが見つかりません
+    body: このリンクは、このデバイスのMobilerakerに設定されていないプリンターを開こうとしています。
+form_validators:
+  simple_url: '入力できるのはURLのホスト名とポートのみです。ポート付きのIPv6アドレスは [2001:db8::1]:7125 のように角括弧で囲んでください'
+  disallow_mdns: mDNS（.local）アドレスはサポートされていません
+  ipv6_ambiguous_port: 'ポート付きのIPv6アドレスには角括弧が必要です。{} のことですか？違う場合は {} を入力してください'
+  file_name_in_use: このファイル名はすでに使われています
+  min_before_max: 最小値は最大値以下にしてください
+  heater_min: 許容される最低温度 {}°C を下回っています
+  heater_max: 許容される最高温度 {}°C を上回っています
+date:
+  year:
+    one: 年
+    other: 年
+  month:
+    one: か月
+    other: か月
+  week:
+    one: 週
+    other: 週
+  day:
+    one: 日
+    other: 日
+  reference:
+    today: 今日
+    yesterday: 昨日
+    tomorrow: 明日
+date_periods:
+  year:
+    one: 毎年
+    other: 年
+  month:
+    one: 毎月
+    other: か月
+  week:
+    one: 毎週
+    other: 週
+  day:
+    one: 毎日
+    other: 日
+extruder_state:
+  activate: アクティブ
+  parked: 退避中
+  unknown: 不明
+consent_cards:
+  marketing_notifications:
+    title: '通知で最新情報をチェック'
+    description: "重要なアップデートやおすすめ情報をお知らせするため、通知の送信を許可してください。"
+    agreement: '同意すると、以下のことを許可したことになります:'
+    terms: |
+      • 通知のためにデバイスのFCM IDを保存すること • マーケティング情報やプロモーション情報を送信すること • プライバシーポリシーに従ってこれらのデータを処理すること 
+    disclaimer: 同意はいつでもアプリの設定から撤回できます。データの取り扱いについては、プライバシーポリシーをご確認ください。
+products:
+  most_popular: 一番人気
+  lifetime:
+    title: 生涯サポーター
+    subtitle: 一度きりの支援
+  annual:
+    title: 年間サポーター
+    subtitle: 年間プランでお得に
+  sixMonth:
+    title: 6か月サポーター
+  threeMonth:
+    title: 3か月サポーター
+  monthly:
+    title: 月間サポーター
+    subtitle: 毎月の支援
+  weekly:
+    title: 週間サポーター
+  tip:
+    coffee: "コーヒー"
+    snack: "おやつ"
+    lunch: "ランチ"
