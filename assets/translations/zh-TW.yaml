@@ -11,14 +11,16 @@ general:
   create: 建立
   rename: 重新命名
   remove: 刪除
+  undo: 復原
   set: 設定
   use: 使用
   restart: 重新啟動
   shutdown: 關機
   firmware: 韌體
   fetching: 正在取得
-  loading: 正在載入...
+  loading: 正在載入…
   unknown: 未知
+  grant_permission: 授予權限
   disabled: 停用
   confirm: 確認
   cancel: 取消
@@ -46,6 +48,7 @@ general:
   one_time: 一次性
   delete: 刪除
   clear: 清除
+  deselect_all: 取消全選
   unlink: 解除連結
   save: 儲存
   apply: 套用
@@ -79,12 +82,12 @@ pages:
     ems_btn: 緊急停止
     ems_confirmation:
       title: 確認緊急停止
-      body: 您將向印表機發送緊急停止指令。這將立刻停止所有馬達與加熱器。
+      body: 你將向印表機傳送緊急停止指令。這將立刻停止所有馬達與加熱器。
       confirm: 停止！
     server_status:
       unavailable: 沒有可用的伺服器
       available: 伺服器狀態為 {} 且 Klippy 為 {}
-    fetching_printer: "@:general.fetching 印表機..."
+    fetching_printer: "@:general.fetching 印表機…"
     general:
       print_card:
         reset: 重設
@@ -106,17 +109,31 @@ pages:
           耗材： {filament}
         remaining: 剩餘
         print_time: 列印時間
+        print_again: 重新列印
+        history: 列印紀錄
+        show_live_activity: 顯示即時動態
+        show_live_activity_failed: 無法顯示即時動態
+        live_activity_stale: 尚未更新
       cam_card:
-        webcam: 網路攝影機
+        webcam: 攝影機
         fullscreen: 全螢幕
+        timelapse_frame: 最新縮時影格
         error_connecting: |-
-          連接至 {} 錯誤。請檢查連線設定並確認網路攝影機已連線。
+          連接至 {} 錯誤。請檢查連線設定並確認攝影機已連線。
+        error_title: 無法使用攝影機
+        error_hint: 請檢查攝影機設定，並確認已連線
+        reason_http: 攝影機伺服器回應 HTTP {}
+        reason_timeout: 攝影機回應逾時
+        reason_unreachable: 無法連上攝影機
+        hide: 隱藏攝影機
+        show: 顯示攝影機
+        hidden: 已隱藏，點一下圖示即可顯示
       temp_card:
         title: 溫度控制
-        presets_btn: 預設集
+        presets_btn: 預設組
         hotend: 熱端
-        bed: 床面
-        temp_presets: 溫度預設集
+        bed: 熱床
+        temp_presets: 溫度預設組
         sensors: 感測器
         heater_on: "目標 {} °C"
         btn_thermistor: 感測器
@@ -146,25 +163,23 @@ pages:
         poff_btn: 探針校準
         zoff_tooltip: 執行 Z 終點偏移校準
         zoff_btn: Z 終點校準
-        bsa_tooltip: 執行床面螺絲調整校準
-        bsa_btn: 床面螺絲調整
+        bsa_tooltip: 執行熱床螺絲調整校準
+        bsa_btn: 熱床螺絲調整
         save_tooltip: 儲存校準結果
         save_btn: 儲存設定
         more_btn: 更多
         homed: 已歸位的軸
         beacon_models: Beacon 型號
-        beacon_btn:
+        beacon_btn: Beacon
         beacon_tooltip: 選擇 Beacon 型號
         force_move_btn: 強制移動
         force_move_tooltip: "切換「強制移動」模式"
         force_move_dialog:
           title: 啟用強制移動？
           body: |-
-            您即將啟用「強制移動」模式。
-            此操作將跳過所有安全檢查與運動學限制，直接驅動個別步進馬達，且不會更新印表機的位置狀態。 # 修正語氣
-            這是一項底層診斷工具，使用不當可能會造成機械損壞。
+            即將啟用「強制移動」。此模式會略過所有安全檢查與運動限制，直接驅動個別步進馬達，且不會更新印表機位置。
 
-            使用後必須執行 G28 指令重新歸位（Homing），以恢復正確的運動學邏輯。
+            僅供底層診斷，操作不當可能損壞印表機。使用後務必執行 G28 重新歸位，恢復正確的運動控制。
       baby_step_card:
         title: 微調 Z 軸距離
         z_offset: Z 偏移
@@ -185,17 +200,23 @@ pages:
         extrude_len: "@:pages.dashboard.control.extrude_card.extrude 長度"
         cold_extrude_error: 擠出機尚未達到最低擠出溫度（ {}°C ）
       macro_card:
+        title: 巨集
         no_macros: 目前在此群組中沒有可見的巨集
+        all: 全部
+        more: 另有 {} 項
+        classic_title: G-Code 巨集
+        add_grp_hint: 可在印表機設定中新增群組，分類管理巨集。
+        show_all_tooltip: 顯示所有巨集
       pin_card:
         title_misc: 雜項
-        pin_btn: Pin
+        pin_btn: 腳位
         filament_sensor:
           detected: 監測中
           not_detected: 未偵測
       power_card:
         title: 電源面板
-        pin_btn: Pin
-        provider_error_title: 獲取電源 API 設備時發生錯誤
+        pin_btn: 腳位
+        provider_error_title: 取得電源 API 裝置時發生錯誤
       multipl_card:
         title: 倍率調整
         flow: 擠出流量
@@ -214,7 +235,7 @@ pages:
         extra_unretract_length: 回抽補償長度
         unretract_speed: 回抽補償速度
       bed_mesh_card:
-        title: 床面網格
+        title: 熱床網格
         profiles: 設定檔
         range_tooltip: 最高和最低點之間的範圍
         showing_matrix:
@@ -227,7 +248,7 @@ pages:
           將不追蹤耗材用量。
         select_spool: 選擇料盤
         used: '已使用：{}'
-        provider_error_title: 獲取 Spoolman 資料時發生錯誤
+        provider_error_title: 取得 Spoolman 資料時發生錯誤
       gcode_preview_card:
         title: G-Code 預覽
         follow: 追蹤進度
@@ -236,46 +257,49 @@ pages:
           btn: 開始預覽
           hint: App 將下載目前的列印檔案並嘗試進行渲染。
   customizing_dashboard:
-    title: 個性化儀表板
+    title: 自訂儀表板
     cancel_confirm:
-      title: 放棄變更？
+      title: 要放棄變更嗎？
       body: |-
-        您確定要離開佈局編輯模式嗎？
-        所有更改將會遺失。若要儲存您的更改，請按下儲存按鈕。
-    add_card: 增加卡片
+        你確定要離開版面配置編輯模式嗎？
+        所有更改將會遺失。若要儲存你的更改，請按下儲存按鈕。
+    add_card: 新增卡片
     remove_page: 移除頁面
     saved_snack:
-      title: 佈局已儲存！
-      body: 您的變更已經儲存。
+      title: 版面配置已儲存！
+      body: 你的變更已經儲存。
     cant_remove_snack:
       title: 無法移除頁面！
-      body: 您至少需要兩個頁面才能刪除其中一頁。
+      body: 你至少需要兩個頁面才能刪除其中一頁。
     confirm_removal:
       title: 移除頁面？
-      body: 您確定真的要移除此頁面？
+      body: 你確定真的要移除此頁面？
     editing_card:
       title: 編輯模式
-      body: 現在您可重新排序、新增和刪除卡片及頁面。所有卡片顯示預覽資料。
+      body: 現在你可重新排序、新增和刪除卡片及頁面。所有卡片顯示預覽資料。
     rename_layout:
-      title: 重新命名佈局
-      label: 佈局名稱
+      title: 重新命名版面配置
+      label: 版面配置名稱
     layout_rename_snack:
-      title: 佈局已重新命名！
-      body: 佈局已成功重新命名。
+      title: 版面配置已重新命名！
+      body: 版面配置已成功重新命名。
     layout_reset_snack:
-      title: 佈局已重設！
-      body: 佈局已重設為預設配置。
+      title: 版面配置已重設！
+      body: 已還原預設版面配置。
     error_save_snack:
-      title: 儲存佈局時發生錯誤！
-      body: 嘗試儲存佈局時發生錯誤。
+      title: 儲存版面配置時發生錯誤！
+      body: 嘗試儲存版面配置時發生錯誤。
     error_no_components:
-      title: 佈局為空白！
-      body: 您尚未新增任何小工具。至少新增一個小工具以儲存佈局。
+      title: 版面配置為空白！
+      body: 你尚未新增任何小工具。至少新增一個小工具以儲存版面配置。
+  full_cam:
+    shown_sensors: 顯示的溫度
   files:
     title: 檔案
+    detail_pane_hint: 選取檔案即可查看詳細資料
     empty_folder:
       title: 此資料夾為空白
-      subtitle: 未找到檔案
+      subtitle: 找不到檔案
     sort_by:
       sort_by: 排序方式
       name: 名稱
@@ -297,8 +321,24 @@ pages:
     gcode_file_actions:
       submit: 送出列印工作
       preheat: 預熱
-      enqueue: 加入至列印佇列
+      enqueue: 加入列印佇列
       preview: 預覽
+      fleet_print: 多機列印
+    fleet_print:
+      title: 多機列印
+      select_hint: 選取要接收檔案並開始列印的印表機。
+      start_btn: 開始多機列印
+      downloading: 正在從 {name} 下載
+      uploading: 上傳中
+      print_started: 已開始列印
+      failed: 失敗
+      summary_success: "多機列印已送出，已啟動 {success}/{total} 台。"
+      summary_partial: "多機列印已送出，已啟動 {success}/{total} 台，{failed} 台失敗。"
+      done: 完成
+      no_machines: 沒有其他印表機可接收檔案。
+      source_printer: 這台印表機
+      checking: 檢查中…
+      pick_source_printer: 選擇來源印表機
     file_operation:
       download_canceled:
         title: 取消下載
@@ -339,8 +379,8 @@ pages:
       clear_search: 清除搜尋紀錄
       waiting: 等待搜尋！
       no_results:
-        title: 未找到檔案
-        subtitle: 嘗試使用不同的搜尋詞
+        title: 找不到檔案
+        subtitle: 請換個關鍵字搜尋
     cancel_fab:
       upload: 取消上傳
       download: 取消下載
@@ -350,6 +390,7 @@ pages:
     gcode_tab: G-Code
     config_tab: 設定檔
     timelapse_tab: 縮時攝影
+    timelapse_last_frame: 最新縮時影格
     element:
       one: 元素
       other: 元素
@@ -359,8 +400,36 @@ pages:
         last_mod: 上次修改
         last_printed: 上次列印
         no_data: 沒有資料
+      header:
+        nozzle_chip: "{} 噴嘴"
+      summary:
+        est_time: 預估時間
+        done_around: 約 {} 完成
+      history_card:
+        not_printed_title: 尚未列印
+        not_printed_body: 這裡會顯示此檔案在 {} 的每次列印紀錄。
+        runs:
+          one: "列印 {} 次"
+          other: "列印 {} 次"
+        run_status:
+          completed: 列印完成
+          cancelled: 已取消列印
+          failed: 列印失敗
+          inProgress: 列印中
+        longer_than_estimate: "比切片軟體預估多 {}"
+        shorter_than_estimate: "比切片軟體預估少 {}"
+        open_history: 在列印紀錄中開啟
       meta_card:
         title: G-Code 中繼資料
+        fields:
+          one: "{} 個欄位"
+          other: "{} 個欄位"
+        slicing: 切片
+        file: 檔案
+        filament_changes: 換料次數
+        layer_count: 層數
+        object_height: 物件高度
+        chamber: 機艙
         filament: 耗材
         filament_type: 類型
         filament_name: 名稱
@@ -388,23 +457,38 @@ pages:
         title: 開始預熱
         body: |-
           擠出機：{}°C
-          床面：{}°C
+          熱床：{}°C
       print_queue_snackbar:
-        title: 加入至列印佇列
+        title: 加入列印佇列
         body:
-          1: 檔案已成功加入至列印佇列
-          other: 檔案已成功加入至列印佇列
+          1: 檔案已成功加入列印佇列
+          other: 檔案已成功加入列印佇列
       spoolman_warnings:
+        change_spool: 更換料盤
         insufficient_filament_title: 耗材不足
+        insufficient_filament_body: |-
+          目前料盤只剩 {} 耗材，不足以列印此檔案。
         material_mismatch_title: 材質不相符
+        material_mismatch_body: |-
+          檔案指定的材質為 {}，與目前料盤的材質 {} 不符。
   setting:
+    title: 設定
+    supporter:
+      active: 已解鎖所有贊助者功能
+      become: 成為贊助者
+      become_subtitle: 自訂儀表板、主題、無限台印表機等
     general:
       title: 一般
       ems_confirm: 確認緊急停止
-      ems_confirm_hint: 在傳送緊急停止命令前顯示確認對話框
+      ems_confirm_hint: 在傳送緊急停止指令前顯示確認對話框
       always_baby: 始終顯示 Z 偏移卡片
       always_baby_hint: 始終在儀表板上顯示 Z 偏移卡片
       num_edit: 數字輸入模式
+      num_edit_hint: 設定溫度、速度等數值的方式
+      num_edit_slider: 滑桿
+      num_edit_slider_hint: 拖曳滑桿調整溫度、風扇轉速等
+      num_edit_keyboard: 鍵盤
+      num_edit_keyboard_hint: 用數字鍵盤輸入精確數值
       use_offset_pos: 位置偏移
       use_offset_pos_hint: 增加一個偏移到所顯示的座標軸
       lcFullCam: 全螢幕時鏡頭方向
@@ -415,93 +499,417 @@ pages:
       time_format: 時間格式
       system_theme: 介面主題
       system_theme_mode: 主題亮度
-      printer_theme_warning: 您目前正在使用與列印機相關的主題。若要修改，請前往列印機的設定。
+      printer_theme_warning: 你目前正在使用與印表機相關的主題。若要修改，請前往印表機的設定。
       filament_sensor_dialog: 顯示耗材感測器警報
       filament_sensor_dialog_hint: 當耗材感測器觸發時顯示對話視窗
+      macro_prompt_dialog: 顯示巨集提示
+      macro_prompt_dialog_hint: 以對話框顯示 Klipper 巨集提示（action:prompt）
       confirm_gcode: 巨集執行確認
-      confirm_gcode_hint: 在儀表板上執行 GCode 巨集前，始終顯示確認對話框
+      confirm_gcode_hint: 在儀表板上執行 G-Code 巨集前，始終顯示確認對話框
       eta_sources: 預計完成時間計算
       eta_sources_hint: 選擇應用於預計完成時間計算的來源
       medium_ui: 平板介面
       medium_ui_hint: 在較大螢幕或橫屏模式下，切換是否使用平板介面
       keep_screen_on: 保持螢幕喚醒
       keep_screen_on_hint: 防止app運行時螢幕自動關閉
+      start_page: 啟動頁面
+      start_page_dashboard: 印表機儀表板
+      start_page_hint: 開啟 App 時顯示的頁面
+      start_page_dashboard_hint: 查看並控制所選印表機
+      start_page_overview_hint: 查看所有印表機的狀態
     ui:
       appearance:
+        title: 外觀
+        custom_themes_hint: 建立、匯入及編輯自訂主題
+        theme_section: 主題
+        custom_themes: 自訂主題
+        custom_themes_empty: 尚無自訂主題。點選「新增主題」即可建立。
+        new_theme: 新增主題
+        edit_theme: 編輯主題
+        delete_theme_title: 刪除主題
+        delete_theme_body: 要刪除主題「{}」嗎？刪除後無法復原。
+        theme_identity: 基本資訊
+        theme_name: 主題名稱
+        theme_name_required: 請輸入主題名稱。
+        logo_light: 淺色模式標誌（SVG/PNG）
+        logo_dark: 深色模式標誌（選填）
+        light_theme: 淺色主題配色
+        dark_theme: 深色主題配色
+        separate_dark_theme: 獨立設定深色主題
+        separate_dark_theme_hint: 為深色模式指定不同配色
+        primary_color: 主色
+        secondary_color: 次要色（選填）
+        tertiary_color: 第三色（選填）
+        surface_color: 表面色（選填）
+        primary_color_hint: 按鈕、標題與主要操作
+        secondary_color_hint: 標籤、選取項目與次要操作
+        tertiary_color_hint: 對比色與醒目提示
+        surface_color_hint: 卡片、對話框與背景區域
+        surface_background: 背景
+        surface_foreground: 文字
+        app_bar_color: 頂端列顏色（選填）
+        app_bar_color_hint: 標題與頂端導覽列背景
+        logo_hint: "建議使用正方形 SVG 或 512 × 512 像素的 PNG"
+        use_material3: 使用 Material 3
+        use_material3_hint: "開啟後會依主色產生次要色與第三色。關閉即可手動設定。"
+        font_family: 字型
+        font_family_system: 系統預設
+        theme_preview: 預覽
+        set_active: 套用主題
+        export_theme: 匯出主題
         import_theme: 匯入主題
+        clone_theme: 複製
+        theme_imported: "已匯入主題「{}」"
+        theme_import_failed: 檔案無效，無法匯入主題
+        m3_options: Material 3 混色
+        blend_level: 表面混色
+        blend_level_hint: "主色在表面的濃度（0 為無，40 為最濃）"
+        surface_mode: 表面模式
+        surface_mode_hint: 調整各區域的混色強度
+        surface_mode_0: "均勻混色"
+        surface_mode_1: "頁面背景淡"
+        surface_mode_2: "頁面背景濃"
+        surface_mode_3: "表面濃、頁面背景淡"
+        surface_mode_4: "頁面背景濃、表面淡"
+        app_bar_style: 頂端列樣式
+        app_bar_style_hint: "設定頂端列背景色。自訂顏色優先。"
+        app_bar_style_overridden: "已使用自訂顏色，請先清除上方設定"
+        app_bar_style_0: 表面色
+        app_bar_style_1: 主色
+        app_bar_style_2: Material 預設
+        app_bar_style_3: 背景色
+        app_bar_style_4: "頁面背景（預設）"
+        used_colors: 配色範圍
+        used_colors_hint: "調整基準色的參與程度（1 僅用主色，7 三色均等）"
+        light_is_white: 純白表面
+        light_is_white_hint: 淺色模式下所有表面均為純白，不混色
+        dark_is_true_black: 純黑（OLED）
+        dark_is_true_black_hint: 深色模式下所有表面均為純黑，可降低 OLED 螢幕耗電量
       machine_card_style:
-        title: 概覽 - 機器卡片樣式
+        title: 總覽 - 印表機卡片樣式
         default: 預設
         classic: 精簡
+        hint: 手機總覽頁的印表機卡片樣式
+      show_recent_prints: 顯示最近列印的檔案
+      show_recent_prints_hint: 印表機閒置時，在狀態卡片顯示最近列印的檔案
     notification:
       progress_label: 列印進度通知
       progress_helper: 列印進度通知的更新間隔
       state_label: 列印狀態通知
       state_helper: 選擇在進行中的列印工作中觸發通知的狀態
       no_permission_title: 沒有通知權限！
+      no_permission_desc: 此裝置未允許 Mobileraker 顯示通知。
       no_firebase_title: 無法顯示通知
       no_firebase_desc: |-
-        Mobileraker 無法將通知傳送到您的裝置。
-        看起來您的裝置缺少 Google Play 服務或阻擋了 Firebase 連線！
-      ios_notifications_title: iOS 通知發送
+        無法傳送通知。請確認裝置已安裝 Google Play 服務，且未封鎖 Firebase 連線。
+      ios_notifications_title: iOS 通知傳送
       ios_notifications_desc: |-
         通知需要至少打開一次 Mobileraker 並保持在背景運行。
         不過某些通知可能仍會被操作系統阻擋！
-      missing_companion_title: 未找到 Companion！
-      enable_live_activity: 啟用即時活動
-      enable_live_activity_helper: 啟用即時活動，並且除了預設的進度通知外，還能使用即時活動功能。
+      missing_companion_title: 找不到 Companion！
+      missing_companion_body: '以下印表機未安裝 Companion，無法傳送通知：{}'
+      enable_live_activity: 啟用即時動態
+      enable_live_activity_helper: 啟用即時動態，並且除了預設的進度通知外，還能使用即時動態功能。
+      live_activity_style: 即時動態樣式
+      live_activity_style_helper: 即時動態在鎖定畫面、動態島和 Apple Watch 上的外觀
+      live_activity_styles:
+        toolpath: 噴嘴路徑
+        spool: 料盤
+        classic: 經典
       opt_out_marketing: 行銷通知
       opt_out_marketing_helper: 接收有關銷售和促銷活動的更新
       opt_out_marketing_error: 載入行銷偏好選項時發生錯誤，請稍後再試。
       use_progressbar_notification: 啟用進度條通知
       use_progressbar_notification_helper: 啟用進度條通知，並且除了預設的文字型進度通知外，還能使用進度條通知。
       snapshot_webcam_label: 快照攝影機
-      snapshot_webcam_helper: 選擇用於通知快照的網路攝影機。
-      snapshot_webcam_type_unsupported: 不支援此網路攝影機類型！
-      snapshot_webcam_disabled: 不包含網路攝影機快照
-      ignore_filament_sensors_empty: 未發現感測器
+      snapshot_webcam_helper: 選擇用於通知快照的攝影機。
+      snapshot_webcam_type_unsupported: 不支援此攝影機類型！
+      snapshot_webcam_disabled: 不包含攝影機快照
+      ignore_filament_sensors_empty: 找不到感測器
       error_loading_printers_title: 載入印表機時發生錯誤
       error_loading_printers_body: 載入印表機時發生了意外錯誤。請稍後再試。
-      no_devices_found: 未發現裝置
+      no_devices_found: 找不到裝置
       not_connected_btn: 未連線
+      companion_setup: 設定 Companion
+      printer:
+        title: "{} · 通知"
+        own: 使用獨立設定
+        own_hint: 關閉後，這台印表機會沿用「通知」頁面的設定
+        section_general: 通知
+        section_printer: 僅限這台印表機
+        section_printer_note: 無論是否使用獨立設定，以下設定都會生效。
+        sensors: 耗材感測器
+        sensors_hint: 觸發時傳送通知。可關閉多材料單元（MMU）等裝置的感測器通知。
+        status_follows: 沿用上方設定
+        status_own: 獨立設定
+        status_no_companion: 未安裝 Companion
+        missing_companion_body: 這台印表機尚未安裝 Companion，無法傳送通知。安裝後，這裡的設定就會生效。
+      companion_setup_hint: 每台印表機都須安裝 Mobileraker Companion 才能傳送遠端通知
     data:
       export:
         title: 匯出 App 資料
-        helper: 將所有機器、佈局與設定儲存至檔案以便備份或轉移
+        helper: 將所有印表機、版面配置與設定存成檔案，方便備份或移轉
       import:
         title: 匯入 App 資料
-        helper: 從檔案載入機器、佈局與設定
+        helper: 從檔案載入印表機、版面配置與設定
       snack_imported:
         title: 資料已匯入！
-        message: 已匯入 {} 台機器與 {} 個佈局。
+        message: 已匯入 {} 台印表機與 {} 個版面配置。
     developer:
       crashlytics: 啟用 Crashlytics 報告
+      reset_fcm_token:
+        title: 重設通知權杖
+        subtitle: 停止接收已售出印表機的通知。
+        confirm_title: 要重設通知權杖嗎？
+        confirm_body: "將刪除此裝置的推播權杖，向 Firebase 申請新權杖，並自動更新所有印表機。\n\n若印表機已售出或轉讓，但資料未清除乾淨，仍收到通知時可使用此功能。"
+        confirm_action: 重設
+        success_title: 已重設權杖
+        success: 已重設通知權杖。
+        cooldown: '{} 小時後可再次使用。'
+      debug_logs: 偵錯紀錄
+      debug_logs_hint: 檢視及分享 App 紀錄
+    search_hint: 搜尋設定
+    search_empty: 找不到符合「{}」的設定
+    search_empty_hint: 請試試「主題」或「主控台」等關鍵字。
+    issues:
+      one: "{} 個問題"
+      other: "{} 個問題"
+    categories:
+      general:
+        title: 一般
+        subtitle: 語言、時間格式、啟動頁面
+      appearance:
+        subtitle: 主題、亮度、版面配置
+      printer:
+        title: 印表機與儀表板
+        subtitle: 安全提示、輸入方式、卡片、彈出視窗
+      notifications:
+        title: 通知
+        subtitle: 進度、列印狀態、各台印表機設定
+      tools:
+        title: 工具設定
+        subtitle: 主控台、檔案、G-Code 預覽
+        note: 與各工具齒輪選單中的設定同步。
+      data:
+        title: 備份與移轉
+        subtitle: 匯出或匯入印表機、版面配置與主題
+      privacy:
+        title: 隱私權與診斷
+        subtitle: 當機報告、同意設定、紀錄
+      about:
+        title: 關於
+        subtitle: 版本、授權條款、法律資訊
+    sections:
+      region: 地區
+      app: App
+      layout: 版面配置
+      safety: 安全性
+      controls: 控制
+      dashboard: 儀表板
+      popups: 彈出視窗
+      this_device: 此裝置
+      per_printer: 各台印表機
+      per_printer_note: 未獨立設定的印表機會沿用上方設定。
+      more: 更多
+      console: 主控台
+      group_console: 群組主控台
+      files: 檔案
+      gcode_preview: G-Code 預覽
+      backup: 備份
+      privacy: 隱私權
+      diagnostics: 診斷
+      legal: 法律資訊
+    about:
+      source: GitHub 原始碼
+      licenses: 開放原始碼授權條款
+    keywords:
+      language: 語系 地區 翻譯
+      time_format: 時鐘 12小時制 24小時制 上午 下午 AM PM
+      start_page: 啟動 首頁 總覽 開啟
+      keep_screen_on: 休眠 螢幕 鎖定 逾時
+      theme: 顏色 色彩 介面 UI
+      theme_mode: 深色模式 淺色模式 夜間
+      medium_ui: 平板 橫向 摺疊 大螢幕
+      ems_confirm: 急停 緊急停止 停機 E-stop estop
+      num_edit: 鍵盤 滑桿 數字 輸入
+      always_baby: Z 偏移 微調 步距 卡片 Z-offset babystep
+      eta_sources: 剩餘時間 預估 完成時間 ETA
+      filament_sensor_dialog: 缺料 斷料 耗材 感測器
+      lcFullCam: 攝影機 旋轉 橫向 全螢幕
+      per_printer: 印表機 印表機 覆寫
+      companion: 推播 遠端 GitHub
+      reset_fcm_token: FCM 權杖 過期 售出 印表機 通知
+      console: 主控台 終端機 G-Code
+      group_console: 主控台 總覽 群組 多台印表機
+      files: 檔案管理員
+      gcode_preview: G-Code 檢視器 預覽 3D
+      backup: 匯出 匯入 備份 還原 JSON
+      crashlytics: 當機 報告 開發人員 Firebase
+      debug_logs: Talker 紀錄 開發人員
+      source: GitHub 開放原始碼 開源
+      licenses: 授權條款 開放原始碼 開源
+      consent: 同意 GDPR 隱私權 廣告 資料保護
     imprint: 隱私權政策 / 法律聲明
     ump_dialog: 隱私權與同意設定
+    consent_hint: 管理廣告使用個人資料的方式（GDPR）
   printer_edit:
+    item_gone_body: 項目可能已從其他裝置刪除，請返回清單。
     title: 編輯 {}
+    sections:
+      connection: 連線
+      remote: 遠端存取
+      theme: 印表機主題
+      webcams: 攝影機
+      motion: 移動
+      extruder: 擠出機與耗材
+      macros: 巨集群組
+      presets: 溫度預設組
+      order: 儀表板排序
+    hub:
+      title: 編輯印表機
+      removed: 已移除此印表機。
+      on_phone: 儲存在此手機
+      on_phone_note: 僅適用於這支手機。
+      on_printer: 儲存在印表機
+      on_printer_note: 所有連上這台印表機的裝置都會使用這些設定。
+      actions: 操作
+      scope_phone: 儲存在此手機，僅適用於 {}。
+      scope_printer: 儲存在 {}，適用於所有裝置。
+      saves_on_phone: 儲存在此手機
+      saves_on_printer: 儲存在印表機，所有裝置共用
+      unsaved_changes: 有未儲存的變更
+      fix_fields: 請修正標示的欄位再儲存
+      waiting_for: 正在等候 {}
+      waiting_for_klipper: 正在等候 Klipper
+      saved: "已儲存 {}，適用於 {}"
+      saved_on_printer: "已將 {} 儲存至 {}"
+      discard_title: 要放棄變更嗎？
+      discard_body: 你對「{}」的變更尚未儲存。
+      keep_editing: 繼續編輯
+      connection_lost_title: "{} 已離線"
+      connection_lost_body: 已保留變更。重新連上 {} 後即可儲存。
+      klipper_not_ready_title: Klipper 尚未就緒
+      klipper_not_ready_body: 此頁面需要 Klipper。已保留變更，待 Klipper 就緒後即可儲存。
+      klipper_not_ready_hub: 巨集群組、溫度預設組和儀表板排序需要 Klipper。其他設定仍可修改。
+      offline_body: 這些設定來自印表機，請先連線再修改。
+      connecting: 連線中
+      offline: 離線
+      status_ready: 就緒
+      status_unreachable: 無法連線
+      route:
+        local: 區域網路
+        octo: OctoEverywhere
+        manual: 遠端
+        obico: Obico
+      api_key_set: API 金鑰
+      no_remote: 尚未設定遠端連線
+      no_remote_hint: 連結 OctoEverywhere、Obico 或設定自訂位址，即可從外部連線。
+      remote_hint: 無法透過區域網路連上印表機時使用。
+      remote_connection: 遠端連線
+      n_home_networks:
+        one: "{} 個家用 Wi-Fi 網路"
+        other: "{} 個家用 Wi-Fi 網路"
+      n_webcams:
+        zero: 無攝影機
+        one: "{} 台攝影機"
+        other: "{} 台攝影機"
+      n_macro_groups:
+        zero: 無巨集群組
+        one: "{} 個巨集群組"
+        other: "{} 個巨集群組"
+      n_presets:
+        zero: 無預設組
+        one: "{} 個預設組"
+        other: "{} 個預設組"
+      speed_unit: mm/s
+      inverted: 反向軸
+      order_summary: 感測器、風扇、輸出與電源
+      order_sensors: 感測器
+      order_fans: 風扇
+      order_outputs: 輸出
+      order_power: 電源
+      supporter_feature: 贊助者功能
+      theme_supporter_title: 贊助者功能
+      theme_supporter_body: 為各台印表機設定不同主題，方便辨識。
+      become_supporter: 瞭解更多
+      app_theme_hint: 沿用 App 主題
+      copy_settings: 從其他印表機複製設定
+      copy_settings_hint: 立即儲存移動、擠出機與溫度預設組設定。
+      settings_copied: 設定已儲存至 {}。
+      reset_notifications_hint: 所有裝置都須重新連線才能收到通知。
+      remove_hint: 僅從這支手機移除印表機。
+      scan_api_key: 掃描 QR Code
+      test_connection: 測試連線
+      testing: 測試中…
+      test_passed: 已連上 {}，耗時 {} 毫秒
+      test_moonraker: Moonraker {}
+      test_klipper: "Klipper：{}"
+      test_unauthorized: API 金鑰遭拒
+      test_unauthorized_body: Moonraker 拒絕了 API 金鑰。請檢查金鑰或 moonraker.conf 的信任用戶端設定。
+      test_failed: 無法連上 {}
+      test_failed_body: "請確認位址正確且印表機已開機。詳細資訊：{}"
+      test_timeout: '{} 秒內未收到回應。請確認位址正確且印表機已開機，或延長逾時時間。'
+    remote:
+      note: 選擇一種方式，從外部連上印表機。
+      random_order: 服務順序隨機排列。
+      not_affiliated: Mobileraker 與這些服務無隸屬關係。
+      octo_subtitle: 代管服務，幾秒即可完成設定
+      obico_subtitle: 開放原始碼，可用官方或自架伺服器
+      manual_title: 自訂位址
+      manual_subtitle: 反向代理、VPN 或備用位址
+      in_use: 使用中 · {}
+      open_to_unlink: 點選即可修改或移除。一次只能使用一種遠端連線。
+      other_options: 其他選項
+      unlink_first:
+        service: 請先解除與 {} 的連結
+        other: 請先移除 {}
+      other_in_use_title: "正在使用 {}"
+      other_in_use_body:
+        service: 一次只能使用一種遠端連線。請先解除與 {} 的連結。
+        other: 一次只能使用一種遠端連線。請先移除 {}。
+      linked_title: 已連結 {}
+      linked_body: 無法直接連上印表機時，App 會透過 {} 連線。
+      how_it_works: 使用方式
+      step_sign_in: 點選「連結」，在瀏覽器登入 {}。
+      step_pick: 選取這台印表機後，App 會自動返回此頁。
+      step_saved: 連線設定會立即儲存。
+      server: 伺服器
+      server_note: 預設使用 Obico 官方伺服器。若使用自架伺服器，請輸入位址。
+      server_label: 自架伺服器網址（選填）
+      server_helper: 留空即可使用官方伺服器。
+      manual_note: 無法連上印表機時，改用此位址，例如反向代理或備用 IP。
+      address: 位址
+      remove_manual: 移除位址
+      link_failed: 無法連結 {}
+      saved_title: 已儲存遠端連線
     import_settings: 匯入設定
     remove_printer: 移除印表機
-    reset_notifications: 重置通知資料庫
-    fetching_additional_settings: "正在取得附加設定..."
-    could_not_fetch_additional: 無法獲取附加設置！
-    fetch_error_hint: 請確保機器是可連接的，並且Mobileraker已成功連接到它。
+    reset_notifications: 重設通知資料庫
+    fetching_additional_settings: "@:general.fetching 網路上的其他設定…"
+    could_not_fetch_additional: 無法取得附加設定！
+    fetch_error_hint: 請確認 Mobileraker 已連上印表機。
     reset_notification_registry: 清除通知裝置註冊
     configure_remote_connection: 配置遠端連線
-    webcams_and_remote_settings: 網路攝影機與遠端連線設定
+    webcams_and_remote_settings: 攝影機與遠端連線設定
     printer_not_reachable: 無法連線至印表機
-    printer_not_reachable_message: 無法載入網路攝影機清單與印表機設定。請先連線至印表機以進行設定。
+    printer_not_reachable_message: 無法載入攝影機清單與印表機設定。請先連線至印表機以進行設定。
+    klipper_not_ready: Klipper 尚未就緒
     remote_settings: 遠端連線設定
     store_error:
       title: 儲存失敗！
       message: |-
         某些欄位包含無效的值！
         請確認所有欄位的值都是有效的。
-      unexpected_error: 儲存機器資料時發生了未預期的錯誤！
+      unexpected_error: 無法儲存印表機資料。
     confirm_deletion:
-      title: 刪除 {}？
-      body: "您即將移除連接於 '{}' 的列印機 '{}'。\n\n請確認您的操作。"
+      title: 要刪除「{}」嗎？
+      body: "你即將移除連接於 '{}' 的印表機 '{}'。\n\n請確認你的操作。"
     general:
+      group_printer: 印表機
+      group_access: 存取
+      group_advanced: 進階
+      advanced_title: SSL 與 HTTP 標頭
+      advanced_note: 僅使用代理伺服器或自訂憑證時需要設定。
       displayname: 顯示名稱
       printer_addr: 印表機位址 (IP/Host)
       ws_addr: WebSocket 位址
@@ -511,8 +919,8 @@ pages:
       timeout_label: 使用端逾時設定
       timeout_helper: 使用端連線的逾時秒數
       theme: 介面主題
-      theme_helper: 列印機的介面主題
-      theme_unavailable: 印表機專屬主題（僅限贊助者使用）
+      theme_helper: 印表機的介面主題
+      theme_unavailable: 印表機專屬主題（僅供贊助者使用）
       app_theme: App主題
     ssl:
       title: SSL－設定
@@ -535,15 +943,24 @@ pages:
       steps_move_short: "@:pages.printer_edit.motion_system.steps_move"
       steps_baby: Z 偏移距離
       steps_baby_short: Z距離
+      invert_title: 軸向反轉
+      invert_note: 若軸移動方向相反，可對調點動按鈕。
+      speed_title: 點動速度
+      steps_move_title: 移動步距 · mm
+      steps_move_note: 移動卡片上的按鈕，最多 {} 個。
+      steps_baby_title: Z 偏移步距 · mm
+      steps_baby_note: 微調按鈕，最多 {} 個。
     extruders:
       title: 擠出機
       feedrate: 擠出機進給率
       feedrate_short: 進給率
       steps_extrude: 擠出長度
       steps_extrude_short: "@:pages.printer_edit.extruders.steps_extrude"
+      extrusion_title: 擠出
+      steps_extrude_title: 擠出步距 · mm
       filament:
         loading_distance: 擠出機噴嘴距離
-        loading_distance_helper: 從噴嘴到擠出機的距離，用於裝載或卸載線材
+        loading_distance_helper: 從噴嘴到擠出機的距離，用於裝載或卸載耗材
         loading_speed: "進退料速度"
         loading_speed_helper: 從噴嘴到擠出機的進料和退料速度
         purge_amount: 沖刷長度
@@ -558,9 +975,44 @@ pages:
         load_gcode_helper: 用於進料的 G-Code 指令
         unload_gcode: 耗材退料 G-Code
         unload_gcode_helper: 用於退料的 G-Code 指令
+        title: 進料與退料
+        mode_builtin: 內建
+        mode_custom_gcode: 自訂 G-Code
+        builtin_note: 從擠出機齒輪起算，將耗材送至噴嘴後清料。
+        custom_note: 用自訂 G-Code 取代內建步驟。
+        distance: 距離
+        speed: 速度
+        purge: 清料
+        purge_speed_short: 清料速度
+        load_gcode_short: 進料
+        unload_gcode_short: 退料
     cams:
+      add: 新增攝影機
+      from_config: 在 moonraker.conf 中設定
+      read_only_body: 請至 moonraker.conf 修改此設定。
+      service_unsupported: App 暫不支援播放
+      service_mjpeg_adaptive: MJPEG 串流（自動調整）
+      service_note_webrtc: 低延遲 · 贊助者功能
+      gone: 此攝影機已不存在
+      stream_group: 串流
+      name_hint: 例如：噴嘴
+      snapshot_group: 快照
+      notification_pictures: 通知會使用快照作為附圖。
+      no_notification_pictures: 此服務不提供通知附圖。
+      notification_pictures_short: 通知有附圖
+      no_notification_pictures_short: 通知無附圖
+      image_group: 圖片
+      flip: 翻轉
+      flip_horizontal_short: 水平
+      flip_vertical_short: 垂直
+      invalid_url: 位址無效。請輸入 /webcam/?action=stream 等路徑或完整的 HTTP(S) 網址。
+      delete: 刪除攝影機
+      delete_title: 要刪除攝影機嗎？
+      delete_body: '將從印表機移除「{}」，影響所有裝置。'
       target_fps: 目標幀率
-      new_cam: 新增網路攝影機
+      new_cam: 新增攝影機
+      empty_title: 尚未新增攝影機
+      empty_body: 新增攝影機串流，即可在儀表板監看列印狀況，並在通知中附上快照。
       stream_url: 串流 URL
       snapshot_url: 快照 URL
       default_url: 預設URL
@@ -568,13 +1020,42 @@ pages:
       flip_horizontal: 水平翻轉
       cam_mode: 攝影模式
       cam_rotate: 旋轉
-      read_only: 網路攝影機為唯讀
-      cam_name_already_present: 已有相同名稱的網路攝影機！
-      error_fetching: 讀取網路攝影機時發生錯誤
+      read_only: 攝影機為唯讀
+      cam_name_already_present: 已有相同名稱的攝影機！
+      error_fetching: 讀取攝影機時發生錯誤
     macros:
+      list_note: 巨集卡片的分頁會依此順序顯示。
+      add_group: 新增群組
+      count:
+        zero: 無巨集
+        one: 1 個巨集
+        other: '{} 個巨集'
+      hidden_count:
+        one: 已隱藏 1 個
+        other: '已隱藏 {} 個'
+      gone_count:
+        one: 印表機設定中已移除 1 個巨集
+        other: '印表機設定中已移除 {} 個巨集'
+      gone: 此群組已不存在
+      default_note: 未分組的巨集會顯示在這裡。此群組無法重新命名或刪除。
+      name_hint: 例如：列印準備
+      group_note: 拖曳可排序，點選巨集可設定顯示時機。
+      add_macros: 新增巨集
+      delete_group: 刪除群組
+      delete_group_title: 要刪除群組嗎？
+      delete_group_body: '所有裝置的巨集卡片都會移除「{}」，其中的巨集會移至預設群組。'
+      macro_gone: 已從印表機設定移除
+      hidden: 已隱藏
+      no_states: 任何列印狀態下都不顯示
+      only_while: '僅在以下狀態顯示：{}'
+      hide: 隱藏
+      show: 顯示
       default_grp: 預設
       new_macro_grp: 新增巨集－群組
       no_macros_available: 沒有可用的巨集！
+      empty_title: '{} 沒有巨集'
+      empty_body: 在印表機的 Klipper 設定中新增巨集後，即可在這裡分頁管理。
+      add_first_macro: 新增第一個巨集
       deleted_grp: 刪除群組 {}
       macros: 巨集
       default_name: 新增巨集群組
@@ -584,43 +1065,63 @@ pages:
         other: 已將 {} 個巨集移至預設群組！
       macro_removed: 找不到該巨集，將會在稍後自動刪除。
     presets:
-      no_presets: 未加入預設集！
-      hotend_temp: "@:pages.dashboard.general.temp_card.hotend溫度"
-      bed_temp: "@:pages.dashboard.general.temp_card.bed溫度"
-      new_preset: 新增預設集
+      list_note: 溫度卡片的按鈕會依此順序顯示。
+      add: 新增預設組
+      gone: 此預設組已不存在
+      temperatures: 溫度
+      temperatures_note: 依印表機設定，熱端最高 {} °C，熱床最高 {} °C。
+      delete: 刪除預設組
+      delete_title: 要刪除預設組嗎？
+      delete_body: '所有裝置的溫度卡片都會移除「{}」。'
+      no_presets: 未加入預設組！
+      empty_title: 尚無預設組
+      empty_body: '使用預設組即可一鍵加熱熱端與熱床，例如 PLA 為 210 °C／60 °C。'
+      hotend_temp: "@:pages.dashboard.general.temp_card.hotend 溫度"
+      bed_temp: "@:pages.dashboard.general.temp_card.bed 溫度"
+      new_preset: 新增預設組
       custom_gcode: 自訂 G-Code
       custom_gcode_helper: 設定溫度後執行的選用 G-Code 指令
     confirm_fcm_reset:
-      title: 清除通知設備註冊嗎？
-      body: "您即將重置設備註冊，該註冊用於確定Companion 應用程式將通知發送到哪些設備。 要重新建立推送通知，您需要在所有設備上重新啟動應用程式並再次將它們連接到機器。"
+      title: 清除通知裝置註冊嗎？
+      body: "重設後，Companion 會清除通知裝置登錄。請在所有裝置上重新啟動 App 並連回印表機，才能恢復推播。"
     confirm_remote_interface_removal:
       title:
-        oe: 解除連結 {}？
+        oe: 要解除與 {} 的連結嗎？
+        obico: 要解除與 {} 的連結嗎？
         other: 移除連線？
       body:
-        oe: 請確認解除將列印機 {} 與 OctoEverywhere 的連結。
-        other: 請確認移除列印機 {} 的遠端連線。
+        oe: 請確認解除將印表機 {} 與 OctoEverywhere 的連結。
+        obico: 確定要解除印表機 {} 與 Obico 的連結嗎？
+        other: 請確認移除印表機 {} 的遠端連線。
       button:
         oe: "@:general.unlink"
+        obico: "@:general.unlink"
         other: "@:general.remove"
     remote_interface_exists:
       title: 已偵測到遠端連線
       body:
-        oe: 這台列印機已經與 OctoEverywhere 連結以進行遠端存取。請先解除連結後再繼續。
-        obico: 這台列印機已經與 Obico 連結以進行遠端存取。請先解除連結後再繼續。
-        other: 此列印機已經建立遠端連線。請在繼續之前先移除該連線。
+        oe: 這台印表機已經與 OctoEverywhere 連結以進行遠端存取。請先解除連結後再繼續。
+        obico: 這台印表機已經與 Obico 連結以進行遠端存取。請先解除連結後再繼續。
+        other: 此印表機已經建立遠端連線。請在繼續之前先移除該連線。
     remote_interface_removed:
       title: 遠端連線已移除！
-      body: 請確保儲存列表機設置以套用變更。
+      body: 請儲存印表機設定以套用變更。
     remote_interface_added:
       title:
         oe: 已與 OctoEverywhere 連結。
         obico: 已與 Obico連結。
         other: 遠端連線已增加。
-      body: 請確認儲存列表機設置以套用變更。
+      body: 請儲存印表機設定以套用變更。
     wifi_access_warning:
       title: WiFi資訊不可用
+      subtitle: |-
+        請允許 Mobileraker 存取位置，以取得目前的 Wi-Fi 名稱，判斷是否需要遠端連線。
     local_ssid:
+      add_current: 加入目前的 Wi-Fi
+      add_manually: 輸入名稱
+      already_added: '清單中已有「{}」。'
+      too_long: Wi-Fi 名稱最多 {} 位元組。
+      group_note: 在這些網路上會直接連上印表機，其他網路則使用遠端連線。
       section_header: 智慧切換
       no_ssids: 未加入 WiFi 名稱！
       helper: 智慧切換可讓 App 根據目前的 WiFi 自動在區域與遠端連線之間切換。
@@ -630,46 +1131,70 @@ pages:
         label: WiFi 名稱 (SSID)
         quick_add_hint: '提示：要快速加入目前的 WiFi 名稱，長按打開此對話框的按鈕。'
       error_fetching_snackbar:
-        title: 獲取 WiFi 名稱時發生錯誤！
+        title: 取得 WiFi 名稱時發生錯誤！
         body: 請確保app已獲得必要的權限來存取裝置的 WiFi 狀態。
     temp_ordering:
       title: 溫度感測器介面順序
       helper: 更改儀表板上溫度感測器的順序。
+      empty_title: 沒有可排序的感測器
+      empty_body: 加熱器與溫度感測器來自印表機的 Klipper 設定。
     fan_ordering:
       title: 風扇介面順序
       helper: 變更儀表板上風扇的排列順序
+      empty_title: 沒有可排序的風扇
+      empty_body: 風扇來自印表機的 Klipper 設定。
     misc_ordering:
       title: 雜項元素界面順序
       helper: 更改儀表板上雜項元素的順序。
+      empty_title: 沒有可排序的輸出
+      empty_body: LED、輸出腳位及耗材感測器來自印表機的 Klipper 設定。
+    power_ordering:
+      title: 電源裝置
+      empty_title: 無電源裝置
+      empty_body: 電源裝置來自 moonraker.conf 的 [power] 區段。
     settings_imported:
       title: 設定已匯入！
       message: 已套用所選設定。請記得儲存變更。
+  printer_groups:
+    title: 印表機群組
+    create_title: 新增印表機群組
+    edit_title: 編輯印表機群組
+    empty_hint: 尚無印表機群組。點選「＋」建立群組，即可在多機列印時一鍵選取。
+    no_printers: 無印表機
+    name_field_label: 群組名稱
+    presets_title: 預設組
+    select_machines_hint: 選取要加入此群組的印表機。
+    delete_dialog:
+      title: 刪除印表機群組
+      body: |-
+        確定要刪除印表機群組「{}」嗎？
   printer_add:
     steps:
       mode: 模式
       input: 輸入
       test: 測試
       done: 完成
-    title: 新增列印機
-    initial_name: 我的列印機
+    title: 新增印表機
+    initial_name: 我的印表機
     select_mode:
       title: '選擇輸入模式：'
-      body: 如果您是新手，建議使用簡易模式。然而如果您有經驗並需要使用自訂標頭、憑證等，則可以選擇進階模式。請記住，您選擇的模式不會影響應用程式本身，但它會決定如何驗證和顯示輸入，以及在加入機器時可用的選項。
+      body: 初次使用建議選簡易模式。若需自訂標頭或憑證，請選進階模式。模式只影響新增印表機時的輸入驗證、顯示方式與可用選項。
       simple: 簡易
       advanced: 進階
       add_via_oe: 一鍵設定OctoEverywhere
       add_via_obico: 一鍵設定Obico
     simple_form:
       hint_title: 提示－簡易模式
-      hint_body: 簡易模式允許您輸入主機和連接埠。如果您需要自訂路徑、標頭、憑證或其他設置，請切換到進階模式。
-      url_hint: 列印機的IP或主機名稱
+      hint_body: 簡易模式允許你輸入主機和連接埠。如果你需要自訂路徑、標頭、憑證或其他設定，請切換到進階模式。
+      url_hint: 印表機 IP 或主機名稱
     advanced_form:
       hint_title: 提示－進階模式
-      hint_body: 請注意，在進階模式下，大多數驗證已被停用。請確保您輸入的 URL 是有效的。
+      hint_body: 請注意，在進階模式下，大多數驗證已被停用。請確保你輸入的 URL 是有效的。
       http_helper: 請輸入 Moonraker 的 HTTP 端點
       ws_helper: 可選的，Moonraker 的 WebSocket 端點
       section_security: 安全性
       section_headers: HTTP－標頭
+      empty_headers: 未設定額外標頭。一般不需要設定。
     test_connection:
       section_connection: 連線資料
       ws_url_label: 生成的 WebSocket URL
@@ -677,39 +1202,202 @@ pages:
       section_test: 連線測試
       http_label: Http端點－測試
       ws_label: Webscoket端點－測試
-      awaiting: 等待結果...
+      awaiting: 等待結果…
       continue: 繼續
       continue_anyway: 仍然繼續
-      proceed_warning: "看起來應用程式無法連接到機器。這可能是因為您與機器不在同一個網路上，或是您沒有必要的權限來存取它。儘管您可以選擇繼續加入機器，但請注意無法保證它會正確連接。請小心操作。\n\n\n\n\n\n\n"
+      proceed_warning: 無法連上印表機。請確認裝置與印表機在同一網路，且你有存取權限。你仍可新增印表機，但可能無法連線。
       button: 測試連線
     confirmed:
-      title: 列印機 {} 已加入！
+      title: 印表機 {} 已加入！
       to_dashboard: 到儀表板
   console:
-    title: 控制台
-    card_title: GCode控制台
-    no_entries: 找不到緩存的命令
-    fetching_console: "@:general.fetching 控制台項目…"
+    title: 主控台
+    card_title: G-Code 主控台
+    no_entries: 找不到快取的指令
+    fetching_console: "@:general.fetching 主控台項目…"
     macro_suggestions: G-Code建議
     no_suggestions: 找不到建議
     command_input:
-      hint: 輸入控制台命令
+      hint: 輸入主控台指令
     provider_error:
-      title: 獲取控制台資料時發生錯誤
-      body: 嘗試獲取控制台資料時發生錯誤，請稍後再試！
+      title: 取得主控台資料時發生錯誤
+      body: 嘗試取得主控台資料時發生錯誤，請稍後再試！
+  history:
+    title: 列印紀錄
+    search_hint: 搜尋列印紀錄
+    stats:
+      prints: 列印次數
+      print_time: 列印時間
+      filament: 耗材
+      longest_print: 最長時間
+    filter:
+      all: 全部
+      completed: 已完成
+      unfinished: 未完成
+    sort_by:
+      date: 日期
+      print_duration: 列印時間
+      filament_used: 耗材用量
+    day_prints:
+      one: "列印 {} 次"
+      other: "列印 {} 次"
+    earlier_attempts:
+      one: "另有 {} 次嘗試"
+      other: "另有 {} 次嘗試"
+    status:
+      completed: 已完成
+      cancelled: 已取消
+      in_progress: 列印中
+      error: 失敗
+      klippy_shutdown: Klipper 已停機
+      klippy_disconnect: Klipper 已中斷連線
+      server_exit: Moonraker 已重新啟動
+      interrupted: 已中斷
+    actions:
+      print_again: 重新列印
+      open_file: 顯示檔案詳細資料
+      remove: 移除紀錄
+    file_deleted: 檔案已刪除
+    remove_dialog:
+      title: 要移除紀錄嗎？
+      body: 將移除「{}」的列印紀錄，檔案會保留。
+    remove_failed: 無法移除此筆列印紀錄。
+    empty: 尚無列印紀錄。開始列印後就會顯示在這裡。
+    empty_filter: 找不到符合的列印紀錄。
+    loading_more: 正在載入較早的紀錄…
+    load_more_failed: 無法載入較早的紀錄。
+    end_reached: 沒有更早的紀錄
+    detail_pane_hint: 選取列印紀錄即可查看詳細資料
+    details:
+      title: 列印詳細資料
+      started: 開始時間
+      ended: 結束時間
+      total_time: 總時間
+      file_prints: 此檔案的列印紀錄
+      file_prints_completed: "已完成 {}／{} 次"
+    provider_error:
+      title: 無法取得列印紀錄
+      body: 請確認 Moonraker 已啟用 history 元件。
+  updates:
+    title: 更新管理員
+    system_packages: 系統套件
+    check_for_updates: 檢查更新
+    check_failed: 無法檢查更新
+    update: 更新
+    update_all: 全部更新
+    update_all_one_tap: 一鍵全部更新
+    update_all_hint: 贊助者專屬功能。你仍可免費逐項更新。
+    recover: 修復…
+    packages:
+      one: "{} 個系統套件"
+      other: "{} 個系統套件"
+    packages_short:
+      one: "{} 個套件"
+      other: "{} 個套件"
+    no_packages: 沒有需要更新的套件
+    show_packages: 顯示套件
+    commits_behind:
+      one: "落後 {} 筆提交"
+      other: "落後 {} 筆提交"
+    more_commits:
+      one: "另有 {} 筆提交"
+      other: "另有 {} 筆提交"
+    more_packages:
+      one: "另有 {} 項"
+      other: "另有 {} 項"
+    github_rate: "GitHub API：本小時剩餘 {}／{} 次查詢"
+    summary:
+      available:
+        one: "有 {} 項更新"
+        other: "有 {} 項更新"
+      up_to_date: 已全部更新
+      up_to_date_body: 所有軟體都是最新版本。
+    sections:
+      attention: 需要處理
+      available: 有可用更新
+      up_to_date: 已是最新版本
+    printing:
+      title: 列印期間暫停更新
+      body: 列印完成前，Moonraker 會暫停更新與檢查。你仍可查看所有項目。
+    busy:
+      title: 更新中
+      body: 請等更新完成再開始下一項。
+      show_log: 顯示紀錄
+    issue:
+      corrupt:
+        title: 儲存庫已損毀
+        body: 本機儲存庫已損毀，無法更新。強制修復會刪除並重新複製儲存庫。
+      dirty:
+        title: 偵測到本機變更
+        body: 儲存庫檔案已變更，Moonraker 無法更新。一般修復會重設這些檔案。
+      invalid:
+        title: 已停用更新
+        body: Moonraker 偵測到此軟體有問題，已停止更新。
+      error:
+        title: 上次更新失敗
+        body: Moonraker 回報此軟體發生錯誤。
+    sudo:
+      title: 需要 sudo 密碼
+      body: 請輸入 sudo 密碼，讓 Moonraker 繼續執行。
+      enter: 輸入
+    actions:
+      update: 更新
+      refresh: 檢查更新
+      rollback: 還原舊版
+      recover: 修復…
+      open_repo: 在 GitHub 開啟
+    rollback_dialog:
+      title: "要將 {} 還原至舊版嗎？"
+      body: "{} 將還原至上次更新前的版本 {}。"
+    not_configured:
+      title: 尚未設定更新管理員
+      body: 請在 moonraker.conf 加入 [update_manager] 區段，即可在此管理更新。
+    detail_pane_hint: 無資料可顯示
+    details:
+      installed: 已安裝版本
+      available: 可用版本
+      rollback_version: 可還原版本
+      source: 來源
+      changelog: 更新紀錄
+    provider_error:
+      title: 無法取得更新資訊
+      body: 無法讀取更新管理員，請稍後再試。
   overview:
     title: 總覽
-    fetching_machines: "@:general.fetching 機器…"
-    no_entries: 未找到機器
-    add_machine: 加入機器
+    fetching_machines: "@:general.fetching 印表機…"
+    no_entries: 找不到印表機
+    add_machine: 新增印表機
+    group_actions:
+      title: 群組操作
+      preheat: 群組預熱
+      console: 群組主控台
+      pick_group: 選擇群組
+    group_preheat:
+      pick_preset: 選擇預設組
+      confirm_title: 群組預熱
+      confirm_body: "要將預設組「{}」（擠出機 {} °C、熱床 {} °C）套用至「{}」的所有印表機嗎？"
+      summary: "已向 {}／{} 台印表機傳送預熱指令。"
+    group_console:
+      empty: 主控台尚無輸出。
+      command_hint: 傳送指令給群組中的所有印表機…
+      settings:
+        title: 群組主控台設定
+        indicator_title: 印表機標籤
+        indicator_subtitle: 顯示在各台印表機的輸出旁。
+        indicator_name: 印表機名稱
+        indicator_name_desc: 在 Mobileraker 設定的印表機名稱。
+        indicator_ip_full: 完整 IP／主機名稱
+        indicator_ip_full_desc: 印表機的完整位址，例如 192.168.1.42。
+        indicator_ip_short: IP 末段
+        indicator_ip_short_desc: 僅顯示最後一組數字，例如 42。
   markdown:
     loading: "@:general.loading {}…"
-    error: 嘗試獲取 {} 時發生錯誤；
+    error: 嘗試取得 {} 時發生錯誤；
     open_in_browser: 在瀏覽器中開啟 @:pages.faq.title
   faq:
-    title: FAQ
+    title: 常見問題
   changelog:
-    title: 變更紀錄
+    title: 更新紀錄
   paywall:
     benefits:
       title: 贊助者功能
@@ -720,10 +1408,14 @@ pages:
         title: 贊助者主題
         subtitle: 使用 Material 3 的專屬主題
         detail: 體驗使用 Material 3 設計的進階外觀，具備動態色彩調整與強化的視覺元素。
+      theme_editor_perk:
+        title: 主題編輯器
+        subtitle: 打造專屬主題
+        detail: 用主題編輯器設計並套用喜歡的配色與樣式。
       contact_perk:
         title: 聯繫開發者
         subtitle: 輕鬆聯繫開發者！
-        detail: 獲得優先支援與功能需求建議的直接管道，確保您的回饋能協助塑造 Mobileraker 的未來。
+        detail: 獲得優先支援與功能需求建議的直接管道，確保你的回饋能協助塑造 Mobileraker 的未來。
       notification_perk:
         title: 快照通知
         subtitle: 狀態通知包含攝影機快照
@@ -739,91 +1431,227 @@ pages:
       unlimited_printers_perk:
         title: 無限數量的印表機
         subtitle: 使用 Mobileraker 控制不限數量的印表機！
-        detail: 無限擴展您的列印作業－完美適用於管理家用實驗室或列印農場中的多台印表機。
-        short: 擴展您的作業規模
+        detail: 無限擴展你的列印作業－完美適用於管理家用實驗室或列印農場中的多台印表機。
+        short: 擴展你的作業規模
       printer_theme_perk:
         title: 印表機專屬主題
         subtitle: 為每台印表機選擇不同的主題！
-        detail: 透過為每台印表機分配獨特的主題來打造個人化體驗，讓您一眼就能區分不同的機器。
+        detail: 為各台印表機設定不同主題，方便辨識。
       custom_dashboard_perk:
         title: 自訂儀表板
         subtitle: 隨心所欲自訂儀表板！
-        detail: 透過按照您的需求排列小工具與控制項來建立理想的工作流程，將最重要的資訊觸手可及。
-        short: 您的完美工作流程
+        detail: 透過按照你的需求排列小工具與控制項來建立理想的工作流程，將最重要的資訊觸手可及。
+        short: 你的完美工作流程
       full_file_management_perk:
         title: 完整檔案管理
         subtitle: 解鎖 Mobileraker 完整的檔案管理能力！
-        detail: 透過進階管理功能完全掌控您的列印檔案，包含組織、上傳及維護您的列印庫。
+        detail: 透過進階管理功能完全掌控你的列印檔案，包含組織、上傳及維護你的列印庫。
       ad_free_perk:
         title: 無廣告體驗
         subtitle: 享受無廣告的 Mobileraker 體驗！
-        detail: 專注於您的列印作業，清爽、無干擾的介面讓內容成為核心焦點。
+        detail: 專注於你的列印作業，清爽、無干擾的介面讓內容成為核心焦點。
         short: 全神貫注
       spoolman_perk:
         title: Spoolman 介面
-        subtitle: 使用 Spoolman 管理您的耗材捲
-        detail: 透過整合的 Spoolman 支援，完美追蹤您的耗材庫存——在列印時同步監測每捲耗材的使用量、成本及剩餘量，讓材質管理變得輕鬆省力。
+        subtitle: 使用 Spoolman 管理你的耗材捲
+        detail: 整合 Spoolman，列印時可追蹤每卷耗材的用量、成本與剩餘量。
+      fleet_print_perk:
+        title: 多機列印
+        subtitle: 同時傳送列印工作到多台印表機
+        detail: 一鍵將工作送到所有印表機，適合列印農場或多機作業。
+      printer_groups_perk:
+        title: 印表機群組
+        subtitle: 儲存常用的印表機組合
+        detail: 為印表機分組命名，多機列印時即可一鍵選取，方便重複列印同一檔案。
+      gcode_preview_perk:
+        title: G-Code 預覽
+        subtitle: 列印前及列印中都能逐層查看
+        detail: 以 2D 或 3D 逐層預覽，並即時追蹤列印進度，及早發現問題，減少耗材浪費。
+      graph_perk:
+        title: 溫度紀錄
+        subtitle: 查看所有加熱器與感測器的圖表
+        detail: 追蹤加熱器、風扇與感測器的歷史數據，方便調整 PID 並及早發現零件異常。
+      update_manager_perk:
+        title: 進階更新管理員
+        subtitle: 一鍵全部更新，必要時可還原舊版
+        detail: 一鍵更新 Klipper、Moonraker 與所有擴充功能。更新有問題時可還原舊版。
+      mmu_perk:
+        title: MMU 控制
+        subtitle: 用 App 操作多材料單元
+        detail: 用手機選擇工具、進退料，並管理 Happy Hare MMU 的進料通道。
       advanced_perk:
         title: 進階控制
         short: 完整功能
     tipping:
       title: 請我喝杯咖啡
       subtitle: "想表達額外的感謝？透過小禮物支持未來的開發："
-      subtitle_supporter: "想支持持續開發？考慮在您的訂閱中加入小額贊助。"
+      subtitle_supporter: "想支持持續開發？考慮在你的訂閱中加入小額贊助。"
       disclaimer: 贊助包無法退款，且不會提供任何額外功能。
       other_btn: 其他金額
-      divider: 或表達您的心意
+      divider: 或表達你的心意
     sup_origin_warning:
       title: 跨平台訂閱
-      subtitle: 您目前是贊助者，但您的贊助資格是在其他平台購買的！您仍可使用所有進階功能，但無法在此管理您的訂閱！
+      subtitle: 你目前是贊助者，但你的贊助資格是在其他平台購買的！你仍可使用所有進階功能，但無法在此管理你的訂閱！
     header:
       rating: "{} 於 {}"
       open_core: 開放核心
       amnt_users: "{} 位使用者"
       active_dev: 持續開發中
     manage_view:
-      title: 感謝您的支持！
-      subtitle: 您正協助讓 Mobileraker 變得更好，同時享受進階功能與無廣告體驗。感謝您成為創客社群的一員！
-      offering_title: 更改您的贊助者方案
+      title: 感謝你的支持！
+      subtitle: 你正協助讓 Mobileraker 變得更好，同時享受進階功能與無廣告體驗。感謝你成為創客社群的一員！
+      offering_title: 更改你的贊助者方案
       cancel_btn: 取消訂閱
+    status:
+      plan:
+        lifetime: 終身贊助者
+        monthly: 月繳贊助者
+        yearly: 年繳贊助者
+        subscription: 贊助者
+        promotional: 贊助者
+        unknown: 贊助者
+      since: 自 {} 起贊助
+      no_expiry: 永久有效
+      renews_on: 將於 {} 續訂
+      ends_on: 將於 {} 到期
+      trial_until: 免費試用至 {}
+      thanks: 感謝你支持 Mobileraker 獨立開發！已解鎖所有贊助者功能。
+      new_perks:
+        one: '新增 {} 項'
+        other: '新增 {} 項'
+      perks_active:
+        one: '已解鎖 {} 項贊助者功能'
+        other: '已解鎖 {} 項贊助者功能'
+      manage: 管理訂閱
+      billing_issue:
+        title: 付款失敗
+        body: 上次續訂扣款失敗。請更新付款方式，以保留贊助者功能。
+      extra_subscription:
+        plan:
+          monthly: 月繳訂閱仍有效
+          yearly: 年繳訂閱仍有效
+          subscription: 訂閱仍有效
+        body: 你已永久解鎖所有功能。可保留訂閱以支持開發，也可隨時取消。
+        other_store: 已在 {} 購買。請使用支援該商店的裝置管理訂閱。
+        billing_issue: 付款失敗。請更新付款方式或取消訂閱。
+      store:
+        app_store: App Store
+        mac_app_store: Mac App Store
+        play_store: Google Play
+        amazon: Amazon Appstore
+        web: 網頁
+      sale:
+        title: 終身方案特價中
+        body: 一次付款，永久解鎖所有贊助者功能。原訂閱不會自動終止，購買後請記得取消。
+        button: 以 {} 購買終身方案
+    perk_groups:
+      new: 新增功能
+      new_badge: 新功能
+      monitoring: 監控
+      printing: 列印與檔案
+      printers: 多機管理
+      look: 個人化外觀
+      extras: 其他功能
+    perk_where:
+      title: 功能位置
+      custom_dashboard:
+        path: "儀表板 › 長按空白處"
+        note: "新增、移動卡片或調整大小，再儲存版面配置。"
+      unlimited_printers:
+        path: "選單 › 管理印表機 › 新增印表機"
+      ad_free:
+        path: "整個 App"
+      notification:
+        path: "設定 › 通知"
+        note: "印表機須安裝 Mobileraker Companion。"
+      theme:
+        path: "設定 › 外觀 › 介面主題"
+      theme_editor:
+        path: "設定 › 外觀 › 自訂主題"
+      printer_theme:
+        path: "選單 › 印表機名稱旁的齒輪 › 主題"
+      webrtc:
+        path: "選單 › 印表機名稱旁的齒輪 › 攝影機"
+        note: "將攝影機服務設為 WebRTC。"
+      job_queue:
+        path: "檔案 › G-Code 檔案旁的 ⋯ › 加入列印佇列"
+        note: "從儀表板的選單開啟列印佇列。"
+      spoolman:
+        path: "選單 › Spoolman"
+        note: "印表機須安裝 Spoolman。"
+      full_file_management:
+        path: "檔案 › 檔案或資料夾旁的 ⋯"
+      fleet_print:
+        path: "檔案 › G-Code 檔案旁的 ⋯ › 多機列印"
+        note: "至少需要兩台印表機。"
+      printer_groups:
+        path: "選單 › 管理印表機 › 印表機群組"
+      gcode_preview:
+        path: "檔案 › G-Code 檔案旁的 ⋯ › 預覽"
+        note: "也可新增至儀表板作為卡片。"
+      graph:
+        path: "儀表板 › 點選溫度卡片上的圖表"
+      update_manager:
+        path: "選單 › 更新管理員"
+      mmu:
+        path: "儀表板 › MMU 卡片"
+        note: "僅在使用 Happy Hare 的印表機上顯示。"
+    perk_sheet:
+      open: 帶我前往
+    support_more:
+      title: 加碼贊助
+      switch_title: 改用終身方案
+      switch_subtitle: 一次付款，永久解鎖所有贊助者功能
+      all_plans: 所有方案
+      subscription_title: 按月或按年贊助
+      subscription_subtitle: 已擁有所有功能，不會再解鎖新功能
+      subscription_hint: 你已永久解鎖所有贊助者功能。額外訂閱僅用於支持後續開發，可隨時取消。
+    feature_view:
+      eyebrow: 贊助者功能
+      title: 解鎖 {}
+      also_included: 另含
+      see_all: 查看全部
+      see_plans: 查看方案
     subscribe_view:
       title: 成為Mobileraker支持者！
-      subtitle: Mobileraker 受到創客社群的啟發，為 Klipper 提供快速且可靠的行動裝置使用者介面。雖然核心功能維持免費使用，但贊助者可享有進階功能與無廣告的體驗。
-      offering_title: 選擇您的贊助方案
+      subtitle: Mobileraker 由創客社群啟發，提供快速可靠的 Klipper 行動介面。核心功能免費，贊助者另享進階功能與無廣告體驗。
+      offering_title: 選擇你的贊助方案
     supporter_tier_list:
       error_title: 載入支持者等級時發生錯誤！
-      error_body: 抱歉，發生非預期的錯誤。無法載入贊助者等級資訊。請稍後再試！
+      error_body: 發生非預期的錯誤。無法載入贊助者等級資訊。請稍後再試！
     contact_dialog:
       title: 聯繫開發者
       body: |-
-        Mail: {}
-        Discord: {}
+        電子郵件：{}
+        Discord：{}
     title: 支持開發者！
-    calling_store: 處理請求中...
+    calling_store: 處理請求中…
     promo_title: 促銷方案
     free_phase: 前 {} 免費
     intro_phase: "享受 {} {} 的折扣"
     iap_offer: "原價的 {} 折扣"
-    trial_disclaimer: 在免費試用結束之前，您不會被收費，並且您可以隨時取消訂閱。
-    subscription_disclaimer: 訂閱將自動續訂，您可以隨時取消。
+    trial_disclaimer: 在免費試用結束之前，你不會被收費，並且你可以隨時取消訂閱。
+    subscription_disclaimer: 訂閱將自動續訂，你可以隨時取消。
     restore_sign_in: 恢復/登入
+    terms_of_use: 使用條款
+    privacy_policy: 隱私權政策
     loading:
       title: 正在載入贊助方案
     services_unavailable:
       title: "{} 帳號登入不可用"
-      description: "此裝置尚未安裝或設定 {}。如果您擁有進階帳號，仍可透過手動登入存取。"
+      description: "此裝置尚未安裝或設定 {}。如果你擁有進階帳號，仍可透過手動登入存取。"
       solutions_title: 可能的解決方案
-      install_services: "從您的應用程式商店安裝 {}"
+      install_services: "從你的App商店安裝 {}"
       update_services: "若已安裝，請更新 {}"
-      manual_signin: 若您在其他地方取得贊助者資格，請手動登入
+      manual_signin: 若你在其他地方取得贊助者資格，請手動登入
       signin_btn: 登入
       retry_btn: 重試連線
       github_btn: 在 GitHub 上提供支援
     fetch_error:
       title: 無法載入贊助者等級資訊
       description: 我們在載入贊助者等級資訊時遇到問題。這可能是由於網路連線或伺服器問題造成的。
-      what_to_try: 您可以嘗試的做法
-      check_connection: 請檢查您的網路連線
+      what_to_try: 你可以嘗試的做法
+      check_connection: 請檢查你的網路連線
       wait_retry: 請稍等片刻後再試一次
       try_later: 如果問題持續發生，請稍後再試
       try_again_btn: 重試
@@ -833,32 +1661,35 @@ pages:
     title: 工具
   beltTuner:
     title: 皮帶調整器
-    description: 確保皮帶張力適當對於3D列印機的最佳性能至關重要。不正確的張力，無論是過緊還是過鬆，都可能導致機械故障、過早磨損以及影響列印質量。提供的張力值僅作為參考點；然而，建議查閱製造商的建議，以獲取針對您的列印機型號的具體指南。調整應基於這些建議以及個別列印機的需求和狀況進行。
-    beltType: '選擇您的皮帶類型：'
+    description: 皮帶過緊或過鬆都可能造成機械故障、加速磨損並影響列印品質。此處的張力值僅供參考，請依原廠建議、機型與實際狀況調整。
+    beltType: '選擇你的皮帶類型：'
     target: '目標：{} Hz於 {} mm'
     permissionWarning:
       title: 需要麥克風權限
+      subtitle: |-
+        皮帶調音器會用手機麥克風分析皮帶振動頻率。
   spoolman:
+    detail_pane_hint: 選取項目即可查看詳細資料
     title: Spoolman
-    not_available: "Spoolman 在這台列印機上不可用。\n請確保 Spoolman 已經安裝並啟用在您的列印機上。"
+    not_available: "Spoolman 在這台印表機上不可用。\n請確保 Spoolman 已經安裝並啟用在你的印表機上。"
     learn_more: 若要了解更多關於 Spoolman 及如何安裝，請造訪該專案的
     learn_more_link: GitHub頁面。
     no_spools: 找不到料盤！
     no_filaments: 找不到耗材！
-    no_vendors: 未找到製造商！
+    no_vendors: 找不到製造商！
     error_loading_spools: 載入料盤資料錯誤
     error_loading_filaments: 進料時發生錯誤
     spoolman_actions:
       activate: "@:general.activate"
       deactivate: 未使用
-      clone: 建立副本
+      clone: 複製
       edit: "@:general.edit"
       archive: 封存
       unarchive: 解除封存
-      adjust: 調整耗材量
+      adjust: 調整料盤耗材量
       share_qr: 分享QR碼
       delete: "@:general.delete"
-      add_spool: 新增線盤
+      add_spool: 新增料盤
       add_filament: 新增耗材
     create:
       success:
@@ -868,25 +1699,25 @@ pages:
           other: 已成功建立 {}。
       error:
         title: 建立 {} 時發生錯誤！
-        message: 未預期的錯誤，請稍後再試。
+        message: 發生未預期的錯誤，請稍後再試。
     update:
       success:
         title: "已更新 {}！"
         message: 已成功更新 {}。
       error:
         title: 更新 {} 時發生錯誤！
-        message: 未預期的錯誤，請稍後再試。
+        message: 發生未預期的錯誤，請稍後再試。
       no_changes:
         title: 沒有進行任何變更！
         message: 未對 {} 進行任何變更。
     delete:
       confirm:
-        title: 要刪除 {} 嗎？
+        title: 要刪除「{}」嗎？
         body: |-
-          您即將刪除 {}。
+          你即將刪除 {}。
           此操作無法撤銷。
 
-          請確認您的操作。
+          請確認你的操作。
       success:
         title: "已刪除 {} ！"
         message:
@@ -894,10 +1725,10 @@ pages:
           other: 已成功刪除 {}。
       error:
         title: 刪除 {} 時發生錯誤！
-        message: 未預期錯誤，請稍後再試。
+        message: 發生未預期的錯誤，請稍後再試。
     spool:
-      one: 線盤
-      other: 線盤
+      one: 料盤
+      other: 料盤
     filament:
       one: 耗材
       other: 耗材
@@ -914,7 +1745,7 @@ pages:
       density: 密度
       diameter: 線徑
       weight: 重量
-      spool_weight: 線盤空重
+      spool_weight: 空盤重
       article_number: 商品條碼
       first_used: 首次使用
       last_used: 上次使用
@@ -938,26 +1769,78 @@ pages:
       info_card: 製造商資訊
     filament_details:
       info_card: 耗材資訊
+    tags:
+      title: NFC 標籤
+      link: 連結標籤
+      unlink: 解除連結
+      empty: 尚未連結標籤。連結貼紙或料盤自帶的標籤後，手機靠近即可查找。
+      added: 已連結 {}
+      scan:
+        title: 掃描標籤
+        hint: 請將標籤靠近手機背面。
+        ios_hint: 請將 iPhone 靠近標籤。
+        disabled: NFC 已關閉。請在系統設定中開啟後再掃描。
+      linked: 已連結標籤
+      unlinked: 已解除標籤連結
+      error: '無法更新標籤：{}'
+      move:
+        title: 標籤已在使用中
+        spool: '此標籤已連結料盤 #{}（{}）。要改連結到這裡嗎？'
+        filament: '此標籤已連結耗材 {}。要改連結到這裡嗎？'
+        unknown: 此標籤已連結其他料盤或耗材。要改連結到這裡嗎？
+        action: 移動
+      unlink_confirm:
+        title: 要解除標籤連結嗎？
+        body: 掃描 {} 將無法再找到此{}。
+    filters:
+      title: 篩選
+      show_archived: 顯示已封存項目
+      hide_archived: 隱藏已封存項目
+      clear: 清除篩選條件
+    sort_by:
+      spool_count: 料盤數量
+    groups:
+      group_by: 分組依據
+      by:
+        filament: 耗材
+        location: 位置
+        vendor: 製造商
+        material: 材質
+        none: 不分組
+      no_location: 未指定位置
+      no_vendor: 未指定製造商
+      no_material: 未指定材質
+      spools:
+        one: '{} 個料盤'
+        other: '{} 個料盤'
+      in_use: '使用中：{}'
+      last_used: '上次使用：{}'
+      never_used: 從未使用
+      no_spools: 無料盤
+      unused_identical:
+        one: '{} 個未使用 · 每個 {}'
+        other: '{} 個未使用 · 每個 {}'
+      load_more: '顯示更多（剩餘 {} 個）'
     spool_details:
-      page_title: 線盤 {}
-      info_card: 線盤資訊
-      set_active: 將其設為目前使用的線盤
+      page_title: 料盤 {}
+      info_card: 料盤資訊
+      set_active: 將其設為目前使用的料盤
       archived_warning:
-        title: 線盤已封存
-        body: 此線盤已封存，無法用於新的列印。
+        title: 料盤已封存
+        body: 此料盤已封存，無法用於新的列印。
       alternative_spool:
-        title: 替代線盤
+        title: 替代料盤
         same_filament: 相同耗材
         same_material: 相同製造商
     spool_form:
-      create_page_title: 建立線盤
-      update_page_title: 編輯線盤
+      create_page_title: 建立料盤
+      update_page_title: 編輯料盤
       helper:
-        price: "@:pages.spoolman.filament_form.helper.price 如果未設定，則預設為線材的價格。"
-        initial_weight: "@:pages.spoolman.filament_form.helper.initial_weight 如果未設定，則預設為線材的重量。"
+        price: "@:pages.spoolman.filament_form.helper.price 如果未設定，則預設為耗材的價格。"
+        initial_weight: "@:pages.spoolman.filament_form.helper.initial_weight 如果未設定，則預設為耗材的重量。"
         empty_weight: "@:pages.spoolman.filament_form.helper.empty_weight 如果未設定，則預設為耗材或製造商的料盤重量"
         used_weight: 已使用的耗材重量。若為 0 克，則表示該料盤尚未使用
-        location: 您存放此線盤的位置。
+        location: 你存放此料盤的位置。
         lot_number: 批次編號。用於確保大量列印時顏色一致。
     filament_form:
       create_page_title: 建立耗材
@@ -965,16 +1848,24 @@ pages:
       helper:
         price: 整捲耗材的價格。
         initial_weight: 這是整捲耗材的淨重，排除料盤的重量。通常會標示在包裝上。
-        empty_weight: 空線盤的重量。
+        empty_weight: 空料盤的重量。
     vendor_form:
       create_page_title: 建立製造商
       update_page_title: 編輯製造商
       helper:
-        empty_weight: 此製造商空線盤的重量。
+        empty_weight: 此製造商空料盤的重量。
   temp_chart:
     title: 溫度圖表
     chart_y_axis: 溫度[°C]
+    load_error:
+      title: 無法載入溫度
+      body: 無法載入此印表機的溫度紀錄。
 components:
+  machine_status:
+    connection_error: 連線失敗
+    klipper_disconnected: Klipper 已中斷連線
+    klipper_error: Klipper 發生錯誤
+    klipper_shutdown: Klipper 已停機
   app_version_display:
     version: '版本：'
     installed_version: '已安裝版本：'
@@ -982,31 +1873,29 @@ components:
     pull_up_idle: 向下拉以重新整理
     pull_down_idle: 下拉以重新整理
   nav_drawer:
-    printer_settings: 列印機設定
-    manage_printers: 管理列印機
-    fetching_printers: "@:general.fetching 列印機…"
+    printer_settings: 印表機設定
+    manage_printers: 管理印表機
+    fetching_printers: "@:general.fetching 印表機…"
     footer: |-
       由 Patrick Schmidt 用 ❤️ 製作
       查看該專案的
   connection_watcher:
     reconnect: 重新連接
-    trying_connect: 嘗試重新連接...
-    trying_connect_remote: 嘗試透過遠端重新連接...
-    server_starting: 伺服器正在啟動...
+    trying_connect: 嘗試重新連接…
+    trying_connect_remote: 嘗試透過遠端重新連接…
+    server_starting: 伺服器正在啟動…
     more_details: 更多詳細資料
     add_printer: |-
-      您好，
-      很高興見到您！
-      為了開始使用，請將一台列印機新增到 Mobileraker。完成這一步後，您就能直接在 Mobileraker 內控制你的列印機了。
-    error_selecting_machine: 切換使用中機器時發生錯誤
+      歡迎使用 Mobileraker！請先新增印表機，即可用手機控制列印。
+    error_selecting_machine: 無法切換印表機
     lost_connection: 與 {} ({}) 的連線中斷。
-    machine_not_reachable: 無法連線至機器！
+    machine_not_reachable: 無法連線至印表機！
     could_not_connect: |-
       無法連線至 {} ({})。
       請檢查印表機是否已開啟，並確認網路連線是否正常。
-    edit_machine_settings: 編輯機器設定
+    edit_machine_settings: 編輯印表機設定
     connection_error_details: 連線錯誤詳細資訊
-    timeout_error: 嘗試連線至機器時發生逾時！請確保您目前的網路環境可以正常存取該機器……
+    timeout_error: 連線逾時。請確認目前的網路能連上印表機。
     octoeverywhere_returned: 'OctoEverywhere 回傳：{}'
     general_connection_error: 連線時發生錯誤，請稍後再試。
     connection_timeout: 連線逾時
@@ -1016,24 +1905,41 @@ components:
     tooltip: 使用OctoEveryWhere！
   supporter_add:
     title: 喜歡Mobileraker嗎？
-    subtitle: 點擊我！了解如何支持開發！
+    subtitle: 點選我！了解如何支持開發！
+  demo_printer:
+    name: 示範印表機
+    try_hint: 手邊沒有印表機？用模擬印表機體驗 Mobileraker。
+    try_button: 試用示範印表機
+    banner_title: 正在使用示範印表機
+    banner_body: 這是 App 內的模擬印表機，操作不會影響實機。可試用標有 PRO 的進階功能。
+    add_own: 新增印表機
+    remove: 移除示範印表機
+    pro_badge: PRO
+    pro_tooltip: 贊助者功能，示範印表機已解鎖
+    webcam: 示範攝影機
   supporter_only_feature:
     dialog_title: 贊助者專屬功能
     button: 成為Mobileraker贊助者
-    webcam: 抱歉，{} 類型的攝影機僅限贊助者使用。作為替代方案，所有使用者皆可使用 Mjpeg 攝影機。
-    printer_add: 您已達到機器上限。只有 Mobileraker 贊助者才能加入超過 {} 台機器。
-    job_queue: 抱歉，工作佇列為贊助者專屬功能。
-    timelaps_share: 抱歉，縮時攝影分享為贊助者專屬功能。
-    printer_theme: 抱歉，印表機特有主題為贊助者專屬功能。
-    spoolman_page: 抱歉，Spoolman頁面為贊助者專屬功能。
-    custom_dashboard: 抱歉，自訂儀表板功能為贊助者專屬功能。
-    full_file_management: 抱歉，完整檔案管理功能(下載、上傳...) 為贊助者專屬功能。
-    gcode_preview: 抱歉，GCode預覽功能為贊助者專屬功能。
-    graph_page: 抱歉，溫度紀錄頁面僅限贊助者使用。
-    snapshot_webcam: 抱歉，通知快照功能僅限贊助者使用。
+    webcam: '{} 類型的攝影機僅供贊助者使用。作為替代方案，所有使用者皆可使用 Mjpeg 攝影機。'
+    printer_add: 已達上限。成為贊助者即可新增超過 {} 台印表機。
+    job_queue: 列印佇列為贊助者專屬功能。
+    timelaps_share: 縮時攝影分享為贊助者專屬功能。
+    printer_theme: 印表機特有主題為贊助者專屬功能。
+    spoolman_page: Spoolman頁面為贊助者專屬功能。
+    custom_dashboard: 自訂儀表板功能為贊助者專屬功能。
+    full_file_management: 完整檔案管理功能(下載、上傳…) 為贊助者專屬功能。
+    fleet_print: 多機列印僅供贊助者使用。
+    printer_groups: 印表機群組僅供贊助者使用。
+    gcode_preview: G-Code預覽功能為贊助者專屬功能。
+    graph_page: 溫度紀錄頁面僅供贊助者使用。
+    snapshot_webcam: 通知快照功能僅供贊助者使用。
+    custom_themes: 用自己的配色和標誌打造專屬主題。
+    update_all: 一鍵全部更新僅供贊助者使用。你仍可免費逐項更新。
+    update_rollback: 還原舊版僅供贊助者使用。
+    mmu: 所有人都能查看 MMU 狀態，僅贊助者可透過 App 操作。
   machine_deletion_warning:
-    title: 刪除機器
-    subtitle: 您似乎不是贊助者。只有贊助者可以擁有超過 {} 台機器。在多餘的機器被移除前，您還有 {} 天的時間。
+    title: 刪除印表機
+    subtitle: 目前未偵測到贊助者資格。僅贊助者可保留超過 {} 台印表機，超出上限的印表機將於 {} 天後移除。
   remote_connection_indicator:
     title: 使用遠端連線！
   web_rtc:
@@ -1046,26 +1952,28 @@ components:
   gcode_preview:
     layer:
       one: 層數
-      other: 層
+      other: 層數
     move:
       one: 移動
       other: 移動
     downloading:
-      starting: 等待下載以開始...
-      progress: 下載Gcode檔案中({})...
+      starting: 等待下載以開始…
+      progress: 下載Gcode檔案中({})…
+    loading:
+      cache: 正在載入快取的預覽…
     parsing:
-      setting_up: 正在設定 GCode 解析器...
-      progress: 解析Gcode中 ({})...
+      setting_up: 正在設定 G-Code 解析器…
+      progress: 解析Gcode中 ({})…
       canceled: Gcode解析已取消！
       error:
         title: Gcode解析時發生錯誤！
-        body: 嘗試解析 GCode 時發生錯誤。請重試。如果問題持續存在，請在 GitHub 上提交問題並附上 GCode 檔案。
+        body: 無法解析 G-Code，請重試。若問題持續，請至 GitHub 回報並附上 G-Code 檔案。
     error:
       config:
-        title: 獲取列印機配置時發生錯誤！
-        body: 嘗試獲取列印機配置時發生錯誤。請確保列印機可連接，並且 Mobileraker 已經連接到列印機。
+        title: 取得印表機配置時發生錯誤！
+        body: 嘗試取得印表機配置時發生錯誤。請確保印表機可連接，並且 Mobileraker 已經連上印表機。
   gcode_preview_settings_sheet:
-    title: 可視化設置
+    title: 可視化設定
     show_grid:
       title: 顯示格點
       subtitle: 顯示參考格點
@@ -1095,6 +2003,36 @@ components:
     failed:
       title: 廣告無法播放
       subtitle: 廣告收入將支持我們的持續開發
+  coddy_ad:
+    label: 廣告 · Coddy
+    cta: 開始
+    headlines:
+      klipper_python: Klipper 用 Python，換你來學！
+      bugsy_hints: Bugsy 給提示，答案靠你找
+      printer_naps: 印表機休息，換你寫程式
+      beat_slink: 趁熱床還沒熱，打敗 Slink
+      while_printing: 邊列印，邊學寫程式
+      print_done: 列印完成，換你寫程式！
+      own_macros: 寫出自己的巨集
+      first_line: "第一層印好了，來寫第一行程式？"
+      like_a_game: "像玩遊戲一樣學寫程式"
+      for_doers: "為愛動手的你打造"
+      you_said: "說好要開始，就從現在起！"
+      slink_challenge: "Slink 要向你下戰帖"
+      code_makes_perfect: "程式越寫越上手"
+      bugsy_stuck: "寫程式卡關？問問 Bugsy"
+      warm_up: "熱床在暖機，腦袋也來熱身吧！"
+      long_print: "列印要等很久？來堂短課吧！"
+      stop_watching: "別光看，動手寫程式吧！"
+      bugsy_smug: "Bugsy 準備好了，列印還在跑"
+      next_level: "列印完成，下一關：寫程式"
+    about:
+      title: 為什麼會看到這則廣告？
+      revenue: Coddy 用短課程教你寫程式。若你點選廣告後訂閱，Coddy 會將部分收入分給 Mobileraker，支持後續開發。
+      privacy: 點選後會在瀏覽器開啟 Coddy。Mobileraker 不會傳送個人或印表機資料。
+      ad_free: 成為贊助者，移除廣告
+      hide: 隱藏至明天
+      report: 檢舉這則廣告
   machine_card:
     last_activity:
       zero: "最後活動：今天"
@@ -1105,7 +2043,7 @@ components:
     last_seen: 上次連線
     new_print: 新工作
     client_state:
-      disconnected: 機器已斷線
+      disconnected: 印表機已斷線
     job_error_detected: 列印時偵測到錯誤
     klippy_state:
       initializing: 正在初始Klipper…
@@ -1116,6 +2054,7 @@ components:
       unauthorized: 存取遭拒
   tool_channel_selector:
     active_toolhead: 使用中的工具頭
+    active_mmu_tool: 目前的 MMU 工具
     no_tool:
       subtitle: 未選擇工具頭
       action: 點選並選擇一個噴頭
@@ -1126,23 +2065,245 @@ components:
       select_toolhead: 選擇工具頭
       park_toolhead: 停放工具頭
       park_toolhead_desc: 將選取的工具頭停放至原位
+  mmu:
+    title: MMU
+    teaser: 贊助者可在此進料、退料及切換工具
+    too_old:
+      title: 不支援 Happy Hare {}
+      body: 請將 Happy Hare 更新至 {} 以上版本，即可在此查看 MMU。
+    gate: 通道 {}
+    show_unit: 顯示 {}
+    bypass: 旁通
+    tool_on_gate: "{tool} · 通道 {gate}"
+    subtitle:
+      loaded: "{} 已進料"
+      in_path: "{} 已部分進料"
+      loading: "正在進料：{}"
+      unloading: "正在退料：{}"
+      unloaded: 已退料
+      unknown: 耗材位置不明
+      bypass: 旁通
+      units: "{} 個單元"
+    state:
+      idle: 閒置
+      printing: 列印中
+      paused: 已暫停
+      disabled: 已停用
+    action:
+      idle: 閒置
+      loading: 進料中
+      unloading: 退料中
+      selecting: 選擇中
+      homing: 歸位中
+      checking: 正在檢查通道
+      ejecting: 退出中
+      recovering: 復原中
+      formingTip: 料頭成形中
+      cutting: 切料中
+      heating: 加熱中
+      purging: 清料中
+      preloading: 預進料中
+      other: 忙碌中
+    unlock: 解鎖
+    select_tool: 選擇工具
+    actions:
+      check_gates: 檢查所有通道
+      check_gates_hint: 偵測哪些通道有耗材
+      eject: 從通道 {} 退出耗材
+      select_bypass: 選擇旁通
+      home: 選擇器歸位
+      recover: 復原狀態
+      recover_hint: 重新偵測耗材位置
+      endless_spool: 自動續料
+      endless_spool_hint: 耗材用完時，自動切換至同組通道
+      endless_spool_on: 開啟 · {} 組
+      endless_spool_on_single: 開啟 · 1 組
+      endless_spool_on_none: 開啟 · 尚未分組
+      enabled: 已啟用 MMU
+      enabled_hint: 啟用時會重設 MMU 狀態
+      tool_map: 工具與通道對應
+      tool_map_hint: 指定各工具的進料通道
+    confirm:
+      eject_title: "要從通道 {} 退出耗材嗎？"
+      eject_body: MMU 會視需要先退料，再將耗材推出通道，方便取下料盤。
+      eject_action: 退出
+      unload_title: 要在列印暫停時退料嗎？
+      unload_body: 需重新裝入此耗材才能繼續列印。
+      unload_action: 退料
+      mark_empty_title: "要將通道 {} 標為空嗎？"
+      mark_empty_body: Happy Hare 會清除此通道的耗材名稱、材質、顏色與料盤等資料。
+      mark_empty_action: 標為空
+      disable_title: 要停用 MMU 嗎？
+      disable_body: 停用後，Happy Hare 會停止處理工具切換。重新啟用時會重設 MMU 狀態。
+      disable_action: 停用
+    status:
+      title: MMU 狀態
+      nothing_loaded: 尚未進料
+      position: 耗材位置
+      position_hint: 僅顯示此 MMU 配備的感測器。
+      node:
+        gate: 通道
+        encoder: 編碼器
+        buffer: 緩衝器
+        bowden: 導料管
+        extruder: 擠出機
+        gear: 齒輪
+        toolhead: 工具頭
+        nozzle: 噴嘴
+      sensor:
+        detected: 耗材
+        none: 空
+        unknown: 未知
+        failed: 此處發生錯誤
+      gear_engaged: 已嚙合
+      gear_free: 已鬆開
+      selector: 選擇器
+      servo_up: 伺服臂抬起
+      servo_down: 伺服臂放下
+      encoder: 編碼器
+      sync: 同步回饋
+      flow: Flowguard
+      flow_ok: 正常
+      flow_check: 檢查
+      tool_changes: 本次列印的工具切換次數
+    tool_map:
+      title: 工具與通道對應
+      hint: 各工具使用的進料通道
+      hint_slicer: "左側為切片設定顏色，右側為通道實際顏色。"
+      pick_gate: T{} 的通道
+      empty: 空
+      differs: 不符
+      reset: 重設為 1:1
+    endless_spool:
+      title: 自動續料
+      hint: 同組通道互為備援。列印時若耗材用完，MMU 會切換至同組其他通道繼續列印。
+      enabled: 自動續料
+      auto_groups: Happy Hare 會依材質與顏色自動分組（endless_spool_auto_groups），無法在此修改。
+      no_groups: 尚無備援通道。請將至少兩個通道設為同一組。
+      group: 群組 {}
+      alone: 獨立使用
+      gates: 通道 {}
+      section_groups: 群組
+      section_gates: 與其他通道配對
+      pick_group: 通道 {} 所屬群組
+      by_filament: 依耗材分組
+    recovery:
+      title_load: '{} 進料失敗'
+      title_unload: '{} 退料失敗'
+      title_paused: MMU 已暫停
+      title_ok: MMU
+      no_error: MMU 目前無異常。
+      retry: 重試 {}
+      manual: 已手動排除問題？
+      manual_hint: 請告知 MMU 目前的耗材位置。
+      location:
+        unloaded: 已退料
+        inBowden: 在導料管內
+        loaded: 已進料
+      confirm_title: "要將耗材位置設為「{}」嗎？"
+      confirm_body: MMU 會直接採用此位置。若與實際位置不符，下次動作可能磨損耗材或造成卡料。
+      auto: 由 MMU 偵測
+    gate_action:
+      load: 從此通道進料
+      load_hint: "先退出 {}"
+      select: 將選擇器移至此處
+      spool: 更換料盤
+      spool_title: 選擇料盤
+      eject: 退出耗材
+      mark_available: 標為有料
+      edit: 編輯通道
+    gate_sheet:
+      no_spool: 未指定料盤
+      spool_info: "料盤 #{id}"
+      spool_left: "剩餘 {}"
+      change: 變更
+      availability: 供料狀態
+      availability_state:
+        empty: 空
+        available: 有料
+        buffered: 已緩衝
+        unknown: 未知
+      material: 材質
+      name: 名稱
+      color: 顏色
+      temperature: 溫度
+      from_spoolman: 此通道的耗材資料由 Spoolman 提供
+      speed: 進料速度
+      tools: 工具
+      endless_spool_group: 自動續料群組
+      endless_spool_group_value: "{} · 通道 {}"
+      endless_spool_group_none: 獨立使用
+    unit_header: "{name} · 通道 {first}–{last}"
+    unit_header_single: "{name} · 通道 {first}"
+    drawing:
+      selector: SEL
+      hub: HUB
+      prep: P
+      load: L
+      bypass: BYP
+      dryer: "乾燥 {temp}°C {humidity}%RH"
+      espooler:
+        idle: 閒置
+        assist: '↻ 輔助'
+        rewind: '↺ 回捲'
+        empty: 空
+    path:
+      gate: 通道
+      encoder: 編碼器
+      buffer: 緩衝器
+      extruder: 擠出機
+      gear: 齒輪
+      toolhead: 工具頭
+      nozzle: 噴嘴
+      bowden_progress: "導料管 {} %"
+      bowden_progress_short: "{} %"
+      unknown: 位置不明
+    readout:
+      servo: 伺服
+      encoder: "編碼器 {}"
+      sync: "同步 {}"
+      buffer: "緩衝 {} mm"
+      espooler: "續料 {}"
+      flow_ok: 流量正常
+      flow_check: 檢查流量
+      error_load: "進料失敗 {}"
+      error_unload: "退料失敗 {}"
+      error_paused: MMU 已暫停
+      error_sensor: "{} 感測器開路"
+      error_detail: "導料管 {} % · 點一下復原 ›"
+      error_detail_short: "點一下復原 ›"
+  http_headers:
+    invalid_name: 限用英文字母、數字及連字號（-），不可含空格或冒號。
+    duplicate: 已設定此標頭。
+    empty_value: '（空白）'
   segment_form_field:
+    empty: 尚無設定。每個新增的數值都會變成一個按鈕。
     duplicate_error: 已有相同設定值。
+    new_value: 新增步距
+    removed: 已移除 {}
 dialogs:
+  sudo_password:
+    title: sudo 密碼
+    label: 主機使用者的密碼
+    label_user: '「{}」的密碼'
+    helper: 密碼僅傳給 Moonraker，保留至其重新啟動。App 不會儲存密碼。
+    action: 傳送
+    accepted: sudo 密碼已接受
+    failed: sudo 要求失敗
   rate_my_app:
     title: 評價Mobileraker？
-    message: 如果您喜歡 Mobileraker 並希望支持開發，請考慮給 Mobileraker 評分！
+    message: 如果你喜歡 Mobileraker 並希望支持開發，請考慮給 Mobileraker 評分！
   import_setting:
-    fetching: 獲取來源...
-    fetching_error_title: 無法獲取設定
-    fetching_error_sub: 確保其他機器已連接。
+    fetching: 取得來源…
+    fetching_error_title: 無法取得設定
+    fetching_error_sub: 請確認其他印表機已連線。
     select_source: 選擇來源
     select_source_hint: 來源
   create_folder:
     title: 建立資料夾
     label: 資料夾名稱
   delete_folder:
-    title: 您確定嗎？
+    title: 你確定嗎？
     description: |-
       該資料夾中的所有檔案也將被刪除！
 
@@ -1172,42 +2333,42 @@ dialogs:
   exclude_object:
     title: 從列印中排除物件
     label: 要排除的物件
-    confirm_tile_title: 您確定嗎？
+    confirm_tile_title: 你確定嗎？
     confirm_tile_subtitle: 此操作無法還原！
     exclude: 排除
     no_visualization: 沒有可用的視覺化資料！
   ws_input_help:
     title: URL 輸入幫助
     body: |-
-      您可以輸入 IP 地址、URL 或完整的 URI 來指向您的網頁介面，或直接指向由 Moonraker 提供的 WebSocket 實例。
+      可輸入網頁介面的 IP 位址、URL 或完整 URI，也可直接指定 Moonraker 的 WebSocket 位址。
 
       有效範例：
   gcode_params:
-    hint: '提示：如果您想送出具有預設值的巨集，可以長按！'
+    hint: '提示：如果你想送出具有預設值的巨集，可以長按！'
     confirm_title: 執行 {}？
     confirm_body: |-
-      您即將執行巨集“{}”。
+      你即將執行巨集“{}”。
 
-      請確認您的操作。
+      請確認你的操作。
   rgbw:
     recent_colors: 最近使用的顏色
   select_machine:
-    title: 選擇機器
-    active_machine: '使用中的機器：{}'
-    hint: 點擊一台機器將其設為啟用。
+    title: 選擇印表機
+    active_machine: '使用中的印表機：{}'
+    hint: 點選要使用的印表機。
   bed_screw_adjust:
-    title: 床台螺絲調整
-    xy_plane: '列印機X/Y平面：'
+    title: 熱床螺絲調整
+    xy_plane: '印表機X/Y平面：'
     active_screw_title: '使用中的調整螺絲：'
     accept_screw_title: '已接受的調整螺絲：'
-    accept_screw_value: "{} / {}"
-    hint: 如果需要對目前螺絲進行重大調整，請點擊「調整」；否則，請點擊「接受」以繼續。
+    accept_screw_value: "{}／{}"
+    hint: 如果需要對目前螺絲進行重大調整，請點選「調整」；否則，請點選「接受」以繼續。
     adjusted_btn: 已調整
   manual_offset:
     title: "@:general.offset 校準"
     hint_tooltip: Klipper的紙張測試文件
     snackbar_title: 校準完成
-    snackbar_message: 確保通過「儲存配置」操作來永久化偏移量。
+    snackbar_message: 確保透過「儲存配置」操作來永久化偏移量。
   tipping:
     title: 打賞開發者！
     body: 這個打賞僅僅是用來感謝開發者的努力，並不會授予額外的功能。
@@ -1220,13 +2381,17 @@ dialogs:
     value: 標頭值
     value_hint: 標頭的值
   macro_settings:
-    show_for_states: 列印機狀態
+    show_for_states: 印表機狀態
     show_for_states_hint: 選擇應顯示巨集的狀態
     visible: 可見
   extruder_feedrate:
     title: 擠出機速度 [mm/s]
   fan_speed:
     title: 編輯 {} %
+  macro_prompt:
+    fallback_title: 印表機提示
+    snackbar_title: '{} 正在等候輸入'
+    snackbar_action: 切換
   filament_sensor_triggered:
     title: 耗材感測器已觸發
     body: |-
@@ -1234,7 +2399,7 @@ dialogs:
   screws_tilt_adjust:
     title: 螺絲傾斜調整
     base: 基準點
-    hint: "這個對話框幫助您調整床台的螺絲。對於每個螺絲，您將看到需要的調整量，格式為 HH\n，表示時鐘的方向。例如，01:15 表示旋轉一圈再加上一個四分之一圈，按照圖示指示的方向調整。"
+    hint: 請依圖示方向調整各顆熱床螺絲。調整量以 HH:MM 表示，例如 01:15 代表轉一圈又四分之一圈。
   dashboard_page_settings:
     title: 儀表板頁面設定
     icon_label: '為此頁面選擇一個圖示：'
@@ -1245,7 +2410,7 @@ dialogs:
     controls:
       heat_up: 加熱
       change_temp: 變更溫度
-      purge: 沖刷
+      purge: 清料
       repeat_load: 重複裝載
       repeat_unload: 重複退料操作
       repeat_purge: 重複沖刷
@@ -1258,7 +2423,7 @@ dialogs:
         subtitle: 正在加熱至目標溫度
       move:
         title:
-          load: 裝載線材
+          load: 裝載耗材
           unload: 退料
           gcode: 執行自訂 G-Code
         subtitle:
@@ -1283,7 +2448,7 @@ dialogs:
         subtitle:
           idle: 將耗材載入至噴嘴
           processing: 換料沖刷中……
-          processed: 確認清理過的線材是否乾淨。如有需要，請重複操作。
+          processed: 確認清理過的耗材是否乾淨。如有需要，請重複操作。
       tip_form:
         title: 尖端成形
         subtitle: 正在成型耗材末端 (Tip)
@@ -1292,47 +2457,115 @@ dialogs:
   confirm_print_cancelation:
     title: 取消列印？
     body: |-
-      您即將取消列印工作。
+      你即將取消列印工作。
 
-      確認您的操作。
+      確認你的操作。
   confirm_print_pause:
     title: 暫停列印？
     body: |-
-      您即將暫停列印工作。
+      你即將暫停列印工作。
 
-      請確認您的操作。
+      請確認你的操作。
   adjust_spool_filament:
-    title: 調整料盤耗材
+    title: 調整料盤耗材量
     subtitle: 增加或減少料盤上的耗材數值。正值代表消耗耗材，負值代表增加耗材。
     input_label: 調整數量
     submit_label: 調整
+    mode:
+      weight: 重量
+      length: 長度
+      measured: 實測
+    measured:
+      subtitle: 請秤量含耗材的料盤並輸入總重。Spoolman 會扣除空盤重，再將耗材減少的重量記為用量。
+      input_label: 總重
+      positive: 請輸入大於 0 的重量
+      tare: '空盤重：{} g（{}）'
+      remaining: '約剩 {} g 耗材'
+      tare_source:
+        spool: 來自料盤設定
+        filament: 來自耗材設定
+        vendor: 來自製造商設定
+      no_tare: 請先在料盤或耗材設定中填入空盤重，Spoolman 才能計算剩餘耗材。
+      no_initial_weight: 請先在料盤或耗材設定中填入耗材重量，Spoolman 才能計算剩餘耗材。
   num_range_dialog:
     helper:
       min: 輸入至少 {} 的數值
       range: 輸入介於 {} 和 {} 之間的數值
 bottom_sheets:
+  macro_settings:
+    visible: 在巨集卡片顯示
+    visible_hint: 隱藏的巨集仍會保留在群組中。
+    states: 顯示時機
+    no_states: 請至少選取一種狀態，否則巨集不會顯示。
+    group: 群組
+  update_log:
+    title:
+      running:
+        upgrade: "正在更新 {}"
+        recover: "正在修復 {}"
+        rollback: "正在將 {} 還原至舊版"
+      finished:
+        upgrade: 更新完成
+        recover: 修復完成
+        rollback: 已還原舊版
+      failed:
+        upgrade: 更新失敗
+        recover: 修復失敗
+        rollback: 還原舊版失敗
+    step: "{}／{}"
+    hint: 可關閉此視窗，印表機會繼續更新。
+    waiting: 正在等候 Moonraker…
+    copy: 複製紀錄
+    copied: 已將紀錄複製到剪貼簿。
+  update_recover:
+    title: "修復 {}"
+    subtitle: 選擇修復方式。
+    recommended: 建議
+    soft:
+      title: 一般修復
+      body: 執行 git reset，捨棄本機變更並保留儲存庫。
+    hard:
+      title: 強制修復
+      body: 刪除並重新複製儲存庫。適用於儲存庫損毀時，耗時較長。
+    supporter: 修復、還原舊版及一鍵全部更新為贊助者功能。感謝你支持 Mobileraker 持續開發。
+  macros:
+    title: 巨集
+    available:
+      one: '有 {} 個可用巨集'
+      other: '有 {} 個可用巨集'
+    all: 全部
+    run: 執行 {}
+    no_results: 找不到符合的巨集
+    recent: 最近使用
+    sent: 已傳送
   job_queue_sheet:
+    jobs:
+      one: '{} 項工作'
+      other: '{} 項工作'
+    state:
+      running: 執行中
+      paused: 已暫停
     next: 下個列印工作
-    empty: 工作佇列為空。您可以通過檔案瀏覽器加入工作。
+    empty: 列印佇列為空。你可以透過檔案瀏覽器加入工作。
     start_queue: 開始佇列
     pause_queue: 暫停佇列
     remove_all: 清除佇列
     remove_all_confirm: 此操作將從佇列中移除所有工作。
   add_remote_con:
-    disclosure: "{service} 與 Mobileraker 無關。它可能需要額外的訂閱。請查閱 {service} 的網站以獲取更多資訊。"
+    disclosure: "{service} 與 Mobileraker 無隸屬關係，可能需另行訂閱。詳情請見 {service} 網站。"
     active_service_info:
       title: 發現現有配置檔！
-      body: 您目前使用的是 {} 作為遠端連線服務。在增加新服務之前，請先將其移除。
+      body: 你目前使用的是 {} 作為遠端連線服務。在增加新服務之前，請先將其移除。
     octoeverywehre:
       service_name: OctoEverywhere
       tab_name: "@:bottom_sheets.add_remote_con.octoeverywehre.service_name"
       link: 連結OctoEverywhere
       unlink: 取消連結OctoEverywhere
-      description: OctoEverywhere.com 是一個社群專案，讓您可以從任何地方安全地連接到您的列印機。OctoEverywhere 還提供免費的 AI列印故障檢測、通知、即時串流媒體等功能。設置只需 20 秒鐘！
+      description: OctoEverywhere.com 是社群專案，提供安全遠端連線、免費 AI 列印故障偵測、通知與即時串流等功能。只需 20 秒即可設定。
     manual:
       service_name: 手動設定遠端連線
       tab_name: 手動
-      description: 如果您是進階使用者，您可以選擇手動加入替代連線。當嘗試連線到主要位址失敗時，替代連線將生效。這在您使用反向代理連接到列印機，或擁有可以用來連接列印機的次要 IP 位址時非常有用。
+      description: 可手動新增備用連線。主要位址無法連線時，會改用反向代理或備用 IP 等位址。
       address_label: 替代位址
       address_hint: 將要使用的遠端連線的基本位址
     obico:
@@ -1340,40 +2573,58 @@ bottom_sheets:
       tab_name: "@:bottom_sheets.add_remote_con.obico.service_name"
       link: 連結Obico
       unlink: 取消連結Obico
-      description: Obico 是一款由社群驅動、完全開源的 3D 列印軟體。它讓您能從任何地方免費控制並監控您的 Klipper 印表機。它是 AI 故障偵測領域的先驅解決方案之一，僅需使用印表機的網路攝影機即可實現。
+      description: Obico 是社群開發的開源 3D 列印軟體，可免費遠端監控及操作 Klipper 印表機，並透過攝影機進行 AI 故障偵測。
       self_hosted:
         title: 自架服務
-        description: 預設情況下，Mobileraker 將使用官方的 Obico 實例。然而，如果您正在管理自己的實例，您可以在此指定其 URL。
+        description: 預設使用 Obico 官方伺服器。若使用自架伺服器，請在此輸入網址。
         url_label: 自架服務URL
         url_hint: 自建 Obico 實例的基本 URL
   manage_macros_in_grp:
+    add_to: 加入「{}」
+    search: 搜尋 {} 個巨集
+    none_left: 所有巨集都已在此群組中。
+    no_match: 找不到符合「{}」的巨集。
+    no_match_hint: 可搜尋顯示名稱或 Klipper 名稱，例如 LOAD_FILAMENT。
+    in_group: 位於「{}」
+    moves_from: 從「{}」移入
+    selected:
+      zero: 尚未選取
+      one: 已選取 1 個
+      other: '已選取 {} 個'
+    moving:
+      one: 將移動 1 個
+      other: '將移動 {} 個'
+    add_n:
+      zero: 新增
+      one: 新增 1 個
+      other: 新增 {} 個
     title: 加入巨集
     hint: 選取群組 {} 的巨集
   signIn:
-    subtitle: 雖然建立帳戶是可選的，但若要在其他設備或平台上恢復購買記錄，則必須建立帳戶。
+    subtitle: 雖然建立帳戶是可選的，但若要在其他裝置或平台上恢復購買紀錄，則必須建立帳戶。
     forgot_password: 忘記密碼？
     forgot_password_success: 密碼重設信件已寄出！
     hint:
       sign_in: 還沒有帳號嗎？
       sign_up: 已有帳號了嗎？
-      reset_password: 請提供您的email以接收重設密碼的連結。
+      reset_password: 請提供你的email以接收重設密碼的連結。
     action:
       sign_in: 登入
       sign_up: 註冊
       reset_password: 重設密碼
     email:
-      label: Email
-      hint: 您的Email地址
+      label: 電子郵件
+      hint: 你的Email位址
     password:
       label: 密碼
-      hint: 您的密碼
+      hint: 你的密碼
     confirm_password:
       label: 確認密碼
-      hint: 確認您的密碼
+      hint: 確認你的密碼
       error: 密碼不相符！
   profile:
-    title: 您已登入
-    description: 歡迎回來！您的使用者帳號是在任何行動裝置上獲得進階體驗的關鍵。無論您使用手機、平板或其他裝置，都能輕鬆分享您的贊助者狀態，隨時隨地享有專屬權限。
+    title: 你已登入
+    description: 歡迎回來！在手機、平板等裝置登入同一帳號，即可共用贊助者資格與進階功能。
     restore_purchases: 恢復購買紀錄
     restore_success: 已成功恢復購買紀錄！
     sign_out: 登出
@@ -1382,76 +2633,112 @@ bottom_sheets:
       title:
         pending: 傳送驗證Email
         not_verified: 電子郵件未驗證
-      description: 請驗證您的電子郵件地址，以確保您始終可以存取您的帳號。
+      description: 請驗證你的電子郵件位址，以確保你始終可以存取你的帳號。
       send: 傳送驗證信
     delete_account_dialog:
       title: 刪除帳號？
-      body: 您即將刪除您的帳號。此操作無法撤銷。
+      body: 你即將刪除你的帳號。此操作無法撤銷。
   bedMesh:
-    no_mesh_loaded: 尚未加載床面網格。
-    load_bed_mesh_profile: 讀取床面網格設定檔
+    no_mesh_loaded: 尚未加載熱床網格。
+    load_bed_mesh_profile: 讀取熱床網格設定檔
     no_mesh: 無網格
     clear_loaded_profile: 清除已載入的設定檔
-    cant_render: 目前尚不支援列印機運動學的床面網格渲染。
+    cant_render: 目前尚不支援印表機運動學的熱床網格渲染。
   select_spool:
+    title: 選擇料盤
+    available:
+      one: '{} 個料盤'
+      other: '{} 個料盤'
+    all: 全部
+    no_results: 找不到符合的料盤
+    active: 目前料盤
+    remaining: '剩餘 {}'
+    of_total: '共 {}'
+    set_active_error: 無法設定目前料盤
     header:
-      spools: 線盤
+      spools: 料盤
       qr: QR碼
-    no_spools: 未找到線盤。請將線盤加入到 Spoolman
-    error: '載入線盤時發生錯誤：{}'
-    qr_loading: 正在載入 QR 掃描器...
+      nfc: NFC 標籤
+    no_spools: 找不到料盤。請將料盤加入到 Spoolman
+    error: '載入料盤時發生錯誤：{}'
+    qr_loading: 正在載入 QR 掃描器…
     qr_error: '載入 QR 掃描器時發生錯誤：{}'
     scan_again: 重新掃描
     set_active: 設為使用中
-    spool_id_not_found: '抱歉，未找到具有指定 ID #{} 的線盤。'
+    spool_id_not_found: '找不到具有指定 ID #{} 的料盤。'
+    nfc:
+      no_match: '標籤 {} 尚未連結料盤或耗材。'
+      filament_spools: '此標籤已連結耗材 {}，請選擇其中一個料盤：'
+      filament_no_spools: '此標籤已連結耗材 {}，但該耗材沒有料盤。'
   non_printing:
+    title: 印表機操作
+    long_press_hint: 長按操作可略過確認。
+    job_queue:
+      description: 將列印工作加入佇列，依序執行
+    fw_restart:
+      description: 重新啟動 Klipper 與其微控制器（MCU）
+    host_restart:
+      title: 重新啟動主機
+      description: 重新啟動樹莓派等主機
+    host_shutdown:
+      title: 關閉主機
+      description: 關閉樹莓派等主機的電源
     manage_service:
+      description: 啟動、停止或重新啟動 Klipper、Moonraker 等服務
+      available:
+        one: '{} 項服務'
+        other: '{} 項服務'
+      state:
+        active: 執行中
+        inactive: 已停止
+        deactivating: 停止中…
+        failed: 失敗
       title: 管理服務
-      no_services: 未找到服務！
-      provider_error: 獲取服務時發生錯誤
+      no_services: 找不到服務！
+      provider_error: 取得服務時發生錯誤
     confirm_action:
-      title: 您確定嗎？
+      title: 你確定嗎？
       hint:
         long_press: '提示：要跳過此操作，長按開啟此確認的按鈕。'
       body:
-        pi_restart: 您即將重新啟動上位機，確定要繼續嗎？
-        pi_shutdown: 您即將關閉上位機。這將中斷所有啟動中的連線並停止所有正在執行的程序。確定要繼續嗎？
-        fw_restart: 您即將重新啟動韌體，確定要繼續嗎？
-        service_start: 您即將啟動服務 '{}'。確定要繼續嗎？
-        service_restart: 您即將重新啟動服務 '{}'。確定要繼續嗎？
-        service_stop: 您即將停止服務 '{}'。確定要繼續嗎？
+        pi_restart: 你即將重新啟動上位機，確定要繼續嗎？
+        pi_shutdown: 你即將關閉上位機。這將中斷所有啟動中的連線並停止所有正在執行的程序。確定要繼續嗎？
+        fw_restart: 你即將重新啟動韌體，確定要繼續嗎？
+        service_start: 你即將啟動服務 '{}'。確定要繼續嗎？
+        service_restart: 你即將重新啟動服務 '{}'。確定要繼續嗎？
+        service_stop: 你即將停止服務 '{}'。確定要繼續嗎？
   dashboard_cards:
     title: 加入卡片
     subtitle: 選擇一張卡片來加入儀表板
   dashboard_layout:
-    title: 儀表板佈局
-    subtitle: '目前佈局：'
+    title: 儀表板版面配置
+    subtitle: '目前版面配置：'
     available_layouts:
-      label: '可用的佈局：'
-      empty: 沒有可用的佈局
-      add_empty: 新增佈局
+      label: '可用的版面配置：'
+      empty: 沒有可用的版面配置
+      add_empty: 新增版面配置
     layout_preview:
       not_saved: 尚未儲存
     delete_layout:
-      title: 刪除佈局
+      title: 刪除版面配置
       body: |-
-        您確定要刪除佈局 {} 嗎？
-        所有使用此佈局的機器將恢復為預設佈局。
+        要刪除版面配置「{}」嗎？
+        使用此配置的印表機都會還原為預設配置。
     import_snackbar:
-      title: 佈局已匯入！
+      title: 版面配置已匯入！
       body: 請確保按下儲存按鈕以套用變更。
     falsy_import_snackbar:
-      title: 匯入佈局時發生錯誤！
-      body: 無法匯入佈局。請確保剪貼簿中包含有效的佈局。
+      title: 匯入版面配置時發生錯誤！
+      body: 無法匯入版面配置。請確保剪貼簿中包含有效的版面配置。
     load_layout_warning:
-      title: 是否載入佈局？
+      title: 是否載入版面配置？
       body: |-
-        載入佈局將會覆蓋您目前的儀表板佈局。
+        載入版面配置將會覆蓋你目前的儀表板版面配置。
         所有未儲存的變更將會遺失。
   selections:
     no_selections:
-      title: 未找到結果
-      subtitle: 嘗試不同的搜尋詞
+      title: 找不到結果
+      subtitle: 請換個關鍵字搜尋
   temp_chart_settings:
     title: 溫度圖表設定
   select_file:
@@ -1465,7 +2752,7 @@ bottom_sheets:
       title: 隱藏備份檔案
       subtitle: 隱藏所有偵測為備份用途的檔案
   console_settings:
-    title: 控制台設定
+    title: 主控台設定
     reverse:
       title: 反向排序
       subtitle: 由新到舊顯示訊息
@@ -1474,7 +2761,12 @@ bottom_sheets:
       subtitle: 隱藏與溫度相關的診斷訊息
     show_timestamps:
       title: 顯示時間戳記
-      subtitle: 顯示每條訊息記錄的時間
+      subtitle: 顯示每條訊息紀錄的時間
+    custom_filters:
+      title: 自訂篩選條件
+      subtitle: 隱藏符合規則運算式的回應（不分大小寫）。指令一律顯示。
+      add: 新增篩選條件
+      invalid: 規則運算式無效
 klipper_state:
   ready: 就緒
   shutdown: 關機
@@ -1483,7 +2775,7 @@ klipper_state:
   error: 錯誤
   unauthorized: 未授權
   initializing: 正在初始化
-  not_connected: Moonraker 無法與 Klipper 建立連線。請確認 Klipper 是否正在您的系統上運行。
+  not_connected: Moonraker 無法與 Klipper 建立連線。請確認 Klipper 是否正在你的系統上運行。
 client_state:
   connected: 已連線
   disconnected: 已中斷連線
@@ -1492,7 +2784,7 @@ client_state:
 print_state:
   standby: 待機
   printing: 列印中
-  paused: 暫停
+  paused: 已暫停
   complete: 已完成
   cancelled: 已取消
   error: 錯誤
@@ -1503,9 +2795,9 @@ theme_mode:
 eta_data_source:
   file: G-Code
   slicer: 切片軟體
-  filament: 耗材計算
+  filament: 耗材
 notifications:
-  channel_printer_grp: 列印機 {}
+  channel_printer_grp: 印表機 {}
   channels:
     status:
       name: 列印狀態更新－{}
@@ -1519,8 +2811,14 @@ notifications:
       name: 列印進度更新－{}
       desc: 有關列印進度的通知。
       title: 列印進度： {}
+deep_links:
+  printer_not_found:
+    title: 找不到印表機
+    body: 此裝置的 Mobileraker 尚未設定連結指定的印表機。
 form_validators:
+  simple_url: '僅可輸入主機名稱與連接埠。IPv6 位址若含連接埠，請加上中括號，例如 [2001:db8::1]:7125。'
   disallow_mdns: 不支援 mDNS (.local) 位址
+  ipv6_ambiguous_port: 'IPv6 位址若含連接埠，須加上中括號。你是指 {} 嗎？若不是，請輸入 {}。'
   file_name_in_use: 檔案名稱已經在使用中
   min_before_max: 最小值必須小於或等於最大值
   heater_min: 數值低於允許的最低溫度 {}°C
@@ -1562,27 +2860,27 @@ extruder_state:
 consent_cards:
   marketing_notifications:
     title: '透過通知保持聯繫'
-    description: "我們希望向您發送通知，讓您隨時掌握重要更新與相關優惠。"
-    agreement: '接受即表示您同意我們可以：'
+    description: "我們希望向你傳送通知，讓你隨時掌握重要更新與相關優惠。"
+    agreement: '接受即表示你同意我們可以：'
     terms: |
-      • 儲存您裝置的 FCM ID 以用於通知發送
-      • 向您發送行銷通訊與促銷優惠
+      • 儲存你裝置的 FCM ID 以用於通知傳送
+      • 向你傳送行銷通訊與促銷優惠
       • 根據我們的《隱私權政策》處理此資料
-    disclaimer: 您可以隨時透過 App 設定撤回您的同意。如需了解我們如何處理您的資料，請參閱我們的《隱私權政策》。
+    disclaimer: 你可以隨時透過 App 設定撤回你的同意。如需了解我們如何處理你的資料，請參閱我們的《隱私權政策》。
 products:
   most_popular: 最多人使用
   lifetime:
     title: 終身贊助者
     subtitle: 一次性贊助
   annual:
-    title: 年度贊助者
+    title: 年繳贊助者
     subtitle: 透過年度方案享受更多優惠
   sixMonth:
     title: 6個月贊助者
   threeMonth:
     title: 3個月贊助者
   monthly:
-    title: 每月贊助者
+    title: 月繳贊助者
     subtitle: 每月支持
   weekly:
     title: 每週贊助者
